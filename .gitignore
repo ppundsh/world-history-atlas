@@ -19,3 +19,7 @@ public/fgo/custom/*
 # fetch-offline.ps1 -Watch 的待命請求與輸出紀錄
 data-pipeline/.run-request
 data-pipeline/logs/
+
+# 更新包（Claude 送來的暫存檔）
+/upd*.tgz
+/patch*.py

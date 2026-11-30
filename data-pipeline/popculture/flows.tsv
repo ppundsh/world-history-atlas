@@ -1,0 +1,135 @@
+# 流行文化史：傳播路線（貿易航線、引種、品牌與音樂的擴散）。欄位：id	類別	起年	迄年	起點經度	起點緯度	終點經度	終點緯度	粗細(1–3)	繁中	English	日本語	路徑（可省略）
+roman_monsoon	spice	-30	300	76.2	10.2	35.5	23.9	2	羅馬—印度季風貿易	Roman–Indian monsoon trade	ローマ・インド季節風貿易	76.2,10.2 66,12 55,13 51,12.3 44,12.4 42.5,14 39,19.5 35.5,23.9
+spice_maluku_malacca	spice	700	1650	127.8	-1.5	102.25	2.2	2	香料群島—麻六甲	Spice Islands to Malacca	香料諸島—マラッカ	127.8,-1.5 122,-4.5 115,-5.5 108,-4.5 105.5,-2 104.3,1 102.25,2.2
+spice_malacca_calicut	spice	800	1650	102.25	2.2	75.78	11.25	2	麻六甲—卡利卡特	Malacca to Calicut	マラッカ—カリカット	102.25,2.2 98.5,5.3 94,6 85,6 80,5.6 77.5,7.5 75.78,11.25
+spice_india_alex	spice	1000	1500	75.78	11.25	29.9	31.2	3	印度—紅海—亞歷山卓（香料之路）	India via the Red Sea to Alexandria (spice route)	インド—紅海—アレクサンドリア（香辛料の道）	75.78,11.25 66,12.5 55,13 51,12.3 44,12.4 42.5,14 39,19.5 35.5,25 33.6,27.5 32.55,29.95 31.3,30.05 29.9,31.2
+spice_alex_venice	spice	1000	1500	29.9	31.2	12.33	45.44	3	亞歷山卓—威尼斯	Alexandria to Venice	アレクサンドリア—ヴェネツィア	29.9,31.2 26,33.5 21,36.3 19,39.3 16.5,41.8 13.8,44.3 12.33,45.44
+spice_cape	spice	1498	1650	75.78	11.25	-9.14	38.7	3	葡萄牙的好望角航線	Portugal's Cape route	ポルトガルの喜望峰航路	75.78,11.25 66,0 52,-15 41,-25 33,-33 20,-36 12,-25 3,-10 -12,0 -24,12 -22,27 -15,35 -9.14,38.7
+spice_voc	spice	1602	1799	129.9	-4.53	4.9	52.37	3	荷蘭東印度公司的香料航線	Dutch East India Company spice route	オランダ東インド会社の香料航路	129.9,-4.53 118,-7.5 106.5,-5.8 104,-7 90,-20 60,-35 33,-38 20,-36 12,-25 3,-10 -12,0 -26,15 -28,35 -15,45 -7,49 1.5,51 4.9,52.37
+manila_galleon	spice	1565	1815	120.97	14.6	-99.9	16.85	2	馬尼拉大帆船	Manila galleons	マニラ・ガレオン	120.97,14.6 124.5,12.5 133,20 145,33 165,38 180,39;-180,39 -150,38 -128,34 -114,24 -105,19 -99.9,16.85
+poivre	spice	1770	1800	127.8	-1.5	57.5	-20.2	1	波微把丁香、肉豆蔻帶到模里西斯	Pierre Poivre takes cloves and nutmeg to Mauritius	ポワーヴルがクローブ・ナツメグをモーリシャスへ	127.8,-1.5 120,-8.5 105,-9 85,-14 57.5,-20.2
+sugar_west	sugar	600	1000	80	24	48.7	31.3	2	甘蔗西傳波斯	Sugarcane spreads west to Persia	サトウキビ、ペルシアへ西伝	
+sugar_arab	sugar	700	1100	48.7	31.3	14	37.5	2	阿拉伯人把甘蔗帶到地中海	Arabs take sugarcane to the Mediterranean	アラブ人がサトウキビを地中海へ	48.7,31.3 44,33 38,33.5 33,31 30,31 25,32.5 19,33.5 14,37.5
+sugar_columbus	sugar	1493	1520	-16	28.3	-70	19	1	哥倫布把甘蔗帶到伊斯帕尼奧拉	Columbus takes sugarcane to Hispaniola	コロンブス、サトウキビをイスパニョーラ島へ	-16,28.3 -35,22 -55,18 -64,17 -70,19
+sugar_madeira_brazil	sugar	1530	1600	-17	32.7	-35	-8	1	甘蔗技術從馬德拉傳到巴西	Sugar know-how goes from Madeira to Brazil	マデイラからブラジルへ製糖技術	-17,32.7 -22,20 -27,5 -32,-3 -35,-8
+atlantic_slave	sugar	1520	1867	3	6	-62	15	3	大西洋奴隸貿易（甘蔗園的勞力）	Atlantic slave trade (labour for the plantations)	大西洋奴隷貿易（農園の労働力）	3,6 -5,4.5 -18,5 -35,9 -50,12.5 -62,15
+sugar_britain	sugar	1650	1900	-62	15	-2.6	51.45	2	加勒比蔗糖輸往英國	Caribbean sugar to Britain	カリブの砂糖をイギリスへ	-62,15 -60,24 -50,34 -35,42 -20,47 -9,49.5 -5.5,50.8 -2.6,51.45
+tea_horse_road	tea	700	1950	103	25	91.1	29.65	2	茶馬古道	Tea Horse Road	茶馬古道	103,25 100.2,26.9 99.7,27.8 98.9,28.5 97.2,29.7 94.4,29.6 91.1,29.65
+tea_eisai	tea	1191	1250	121.55	29.87	130.4	33.6	1	榮西把茶種帶回日本	Eisai brings tea seeds to Japan	栄西、茶の種を日本へ	121.55,29.87 125,31 128.5,32.8 130.4,33.6
+tea_canton_london	tea	1689	1842	113.25	23.1	0	51.5	3	廣州—倫敦茶葉貿易（東印度公司）	Canton–London tea trade (East India Company)	広州—ロンドンの茶貿易（東インド会社）	113.25,23.1 113.5,21.5 110,15 108,8 105,1.5 104.5,-3 100,-10 75,-28 40,-37 20,-36 12,-25 3,-10 -12,0 -26,15 -28,35 -15,45 -6,49.5 -1,50.7 0,51.5
+tea_road	tea	1727	1905	117.95	27.75	37.6	55.75	3	萬里茶道（福建—恰克圖—莫斯科）	The Tea Road (Fujian–Kyakhta–Moscow)	万里茶道（福建—キャフタ—モスクワ）	117.95,27.75 112.9,28.2 114.3,30.6 112.5,32.5 112.5,37.9 114.9,40.8 111.9,43.6 106.9,47.9 106.45,50.35 104.3,52.3 92.9,56 84.95,56.5 73.4,55 68.25,58.2 56.2,58 49.1,55.8 44,56.3 37.6,55.75
+tea_boston	tea	1773	1773	0	51.5	-71.05	42.36	1	東印度公司的茶運往波士頓	East India Company tea shipped to Boston	東インド会社の茶をボストンへ	0,51.5 -5,50 -20,47 -45,44 -65,42.5 -71.05,42.36
+tea_fortune	tea	1848	1851	121.47	31.23	88.36	22.57	1	福鈞把中國茶種帶到印度	Robert Fortune takes China tea to India	フォーチュン、中国の茶をインドへ	121.47,31.23 122.5,29 119,24.5 114.5,21.5 110,15 108,8 104.5,1.3 98.5,5.3 93,12 88.36,22.57
+tea_formosa	tea	1869	1941	121.51	25.06	-74	40.7	2	臺灣烏龍茶輸往紐約	Formosa oolong to New York	台湾烏龍茶をニューヨークへ	
+bubble_us	tw	1995	2026	120.66	24.15	-118.24	34.05	2	珍珠奶茶傳到北美	Bubble tea reaches North America	タピオカミルクティー、北米へ	
+bubble_eu	tw	2010	2026	120.66	24.15	13.4	52.5	1	珍珠奶茶傳到歐洲	Bubble tea reaches Europe	タピオカミルクティー、ヨーロッパへ	
+bubble_jp	tw	2018	2026	120.66	24.15	139.7	35.67	2	日本的珍奶熱潮	Japan's bubble-tea boom	日本のタピオカブーム	
+coffee_yemen	coffee	1400	1700	36.5	7.5	44	14.5	2	咖啡從衣索比亞傳到葉門	Coffee crosses from Ethiopia to Yemen	コーヒー、エチオピアからイエメンへ	36.5,7.5 40,10 42.5,12.7 44,14.5
+coffee_cairo	coffee	1500	1850	43.25	13.32	31.24	30.04	2	摩卡—開羅	Mocha to Cairo	モカ—カイロ	43.25,13.32 41.5,15.5 39,19.5 35.5,25 33.6,27.5 32.55,29.95 31.24,30.04
+coffee_istanbul	coffee	1554	1850	31.24	30.04	28.98	41.01	2	開羅—伊斯坦堡	Cairo to Istanbul	カイロ—イスタンブール	31.24,30.04 29.9,31.2 28,34 26.5,37.5 26.2,40 27.5,40.8 28.98,41.01
+coffee_venice	coffee	1645	1800	28.98	41.01	12.33	45.44	2	咖啡進入威尼斯	Coffee reaches Venice	コーヒー、ヴェネツィアへ	28.98,41.01 26.5,40.2 25,37.5 22.5,36 19,39.3 16.5,41.8 13.8,44.3 12.33,45.44
+coffee_vienna	coffee	1685	1800	28.98	41.01	16.37	48.21	1	咖啡進入維也納	Coffee reaches Vienna	コーヒー、ウィーンへ	28.98,41.01 26.1,44.4 20.45,44.8 19.04,47.5 16.37,48.21
+coffee_java	coffee	1696	1720	43.25	13.32	106.8	-6.2	2	荷蘭人把咖啡帶到爪哇	The Dutch take coffee to Java	オランダ人がコーヒーをジャワへ	43.25,13.32 51,12.3 65,10 79,5.5 95,5.5 104.5,-2.5 106.8,-6.2
+coffee_paris	coffee	1714	1720	4.9	52.37	2.35	48.86	1	咖啡樹從阿姆斯特丹送給路易十四	A coffee tree goes from Amsterdam to Louis XIV	コーヒーの木、アムステルダムからルイ14世へ	
+coffee_martinique	coffee	1720	1723	-1.55	47.2	-61	14.6	1	德·克利厄把咖啡苗帶到馬丁尼克	De Clieu takes a seedling to Martinique	ド・クリュー、苗木をマルティニークへ	-1.55,47.2 -5,46 -15,38 -30,27 -48,18 -61,14.6
+coffee_brazil	coffee	1727	1730	-52.33	4.93	-48.5	-1.45	1	帕列塔把咖啡帶入巴西	Palheta brings coffee into Brazil	パリェタ、コーヒーをブラジルへ	-52.33,4.93 -50.5,2.5 -48.5,-1.45
+coffee_santos	coffee	1850	2026	-46.33	-23.96	-74	40.7	3	桑托斯—紐約的咖啡貿易	Santos–New York coffee trade	サントス—ニューヨークのコーヒー貿易	-46.33,-23.96 -40,-21 -35,-10 -33,-3 -45,8 -60,20 -70,32 -74,40.7
+starbucks_tokyo	coffee	1996	2026	-122.34	47.61	139.766	35.671	2	星巴克前進東京	Starbucks goes to Tokyo	スターバックス、東京へ	
+starbucks_taipei	coffee	1998	2026	-122.34	47.61	121.56	25.04	1	星巴克前進臺北	Starbucks goes to Taipei	スターバックス、台北へ	
+starbucks_beijing	coffee	1999	2026	-122.34	47.61	116.4	39.9	1	星巴克前進北京	Starbucks goes to Beijing	スターバックス、北京へ	
+cacao_spain	cacao	1544	1700	-91	16	-6	37.4	2	可可傳到西班牙	Cacao reaches Spain	カカオ、スペインへ	-91,16 -88,20.5 -84,22.5 -80,25 -70,28 -45,33 -20,36 -8,36.8 -6.3,36.8 -6,37.4
+cacao_france	cacao	1615	1700	-3.7	40.4	2.35	48.86	1	安妮公主把巧克力帶到法國宮廷	Anne of Austria brings chocolate to the French court	アンヌ・ドートリッシュ、チョコレートをフランス宮廷へ	
+cacao_saotome	cacao	1822	1830	-39	-14.8	6.73	0.34	1	可可從巴西傳到聖多美	Cacao goes from Brazil to São Tomé	カカオ、ブラジルからサントメへ	-39,-14.8 -30,-9 -12,-3 6.73,0.34
+cacao_gold_coast	cacao	1879	1890	8.78	3.75	-0.14	5.92	1	特特·夸希把可可從比奧科島帶到黃金海岸	Tetteh Quarshie brings cacao from Bioko to the Gold Coast	テテ・クワシ、カカオをビオコ島から黄金海岸へ	8.78,3.75 4,3.8 0.5,5 -0.14,5.92
+cocoa_europe	cacao	1900	2026	-1.75	4.9	4.9	52.37	3	西非可可輸往歐洲	West African cocoa to Europe	西アフリカのカカオをヨーロッパへ	-1.75,4.9 -10,5 -20,13 -19,26 -12,37 -10,44 -6,48.5 0,50.5 4,52.1 4.9,52.37
+tobacco_spain	tobacco	1520	1700	-82.35	23.13	-6	37.4	2	菸草傳到西班牙	Tobacco reaches Spain	タバコ、スペインへ	-82.35,23.13 -80,25.5 -70,29 -45,33 -20,36 -8,36.8 -6.3,36.8 -6,37.4
+tobacco_nicot	tobacco	1560	1600	-9.14	38.7	2.35	48.86	1	尼科把菸草從里斯本送到巴黎	Nicot sends tobacco from Lisbon to Paris	ニコ、タバコをリスボンからパリへ	
+tobacco_fujian	tobacco	1575	1700	120.97	14.6	118.6	24.9	2	菸草從呂宋傳到福建	Tobacco goes from Luzon to Fujian	タバコ、ルソンから福建へ	120.97,14.6 120,18.5 119.5,22 118.6,24.9
+tobacco_japan	tobacco	1590	1650	113.55	22.2	129.87	32.75	1	葡萄牙人把菸草帶到長崎	The Portuguese bring tobacco to Nagasaki	ポルトガル人、タバコを長崎へ	113.55,22.2 117,23 121.5,26 125.5,29.5 129.87,32.75
+tobacco_london	tobacco	1614	1800	-76.78	37.21	0	51.5	2	維吉尼亞菸草輸往倫敦	Virginia tobacco to London	バージニア・タバコをロンドンへ	-76.78,37.21 -72,38 -55,42 -35,46 -15,49 -6,49.8 -1,50.7 0,51.5
+tobacco_ottoman	tobacco	1600	1650	12.33	45.44	28.98	41.01	1	菸草傳入鄂圖曼	Tobacco reaches the Ottomans	タバコ、オスマン帝国へ	12.33,45.44 13.8,44.3 16.5,41.8 19,39.3 22.5,36 25,37.5 26.5,40.2 28.98,41.01
+cola_cuba	cola	1906	2026	-84.39	33.75	-82.37	23.13	1	可口可樂第一批海外裝瓶廠（古巴等地）	Coca-Cola's first bottlers abroad (Cuba and others)	コカ・コーラ初の海外ボトラー（キューバなど）	
+cola_france	cola	1919	2026	-84.39	33.75	2.35	48.86	1	可口可樂進入法國	Coca-Cola enters France	コカ・コーラ、フランスへ	
+cola_shanghai	cola	1927	1949	-84.39	33.75	121.47	31.23	1	可口可樂在上海裝瓶	Coca-Cola bottled in Shanghai	コカ・コーラ、上海で瓶詰め	
+cola_germany	cola	1929	2026	-84.39	33.75	7.0	51.45	1	可口可樂在埃森裝瓶	Coca-Cola bottled in Essen	コカ・コーラ、エッセンで瓶詰め	
+cola_japan	cola	1957	2026	-84.39	33.75	139.7	35.68	1	可口可樂在日本裝瓶	Coca-Cola bottled in Japan	コカ・コーラ、日本で瓶詰め	
+cola_china	cola	1979	2026	-84.39	33.75	116.4	39.9	1	可口可樂重返中國	Coca-Cola returns to China	コカ・コーラ、中国に復帰	
+cola_india	cola	1993	2026	-84.39	33.75	77.2	28.6	1	可口可樂重返印度	Coca-Cola returns to India	コカ・コーラ、インドに復帰	
+mcd_canada	mcd	1967	2026	-87.88	42.04	-123.14	49.17	1	麥當勞第一家海外店（加拿大）	First McDonald's abroad (Canada)	マクドナルド初の海外店（カナダ）	
+mcd_japan	mcd	1971	2026	-87.88	42.04	139.765	35.672	2	麥當勞進入日本	McDonald's enters Japan	マクドナルド、日本へ	
+mcd_europe	mcd	1971	2026	-87.88	42.04	4.83	52.44	1	麥當勞進入歐洲（荷蘭贊丹）	McDonald's enters Europe (Zaandam)	マクドナルド、ヨーロッパへ（ザーンダム）	
+mcd_uk	mcd	1974	2026	-87.88	42.04	0.07	51.49	1	麥當勞進入英國	McDonald's enters Britain	マクドナルド、イギリスへ	
+mcd_hk	mcd	1975	2026	-87.88	42.04	114.18	22.28	1	麥當勞進入香港	McDonald's enters Hong Kong	マクドナルド、香港へ	
+mcd_taiwan	mcd	1984	2026	-87.88	42.04	121.545	25.06	1	麥當勞進入臺灣	McDonald's enters Taiwan	マクドナルド、台湾へ	
+mcd_moscow	mcd	1990	2022	-87.88	42.04	37.605	55.765	2	麥當勞進入蘇聯	McDonald's enters the Soviet Union	マクドナルド、ソ連へ	
+mcd_china	mcd	1990	2026	-87.88	42.04	114.12	22.545	2	麥當勞進入中國大陸	McDonald's enters mainland China	マクドナルド、中国本土へ	
+mcd_india	mcd	1996	2026	-87.88	42.04	77.2	28.6	1	麥當勞進入印度	McDonald's enters India	マクドナルド、インドへ	
+denim_sf	jeans	1853	1900	4.36	43.84	-122.4	37.8	1	歐洲的丹寧布運到舊金山	European denim shipped to San Francisco	ヨーロッパのデニム、サンフランシスコへ	
+jeans_japan	jeans	1945	1970	-122.4	37.8	139.7	35.68	2	美軍與舊衣讓牛仔褲進入日本	GIs and surplus clothing bring jeans to Japan	米軍と古着でジーンズが日本へ	
+jeans_europe	jeans	1945	1970	-122.4	37.8	8.68	50.11	2	美軍把牛仔褲帶到歐洲	GIs bring jeans to Europe	米軍がジーンズをヨーロッパへ	
+jeans_ussr	jeans	1957	1991	13.4	52.52	37.6	55.75	1	牛仔褲經黑市流入蘇聯	Jeans reach the USSR on the black market	ジーンズ、闇市経由でソ連へ	
+jeans_xintang	jeans	1990	2026	113.61	23.13	-118.24	34.05	2	新塘牛仔褲輸往世界	Xintang jeans shipped worldwide	新塘のジーンズを世界へ	
+lego_germany	lego	1956	2026	9.11	55.73	9.67	54.1	1	樂高第一家海外公司（德國）	LEGO's first foreign company (Germany)	レゴ初の海外会社（ドイツ）	
+lego_us	lego	1961	2026	9.11	55.73	-104.99	39.74	1	樂高經授權進入美國	LEGO enters the United States	レゴ、アメリカへ	
+lego_kladno	lego	2000	2026	9.11	55.73	14.1	50.15	1	生產移到捷克	Production moves to the Czech Republic	生産をチェコへ	
+lego_monterrey	lego	2008	2026	9.11	55.73	-100.3	25.67	1	在墨西哥設廠	A factory in Mexico	メキシコに工場	
+lego_jiaxing	lego	2016	2026	9.11	55.73	120.76	30.75	1	在中國設廠	A factory in China	中国に工場	
+lego_vietnam	lego	2025	2026	9.11	55.73	106.7	11.05	1	在越南設廠	A factory in Vietnam	ベトナムに工場	
+film_west	hollywood	1910	1920	-73.97	40.85	-118.3	34.1	2	電影業從東岸西遷好萊塢	The film industry moves west to Hollywood	映画産業、東海岸からハリウッドへ	
+lumiere_bombay	hollywood	1896	1896	2.33	48.87	72.83	18.93	1	盧米埃電影到孟買	The Lumière films reach Bombay	リュミエール映画、ボンベイへ	
+lumiere_shanghai	hollywood	1896	1896	2.33	48.87	121.47	31.23	1	西洋影戲到上海	Moving pictures reach Shanghai	活動写真、上海へ	
+lumiere_osaka	hollywood	1897	1897	2.33	48.87	135.5	34.69	1	電影到日本	Cinema reaches Japan	映画、日本へ	
+lumiere_ny	hollywood	1896	1896	2.33	48.87	-74	40.75	1	盧米埃電影到紐約	The Lumière films reach New York	リュミエール映画、ニューヨークへ	
+hw_london	hollywood	1919	2026	-118.3	34.1	-0.13	51.5	3	好萊塢電影稱霸歐洲銀幕	Hollywood dominates European screens	ハリウッド映画、ヨーロッパを席巻	
+hw_tokyo	hollywood	1920	2026	-118.3	34.1	139.7	35.68	2	好萊塢電影進入日本	Hollywood films in Japan	ハリウッド映画、日本へ	
+hw_shanghai	hollywood	1920	1949	-118.3	34.1	121.47	31.23	2	好萊塢電影在上海	Hollywood films in Shanghai	ハリウッド映画、上海へ	
+hw_beijing	hollywood	1994	2026	-118.3	34.1	116.4	39.9	2	好萊塢分帳片進入中國	Hollywood revenue-share films enter China	ハリウッドの分配方式映画、中国へ	
+jazz_chicago	jazz	1916	1970	-90.07	29.96	-87.63	41.88	2	大遷徙：爵士北上芝加哥	Great Migration: jazz moves north to Chicago	大移動：ジャズ、シカゴへ	
+jazz_ny	jazz	1917	1970	-90.07	29.96	-73.95	40.8	2	爵士到紐約	Jazz reaches New York	ジャズ、ニューヨークへ	
+jazz_london	jazz	1919	1960	-73.95	40.8	-0.13	51.5	1	爵士到倫敦	Jazz reaches London	ジャズ、ロンドンへ	
+jazz_paris	jazz	1925	1960	-73.95	40.8	2.35	48.86	2	爵士到巴黎	Jazz reaches Paris	ジャズ、パリへ	
+jazz_shanghai	jazz	1920	1949	-122.4	37.8	121.47	31.23	1	爵士到上海	Jazz reaches Shanghai	ジャズ、上海へ	
+jazz_tokyo	jazz	1920	1970	-122.4	37.8	139.7	35.68	1	爵士到東京	Jazz reaches Tokyo	ジャズ、東京へ	
+jazz_ambassadors	jazz	1956	1978	-73.95	40.8	48.3	30.35	1	美國國務院的爵士大使巡演	US State Department Jazz Ambassadors tours	米国務省のジャズ大使	
+jazz_warsaw	jazz	1958	1990	-73.95	40.8	21.0	52.23	1	爵士到鐵幕東側	Jazz behind the Iron Curtain	ジャズ、鉄のカーテンの東へ	
+rock_britain	rock	1956	1970	-90.05	35.15	-2.98	53.41	2	搖滾樂傳到英國	Rock 'n' roll reaches Britain	ロックンロール、イギリスへ	
+british_invasion	rock	1964	1967	-0.13	51.5	-73.95	40.75	3	英倫入侵	British Invasion	ブリティッシュ・インヴェイジョン	
+punk_london	rock	1976	1980	-73.99	40.72	-0.13	51.5	1	龐克從紐約傳到倫敦	Punk crosses from New York to London	パンク、ニューヨークからロンドンへ	
+rock_ussr	rock	1981	1991	-0.13	51.5	30.34	59.93	1	搖滾進入蘇聯	Rock reaches the USSR	ロック、ソ連へ	
+beatles_hamburg	beatles	1960	1962	-2.99	53.41	9.96	53.55	2	披頭四在漢堡演出	The Beatles play Hamburg	ビートルズ、ハンブルクで演奏	
+beatles_usa	beatles	1964	1966	-0.18	51.53	-73.98	40.76	3	披頭四登陸美國	The Beatles arrive in America	ビートルズ、アメリカ上陸	
+beatles_hk_au	beatles	1964	1964	-0.18	51.53	151.2	-33.87	1	1964 年香港、澳洲、紐西蘭巡演	1964 tour of Hong Kong, Australia and New Zealand	1964年 香港・オーストラリア・ニュージーランド公演	
+beatles_tokyo	beatles	1966	1966	-0.18	51.53	139.75	35.693	2	披頭四來日公演	The Beatles in Tokyo	ビートルズ来日公演	
+beatles_manila	beatles	1966	1966	139.75	35.693	120.98	14.6	1	披頭四在馬尼拉	The Beatles in Manila	ビートルズ、マニラへ	
+beatles_india	beatles	1968	1968	-0.18	51.53	78.32	30.1	1	披頭四到瑞詩凱詩	The Beatles go to Rishikesh	ビートルズ、リシケシへ	
+jp_taiwan	jp	1992	2026	139.7	35.68	121.5	25.04	2	日劇與日本流行文化在臺灣（哈日）	Japanese dramas and pop culture in Taiwan (harizu)	台湾の日本ブーム（哈日）	
+jp_france	jp	1978	2026	139.7	35.68	2.35	48.86	2	日本動畫登上法國電視	Japanese anime on French TV	日本アニメ、フランスのテレビへ	
+jp_us	jp	1985	2026	135.76	34.97	-74	40.75	2	紅白機（NES）登陸美國	The Famicom (NES) launches in America	ファミコン（NES）、アメリカ発売	
+jp_korea	jp	1998	2026	139.7	35.68	126.98	37.57	1	韓國開放日本大眾文化	South Korea opens up to Japanese pop culture	韓国、日本大衆文化を開放	
+kr_china	kr	1997	2026	126.98	37.57	116.4	39.9	2	韓流進入中國	The Korean Wave reaches China	韓流、中国へ	
+kr_taiwan	kr	2000	2026	126.98	37.57	121.5	25.04	1	韓流進入臺灣	The Korean Wave reaches Taiwan	韓流、台湾へ	
+kr_japan	kr	2003	2026	126.98	37.57	139.7	35.68	2	《冬季戀歌》帶動日本韓流	Winter Sonata sets off Japan's Korean boom	『冬のソナタ』で日本に韓流ブーム	
+kr_paris	kr	2011	2026	126.98	37.57	2.35	48.86	1	K-pop 到巴黎	K-pop reaches Paris	K-POP、パリへ	
+kr_us	kr	2012	2026	126.98	37.57	-118.24	34.05	3	K-pop 與韓國影視走紅美國	K-pop and Korean screen hits in America	K-POPと韓国映像作品、アメリカで人気	
+kr_latam	kr	2012	2026	126.98	37.57	-70.65	-33.45	1	K-pop 到拉丁美洲	K-pop reaches Latin America	K-POP、ラテンアメリカへ	
+tw_teng_jp	tw	1974	1995	121.5	25.04	139.7	35.68	1	鄧麗君在日本出道	Teresa Teng debuts in Japan	テレサ・テン、日本デビュー	
+tw_mainland	tw	1979	2026	121.5	25.04	116.4	39.9	2	臺灣流行歌傳入中國大陸	Taiwanese pop songs reach mainland China	台湾ポップス、中国本土へ	
+tw_meteor	tw	2001	2026	121.5	25.04	120.98	14.6	1	偶像劇《流星花園》紅遍東南亞	Meteor Garden becomes a hit across Southeast Asia	『流星花園』、東南アジアで大ヒット	
+hk_sea	hk	1960	2026	114.17	22.3	103.85	1.29	2	港片與港劇行銷東南亞	Hong Kong films and dramas sell across Southeast Asia	香港映画・ドラマ、東南アジアへ	
+hk_guangdong	hk	1980	2026	114.17	22.3	113.26	23.13	2	香港電視與粵語歌北上廣東	Hong Kong TV and Cantopop spread into Guangdong	香港のテレビと広東ポップ、広東へ	
+hk_hollywood	hk	1973	2026	114.17	22.3	-118.3	34.1	2	功夫片與香港影人進軍好萊塢	Kung fu films and Hong Kong talent go to Hollywood	カンフー映画と香港の映画人、ハリウッドへ	
+in_ussr	in	1954	1991	72.88	19.08	37.6	55.75	2	寶萊塢電影風靡蘇聯	Bollywood films win over the Soviet Union	ボリウッド映画、ソ連で人気	
+in_kano	in	1955	2026	72.88	19.08	8.52	12.0	1	寶萊塢在奈及利亞北部	Bollywood in northern Nigeria	ナイジェリア北部のボリウッド	
+in_diaspora	in	1995	2026	72.88	19.08	-0.13	51.5	2	寶萊塢與海外印度人	Bollywood and the Indian diaspora	ボリウッドと在外インド人	
+tango_paris	latam	1913	1940	-58.38	-34.6	2.35	48.86	2	探戈熱席捲巴黎	Tango fever sweeps Paris	タンゴ熱、パリを席巻	
+cuba_ny	latam	1940	2026	-82.37	23.13	-73.95	40.8	2	古巴節奏到紐約（曼波、騷莎）	Cuban rhythm in New York (mambo, salsa)	キューバのリズム、ニューヨークへ（マンボ・サルサ）	
+cuba_congo	latam	1930	1970	-82.37	23.13	15.31	-4.33	1	古巴唱片回到非洲（剛果倫巴）	Cuban records return to Africa (Congolese rumba)	キューバのレコード、アフリカへ（コンゴ・ルンバ）	
+bossa_ny	latam	1962	2026	-43.2	-22.9	-73.98	40.765	2	巴薩諾瓦到紐約	Bossa nova reaches New York	ボサノヴァ、ニューヨークへ	
+reggae_london	latam	1972	2026	-76.79	18.0	-0.13	51.5	2	雷鬼到倫敦	Reggae reaches London	レゲエ、ロンドンへ	
+telenovela_russia	latam	1992	2026	-99.15	19.43	37.6	55.75	1	墨西哥電視小說在俄國	Mexican telenovelas in Russia	メキシコのテレノベラ、ロシアへ	
+reggaeton_world	latam	2004	2026	-66.1	18.45	-3.7	40.4	2	雷鬼動走向全球	Reggaeton goes global	レゲトン、世界へ	
+rumba_east	africa	1960	2026	15.31	-4.33	36.82	-1.29	1	剛果倫巴傳到東非	Congolese rumba spreads to East Africa	コンゴ・ルンバ、東アフリカへ	
+makeba_us	africa	1959	1990	28.05	-26.2	-73.98	40.76	1	米瑞安·馬卡貝流亡美國	Miriam Makeba goes into exile in America	ミリアム・マケバ、アメリカへ亡命	
+rai_paris	africa	1986	2026	-0.64	35.7	2.44	48.91	1	拉伊音樂到法國	Raï reaches France	ライ、フランスへ	
+nollywood_africa	africa	2000	2026	3.39	6.455	36.82	-1.29	2	瑙萊塢電影傳遍非洲	Nollywood films spread across Africa	ノリウッド映画、アフリカ中へ	
+afrobeats_london	africa	2012	2026	3.38	6.52	-0.13	51.5	3	Afrobeats 走紅倫敦與全球	Afrobeats breaks in London and worldwide	アフロビーツ、ロンドンと世界へ	

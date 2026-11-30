@@ -34,12 +34,13 @@ export function pageImage(title, wl = 'en') {
 }
 
 // the picture as a loaded image for drawing on the map (null until it has loaded)
-export function pagePicture(title) {
+export function pagePicture(title, wl = 'en') {
   if (!title) return null;
-  let e = imgs.get(title);
+  const key = wl + ':' + title;
+  let e = imgs.get(key);
   if (!e) {
-    e = { img: null }; imgs.set(title, e);
-    pageImage(title).then(i => { if (!i) return; const im = new Image(); if (!/^https?:/.test(i.thumb) || /wikimedia/.test(i.thumb)) im.crossOrigin = 'anonymous'; im.onload = () => { e.img = im; listener?.(); }; im.src = i.thumb; });
+    e = { img: null }; imgs.set(key, e);
+    pageImage(title, wl).then(i => { if (!i) return; const im = new Image(); if (!/^https?:/.test(i.thumb) || /wikimedia/.test(i.thumb)) im.crossOrigin = 'anonymous'; im.onload = () => { e.img = im; listener?.(); }; im.src = i.thumb; });
   }
   return e.img;
 }

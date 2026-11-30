@@ -11,5 +11,5 @@ formosa_s	1895-06	1895-10	120.20	22.99	1	formosa	臺灣民主國（臺南）	台
 sotokufu	1895-06	1945-10	121.51	25.04	1	japan	臺灣總督府	台湾总督府	Government-General of Taiwan	台湾総督府
 chief_exec	1945-10	1947-04	121.51	25.04	1	roc	臺灣省行政長官公署	台湾省行政长官公署	Taiwan Provincial Administrative Executive Office	台湾省行政長官公署
 prov_gov	1947-05	1956-12	121.51	25.04	0	roc	臺灣省政府（臺北）	台湾省政府（台北）	Taiwan Provincial Government (Taipei)	台湾省政府（台北）
-prov_gov2	1957-01	1998-12	120.69	23.96	0	roc	臺灣省政府（中興新村）	台湾省政府（中兴新村）	Taiwan Provincial Government (Zhongxing New Village)	台湾省政府（中興新村）
-roc_central	1949-12	2026-12	121.52	25.04	1	roc	中華民國中央政府（臺北）	中华民国中央政府（台北）	Central Government of the ROC (Taipei)	中華民国中央政府（台北）
+prov_gov2	1957-01	1998-12	120.69	23.96	0	roctw	臺灣省政府（中興新村）	台湾省政府（中兴新村）	Taiwan Provincial Government (Zhongxing New Village)	台湾省政府（中興新村）
+roc_central	1949-12	2026-12	121.52	25.04	1	roctw	中華民國中央政府（臺北）	中华民国中央政府（台北）	Central Government of the ROC (Taipei)	中華民国中央政府（台北）

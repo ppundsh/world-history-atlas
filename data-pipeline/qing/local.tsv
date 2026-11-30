@@ -1,0 +1,38 @@
+# 大清帝國模式：起義與叛亂（⚔）、地方重鎮（◉）、租界、租借地與外國駐軍（✪），各有開關，可點選。
+# 欄位：種類(feud|power|us)	id	起(年-月)	迄(年-月)	經度	緯度	繁中	English	日本語	說明（繁中）	說明（English）	說明（日本語）	維基中文條目
+feud	zhuyigui	1721-04	1721-06	120.2	23.0	朱一貴事件	Zhu Yigui uprising	朱一貴の乱	臺灣南部的反清起事，一度攻佔府城。	An anti-Qing rising in southern Taiwan that briefly took the prefectural city.	台湾南部の反清蜂起。	朱一貴事件
+feud	miao1795	1795-01	1806-12	109.4	28.3	乾嘉苗民起義	Miao rebellion of 1795–1806	乾嘉苗民起義	湘黔邊區苗民反抗改土歸流後的土地兼併。	The Miao of the Hunan–Guizhou border rise against land seizures.	湘黔境界の苗民の蜂起。	乾嘉苗民起義
+feud	whitelotus	1796-02	1804-09	110.5	31.5	川楚白蓮教起事	White Lotus Rebellion	白蓮教徒の乱	湖北、四川、陝西山區的白蓮教起事，耗盡清廷財力。	The White Lotus rising in the hills of Hubei, Sichuan and Shaanxi drained the Qing treasury.	湖北・四川・陝西山地の白蓮教徒の乱。	川楚教亂
+feud	tianli	1813-09	1813-12	115.2	35.4	天理教起事（癸酉之變）	Eight Trigrams uprising	天理教徒の乱	林清、李文成起事，一部攻入紫禁城。	Lin Qing and Li Wencheng rose; some rebels broke into the Forbidden City.	林清・李文成の蜂起。	癸酉之變
+feud	jahangir	1820-09	1828-03	75.99	39.47	張格爾之亂	Jahangir Khoja's revolt	ジャハーンギールの乱	白山派和卓後裔張格爾自浩罕攻入南疆。	Jahangir, heir of the Afaqi khojas, invaded the Tarim basin from Kokand.	ジャハーンギール・ホージャの南疆侵入。	張格爾之亂
+feud	taiping_f	1851-01	1864-07	118.78	32.06	太平天國	Taiping Rebellion	太平天国の乱	清代規模最大的內戰，波及十餘省。	The largest civil war of the Qing era, reaching more than ten provinces.	清代最大の内戦。	太平天國
+feud	nian	1853-01	1868-08	116.78	33.84	捻亂	Nian Rebellion	捻軍の乱	以皖北為中心的騎兵游擊起事，縱橫華北平原。	Mounted bands based in northern Anhui ranged across the north China plain.	安徽北部を拠点とする騎馬の蜂起。	捻亂
+feud	smallsword	1853-09	1855-02	121.47	31.23	上海小刀會起義	Small Swords uprising in Shanghai	上海小刀会の乱	天地會支派佔領上海縣城一年半。	A Heaven and Earth Society branch held the walled city of Shanghai for eighteen months.	天地会系の上海県城占拠。	上海小刀會起義
+feud	redturban	1854-06	1856-12	113.26	23.13	紅兵起義（廣東天地會）	Red Turban Rebellion	紅巾の乱（広東天地会）	廣東天地會起事，圍攻廣州。	The Heaven and Earth Society of Guangdong besieged Canton.	広東天地会の蜂起。	紅兵起義
+feud	panthay	1856-09	1873-01	100.16	25.69	杜文秀起義（雲南回變）	Panthay Rebellion	パンゼーの乱	雲南回民以大理為中心起事十七年。	The Hui of Yunnan held Dali for seventeen years.	雲南回民の大理政権。	杜文秀起義
+feud	miao1854	1854-03	1873-05	107.8	26.6	咸同貴州各族起義	Miao Rebellion (1854–1873)	咸同苗民蜂起	貴州苗、布依等族大規模起事。	Large risings of the Miao and other peoples of Guizhou.	貴州の苗族などの大蜂起。	咸同貴州各族起義
+feud	daichaochun	1862-04	1864-12	120.68	24.14	戴潮春事件	Dai Chaochun rebellion	戴潮春事件	臺灣中部八卦會起事。	The Eight Trigrams Society rising in central Taiwan.	台湾中部の八卦会の蜂起。	戴潮春事件
+feud	dungan	1862-05	1873-11	106.2	37.98	陝甘回變	Dungan Revolt	回民蜂起（陝甘）	陝西、甘肅、寧夏回民起事，左宗棠平定。	The Hui of Shaanxi, Gansu and Ningxia rose; Zuo Zongtang put it down.	陝甘寧の回民蜂起。	同治陝甘回變
+feud	boxer	1899-10	1901-09	116.3	37.4	義和團運動	Boxer Rebellion	義和団の乱	起於山東、直隸的排外運動，引來八國聯軍。	An anti-foreign movement from Shandong and Zhili that brought in the Eight-Nation Alliance.	山東・直隷の排外運動。	義和團運動
+feud	guangzhou1895	1895-10	1895-10	113.26	23.13	乙未廣州起義	First Guangzhou Uprising	乙未広州蜂起	興中會第一次起義，事泄失敗。	The Revive China Society's first attempt, betrayed before it began.	興中会の最初の蜂起。	乙未廣州之役
+feud	huizhou1900	1900-10	1900-11	114.42	23.11	惠州三洲田起義	Huizhou Uprising	恵州蜂起	興中會在惠州起事，轉戰半月。	The Revive China Society's rising at Huizhou.	恵州での興中会の蜂起。	惠州起義
+feud	pingliuli	1906-12	1907-01	113.85	27.62	萍瀏醴起義	Pingliuli Uprising	萍瀏醴蜂起	同盟會成立後首次大規模起義，以萍鄉礦工為主。	The first large rising after the Tongmenghui was founded, led by Pingxiang miners.	同盟会結成後初の大規模蜂起。	萍瀏醴起義
+feud	huanghuagang	1911-04	1911-04	113.29	23.14	黃花崗起義	Second Guangzhou Uprising (Huanghuagang)	黄花崗蜂起	同盟會在廣州起事失敗，七十二烈士殉難。	The Tongmenghui's failed rising in Canton; the Seventy-Two Martyrs died.	同盟会の広州蜂起、七十二烈士。	黃花崗起義
+feud	baolu	1911-06	1911-11	104.07	30.67	保路運動	Railway Protection Movement	保路運動	反對鐵路國有化的四川民變，觸發辛亥革命。	The Sichuan protest against railway nationalisation that set off the 1911 Revolution.	鉄道国有化反対の四川の騒乱。	保路運動
+power	beiyang	1870-09	1912-02	117.2	39.13	北洋通商大臣（天津）	Beiyang Commissioner (Tianjin)	北洋通商大臣（天津）	由直隸總督兼任，主持北方洋務、外交與北洋海陸軍，李鴻章任職二十餘年。	Held by the Viceroy of Zhili, in charge of northern foreign affairs, self-strengthening and the Beiyang forces; Li Hongzhang held it for over twenty years.	直隷総督が兼任、北方の洋務・外交・北洋軍を統括。	北洋通商大臣
+power	nanyang	1860-12	1912-02	118.78	32.06	南洋通商大臣（南京）	Nanyang Commissioner (Nanjing)	南洋通商大臣（南京）	由兩江總督兼任，主持長江以南通商口岸事務。	Held by the Viceroy of Liangjiang, in charge of the treaty ports south of the Yangtze.	両江総督が兼任、長江以南の通商港を統括。	南洋通商大臣
+power	xiangjun	1853-01	1864-07	112.57	26.89	湘軍（曾國藩）	Xiang Army (Zeng Guofan)	湘軍（曽国藩）	曾國藩在湖南編練的地方團練，成為平定太平天國的主力。	The Hunan militia Zeng Guofan raised, the main force against the Taiping.	曽国藩が湖南で組織した郷勇、太平天国鎮圧の主力。	湘軍
+power	huaijun	1862-03	1895-04	117.27	31.86	淮軍（李鴻章）	Huai Army (Li Hongzhang)	淮軍（李鴻章）	李鴻章在安徽編練，後成北洋陸軍主力，甲午戰後衰落。	Raised by Li Hongzhang in Anhui; later the core of the Beiyang army, it declined after 1895.	李鴻章が安徽で組織、のち北洋軍の主力。	淮軍
+power	xiaozhan	1895-12	1912-02	117.38	38.83	小站練兵（北洋新軍）	New Army training at Xiaozhan	小站練兵（北洋新軍）	袁世凱在天津小站編練新式陸軍，成為北洋軍閥的起源。	Yuan Shikai trained a modern army at Xiaozhan near Tianjin, the origin of the Beiyang clique.	袁世凱が天津小站で新式陸軍を編成。	小站練兵
+us	canton13	1757-12	1842-08	113.25	23.12	廣州十三行	The Thirteen Factories, Canton	広州十三行	一口通商時期唯一准許西洋商人貿易的地方。	The only place Western merchants could trade under the Canton System.	一口通商期に西洋商人が唯一取引できた場所。	十三行
+us	shanghai_settle	1845-11	1912-02	121.48	31.24	上海租界（英、美，1863 年合為公共租界）	Shanghai International Settlement	上海租界（共同租界）	《南京條約》開埠後設立，外國人自設工部局與萬國商團。	Set up after Shanghai opened under the Treaty of Nanking, with its own council and Volunteer Corps.	南京条約で開港後に設置、工部局と義勇隊を持つ。	上海公共租界
+us	shanghai_fr	1849-04	1912-02	121.47	31.22	上海法租界	Shanghai French Concession	上海フランス租界	1849 年設立。	Established in 1849.	1849 年設置。	上海法租界
+us	tianjin_conc	1860-12	1912-02	117.2	39.12	天津租界（九國）	Tianjin concessions	天津租界	《北京條約》開埠後陸續設立英、法、美、德、日、俄、比、義、奧租界。	Concessions of nine powers grew up after the 1860 Convention of Peking opened the city.	北京条約で開港後、九か国の租界が置かれた。	天津租界
+us	hankou_conc	1861-03	1912-02	114.3	30.59	漢口租界	Hankou concessions	漢口租界	英、俄、法、德、日五國租界。	Concessions of Britain, Russia, France, Germany and Japan.	英露仏独日の五か国租界。	漢口租界
+us	jiaozhou	1898-03	1912-02	120.38	36.07	膠州灣租借地（德國，青島）	Kiautschou Bay leased territory (Germany, Qingdao)	膠州湾租借地（ドイツ）	德國以巨野教案為由租借 99 年，建青島港與膠濟鐵路。	Leased by Germany for 99 years after the Juye incident; it built Qingdao and the Shandong railway.	ドイツが 99 年租借、青島を建設。	膠州灣租借地
+us	weihaiwei	1898-07	1912-02	122.12	37.51	威海衛（英國租借）	Weihaiwei (British lease)	威海衛（イギリス租借）	北洋艦隊覆沒後，英國租借以抗衡俄國的旅順。	Leased by Britain after the Beiyang Fleet's destruction, to balance Russia at Port Arthur.	北洋艦隊壊滅後、英国が租借。	英屬威海衛
+us	kwantung	1898-03	1912-02	121.25	38.81	旅順、大連租借地（1905 年前俄國，後日本「關東州」）	Port Arthur and Dalian (Russian until 1905, then Japan's Kwantung)	旅順・大連租借地（関東州）	俄國租借建旅順軍港與大連港，日俄戰後由日本接手改稱關東州。	Russia leased them for a naval base and port; Japan took them in 1905 as the Kwantung Leased Territory.	ロシアが租借、日露戦争後日本の関東州。	關東州
+us	guangzhouwan	1899-11	1912-02	110.36	21.27	廣州灣（法國租借）	Kwangchowan (French lease)	広州湾（フランス租借）	法國租借 99 年，屬法屬印度支那。	Leased by France for 99 years and attached to French Indochina.	フランスが 99 年租借、仏領インドシナに編入。	廣州灣租借地
+us	cer_zone	1903-07	1912-02	126.63	45.75	中東鐵路附屬地（俄國，哈爾濱）	Chinese Eastern Railway zone (Russia, Harbin)	東清鉄道附属地（ロシア、ハルビン）	俄國經營鐵路附屬地並駐護路軍，哈爾濱由此發展。	Russia ran the railway zone with its own guards; Harbin grew up around it.	ロシアが附属地を経営し護路軍を置く。	中東鐵路
+feud	wuchang	1911-10	1911-12	114.3	30.55	武昌起義	Wuchang Uprising	武昌起義	引發辛亥革命的新軍起義。	The army mutiny that set off the 1911 Revolution.	辛亥革命の発端。	武昌起义
+us	legation	1901-09	1945-08	116.4	39.9	東交民巷使館區	Legation Quarter, Beijing	北京公使館区域	辛丑條約後各國駐軍的使館區。	The guarded legation quarter after the Boxer Protocol.	義和団事件後の公使館区域。	东交民巷

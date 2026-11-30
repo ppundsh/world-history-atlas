@@ -19,6 +19,7 @@
 #   party      墨西哥、阿根廷、巴西、印尼的州／省長政黨（Wikidata）
 #   cables     海底電纜路線（TeleGeography）
 #   power      各國模式的發電廠（OpenStreetMap）
+#   grid       各國模式的水壩（Wikidata）與高壓電網（OpenStreetMap 變電所、輸電線）
 #   growth     世界模式的機場、港口、海纜數量（Wikidata、TeleGeography）
 #   routes     各地區模式的鐵路與道路路線（OpenStreetMap）
 #   relief     各地區模式的地形陰影（Terrain Tiles；只在 -All 或 -Only 指定時執行）
@@ -59,6 +60,7 @@ $Steps = [ordered]@{
   party     = '州／省長政黨'
   cables    = '海底電纜路線'
   power     = '各國發電廠'
+  grid      = '水壩與高壓電網'
   growth    = '世界模式成長數字'
   routes    = '鐵路與道路路線'
   relief    = '地形陰影'
@@ -103,12 +105,32 @@ function Say([string]$text, [string]$color = 'Gray') {
   Write-Host $text -ForegroundColor $color
   if ($script:LogFile) { Add-Content -LiteralPath $script:LogFile -Value $text -Encoding UTF8 }
 }
+# 從 $pos 起讀出輸出檔的新內容並原樣顯示（保留 \r 進度列）；只讀到最後一個換行為止，避免切斷 UTF-8 字元
+function Show-NewOutput([string]$file, [long]$pos) {
+  if (-not (Test-Path -LiteralPath $file)) { return $pos }
+  try {
+    $fs = [System.IO.File]::Open($file, 'Open', 'Read', 'ReadWrite')
+    try {
+      if ($fs.Length -le $pos) { return $pos }
+      $null = $fs.Seek($pos, 'Begin'); $buf = New-Object byte[] ($fs.Length - $pos); $n = $fs.Read($buf, 0, $buf.Length)
+      $cut = -1; for ($k = $n - 1; $k -ge 0; $k--) { if ($buf[$k] -eq 10 -or $buf[$k] -eq 13) { $cut = $k; break } }
+      if ($cut -lt 0) { return $pos }
+      Write-Host -NoNewline ([System.Text.Encoding]::UTF8.GetString($buf, 0, $cut + 1))
+      return $pos + $cut + 1
+    } finally { $fs.Close() }
+  } catch { return $pos }
+}
 function Invoke-Node([string[]]$a) {
   if ($script:LogFile) {
     $o = "$($script:LogFile).out"; $e = "$($script:LogFile).err"
     $p = Start-Process -FilePath 'node' -ArgumentList $a -NoNewWindow -PassThru -RedirectStandardOutput $o -RedirectStandardError $e
-    $null = $p.Handle; $p.WaitForExit()
-    foreach ($f in @($o, $e)) { if (Test-Path -LiteralPath $f) { foreach ($l in Get-Content -LiteralPath $f -Encoding UTF8) { Say $l } ; Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue } }
+    $null = $p.Handle
+    # 執行中即時顯示進度（每秒讀一次輸出檔的新內容），不必等這一步結束
+    $pos = 0
+    while (-not $p.HasExited) { Start-Sleep -Milliseconds 1000; $pos = Show-NewOutput $o $pos }
+    $p.WaitForExit(); $null = Show-NewOutput $o $pos
+    if (Test-Path -LiteralPath $o) { Get-Content -LiteralPath $o -Encoding UTF8 | Add-Content -LiteralPath $script:LogFile -Encoding UTF8; Remove-Item -LiteralPath $o -ErrorAction SilentlyContinue }
+    if (Test-Path -LiteralPath $e) { foreach ($l in Get-Content -LiteralPath $e -Encoding UTF8) { Say $l } ; Remove-Item -LiteralPath $e -ErrorAction SilentlyContinue }
     return $p.ExitCode
   }
   $p = Start-Process -FilePath 'node' -ArgumentList $a -NoNewWindow -PassThru
@@ -119,7 +141,9 @@ $Do = @{
   wiki = {
     $c = Invoke-Node (@('data-pipeline/wiki/fetch-wikilinks.mjs') + $R); if ($c) { return $c }
     $c = Invoke-Node @('data-pipeline/wiki/apply-wiki.mjs'); if ($c) { return $c }
-    Invoke-Node @('data-pipeline/wiki/wiki-stats.mjs')
+    $c = Invoke-Node @('data-pipeline/wiki/wiki-stats.mjs'); if ($c) { return $c }
+    # 發電廠的維基條目（OpenStreetMap 的 wikidata 標籤；之後只查新增的）
+    Invoke-Node @('data-pipeline/econ/plant-wiki.mjs')
   }
   search = {
     if (-not (Lines-Of 'data-pipeline\wiki\unresolved.tsv')) { Write-Host '沒有找不到條目的資料，略過。'; return 0 }
@@ -133,6 +157,7 @@ $Do = @{
   party   = { Invoke-Node (@('data-pipeline/party/fetch-party.mjs') + $R) }
   cables  = { Invoke-Node (@('data-pipeline/cables/fetch-cables.mjs') + $R) }
   power   = { $c = Invoke-Node (@('data-pipeline/econ/fetch-osm-plants.mjs') + $R); $d = Invoke-Node @('data-pipeline/econ/build-econ.mjs'); if ($c) { $c } else { $d } }
+  grid    = { $c = Invoke-Node (@('data-pipeline/grid/fetch-grid.mjs') + $R); $d = Invoke-Node @('data-pipeline/grid/build-grid.mjs'); if ($c) { $c } else { $d } }
   growth  = { Invoke-Node (@('data-pipeline/growth/fetch-growth.mjs') + $R) }
   routes  = { Invoke-Node (@('data-pipeline/osm/fetch-routes.mjs') + $R + $(if ($Corridor) { @('--corridor') } else { @() })) }
   relief  = { Invoke-Node (@('data-pipeline/relief/make-relief.mjs') + $R) }

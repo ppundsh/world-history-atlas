@@ -45,10 +45,10 @@ if (fs.existsSync(osmFile)) {
     const c = ISO3[iso]; if (!c) continue;
     const list = (byCountry[c] ||= []), f = FUELS.indexOf(fuel) < 0 ? FUELS.indexOf('Other') : FUELS.indexOf(fuel), x = +(+lon).toFixed(4), y = +(+lat).toFixed(4);
     const same = list.find(p => p.f === f && near(p, x, y));
-    if (same) { if (!same.k && year) { same.a = +year; same.k = 1; } continue; }
+    if (same) { if (!same.k && year) { same.a = +year; same.k = 1; } if (wd && !same.q) same.q = wd; continue; }   // OSM's Wikidata item (plant-wiki.mjs finds its articles)
     const kind = { n: 'node', w: 'way', r: 'relation' }[oid[0]];
     list.push({ n: name + (local ? `（${local}）` : ''), f, mw: mwv ? +mwv : 0, ...(mwv ? {} : { mu: 1 }), x, y, a: year ? +year : 2024, k: year ? 1 : 0,
-      ...(op ? { o: op } : {}), s: 'OpenStreetMap', u: `https://www.openstreetmap.org/${kind}/${oid.slice(1)}` });
+      ...(op ? { o: op } : {}), ...(wd ? { q: wd } : {}), s: 'OpenStreetMap', u: `https://www.openstreetmap.org/${kind}/${oid.slice(1)}` });
     srcUrl.OpenStreetMap ||= 'https://www.openstreetmap.org/';
     osmAdded++;
   }

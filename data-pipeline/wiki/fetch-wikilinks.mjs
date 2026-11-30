@@ -7,7 +7,8 @@
 //   local language: in a country mode, that country's languages; elsewhere, the languages of the item's country
 //   (P17, or P495 country of origin). Of several, the longest article is taken.
 // Requests, one at a time with a pause: about 90 to the Wikipedia APIs (50 titles each), about 12 to the Wikidata
-// Query Service (300 items each), about 70 to the Wikidata API (sitelinks of 50 items), a few for article lengths.
+// Query Service (300 items each), the interlanguage links of each item's article from Wikipedia (50 a request; items
+// known only by number from the Query Service), a few for article lengths. The Wikidata API itself is not used.
 // Cached in data-pipeline/sources/wikilinks/ (--refresh starts over). Writes data-pipeline/wiki/wikilinks.json and
 // data-pipeline/wiki/unresolved.tsv (entries none of whose titles exist: to be checked by hand).
 //   node data-pipeline/wiki/fetch-wikilinks.mjs [--refresh] [--delay 1000]
@@ -18,6 +19,7 @@ import { LANG_OF_REGION, LANG_OF_COUNTRY } from './languages.mjs';
 import { collect, walkUnlinked, dataFiles, nameOf } from './collect.mjs';
 
 import { line } from '../lib/progress.mjs';
+import { sitelinks } from '../lib/wdqs.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CACHE = path.join(ROOT, 'data-pipeline', 'sources', 'wikilinks');
 const OUT = path.join(ROOT, 'data-pipeline', 'wiki');
@@ -35,20 +37,26 @@ const entries = await collect(ROOT);
 console.log(`條目 ${entries.length} 筆`);
 
 // ---- HTTP
+// a visible countdown while waiting on a busy server, so a pause does not look like a hang
+const waitNote = async (why, ms, n) => {
+  for (let t = Math.ceil(ms / 1000); t > 0; t--) { process.stdout.write(`\r  ⏳ ${why}：${t} 秒後重試（第 ${n}/6 次）   `); await sleep(1000); }
+  process.stdout.write('\r' + ' '.repeat(70) + '\r');
+};
 async function call(url, init = {}) {
+  let why = '';
   for (let i = 0; i < 6; i++) {
     try {
       const r = await fetch(url, { ...init, signal: AbortSignal.timeout(90000), headers: { 'User-Agent': UA, 'Api-User-Agent': UA, ...(init.headers || {}) } });
-      if (r.status === 429 || r.status >= 500) { await sleep(15000 * (i + 1)); continue; }
+      if (r.status === 429 || r.status >= 500) { why = `HTTP ${r.status}`; await waitNote(`維基伺服器回應 ${r.status}`, 15000 * (i + 1), i + 1); continue; }
       const j = await r.json();
       // Wikidata lagging behind (maxlag): wait as long as it asks (at least 30 s, longer each time) before trying again
-      if (j.error?.code === 'maxlag') { await sleep(Math.max(+(r.headers.get('retry-after') || 0) * 1000, 30000 * (i + 1))); continue; }
+      if (j.error?.code === 'maxlag') { why = `Wikidata 資料同步延遲 ${j.error.lag ?? '?'} 秒，超過 maxlag 5 秒`; await waitNote(`Wikidata 忙碌（同步延遲 ${Math.round(j.error.lag ?? 0)} 秒）`, Math.max(+(r.headers.get('retry-after') || 0) * 1000, 30000 * (i + 1)), i + 1); continue; }
       if (j.error) throw new Error(j.error.info || j.error.code);
       return j;
-    } catch (e) { if (i === 5) throw e; await sleep(10000); }
+    } catch (e) { why = e.message; if (i === 5) throw e; await waitNote(`連線錯誤（${e.message}）`, 10000, i + 1); }
   }
   // still busy after six tries (429 / 5xx / maxlag): stop with a clear message; the next run continues from the cache
-  throw new Error(`維基伺服器忙碌，重試 6 次仍未回應（${new URL(url).host}）；稍後再執行一次即可從中斷處繼續`);
+  throw new Error(`維基伺服器忙碌，重試 6 次仍未回應（${new URL(url).host}；${why}）；稍後再執行一次即可從中斷處繼續`);
 }
 const post = (host, params) => call(`https://${host}/w/api.php`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
   body: new URLSearchParams({ format: 'json', formatversion: '2', maxlag: '5', ...params }) });
@@ -182,23 +190,42 @@ const candOf = e => {
 const wikis = new Set(['zh', 'en', 'ja']);
 for (const e of entries) if (e.q) for (const l of candOf(e)) wikis.add(l);
 
-// ---- 3. sitelinks of the items, in those wikis only
+// ---- 3. each item's articles in the wanted wikis. Not from the Wikidata API (wbgetentities): when Wikidata's
+// database lags (often by 10–20 s for hours) it refuses readers that ask with maxlag. Instead:
+//   an item with a known article: that Wikipedia's own interlanguage links of the article (the same list,
+//   served by Wikipedia itself), 50 articles a request;
+//   an item known only by number (manual.tsv Q…): the Wikidata Query Service, which keeps answering.
 const sl = cached('sitelinks.json', {});
 const needS = items.filter(q => !(q in sl));
+const titleOf = {};
+for (const l of ['en', 'zh', 'ja']) for (const [t, q] of Object.entries(qOf[l])) if (q && !q.startsWith('!') && !titleOf[q]) titleOf[q] = [l, t];
+for (const [l, m] of Object.entries(manQ)) for (const [t, q] of Object.entries(m)) if (q && !q.startsWith('=') && !titleOf[q]) titleOf[q] = [l, t];
 if (needS.length) console.log(`取 ${needS.length} 個項目在 ${wikis.size} 種語言的條目名稱`);
-for (let i = 0; i < needS.length; i += 50) {
-  const batch = needS.slice(i, i + 50);
-  // all sitelinks, kept only for the wikis wanted (sitefilter takes at most 50 sites)
-  const j = await post('www.wikidata.org', { action: 'wbgetentities', ids: batch.join('|'), props: 'sitelinks' });
-  for (const q of batch) {
-    const ent = j.entities?.[q], out = {};
-    for (const [site, v] of Object.entries(ent?.sitelinks || {})) { const l = site.replace(/wiki$/, '').replace(/_/g, '-'); if (/wiki$/.test(site) && wikis.has(l)) out[l] = v.title; }
-    // a merged item: follow it
-    sl[ent?.redirects?.to || q] = out; if (ent?.redirects) sl[q] = out;
+const keep = all => Object.fromEntries(Object.entries(all).filter(([l]) => wikis.has(l)));
+const byLang = {}, needQ = [];
+for (const q of needS) { const x = titleOf[q]; if (x) (byLang[x[0]] ??= []).push(q); else needQ.push(q); }
+let doneS = 0;
+try {
+  for (const [l, qs] of Object.entries(byLang)) for (let i = 0; i < qs.length; i += 50) {
+    const batch = qs.slice(i, i + 50), titles = batch.map(q => titleOf[q][1]);
+    const step = new Map(), links = new Map();
+    let cont = {};
+    do {
+      const j = await post(`${l}.wikipedia.org`, { action: 'query', titles: titles.join('|'), redirects: '1', prop: 'langlinks', lllimit: 'max', ...(l === 'zh' ? { converttitles: '1' } : {}), ...cont });
+      const qq = j.query || {};
+      for (const k of ['normalized', 'converted', 'redirects']) for (const x of qq[k] || []) step.set(x.from, x.to);
+      for (const p of qq.pages || []) { if (p.missing || p.invalid) continue; const o = links.get(p.title) || {}; for (const x of p.langlinks || []) o[x.lang] = x.title; links.set(p.title, o); }
+      cont = j.continue || null; if (cont) await sleep(DELAY);
+    } while (cont);
+    batch.forEach((q, k) => {
+      let cur = titles[k]; for (let n = 0; n < 4 && step.has(cur); n++) cur = step.get(cur);
+      const all = links.get(cur); if (all) sl[q] = keep({ ...all, [l]: cur });   // not found: asked again next run
+    });
+    save('sitelinks.json', sl); doneS += batch.length;
+    line(`  ${doneS}/${needS.length}`); await sleep(DELAY);
   }
-  save('sitelinks.json', sl);
-  line(`  ${Math.min(i + 50, needS.length)}/${needS.length}`); await sleep(DELAY);
-}
+  if (needQ.length) await sitelinks(needQ, { ua: UA, onBatch: (got, n) => { for (const [q, all] of Object.entries(got)) sl[q] = keep(all); save('sitelinks.json', sl); line(`  ${doneS + n}/${needS.length}`); } });
+} catch (e) { console.log(`\n${e.message}\n先略過其餘項目的當地語言條目，其他照常套用；下次執行會補上`); }
 if (needS.length) console.log();
 
 // ---- 4. article lengths, where an entry has more than one local candidate

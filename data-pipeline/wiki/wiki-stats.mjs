@@ -9,7 +9,7 @@ import { LANG_OF_REGION } from './languages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 // data file → mode; anything not listed (people, capitals, …) is shown in the world mode
-const FILE_MODE = { art: 'art', religions: 'religion', language: 'language', finance: 'finance', internet: 'internet', disaster: 'disaster', fgo: 'fgo' };
+const FILE_MODE = { art: 'art', religions: 'religion', language: 'language', finance: 'finance', internet: 'internet', disaster: 'disaster', popculture: 'popculture', fgo: 'fgo' };
 const modeOf = p => {
   const b = path.basename(p, '.json').replace(/_units$/, '');
   return b in LANG_OF_REGION ? b : FILE_MODE[b] || 'world';

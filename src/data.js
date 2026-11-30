@@ -207,9 +207,15 @@ function ringArea(r) {
 
 // ---- polity table helpers --------------------------------------------------------------------
 // row: [en, zhHant, zhHans, ja, color, flags, altEn, altHant, altHans, altJa, qid, y0, y1]
+// Names that change within one polity's years, until the next full build splits the row (overrides/names.tsv has
+// the same change): by the polity's English name, from a year on, the name in each column [en, zh-Hant, zh-Hans,
+// ja] (empty keeps it) and an alternate name shown beside it. The Republic of China after its government moved to
+// Taiwan in December 1949: "Taiwan" in English.
+const ERA_NAMES = { 'Republic of China': [[1950, ['Taiwan', '', '', ''], ['Republic of China', '', '', '']]] };
+const eraOf = (r, year) => (ERA_NAMES[r[0]] || []).find(([from]) => year >= from);
 export const P = {
-  name(id, col) { const r = store.polities[id]; return r[col] || r[0]; },
-  alt(id, altCol) { return store.polities[id][altCol] || ''; },
+  name(id, col) { const r = store.polities[id], e = eraOf(r, store.year ?? -Infinity); return (e && e[1][col]) || r[col] || r[0]; },
+  alt(id, altCol) { const r = store.polities[id], e = eraOf(r, store.year ?? -Infinity), c = { 6: 0, 7: 1, 8: 2, 9: 3 }[altCol]; return (e && e[2][c]) || r[altCol] || ''; },
   color(id) { return store.polities[id][4]; },
   flags(id) { return store.polities[id][5]; },
   row(id) { return store.polities[id]; },

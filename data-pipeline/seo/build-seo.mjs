@@ -8,7 +8,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { t } from '../../src/i18n.js';
+import { t, loadLang } from '../../src/i18n.js';
+await loadLang('zh-Hant'); await loadLang('en');   // the strings are split per language and loaded on demand
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = 'https://ppundsh.github.io/world-history-atlas/';

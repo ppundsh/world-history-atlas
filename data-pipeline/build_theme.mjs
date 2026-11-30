@@ -32,6 +32,9 @@ const flows = rows('flows.tsv', 12, 16).map(([id, f, a, b, x0, y0, x1, y1, wt, h
     ...(main ? { path: main } : {}), ...(parts.length > 1 ? { parts } : {}), ...(mode === 'internet' ? { g: 1 } : {}),
     ...(len || own || land ? { info: { len, own: own ? own.split('/') : [], land: land ? land.split('/') : [] } } : {}) };
 });
+// pop culture: an arrow marks something arriving, so it is drawn over a few years and fades soon after; a spread
+// that never "ends" (b = 2026: a brand still there) is shown for 15 years from its arrival, not until today
+if (mode === 'popculture') for (const f of flows) { if (f.b >= 2026) f.b = Math.min(2026, f.a + 15); f.span = Math.max(1, Math.min(5, f.b - f.a)); f.linger = 12; }
 // the mode's own timeline (otherwise the world events are used): year, place, names, note, Wikipedia
 const events = fs.existsSync(path.join(here, 'events.tsv')) ? rows('events.tsv', 10).map(([y, lon, lat, hant, en, ja, dh, de, wzh, wen]) => ({
   y: +y, lon: +lon, lat: +lat, n: [en, hant, toHans(hant), ja], d: [de, dh, toHans(dh), de], w: [wzh, wen, ''] })).sort((a, b) => a.y - b.y) : null;

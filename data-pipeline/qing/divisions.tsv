@@ -1,0 +1,37 @@
+# 大清帝國模式：行政區劃。欄位：id	顏色	繁中	簡中	English	日本語
+# 內地十八省、東北三將軍（1907 年改省）、新疆（1884 年建省前由伊犁將軍統轄）、臺灣（1885 年建省前為福建省臺灣府），以及由理藩院與駐紮大臣管理的藩部
+none	#dedad2	（清朝版圖外或尚未納入）	（清朝版图外或尚未纳入）	(outside Qing rule)	（清の版図外）
+zhili	#6fb3c7	直隸省	直隶省	Zhili	直隷省
+shandong	#e0b25c	山東省	山东省	Shandong	山東省
+shanxi	#c98f6b	山西省	山西省	Shanxi	山西省
+henan	#a3c76f	河南省	河南省	Henan	河南省
+jiangnan	#8fb8de	江南省	江南省	Jiangnan	江南省
+jiangsu	#7fa9d8	江蘇省	江苏省	Jiangsu	江蘇省
+anhui	#b49ad8	安徽省	安徽省	Anhui	安徽省
+jiangxi	#d88f9a	江西省	江西省	Jiangxi	江西省
+zhejiang	#77c2a4	浙江省	浙江省	Zhejiang	浙江省
+fujian	#e6a07a	福建省	福建省	Fujian	福建省
+taiwan	#5fb38e	臺灣省	台湾省	Taiwan	台湾省
+huguang	#c2a35f	湖廣省	湖广省	Huguang	湖広省
+hubei	#d4b15a	湖北省	湖北省	Hubei	湖北省
+hunan	#cf7f5f	湖南省	湖南省	Hunan	湖南省
+shaanxi	#b9a27a	陝西省	陕西省	Shaanxi	陝西省
+gansu	#d8c27f	甘肅省	甘肃省	Gansu	甘粛省
+sichuan	#9bc48a	四川省	四川省	Sichuan	四川省
+guangdong	#e48b8b	廣東省	广东省	Guangdong	広東省
+guangxi	#8ccfcf	廣西省	广西省	Guangxi	広西省
+yunnan	#c8a0d0	雲南省	云南省	Yunnan	雲南省
+guizhou	#a8c0a0	貴州省	贵州省	Guizhou	貴州省
+shengjing	#9fb6d4	盛京將軍轄區	盛京将军辖区	Shengjing General	盛京将軍管轄区
+fengtian	#94acd0	奉天省	奉天省	Fengtian	奉天省
+jilin_g	#a8c8b0	吉林將軍轄區（寧古塔將軍）	吉林将军辖区（宁古塔将军）	Jilin General (Ningguta)	吉林将軍管轄区（寧古塔将軍）
+jilin	#9cc2a6	吉林省	吉林省	Jilin	吉林省
+heilongjiang_g	#b8c4a0	黑龍江將軍轄區	黑龙江将军辖区	Heilongjiang General	黒竜江将軍管轄区
+heilongjiang	#afbf96	黑龍江省	黑龙江省	Heilongjiang	黒竜江省
+ili	#c4b48c	伊犁將軍轄區（天山北路、南路）	伊犁将军辖区（天山北路、南路）	Ili General (Dzungaria and Tarim)	イリ将軍管轄区
+xinjiang	#c9a97a	新疆省	新疆省	Xinjiang	新疆省
+neimeng	#d6cf9a	內蒙古（盟旗，理藩院）	内蒙古（盟旗，理藩院）	Inner Mongolia (leagues and banners)	内モンゴル（盟旗）
+waimeng	#bcd0e0	外蒙古（烏里雅蘇臺將軍、庫倫辦事大臣）	外蒙古（乌里雅苏台将军、库伦办事大臣）	Outer Mongolia (Uliastai General, Urga amban)	外モンゴル（ウリヤスタイ将軍・庫倫辦事大臣）
+qinghai	#a9cbd8	青海（西寧辦事大臣）	青海（西宁办事大臣）	Kokonor (Xining amban)	青海（西寧辦事大臣）
+tibet	#cdb4d8	西藏（駐藏大臣）	西藏（驻藏大臣）	Tibet (Lhasa ambans)	チベット（駐蔵大臣）
+chuanbian	#b4c88c	川邊（川滇邊務大臣）	川边（川滇边务大臣）	Chuanbian (Sichuan–Yunnan border commissioner)	川辺（川滇辺務大臣）

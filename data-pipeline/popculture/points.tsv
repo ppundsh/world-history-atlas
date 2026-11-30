@@ -1,0 +1,117 @@
+# 流行文化史：地點（店、片場、錄音室、港口等，放大後顯示）。欄位：id	類別	起年	迄年	經度	緯度	繁中	English	日本語	說明（繁中）	說明（English）	維基中文	English Wikipedia
+calicut	spice	1000	2026	75.78	11.25	卡利卡特	Calicut	カリカット	中世紀香料集散港，1498 年達伽馬在此登陸。	The medieval spice port where Vasco da Gama landed in 1498.	科泽科德	Kozhikode
+malacca	spice	1400	2026	102.25	2.2	麻六甲	Malacca	マラッカ	十五世紀麻六甲蘇丹國的香料轉口港，1511 年被葡萄牙攻占。	The Malacca Sultanate's spice entrepôt, taken by Portugal in 1511.	马六甲市	Malacca City
+venice_spice	spice	1000	1600	12.33	45.44	威尼斯	Venice	ヴェネツィア	中世紀歐洲的香料批發中心，從亞歷山卓買進胡椒轉售各地。	Europe's medieval spice market, buying pepper at Alexandria and selling it on.	威尼斯	Venice
+casa_india	spice	1500	1755	-9.137	38.707	里斯本印度商館	Casa da Índia, Lisbon	インド商館（リスボン）	葡萄牙王室管理亞洲香料貿易的機構，毀於 1755 年大地震。	The Portuguese crown office that ran the Asian spice trade, destroyed in the 1755 earthquake.		Casa da Índia
+voc_amsterdam	spice	1602	1799	4.9	52.37	荷蘭東印度公司總部	Dutch East India Company headquarters	オランダ東インド会社本社	世界第一家公開發行股票的公司，壟斷香料貿易近兩百年。	The first company to sell shares to the public; it held the spice monopoly for nearly two centuries.	荷兰东印度公司	Dutch East India Company
+banda_neira	spice	1609	2026	129.9	-4.53	班達內拉	Banda Neira	バンダ・ネイラ	1621 年荷蘭征服班達群島，屠殺、驅逐島民以壟斷肉豆蔻。	In 1621 the Dutch conquered the Bandas, killing and expelling the islanders to monopolise nutmeg.	班达群岛	Banda Islands
+barbados	sugar	1640	2026	-59.55	13.1	巴貝多	Barbados	バルバドス	1640 年代改種甘蔗，成為英國最富庶的殖民地。	It turned to sugar in the 1640s and became England's richest colony.	巴巴多斯	Barbados
+cunern	sugar	1801	1945	16.62	51.27	庫內恩甜菜糖廠	Cunern beet-sugar factory	クーネルンのテンサイ糖工場	阿夏爾設立的世界第一座甜菜糖廠。	Franz Achard's factory, the world's first for beet sugar.		Franz Karl Achard
+ciaotou	sugar	1901	2026	120.31	22.76	橋仔頭糖廠	Ciaotou Sugar Refinery	橋仔頭製糖所	臺灣第一座新式機械製糖廠，1999 年停工後成為糖業博物館。	Taiwan's first modern sugar mill; it closed in 1999 and is now a sugar museum.	橋頭糖廠	Ciaotou Sugar Refinery
+koloa	sugar	1835	2026	-159.46	21.9	科洛阿甘蔗園	Kōloa plantation	コロア農園	夏威夷第一個商業甘蔗園。	Hawaii's first commercial sugar plantation.		Kōloa, Hawaii
+twinings	tea	1706	2026	-0.112	51.513	川寧（倫敦河岸街）	Twinings, Strand	トワイニング（ストランド）	1706 年湯瑪士·川寧在此開咖啡館，後以茶聞名，店址沿用至今。	Thomas Twining opened a coffee house here in 1706 that became famous for tea; the shop is still there.	川宁	Twinings
+kyakhta	tea	1727	1917	106.45	50.35	恰克圖	Kyakhta	キャフタ	中俄邊境的互市之地，晉商由此把茶運往俄國。	The border market where Shanxi merchants sold tea to Russia.	恰克图	Kyakhta
+dadaocheng	tea	1869	2026	121.51	25.06	大稻埕	Dadaocheng	大稲埕	陶德與李春生在此精製烏龍茶外銷，茶行林立。	John Dodd and Li Chun-sheng refined oolong here for export, and tea firms lined the streets.	大稻埕	Dadaocheng
+chun_shui_tang	tw	1983	2026	120.66	24.15	春水堂（臺中）	Chun Shui Tang, Taichung	春水堂（台中）	1983 年賣起泡沫紅茶，約 1987 年加入粉圓成為珍珠奶茶（臺南翰林茶館另有起源說）。	It served shaken tea from 1983 and added tapioca balls around 1987 (Hanlin Tea Room in Tainan makes a rival claim).	春水堂	Chun Shui Tang
+hanlin	tw	1986	2026	120.2	23.0	翰林茶館（臺南）	Hanlin Tea Room, Tainan	翰林茶館（台南）	自稱 1986 年以白色粉圓做出珍珠奶茶。	Says it made the first bubble tea, with white tapioca, in 1986.	珍珠奶茶	Bubble tea
+mocha	coffee	1450	1850	43.25	13.32	摩卡港	Mocha	モカ	十五至十八世紀咖啡出口的主要港口。	The main coffee port from the 15th to the 18th century.	穆哈	Mocha, Yemen
+rosee	coffee	1652	1700	-0.0855	51.513	帕斯夸·羅西咖啡館	Pasqua Rosée's coffee house	パスカ・ロゼのコーヒーハウス	倫敦第一家咖啡館；咖啡館後來成為交易所與保險業的搖籃。	London's first coffee house; coffee houses went on to cradle the stock exchange and insurance.		English coffeehouses in the 17th and 18th centuries
+lloyds	coffee	1686	1774	-0.084	51.512	勞埃德咖啡館	Lloyd's Coffee House	ロイズ・コーヒー・ハウス	船東與保險商聚會之處，發展成勞合社。	Where shipowners and underwriters met; it grew into Lloyd's of London.		Lloyd's Coffee House
+procope	coffee	1686	2026	2.339	48.853	普羅可布咖啡館	Café Procope	カフェ・プロコップ	巴黎現存最古老的咖啡館，啟蒙思想家常來。	The oldest café in Paris, a haunt of Enlightenment writers.	普罗可布咖啡馆	Café Procope
+florian	coffee	1720	2026	12.338	45.434	弗洛里安咖啡館	Caffè Florian	カフェ・フローリアン	1720 年在聖馬可廣場開業，義大利最古老的咖啡館之一。	Opened on St Mark's Square in 1720, one of Italy's oldest cafés.		Caffè Florian
+kahiichakan	coffee	1888	1892	139.775	35.712	可否茶館（東京上野）	Kahiichakan, Ueno	可否茶館（上野）	1888 年鄭永慶開設，日本第一家正式的咖啡館。	Opened by Tei Eikei in 1888, Japan's first proper coffee house.		
+pike_place	coffee	1971	2026	-122.342	47.61	星巴克一號店（派克市場）	First Starbucks, Pike Place	スターバックス1号店（パイク・プレイス）	1971 年開業（1976 年遷到現址），1990 年代起擴張全球。	Opened in 1971 (it moved here in 1976) and went global from the 1990s.	星巴克	Starbucks
+starbucks_ginza	coffee	1996	2026	139.766	35.671	星巴克銀座松屋通店	Starbucks Ginza Matsuya-dori	スターバックス銀座松屋通り店	1996 年開幕，北美以外的第一家星巴克。	Opened in 1996, the first Starbucks outside North America.	星巴克	Starbucks
+santa_ana	cacao	-3300	2026	-79.13	-4.65	聖安娜-拉佛羅里達遺址	Santa Ana–La Florida	サンタ・アナ＝ラ・フロリダ遺跡	厄瓜多亞馬遜上游的遺址，陶器上有約 5,300 年前的可可殘留，是已知最早的可可利用。	Pots from this upper-Amazon site in Ecuador hold cacao residue about 5,300 years old, the earliest known use.	可可樹	Theobroma cacao
+van_houten	cacao	1828	2026	4.9	52.37	范豪登可可粉	Van Houten cocoa press	ファン・ホーテンのココアプレス	1828 年的壓榨法分離可可脂、做出可可粉，巧克力得以大量生產。	His 1828 press separated cocoa butter and made cocoa powder, opening chocolate to mass production.		Van Houten
+frys	cacao	1847	2026	-2.59	51.455	弗萊公司（布里斯托）	J. S. Fry & Sons, Bristol	フライ社（ブリストル）	1847 年做出第一塊可直接吃的巧克力棒。	Made the first chocolate bar for eating in 1847.		J. S. Fry & Sons
+vevey	cacao	1875	2026	6.84	46.46	韋威（牛奶巧克力）	Vevey (milk chocolate)	ヴヴェイ（ミルクチョコレート）	丹尼爾·彼得用雀巢的煉乳做出牛奶巧克力。	Daniel Peter used Nestlé's condensed milk to make milk chocolate.		Daniel Peter
+mampong	cacao	1879	2026	-0.14	5.92	特特·夸希可可園（曼蓬）	Tetteh Quarshie's cocoa farm, Mampong	テテ・クワシのカカオ農園（マンポン）	迦納第一座可可園。	Ghana's first cocoa farm.		Tetteh Quarshie
+hershey	cacao	1903	2026	-76.65	40.29	賀喜鎮	Hershey, Pennsylvania	ハーシー（ペンシルベニア州）	米爾頓·賀喜建立的巧克力工廠城，讓牛奶巧克力成為大眾零食。	Milton Hershey's chocolate company town made milk chocolate a mass-market snack.		Hershey, Pennsylvania
+jamestown	tobacco	1612	1699	-76.78	37.21	詹姆斯敦	Jamestown	ジェームズタウン	羅爾夫在此種成菸草，殖民地得以存活。	Rolfe's tobacco crop kept the colony alive.		Jamestown, Virginia
+durham	tobacco	1884	2026	-78.9	36.0	德罕（杜克香菸工廠）	Durham (Duke cigarette works)	ダーラム（デューク紙巻工場）	杜克用邦薩克捲菸機大量生產香菸，1890 年組成美國菸草公司。	Duke mass-produced cigarettes on Bonsack machines and formed the American Tobacco Company in 1890.		American Tobacco Company
+bat	tobacco	1902	2026	-0.11	51.51	英美菸草公司	British American Tobacco	ブリティッシュ・アメリカン・タバコ	英美菸草商合組的公司，在中國等地大量推銷香菸。	An Anglo-American venture that sold cigarettes on a vast scale, not least in China.	英美烟草	British American Tobacco
+jacobs	cola	1886	2026	-84.39	33.755	雅各藥房（亞特蘭大）	Jacob's Pharmacy, Atlanta	ジェイコブズ薬局（アトランタ）	1886 年 5 月潘伯頓的可口可樂在此首賣，一杯五美分。	Pemberton's Coca-Cola first went on sale here in May 1886, at five cents a glass.		John Stith Pemberton
+biedenharn	cola	1894	2026	-90.88	32.35	畢登哈恩糖果店（維克斯堡）	Biedenharn Candy Company, Vicksburg	ビーデンハーン菓子店（ビックスバーグ）	1894 年第一次把可口可樂裝瓶。	Where Coca-Cola was first bottled, in 1894.		Joseph A. Biedenharn
+terre_haute	cola	1915	2026	-87.41	39.47	特雷霍特（曲線瓶）	Terre Haute (contour bottle)	テレホート（コンツアーボトル）	魯特玻璃公司 1915 年設計出曲線瓶。	The Root Glass Company designed the contour bottle here in 1915.		Contour bottle
+san_bernardino	mcd	1940	1971	-117.29	34.125	麥當勞兄弟的店（聖貝納迪諾）	McDonald brothers' restaurant, San Bernardino	マクドナルド兄弟の店（サンバーナーディーノ）	1948 年改用「快速服務系統」，奠定速食業模式。	Its 1948 "Speedee Service System" set the pattern for fast food.	麦当劳	McDonald's
+des_plaines	mcd	1955	2018	-87.88	42.04	德斯普蘭斯店	Des Plaines	デスプレーンズ店	雷·克洛克 1955 年開的第一家加盟店，從此擴張全美。	Ray Kroc's first franchise, opened in 1955; expansion across America began here.	雷·克洛克	Ray Kroc
+ginza_mcd	mcd	1971	2007	139.765	35.672	銀座三越店	Ginza Mitsukoshi	銀座三越店	1971 年藤田田開出日本第一家麥當勞。	Den Fujita opened Japan's first McDonald's here in 1971.		Den Fujita
+taipei_mcd	mcd	1984	2026	121.545	25.06	民生東路店（臺北）	Minsheng East Road, Taipei	民生東路店（台北）	1984 年 1 月臺灣第一家麥當勞開幕。	Taiwan's first McDonald's opened in January 1984.	麥當勞	McDonald's
+pushkin_mcd	mcd	1990	2026	37.605	55.765	普希金廣場店（莫斯科）	Pushkin Square, Moscow	プーシキン広場店（モスクワ）	1990 年 1 月開幕時數萬人排隊；2022 年俄國業務出售改名。	Tens of thousands queued when it opened in January 1990; the Russian business was sold and renamed in 2022.		Vkusno i Tochka
+shenzhen_mcd	mcd	1990	2026	114.12	22.545	東門店（深圳）	Dongmen, Shenzhen	東門店（深圳）	1990 年 10 月開幕，中國大陸第一家麥當勞。	Opened in October 1990, the first McDonald's in mainland China.	麥當勞	McDonald's
+wangfujing_mcd	mcd	1992	1996	116.41	39.91	王府井店（北京）	Wangfujing, Beijing	王府井店（北京）	1992 年開幕時號稱世界最大的麥當勞。	Billed as the world's largest McDonald's when it opened in 1992.	麥當勞	McDonald's
+levi	jeans	1873	2026	-122.4	37.8	李維·史特勞斯公司（舊金山）	Levi Strauss & Co., San Francisco	リーバイ・ストラウス社（サンフランシスコ）	1873 年與裁縫雅各·戴維斯取得鉚釘工作褲專利，牛仔褲誕生。	With the tailor Jacob Davis it patented riveted work trousers in 1873: the birth of jeans.	李维斯	Levi Strauss & Co.
+nimes	jeans	1700	2026	4.36	43.84	尼姆（denim 的字源）	Nîmes (origin of "denim")	ニーム（デニムの語源）	serge de Nîmes（尼姆的斜紋布）縮成 denim。	"Serge de Nîmes" was shortened to "denim".	丹宁布	Denim
+genoa	jeans	1600	2026	8.93	44.41	熱那亞（jeans 的字源）	Genoa (origin of "jeans")	ジェノヴァ（ジーンズの語源）	熱那亞的粗棉布，法文地名 Gênes 成了 jeans。	Genoa's sturdy cotton; the French name of the city, Gênes, became "jeans".	热那亚	Genoa
+kojima	jeans	1965	2026	133.8	34.46	兒島（日本牛仔褲之鄉）	Kojima (home of Japanese jeans)	児島（国産ジーンズ発祥の地）	1965 年推出第一條國產牛仔褲，後成為高級赤耳丹寧的產地。	The first Japanese-made jeans came from here in 1965; it later became the home of premium selvedge denim.		
+xintang	jeans	1990	2026	113.61	23.13	新塘（牛仔褲之都）	Xintang (jeans capital)	新塘（ジーンズの都）	每年生產數億條牛仔褲，供應世界各地。	Turns out hundreds of millions of pairs a year for the world.		
+billund	lego	1932	2026	9.11	55.73	比隆（樂高總部）	Billund (LEGO headquarters)	ビルン（レゴ本社）	1932 年木匠克里斯蒂安森開始做木製玩具，1949 年推出塑膠積木。	The carpenter Ole Kirk Christiansen began making wooden toys in 1932 and plastic bricks in 1949.	乐高	The Lego Group
+legoland_billund	lego	1968	2026	9.13	55.735	比隆樂高樂園	Legoland Billund	レゴランド・ビルン	1968 年開幕的第一座樂高樂園。	The first Legoland, opened in 1968.		Legoland Billund Resort
+legoland_windsor	lego	1996	2026	-0.65	51.46	溫莎樂高樂園	Legoland Windsor	レゴランド・ウィンザー	丹麥以外第一座樂高樂園。	The first Legoland outside Denmark.		Legoland Windsor Resort
+legoland_malaysia	lego	2012	2026	103.63	1.43	馬來西亞樂高樂園	Legoland Malaysia	レゴランド・マレーシア	亞洲第一座樂高樂園。	Asia's first Legoland.		Legoland Malaysia Resort
+legoland_japan	lego	2017	2026	136.85	35.05	日本樂高樂園（名古屋）	Legoland Japan, Nagoya	レゴランド・ジャパン（名古屋）	2017 年開幕。	Opened in 2017.		Legoland Japan Resort
+kladno	lego	2000	2026	14.1	50.15	克拉德諾工廠	Kladno factory	クラドノ工場	捷克的生產與包裝廠。	Production and packing plant in the Czech Republic.		
+nyiregyhaza	lego	2008	2026	21.72	47.95	尼賴吉哈佐工廠	Nyíregyháza factory	ニーレジハーザ工場	匈牙利的生產廠。	Production plant in Hungary.		
+monterrey	lego	2008	2026	-100.3	25.67	蒙特雷工廠	Monterrey factory	モンテレイ工場	供應美洲市場。	Supplies the Americas.		
+jiaxing	lego	2016	2026	120.76	30.75	嘉興工廠	Jiaxing factory	嘉興工場	供應亞洲市場。	Supplies Asia.		
+binhduong	lego	2025	2026	106.7	11.05	平陽工廠	Binh Duong factory	ビンズオン工場	2025 年啟用的碳中和工廠。	A carbon-neutral factory opened in 2025.		
+grand_cafe	hollywood	1895	2026	2.331	48.871	大咖啡館印度沙龍（巴黎）	Salon Indien du Grand Café, Paris	グラン・カフェ「インドの間」（パリ）	1895 年 12 月盧米埃兄弟在此首次售票放映電影。	The Lumière brothers held their first paid film show here in December 1895.	卢米埃尔兄弟	Auguste and Louis Lumière
+nestor	hollywood	1911	1920	-118.32	34.098	內斯特製片廠	Nestor Studios	ネスター撮影所	1911 年好萊塢的第一家製片廠。	Hollywood's first film studio, 1911.		Nestor Studios
+hollywood_sign	hollywood	1923	2026	-118.32	34.134	好萊塢標誌	Hollywood Sign	ハリウッドサイン	1923 年原是房地產廣告「HOLLYWOODLAND」。	Put up in 1923 as an estate advertisement reading "HOLLYWOODLAND".	好莱坞标志	Hollywood Sign
+chinese_theatre	hollywood	1927	2026	-118.341	34.102	中國戲院	Grauman's Chinese Theatre	グローマンズ・チャイニーズ・シアター	1927 年開幕，影星在前庭留下手印。	Opened in 1927; stars leave their handprints in its forecourt.		TCL Chinese Theatre
+congo_square	jazz	1817	2026	-90.068	29.96	剛果廣場	Congo Square	コンゴ広場	奴隸在週日於此擊鼓跳舞，被視為爵士的根源之一。	Enslaved people drummed and danced here on Sundays, one root of jazz.		Congo Square
+storyville	jazz	1897	1917	-90.075	29.96	史托利維爾	Storyville	ストーリーヴィル	紅燈區的酒館讓早期爵士樂手有了舞台。	Its saloons gave early jazz players a stage.		Storyville, New Orleans
+cotton_club	jazz	1923	1940	-73.94	40.82	棉花俱樂部	Cotton Club	コットン・クラブ	艾靈頓公爵樂團駐場的哈林區夜總會。	The Harlem club where Duke Ellington's band played.		Cotton Club
+mintons	jazz	1938	2026	-73.95	40.805	明頓劇場	Minton's Playhouse	ミントンズ・プレイハウス	1940 年代比博普爵士在此成形。	Bebop took shape here in the 1940s.		Minton's Playhouse
+paramount_sh	jazz	1933	2026	121.445	31.225	百樂門（上海）	Paramount Ballroom, Shanghai	百楽門（上海）	號稱「遠東第一樂府」，1930 年代上海爵士舞廳的代表。	Billed as the Far East's finest, the emblem of 1930s Shanghai's jazz dance halls.	百乐门	Paramount (Shanghai)
+newport	jazz	1954	2026	-71.34	41.48	新港爵士音樂節	Newport Jazz Festival	ニューポート・ジャズ・フェスティバル	1954 年開辦，美國第一個大型爵士音樂節。	Founded in 1954, America's first major jazz festival.		Newport Jazz Festival
+montreux	jazz	1967	2026	6.91	46.43	蒙特勒爵士音樂節	Montreux Jazz Festival	モントルー・ジャズ・フェスティバル	1967 年起舉辦，後來各類音樂都有。	Held since 1967, later open to every genre.		Montreux Jazz Festival
+sun_studio	rock	1950	2026	-90.04	35.14	太陽錄音室	Sun Studio	サン・スタジオ	1954 年貓王在此錄下〈That's All Right〉。	Elvis Presley recorded "That's All Right" here in 1954.		Sun Studio
+chess	rock	1950	1975	-87.62	41.85	切斯唱片	Chess Records	チェス・レコード	查克·貝瑞與芝加哥藍調的唱片公司。	The label of Chuck Berry and Chicago blues.		Chess Records
+woodstock	rock	1969	1969	-74.88	41.7	胡士托音樂節	Woodstock	ウッドストック	1969 年 8 月約 40 萬人參加。	About 400,000 people came in August 1969.	伍德斯托克音乐节	Woodstock
+cbgb	rock	1973	2006	-73.992	40.725	CBGB	CBGB	CBGB	紐約龐克搖滾的搖籃。	The cradle of New York punk.		CBGB
+leningrad_rock	rock	1981	1991	30.34	59.93	列寧格勒搖滾俱樂部	Leningrad Rock Club	レニングラード・ロック・クラブ	蘇聯第一個官方許可的搖滾場所。	The Soviet Union's first officially sanctioned rock venue.		Leningrad Rock Club
+workers_gym	rock	1986	2026	116.44	39.93	北京工人體育館	Workers' Gymnasium, Beijing	北京工人体育館	1986 年崔健在此唱出〈一無所有〉，中國搖滾的起點。	Cui Jian sang "Nothing to My Name" here in 1986, the start of Chinese rock.	一无所有 (崔健歌曲)	Nothing to My Name
+rock_in_rio	rock	1985	2026	-43.4	-22.98	巴西搖滾音樂節	Rock in Rio	ロック・イン・リオ	1985 年起在里約舉辦的大型音樂節。	A giant festival held in Rio since 1985.		Rock in Rio
+woolton	beatles	1957	2026	-2.87	53.375	伍爾頓聖彼得教堂	St Peter's Church, Woolton	ウールトンの聖ペテロ教会	1957 年 7 月約翰·藍儂與保羅·麥卡尼在此初識。	John Lennon and Paul McCartney first met here in July 1957.		St Peter's Church, Woolton, Liverpool
+cavern	beatles	1961	2026	-2.988	53.406	洞穴俱樂部	Cavern Club	キャヴァーン・クラブ	1961–63 年披頭四在此演出近三百場。	The Beatles played here nearly 300 times in 1961–63.		The Cavern Club
+hamburg	beatles	1960	1962	9.957	53.55	漢堡聖保利	St Pauli, Hamburg	ハンブルク（ザンクト・パウリ）	1960–62 年在因德拉、凱撒地窖、明星俱樂部徹夜演出，磨出樂團實力。	Night-long sets at the Indra, the Kaiserkeller and the Star-Club in 1960–62 forged the band.		The Beatles in Hamburg
+abbey_road	beatles	1962	2026	-0.178	51.532	艾比路錄音室	Abbey Road Studios	アビー・ロード・スタジオ	樂團幾乎所有作品都在此錄製。	Where the band recorded almost all its work.		Abbey Road Studios
+ed_sullivan	beatles	1964	2026	-73.983	40.764	艾德·蘇利文劇院	Ed Sullivan Theater	エド・サリヴァン・シアター	1964 年 2 月的電視演出約 7,300 萬人收看。	About 73 million people watched their TV appearance here in February 1964.		The Ed Sullivan Show
+shea	beatles	1965	1965	-73.846	40.756	謝亞球場	Shea Stadium	シェイ・スタジアム	1965 年 8 月約 5.5 萬人的體育場演唱會。	A stadium concert for about 55,000 in August 1965.		The Beatles at Shea Stadium
+budokan	beatles	1966	2026	139.75	35.693	日本武道館	Nippon Budokan	日本武道館	1966 年首次在武道館辦搖滾演唱會，曾引起爭議。	The first rock concert at the Budokan, in 1966, caused controversy.	日本武道馆	Nippon Budokan
+rishikesh	beatles	1968	2026	78.32	30.1	瑞詩凱詩	Rishikesh	リシケシ	1968 年在瑪赫西的靜修所學冥想，寫下大量歌曲。	In 1968 they studied meditation at the Maharishi's ashram and wrote many songs.	瑞诗凯诗	Rishikesh
+dakota	beatles	1980	2026	-73.976	40.777	達科他公寓	The Dakota	ダコタ・ハウス	1980 年 12 月約翰·藍儂在此遇刺身亡。	John Lennon was shot dead here in December 1980.	达科他公寓	The Dakota
+toho	jp	1954	2026	139.6	35.64	東寶砧攝影所	Toho Studios, Kinuta	東宝スタジオ（砧）	1954 年拍出《哥吉拉》，開啟特攝片。	Godzilla was made here in 1954, launching the special-effects genre.	东宝	Toho
+kobe_karaoke	jp	1971	2026	135.19	34.69	神戶（卡拉 OK）	Kobe (karaoke)	神戸（カラオケ）	1971 年井上大佑在此做出伴唱機「8 Juke」。	Daisuke Inoue built the "8 Juke" sing-along machine here in 1971.	卡拉OK	Karaoke
+sony	jp	1979	2026	139.74	35.63	索尼（東京）	Sony, Tokyo	ソニー（東京）	1979 年推出隨身聽，改變了聽音樂的方式。	Its Walkman of 1979 changed how people listened to music.	随身听	Walkman
+nintendo	jp	1889	2026	135.76	34.97	任天堂（京都）	Nintendo, Kyoto	任天堂（京都）	1889 年的花札舖，1983 年推出紅白機。	A hanafuda maker founded in 1889 that launched the Famicom in 1983.	任天堂	Nintendo
+harajuku	jp	1980	2026	139.703	35.67	原宿	Harajuku	原宿	竹下通的年輕人服飾與「卡哇伊」文化。	Takeshita Street's youth fashion and kawaii culture.	原宿	Harajuku
+akihabara	jp	1990	2026	139.773	35.698	秋葉原	Akihabara	秋葉原	從電器街變成動漫與電玩迷的聚集地。	From electronics town to a gathering place for anime and game fans.	秋叶原	Akihabara
+ghibli	jp	1985	2026	139.52	35.70	吉卜力工作室	Studio Ghibli	スタジオジブリ	1985 年成立；《神隱少女》2002 年獲柏林金熊獎、2003 年奧斯卡。	Founded in 1985; Spirited Away won Berlin's Golden Bear in 2002 and an Oscar in 2003.	吉卜力工作室	Studio Ghibli
+sm	kr	1995	2026	127.06	37.545	SM 娛樂	SM Entertainment	SMエンタテインメント	1995 年成立，建立練習生制度並開拓海外市場。	Founded in 1995; it built the trainee system and opened overseas markets.	SM娱乐	SM Entertainment
+gangnam	kr	2012	2026	127.03	37.5	江南區	Gangnam	江南区	〈江南 Style〉2012 年成為 YouTube 第一支觀看破十億次的影片。	"Gangnam Style" became YouTube's first video to pass a billion views, in 2012.		Gangnam Style
+hybe	kr	2005	2026	126.96	37.53	HYBE（BTS 所屬公司）	HYBE (BTS's label)	HYBE（BTSの所属事務所）	BTS 2018 年首度登上告示牌 200 冠軍。	BTS first topped the Billboard 200 in 2018.		Hybe Corporation
+ximending	tw	1950	2026	121.507	25.042	西門町	Ximending	西門町	電影院與流行商店聚集，臺北年輕文化的據點。	Cinemas and fashion shops make it the heart of Taipei's youth culture.	西門町	Ximending
+rock_records	tw	1980	2026	121.55	25.05	滾石唱片	Rock Records	ロック・レコード	1980 年成立，華語流行音樂的重要廠牌。	Founded in 1980, a leading Mandopop label.	滾石唱片	Rock Records
+shaw	hk	1961	2026	114.27	22.27	邵氏影城（清水灣）	Shaw Studios, Clear Water Bay	ショウ・ブラザーズ撮影所（清水湾）	1961 年啟用，武俠片產量驚人。	Opened in 1961 and turned out wuxia films at a vast rate.	邵氏片场	Movietown
+golden_harvest	hk	1970	2026	114.2	22.34	嘉禾	Golden Harvest	ゴールデン・ハーベスト	1970 年成立，捧紅李小龍與成龍。	Founded in 1970; it made stars of Bruce Lee and Jackie Chan.	嘉禾娱乐	Golden Harvest
+tvb	hk	1967	2026	114.18	22.335	無綫電視	TVB	TVB	1967 年開台，劇集與粵語歌傳遍華人世界。	On air since 1967; its dramas and Cantopop spread across the Chinese-speaking world.		TVB
+coliseum	hk	1983	2026	114.183	22.302	紅磡體育館	Hong Kong Coliseum	香港コロシアム	1983 年啟用，粵語流行曲巨星的演唱會聖地。	Opened in 1983, the stage for Cantopop's great concerts.	香港体育馆	Hong Kong Coliseum
+watsons	in	1896	2026	72.832	18.928	華生酒店（孟買）	Watson's Hotel, Mumbai	ワトソンズ・ホテル（ムンバイ）	1896 年 7 月盧米埃兄弟的影片在此放映，印度電影的起點。	The Lumière films were shown here in July 1896, the start of cinema in India.		Watson's Hotel
+maratha_mandir	in	1958	2026	72.82	18.97	瑪拉塔神廟戲院	Maratha Mandir	マラーター・マンディル	《Dilwale Dulhania Le Jayenge》（DDLJ）在此連映超過二十年。	Dilwale Dulhania Le Jayenge ran here for more than twenty years.		Maratha Mandir
+film_city	in	1977	2026	72.87	19.16	電影城（孟買）	Film City, Mumbai	フィルムシティ（ムンバイ）	1977 年興建，寶萊塢的主要片場。	Built in 1977, Bollywood's main studio lot.		Film City, Mumbai
+la_boca	latam	1880	2026	-58.36	-34.635	拉博卡（探戈）	La Boca (tango)	ラ・ボカ（タンゴ）	移民港區的酒館與舞廳孕育了探戈。	Tango grew up in the bars and dance halls of this immigrant port quarter.		La Boca
+tia_ciata	latam	1917	2026	-43.19	-22.9	小非洲（森巴的發源地）	Little Africa (birthplace of samba)	リトル・アフリカ（サンバ発祥地）	奇亞塔阿姨家中誕生了第一首錄成唱片的森巴〈Pelo Telefone〉。	The first recorded samba, "Pelo Telefone", came out of Tia Ciata's house here.		Tia Ciata
+ipanema	latam	1958	2026	-43.2	-22.985	伊帕內瑪（巴薩諾瓦）	Ipanema (bossa nova)	イパネマ（ボサノヴァ）	1962 年喬賓等人寫下〈伊帕內瑪姑娘〉。	Jobim and his friends wrote "The Girl from Ipanema" in 1962.		The Girl from Ipanema
+tropicana	latam	1939	2026	-82.42	23.1	熱帶夜總會（哈瓦那）	Tropicana Club, Havana	トロピカーナ（ハバナ）	1939 年開幕的露天夜總會，古巴音樂的櫥窗。	An open-air cabaret since 1939, a showcase for Cuban music.		Tropicana Club
+trenchtown	latam	1960	2026	-76.79	17.985	特倫奇鎮（雷鬼）	Trenchtown (reggae)	トレンチタウン（レゲエ）	巴布·馬利成長的地方，雷鬼樂的搖籃。	Where Bob Marley grew up; a cradle of reggae.		Trenchtown
+san_juan	latam	1995	2026	-66.1	18.45	聖胡安（雷鬼動）	San Juan (reggaeton)	サンフアン（レゲトン）	1990 年代地下派對發展出雷鬼動，2017 年〈Despacito〉紅遍全球。	1990s underground parties created reggaeton; "Despacito" went global in 2017.	雷鬼动	Reggaeton
+televisa	latam	1973	2026	-99.15	19.43	特萊維薩（墨西哥城）	Televisa, Mexico City	テレビサ（メキシコシティ）	《富人也哭泣》（1979）等電視小說行銷世界，1990 年代在俄國轟動。	Telenovelas such as The Rich Also Cry (1979) sold worldwide and were a sensation in 1990s Russia.		Televisa
+accra	africa	1920	2026	-0.2	5.56	阿克拉（高生活音樂）	Accra (highlife)	アクラ（ハイライフ）	融合銅管與吉他的西非舞廳音樂；E. T. 門薩被稱為「高生活之王」。	Dance-band music blending brass and guitar; E. T. Mensah was its king.		Highlife
+kinshasa	africa	1956	1993	15.31	-4.33	金夏沙（OK Jazz）	Kinshasa (OK Jazz)	キンシャサ（OKジャズ）	弗朗哥與 OK Jazz 樂團把剛果倫巴推向全非洲。	Franco and OK Jazz carried Congolese rumba across Africa.		TPOK Jazz
+sophiatown	africa	1940	1960	27.98	-26.18	索菲亞鎮	Sophiatown	ソフィアタウン	約翰尼斯堡的黑人爵士與文化中心，1955–60 年遭種族隔離政府強制拆除。	Johannesburg's Black jazz and culture hub, razed by the apartheid state in 1955–60.		Sophiatown
+kalakuta	africa	1970	1977	3.36	6.6	卡拉庫塔共和國（拉哥斯）	Kalakuta Republic, Lagos	カラクタ共和国（ラゴス）	費拉·庫蒂的公社與錄音室，非洲節拍的據點；1977 年遭軍隊焚毀。	Fela Kuti's commune and studio, the base of Afrobeat; soldiers burned it in 1977.		Kalakuta Republic
+lagos_nollywood	africa	1992	2026	3.39	6.455	拉哥斯（瑙萊塢）	Lagos (Nollywood)	ラゴス（ノリウッド）	1992 年錄影帶電影《Living in Bondage》大賣，瑙萊塢由此崛起。	The 1992 video film Living in Bondage was a hit, and Nollywood took off.		Nollywood
+oran	africa	1920	2026	-0.64	35.7	奧蘭（拉伊音樂）	Oran (raï)	オラン（ライ）	阿爾及利亞港市的民間音樂，1992 年卡立德的〈Didi〉紅遍世界。	Algerian port-city folk music; Khaled's "Didi" was a worldwide hit in 1992.		Raï

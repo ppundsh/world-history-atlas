@@ -579,3 +579,14 @@ button, select, input, label, a { touch-action: manipulation; }
 #wikiStats th, #wikiStats td { padding: 4px 6px; border-bottom: 1px solid #eee; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #wikiStats th:first-child, #wikiStats td:first-child { text-align: left; white-space: normal; }
 #wikiStats tr.cur td { background: #eef3fc; font-weight: 600; }
+
+/* the power plants' legend under their switch */
+.fuellegend { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px 8px; margin: 2px 0 6px 28px; font-size: 11.5px; opacity: 0.9; }
+.fuellegend span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fuellegend canvas { width: 18px; height: 18px; flex: none; }
+.gridlegend { grid-template-columns: 1fr 1fr; }
+.gridlegend i { display: inline-block; width: 18px; border-radius: 2px; flex: none; }
+.gridlegend small { grid-column: 1 / -1; opacity: 0.75; white-space: normal; line-height: 1.35; }
+
+.plantbadge { display: inline-block; vertical-align: -3px; margin-right: 6px; }
+.plantbadge canvas { width: 20px; height: 20px; display: block; }

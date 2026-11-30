@@ -241,3 +241,5 @@
 1868-01	amami,tokara	meiji
 1868-01	oki_c,yaeyama,oki_s,oki_n,oki_w,miyako	ryukyu/meiji
 1868-05	h_石狩,h_後志,h_胆振,h_北見,h_釧路,h_十勝,h_天塩,h_根室,kunashiri,h_日高	meiji/ainu
+# 1949 年 12 月中華民國中央政府遷臺：此後英文稱 Taiwan（中文、日文名稱不變）
+1949-12	o_taiwan	roctw

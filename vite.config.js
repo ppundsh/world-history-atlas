@@ -41,5 +41,8 @@ const fgoCustom = () => ({
 export default defineConfig({
   base: './',
   build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
+  // the dev server does not watch what the data scripts write while it runs (thousands of thumbnails, caches of
+  // fetched data): watching them made it so slow that the page took tens of seconds to open during a fetch run
+  server: { watch: { ignored: ['**/data-pipeline/**', '**/public/offline/**', '**/public/relief/**', '**/public/data/**', '**/dist/**', '**/*.tgz'] } },
   plugins: [fgoCustom()],
 });

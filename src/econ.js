@@ -45,6 +45,44 @@ export const ZONE = {
 };
 const minMW = k => (k < 1.5 ? 300 : k < 3 ? 80 : k < 6 ? 20 : k < 12 ? 5 : 1);   // small plants only once zoomed in
 
+// A power plant: a rounded square for every plant (so a plant never looks like a city or an event dot), in its
+// fuel's colour, with a white pictogram of the fuel once it is drawn 9 px or larger
+const GLYPH = [
+  c => { c.fillRect(-0.32, -0.05, 0.22, 0.4); c.fillRect(0.04, -0.2, 0.2, 0.55); c.beginPath(); c.arc(-0.2, -0.22, 0.1, 0, 7); c.arc(-0.06, -0.33, 0.12, 0, 7); c.fill(); },   // coal: chimneys and smoke
+  c => { c.beginPath(); c.moveTo(0, -0.42); c.bezierCurveTo(0.34, -0.05, 0.32, 0.36, 0, 0.38); c.bezierCurveTo(-0.32, 0.36, -0.34, -0.05, 0, -0.42); c.fill(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(0, 0.17, 0.11, 0, 7); c.fill(); },   // gas: a flame
+  c => { c.beginPath(); c.moveTo(0, -0.4); c.lineTo(0.24, 0.05); c.arc(0, 0.12, 0.25, -0.3, Math.PI + 0.3); c.closePath(); c.fill(); },   // oil: a drop
+  c => { for (let i = 0; i < 3; i++) { const a0 = -Math.PI / 2 + i * 2 * Math.PI / 3 - 0.5; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 0.4, a0, a0 + 1); c.closePath(); c.fill(); } c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(0, 0, 0.14, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over'; c.beginPath(); c.arc(0, 0, 0.08, 0, 7); c.fill(); },   // nuclear: the trefoil
+  c => { c.beginPath(); for (const y of [-0.15, 0.15]) { c.moveTo(-0.38, y); c.bezierCurveTo(-0.2, y - 0.16, -0.05, y + 0.16, 0.08, y); c.bezierCurveTo(0.2, y - 0.16, 0.32, y + 0.12, 0.38, y); } c.stroke(); },   // hydro: water
+  c => { c.beginPath(); c.moveTo(0, -0.05); c.lineTo(0, 0.42); c.stroke(); for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 3; c.beginPath(); c.moveTo(0, -0.05); c.lineTo(Math.cos(a) * 0.38, -0.05 + Math.sin(a) * 0.38); c.stroke(); } },   // wind: a turbine
+  c => { c.beginPath(); c.arc(0, 0, 0.15, 0, 7); c.fill(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; c.beginPath(); c.moveTo(Math.cos(a) * 0.24, Math.sin(a) * 0.24); c.lineTo(Math.cos(a) * 0.4, Math.sin(a) * 0.4); c.stroke(); } },   // solar: the sun
+  c => { c.beginPath(); c.moveTo(-0.3, 0.32); c.bezierCurveTo(-0.32, -0.2, 0.05, -0.38, 0.34, -0.36); c.bezierCurveTo(0.36, 0.05, 0.05, 0.36, -0.3, 0.32); c.fill(); },   // biomass: a leaf
+  c => { c.beginPath(); for (const x of [-0.2, 0, 0.2]) { c.moveTo(x, 0.38); c.bezierCurveTo(x - 0.12, 0.2, x + 0.12, 0.05, x, -0.12); } c.stroke(); c.beginPath(); c.arc(0, -0.25, 0.12, 0, 7); c.fill(); },   // geothermal: steam
+  c => { c.beginPath(); c.moveTo(0, -0.38); c.lineTo(0.36, 0.3); c.lineTo(-0.36, 0.3); c.closePath(); c.stroke(); },   // waste: the recycling triangle
+  c => { c.strokeRect(-0.36, -0.22, 0.66, 0.44); c.fillRect(0.3, -0.09, 0.08, 0.18); c.fillRect(-0.28, -0.14, 0.2, 0.28); },   // storage: a battery
+  c => { c.beginPath(); c.arc(-0.13, 0, 0.2, 0, 7); c.stroke(); c.beginPath(); c.arc(0.15, 0, 0.2, 0, 7); c.stroke(); },   // cogeneration: heat and power
+  c => { c.fillRect(-0.3, -0.12, 0.6, 0.36); c.beginPath(); c.moveTo(-0.3, -0.12); c.lineTo(-0.1, -0.32); c.lineTo(0.38, -0.32); c.lineTo(0.3, -0.12); c.fill(); },   // petcoke: a block
+  c => { c.beginPath(); c.moveTo(-0.38, 0.08); c.bezierCurveTo(-0.3, -0.35, 0.2, -0.35, 0.18, 0.02); c.bezierCurveTo(0.05, -0.12, -0.08, 0, 0.02, 0.1); c.lineTo(0.38, 0.1); c.stroke(); },   // wave and tidal: a breaking wave
+  c => { c.beginPath(); c.moveTo(0.06, -0.4); c.lineTo(-0.2, 0.06); c.lineTo(0.02, 0.06); c.lineTo(-0.06, 0.4); c.lineTo(0.22, -0.08); c.lineTo(0, -0.08); c.closePath(); c.fill(); },   // other: a lightning bolt
+];
+export function drawPlant(ctx, x, y, side, f, alpha = 1) {
+  const r = side / 2, rr = side * 0.24;
+  ctx.save();
+  ctx.globalAlpha = alpha; ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x - r, y - r, side, side, rr); else ctx.rect(x - r, y - r, side, side);
+  ctx.fillStyle = (FUEL[f] || FUEL[FUEL.length - 1])[0]; ctx.fill();
+  ctx.globalAlpha = 1; ctx.lineWidth = 1; ctx.strokeStyle = '#fff'; ctx.stroke();
+  if (side >= 9 && GLYPH[f]) {
+    // drawn on its own layer so the cut-outs (flame, atom) show the badge's colour, not the map
+    const g = side * 0.78, cv = drawPlant.cv ||= document.createElement('canvas'), n = Math.ceil(g + 2);
+    cv.width = cv.height = n; const c = cv.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, n, n); c.translate(n / 2, n / 2); c.scale(g, g);
+    c.fillStyle = c.strokeStyle = '#fff'; c.lineWidth = Math.max(0.09, 1.3 / g); c.lineCap = 'round'; c.globalCompositeOperation = 'source-over';
+    GLYPH[f](c);
+    ctx.drawImage(cv, x - n / 2, y - n / 2);
+  }
+  ctx.restore();
+}
+
 // draws the layers; fills `hits` with clickable boxes ({x0, y0, x1, y1, plant | zone})
 export function drawEcon(ctx, project, { region, plants: showPlants, zones: showZones, year, k, col, font }, hits) {
   const d = econData(region); if (!d) return;
@@ -64,11 +102,8 @@ export function drawEcon(ctx, project, { region, plants: showPlants, zones: show
     }
     for (let i = shown.length - 1; i >= 0; i--) {
       const [p, q] = shown[i];
-      const r = p.mu ? 3 : Math.min(7, 1.8 + Math.sqrt(p.mw) / 9);
-      ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 2 * Math.PI);
-      ctx.fillStyle = FUEL[p.f][0]; ctx.globalAlpha = p.k ? 0.92 : 0.6; ctx.fill();
-      ctx.globalAlpha = 1; ctx.lineWidth = 1; ctx.strokeStyle = '#fff'; ctx.stroke();
-      if (p.f === 3) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(q[0], q[1], r * 0.35, 0, 2 * Math.PI); ctx.fill(); }   // nuclear: a dot inside
+      const side = p.mu ? 7 : Math.min(20, 7 + Math.sqrt(p.mw) / 5.5), r = side / 2;
+      drawPlant(ctx, q[0], q[1], side, p.f, p.k ? 0.95 : 0.7);
       if (isEmph('e:p:' + p.n + ':' + p.x)) ring(ctx, q[0], q[1], r + 3, FUEL[p.f][0]);
       hits.push({ x0: q[0] - r - 2, y0: q[1] - r - 2, x1: q[0] + r + 2, y1: q[1] + r + 2, plant: p, r });
     }
@@ -120,8 +155,13 @@ export function drawEcon(ctx, project, { region, plants: showPlants, zones: show
   }
   ctx.restore();
 }
+// the plant or zone nearest the pointer: small plants are only a few pixels across, so anything within 9 px (or
+// its own size, if larger) counts; on a tie the last drawn (on top) wins
 export const econAt = (hits, x, y) => {
-  let best = null;
-  for (const h of hits || []) if (x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1) best = h;   // the last drawn is on top
+  let best = null, bd = Infinity;
+  for (const h of hits || []) {
+    const cx = (h.x0 + h.x1) / 2, cy = (h.y0 + h.y1) / 2, reach = Math.max(9, (h.x1 - h.x0) / 2);
+    const d = Math.hypot(x - cx, y - cy); if (d <= reach && d <= bd) { bd = d; best = h; }
+  }
   return best;
 };

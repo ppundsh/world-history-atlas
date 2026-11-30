@@ -117,7 +117,9 @@ Li Zicheng			Great Shun	大順	大顺	大順	李自成政權	李自成政权	Li 
 Qing Dynasty			Great Qing Empire	大清帝國	大清帝国	大清帝国	清朝	=	Qing dynasty
 Taiping Heavenly Kingdom			Taiping Heavenly Kingdom	太平天國	太平天国	太平天国
 Empire of China			Empire of China	中華帝國	中华帝国	中華帝国	洪憲帝制	洪宪帝制	Hongxian monarchy
-Republic of China			Republic of China	中華民國	中华民国	中華民国
+Republic of China	1912	1949	Republic of China	中華民國	中华民国	中華民国
+# 1949 年 12 月中央政府遷臺後，英文稱 Taiwan（中文、日文不變），史稱 Republic of China
+Republic of China	1950	2026	Taiwan	中華民國	中华民国	中華民国			Republic of China
 Kuomintang			Republic of China (Guangzhou)	中華民國（廣州政府）	中华民国（广州政府）	中華民国（広州政府）
 Chinese Communists			Chinese Communist areas	中國共產黨控制區	中国共产党控制区	中国共産党支配地域
 Communist Party of China			Chinese Communist areas	中國共產黨控制區	中国共产党控制区	中国共産党支配地域

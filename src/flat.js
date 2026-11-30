@@ -6,6 +6,7 @@ import { reliefFor } from './relief.js';
 import { drawPulses, reservePulses, pulseAt, pulseCardAt } from './eventdots.js';
 import { drawLang, lineAt, labelsMoving } from './langlayer.js';
 import { drawEcon, econAt } from './econ.js';
+import { drawGrid } from './grid.js';
 import { drawClassIcon } from './classicon.js';
 import { geoPath, geoGraticule, geoGraticule10, geoContains, geoDistance } from 'd3-geo';
 import { PROJ } from './projections.js';
@@ -18,7 +19,7 @@ import { planTransition, idsAt, fillMasks, ease, decodeIds, idColor, readbackOk 
 
 const SPHERE = { type: 'Sphere' };
 const GRAT = geoGraticule10();
-const MAX_K = 60;
+const MAX_K = 400;                 // zoom limit (Taiwan opens at 36: room to look at single plants and works)
 
 // ★ at the government seat; the name is nudged down to avoid other names, and dropped if it can't fit
 // a government seat (★) or administrative seat (◆): symbol with a dark outline and the name in a framed label.
@@ -948,6 +949,9 @@ export class FlatMap {
     }
     // power plants and special zones of a country mode (econ.js)
     this.econHits = [];
+    // dams and the high-voltage grid (grid.js), under the power plants
+    const GL = this.app.gridLayer?.();
+    if (GL) drawGrid(ctx, ll => (visible(ll) ? proj(ll) : null), { ...GL, k: this.view.k, font: S.label.font }, this.econHits);
     const EL = this.app.econLayer?.();
     if (EL) drawEcon(ctx, ll => (visible(ll) ? proj(ll) : null), { ...EL, k: this.view.k, font: S.label.font }, this.econHits);
     const placed = [], hits = this.markerHits = [];

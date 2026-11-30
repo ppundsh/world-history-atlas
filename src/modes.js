@@ -25,7 +25,7 @@ export async function loadReligions() {
 // Regional modes (China 1911–1951, Taiwan 1600–2026): hand-made unit maps with month-by-month control
 const UNIT_FILES = { china: 'china_provinces.json', qing: 'qing_units.json', taiwan: 'taiwan_units.json', japan: 'japan_units.json', russia: 'russia_units.json', korea: 'korea_units.json', vietnam: 'vietnam_units.json', germany: 'germany_units.json', poland: 'poland_units.json', italy: 'italy_units.json', spain: 'spain_units.json', india: 'india_units.json', prc: 'prc_units.json', usa: 'usa_units.json' , france: 'france_units.json', egypt: 'egypt_units.json', iran: 'iran_units.json', turkey: 'turkey_units.json', uk: 'uk_units.json', mexico: 'mexico_units.json', morocco: 'morocco_units.json', brazil: 'brazil_units.json', argentina: 'argentina_units.json', thailand: 'thailand_units.json', philippines: 'philippines_units.json', indonesia: 'indonesia_units.json' };
 // regional modes that have an administrative-division layer next to the control layer
-export const LAYERED = ['china', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'germany', 'poland', 'italy', 'spain', 'india', 'prc', 'usa', 'france', 'egypt', 'iran', 'turkey', 'uk', 'mexico', 'morocco', 'brazil', 'argentina', 'thailand', 'indonesia', 'philippines'];
+export const LAYERED = ['china', 'qing', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'germany', 'poland', 'italy', 'spain', 'india', 'prc', 'usa', 'france', 'egypt', 'iran', 'turkey', 'uk', 'mexico', 'morocco', 'brazil', 'argentina', 'thailand', 'indonesia', 'philippines'];
 const OVERSEAS_GOVS = new Set(['taihoku', 'keijo', 'toyohara', 'ryojun', 'koror', 'shinkyo']);
 export const REGIONS = Object.keys(UNIT_FILES);
 // a regional mode opened by a link: its two files are requested at once, alongside the world data, instead of after it
@@ -408,6 +408,10 @@ function artFrame(st) {
 
 // major works (infra.tsv): an icon per kind; lines are drawn as they open, then stay as a faint network
 export const WORK_ICON = { dam: '🌊', hydro: '💧', power: '🏭', nuclear: '☢️', wind: '🌬️', solar: '☀️', bridge: '🌉', port: '⚓', airport: '✈️', tunnel: '⛰️', space: '🚀', industry: '🏗️', metro: '🚇', water: '🚰', stadium: '🏟️', rail: '🚂', hsr: '🚄', highway: '🛣️', road: '🚌', canal: '🛳️', pipeline: '🛢️', fiber: '🌐', cable: '🔌', datacenter: '🖥️', ixp: '🔀', grid: '⚡' };
+// themed modes whose areas and points show the lead picture of their Wikipedia article beside the marker (as the
+// finance mode's banks and exchanges do): disasters and the Internet's sites. English article first, then Chinese.
+const MARKER_PICS = new Set(['disaster', 'internet', 'popculture']);
+const wikiPicture = w => (w?.[1] ? pagePicture(w[1], 'en') : w?.[0] ? pagePicture(w[0], 'zh') : null);
 export const WORK_COLOR = { dam: '#0277bd', hydro: '#0288d1', power: '#6d4c41', nuclear: '#e6a100', wind: '#26a69a', solar: '#f9a825', bridge: '#546e7a', port: '#1565c0', airport: '#5e35b1', tunnel: '#795548', space: '#283593', industry: '#455a64', metro: '#00897b', water: '#039be5', stadium: '#8e24aa', rail: '#37474f', hsr: '#d32f2f', highway: '#ef6c00', road: '#8d6e63', canal: '#1976d2', pipeline: '#616161', fiber: '#7b1fa2', cable: '#00838f', datacenter: '#3949ab', ixp: '#7b1fa2', grid: '#f9a825' };
 export const BACKBONE = new Set(['fiber', 'cable']);
 export const workName = (e, col) => (e.k ? WORK_ICON[e.k] + ' ' : '') + (e.n[col] || e.n[0]);
@@ -537,7 +541,7 @@ export function worldCapitals(st, feats) {
 // ---------------------------------------------------------------- thematic world modes (languages, finance)
 // Areas (ellipses), points (shown once zoomed in) and flows (arrows that grow from source to destination during
 // their years, then stay a while and fade). Each mode may bring its own timeline of events.
-export const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster'];
+export const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster', 'popculture'];
 export async function loadTheme(mode) {
   store.theme ||= {};
   if (store.theme[mode]) return store.theme[mode];
@@ -572,7 +576,8 @@ export function themeActive(mode, year, st = null) {
     // cables (g: years to lay): drawn over g years, in service until retired, gone a few years later;
     // a disaster's route (grow: years to run its length) stays a few years after
     const timed = f.g != null || f.grow != null;
-    const linger = f.g != null ? 3 : T.fade ?? Math.max(80, (f.b - f.a) * 1.5), grow = f.g ?? f.grow ?? (f.b - f.a);
+    // (span: years to draw the arrow, linger: years it stays after its end, both optional per flow)
+    const linger = f.g != null ? 3 : f.linger ?? T.fade ?? Math.max(80, (f.b - f.a) * 1.5), grow = f.g ?? f.grow ?? f.span ?? (f.b - f.a);
     if (year < Math.floor(f.a) || year > f.b + linger) continue;
     const yf = timed ? exactYear(year, st) : year;
     const p = grow > 0 ? Math.max(0, Math.min(1, (yf - f.a) / grow)) : 1;
@@ -617,10 +622,11 @@ function themeFrame(st) {
       ...areas.slice().reverse().filter(a => !a.nolabel && !a.faded).map(a => ({ kind: 'langArea', id: a.id, lon: a.lon, lat: a.lat, text: a.n, color: a.color, sym: T.fam[a.f]?.sym || '●',
         ...(a.sz ? { scale: [0, 0.9, 1.15, 1.45][a.sz] } : {}), ...(a.fading ? { alpha: 1 - 0.6 * a.fading } : {}),
         // finance: a picture of the bank, exchange or coin (Wikipedia's lead picture, Commons only)
-        ...(T.areaPictures && st.artPics !== false && st.pics !== false ? { pic: pagePicture(a.w[1]), picSize: Math.min(st.picSize || 54, 60) } : {}) })),
+        ...((T.areaPictures || MARKER_PICS.has(st.mode)) && st.artPics !== false && st.pics !== false ? { pic: wikiPicture(a.w), picSize: Math.min(st.picSize || 54, 60) } : {}) })),
       ...act.points.map(p => ({ kind: T.pointsAlways || p.always ? 'langArea' : 'lang', alpha: p.alpha, id: p.id, lon: p.lon, lat: p.lat, text: p.n, color: themeColor(st.mode, p.f), sym: T.fam[p.f]?.sym || '●',
         ...(p.sz ? { scale: [0, 0.9, 1.15, 1.45][p.sz] } : {}),
         ...(T.pictures && st.artPics !== false && st.pics !== false ? themePicture(p, st) : {}),
+        ...(!T.pictures && MARKER_PICS.has(st.mode) && st.artPics !== false && st.pics !== false ? { pic: wikiPicture(p.w), picSize: Math.min(st.picSize || 54, 60) } : {}),
         ...(p.series ? { hi: true } : {}), ...(T.pointsAlways ? { cls: p.f } : {}) })),
     ] };
 }

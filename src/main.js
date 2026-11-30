@@ -21,7 +21,8 @@ import { loadCapitals, capitalsReady, cityThumb, capitalOf, flagOf } from './cap
 import { countryPhoto, nativeName } from './photos.js';
 import { pageImage, pagePicture, figureHtml, setPageImageListener } from './pageimage.js';
 import { classIconSvg } from './classicon.js';
-import { loadEcon, econData, onEconMore, FUEL, ZONE } from './econ.js';
+import { loadEcon, econData, onEconMore, drawPlant, FUEL, ZONE } from './econ.js';
+import { loadGrid, gridData, drawDam, drawSub, KV_CLASS, GRID_FROM } from './grid.js';
 import { loadWorks, worksFor, workTitle, workWiki, setPictureListener } from './artworks.js';
 import { frame, loadRegion, prefetchRegion, onRegionGeo, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions } from './modes.js';
 
@@ -94,12 +95,12 @@ const CONTINENTS = [['qing', 'china', 'prc', 'taiwan', 'japan', 'korea'], ['viet
 const FLAG = { china: '🇹🇼', prc: '🇨🇳', taiwan: '🇹🇼', japan: '🇯🇵', korea: '🇰🇷', vietnam: '🇻🇳', thailand: '🇹🇭', philippines: '🇵🇭', indonesia: '🇮🇩', india: '🇮🇳', iran: '🇮🇷', turkey: '🇹🇷',
   russia: '🇷🇺', germany: '🇩🇪', poland: '🇵🇱', italy: '🇮🇹', spain: '🇪🇸', france: '🇫🇷', uk: '🇬🇧', egypt: '🇪🇬', morocco: '🇲🇦', usa: '🇺🇸', mexico: '🇲🇽', brazil: '🇧🇷', argentina: '🇦🇷' };
 const REGION_FIRST = { china: '1911-10', taiwan: '1600-01' };
-const MODES = ['world', 'religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'fgo', 'qing', 'china', 'prc', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'thailand', 'philippines', 'indonesia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'usa', 'mexico', 'brazil', 'argentina'];
+const MODES = ['world', 'religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'popculture', 'fgo', 'qing', 'china', 'prc', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'thailand', 'philippines', 'indonesia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'usa', 'mexico', 'brazil', 'argentina'];
 const BEARINGS = { n: 0, e: 90, s: 180, w: -90 };          // MapLibre bearing that puts that direction on top
 // the timeline's events: the mode's own list (thematic modes that have one), otherwise the world events
 // the events of the timeline, the event table and the event places: the world mode has the world's events; the
 // other global modes have their own (if any) and, with the "world events" switch on, the world's too
-const GLOBAL_MODES = ['religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'fgo'];
+const GLOBAL_MODES = ['religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'popculture', 'fgo'];
 function ownEvents() {
   const T = themeOf(st.mode);
   return T?.events ? T.events.map(e => T.pointsAlways ? { ...e, servant: true } : e)     // fgo: each Servant's original
@@ -140,7 +141,7 @@ const app = {
     projBy: safeGet('projBy') || 'surface', density: +(safeGet('density') || 0.85),
     mode: 'world', cm: 1, layer: 'control', layers: { control: true, admin: false }, overseas: false, cmBy: {},
     animate: safeGet('animate') !== '0', transition: 'grow', relLabels: safeGet('relLabels') || 'religion',
-    cmpCross: safeGet('cmpCross') === '1', minFont: safeGet('minFont') === '1', relief: safeGet('relief') === '1', worldEv: safeGet('worldEv') == null ? null : safeGet('worldEv') === '1' /* null: not chosen yet, see worldEvOn */, evTable: safeGet('evTable') === '1', feuds: safeGet('feuds') === '1', party: false, usForces: safeGet('usForces') === '1', works: safeGet('works') === '1', network: safeGet('network') === '1', backbone: safeGet('backbone') === '1', plants: safeGet('plants') === '1', zones: safeGet('zones') === '1', evDots: safeGet('evDots') === '1', powers: safeGet('powers') === '1', distort: false /* mask disabled for now */,
+    cmpCross: safeGet('cmpCross') === '1', minFont: safeGet('minFont') === '1', relief: safeGet('relief') === '1', worldEv: safeGet('worldEv') == null ? null : safeGet('worldEv') === '1' /* null: not chosen yet, see worldEvOn */, evTable: safeGet('evTable') === '1', feuds: safeGet('feuds') === '1', party: false, usForces: safeGet('usForces') === '1', works: safeGet('works') === '1', network: safeGet('network') === '1', backbone: safeGet('backbone') === '1', plants: safeGet('plants') === '1', dams: safeGet('dams') === '1', grid: safeGet('grid') === '1', zones: safeGet('zones') === '1', evDots: safeGet('evDots') === '1', powers: safeGet('powers') === '1', distort: false /* mask disabled for now */,
     labelsIn: safeGet('labelsIn') !== '0', capitals: safeGet('capitals') === '1', thAreas: safeGet('thAreas') !== '0', warFlows: safeGet('warFlows') === '1', thFlows: safeGet('thFlows') !== '0', thPoints: safeGet('thPoints') !== '0', artPics: safeGet('artPics') !== '0', fgoCustom: safeGet('fgoCustom') !== '0', pics: safeGet('pics') !== '0', picSize: +(safeGet('picSize') || 54), cableW: +(safeGet('cableW') || 1), cableStyle: safeGet('cableStyle') || 'shade', modern: safeGet('modern') === '1', events: safeGet('events') !== '0', minorEv: safeGet('minorEv') === '1', bearing: 'n',
   },
   flat: null, globe: null, satTiles: null, satImage: null,
@@ -292,7 +293,7 @@ if (isChina()) startEvents();                  // opened on a country at its sta
 boot(4, 1);
 // once the map is up: the capitals (only for their markers and cards), and the neighbouring periods' borders, so
 // that playing or dragging the timeline into them does not wait for the download
-afterFirstPaint(() => { loadWorldEv(); ensureCapitals(); prefetchChunks(); ensureEcon(); setTimeout(warmOffline, 3000); });
+afterFirstPaint(() => { loadWorldEv(); ensureCapitals(); prefetchChunks(); ensureEcon(); ensureGrid(); setTimeout(warmOffline, 3000); });
 document.documentElement.classList.add('ready');
 $('#loading').classList.add('done');
 setTimeout(() => $('#loading')?.remove(), 500);
@@ -491,6 +492,7 @@ function growth(s) {
 }
 
 function renderYear() {
+  store.year = st.year;                              // names that change with the year (data.js ERA_NAMES)
   st.yps = yearsPerSec(st.year);
   syncEvTable();
   const s = t(st.lang);
@@ -751,7 +753,7 @@ async function setMode(mode) {
     buildTicks(); drawSpark();
     await setMonth(st.cm);
     startEvents();
-    ensureEcon();
+    ensureEcon(); ensureGrid();
   } else {
     $('#pov').closest('label').hidden = false;
     if (REGIONS.includes(prev)) {
@@ -1069,7 +1071,11 @@ function buildUI() {
   $('#ov-japan').onchange = e => { st.overseas = e.target.checked; st.transition = 'jump'; st.selected = null; hideInfo(); app.globe?.update(true); renderYear(); writeHash(); };
   for (const [el, k] of [['#lc-plants', 'plants'], ['#lc-zones', 'zones']]) {
     $(el).checked = !!st[k];
-    $(el).onchange = e => { st[k] = e.target.checked; safeSet(k, st[k] ? '1' : '0'); ensureEcon(); app.globe?.update(true); redraw(); };
+    $(el).onchange = e => { st[k] = e.target.checked; safeSet(k, st[k] ? '1' : '0'); ensureEcon(); syncFuelLegend(); app.globe?.update(true); redraw(); };
+  }
+  for (const [el, k] of [['#lc-dams', 'dams'], ['#lc-grid', 'grid']]) {
+    $(el).checked = !!st[k];
+    $(el).onchange = e => { st[k] = e.target.checked; safeSet(k, st[k] ? '1' : '0'); ensureGrid(); syncGridLegend(); app.globe?.update(true); redraw(); };
   }
   for (const [el, k] of [['#lc-feud', 'feuds'], ['#lc-power', 'powers'], ['#lc-us', 'usForces'], ['#lc-works', 'works'], ['#lc-network', 'network'], ['#lc-backbone', 'backbone'], ['#lc-fgoCustom', 'fgoCustom']]) {
     $(el).checked = !!st[k];
@@ -1183,7 +1189,7 @@ function buildUI() {
     setPick(hitKey(hit)); setPickLine(hit?.line ? hit.line.kind + ':' + hit.line.id : null);
     st.projection === 'globe' ? app.globe?.update() : app.flat.request();
     if (hit?.pulse) { openPulse(hit.pulse); return; }
-    if (hit?.econ) { hit.econ.plant ? showPlant(hit.econ.plant) : showZone(hit.econ.zone); return; }
+    if (hit?.econ) { const ec = hit.econ; ec.plant ? showPlant(ec.plant) : ec.dam ? showDam(ec.dam) : ec.sub ? showSub(ec.sub) : showZone(ec.zone); return; }
     if (hit?.line) { if (hit.line.kind === 'work') showWork(hit.line.id); else if (hit.line.kind === 'cable') showCable(hit.line.id); else if (st.mode === 'disaster') showLang(hit.line.id); else showFlow(hit.line.id); return; }
     if (hit?.marker) { hit.marker.kind === 'gov' ? showGov(hit.marker.id) : hit.marker.kind === 'art' ? showArt(hit.marker.id) : hit.marker.kind === 'lang' || hit.marker.kind === 'langArea' ? showLang(hit.marker.id) : hit.marker.kind === 'cap' ? showCapital(hit.marker) : hit.marker.kind === 'work' ? showWork(hit.marker.id) : showSeat(hit.marker.id, hit.marker.kind); return; }
     app.selectedProv = null;
@@ -1194,7 +1200,19 @@ function buildUI() {
     addPinButton();
     redraw();
   };
-  let hoverT = 0;
+  let hoverT = 0, hoverTrail = 0;
+  // resting the pointer on a marker, a plant, a line or an event picture for a moment opens its card, as a click does
+  // (mouse only; areas of a country do not, or cards would open all the time while the pointer crosses the map)
+  let dwellKey = null, dwellTimer = 0, dwellShown = null;
+  const keyOf = h => hitKey(h) || (h?.line ? 'l:' + h.line.kind + ':' + h.line.id : null);
+  function dwell(hit, e) {
+    const k = hit && e?.pointerType !== 'touch' ? keyOf(hit) : null;
+    if (k === dwellKey) return;
+    dwellKey = k; clearTimeout(dwellTimer);
+    if (!k) { dwellShown = null; return; }
+    if (k === dwellShown) return;
+    dwellTimer = setTimeout(() => { if (dwellKey !== k) return; dwellShown = k; app.onSelect(hit, e); }, 700);
+  }
   app.onHover = (hit, e) => {
     { // the comparison label: the actual figures while the pointer is on it
       const c = app.compare, lb = c.labelBox, r = $('#stage').getBoundingClientRect();
@@ -1206,12 +1224,19 @@ function buildUI() {
     // the line under the mouse is drawn thicker
     if (setHoverLine(hit?.line ? hit.line.kind + ':' + hit.line.id : null)) st.projection === 'globe' ? app.globe?.map?.triggerRepaint() : app.flat.request();
     if (setHover(hitKey(hit))) st.projection === 'globe' ? app.globe?.update() : app.flat.request();
-    const now = performance.now(); if (now - hoverT < 60) return; hoverT = now;
-    const tip = $('#tooltip');
     const info = hit?.line ? hit.line.kind !== 'flow' || !!flowOf(hit.line.id) : hit?.marker || hit?.pulse;     // theme arrows have no panel
-    $('#stage').style.cursor = info ? 'pointer' : '';
-    if (hit?.marker || hit?.pulse || hit?.line) {
-      tip.textContent = (hit.pulse ? hit.pulse.name || hit.pulse.title || '' : hit.line ? hit.line.name || '' : hit.marker.text[st.langInfo.col] || hit.marker.text[0]);
+    dwell(info || hit?.econ ? hit : null, e);
+    // at most one update every 60 ms, but the last position (where the pointer comes to rest) is never dropped
+    const now = performance.now();
+    clearTimeout(hoverTrail);
+    if (now - hoverT < 60) { hoverTrail = setTimeout(() => app.onHover(hit, e), 70); return; }
+    hoverT = now;
+    const tip = $('#tooltip');
+    $('#stage').style.cursor = info || hit?.econ ? 'pointer' : '';
+    if (hit?.marker || hit?.pulse || hit?.line || hit?.econ) {
+      const ec = hit.econ, col = st.langInfo.col, gn = x => x.n[col] || x.n[0] || x.n[1] || x.n[3];
+      const ecName = ec && (ec.plant ? ec.plant.n : ec.dam ? gn(ec.dam) : ec.sub ? (gn(ec.sub) || t(st.lang).subKind) + `（${ec.sub.v} kV）` : ec.zone.n[col] || ec.zone.n[0]);
+      tip.textContent = (ec ? ecName : hit.pulse ? hit.pulse.name || hit.pulse.title || '' : hit.line ? hit.line.name || '' : hit.marker.text[st.langInfo.col] || hit.marker.text[0]);
       tip.hidden = false;
       const r = $('#stage').getBoundingClientRect();
       tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px';
@@ -1738,6 +1763,8 @@ function syncLocalLabels() {
   $('#l-lc-network').textContent = t(st.lang).networkL; $('#lc-network').closest('label').hidden = !(c?.works || []).some(w => (w.path || w.ln) && !BACKBONE.has(w.kind));
   $('#l-lc-backbone').textContent = t(st.lang).backboneL; $('#lc-backbone').closest('label').hidden = !(c?.works || []).some(w => (w.path || w.ln) && BACKBONE.has(w.kind));
   $('#l-lc-plants').textContent = s.plantsL; $('#l-lc-zones').textContent = s.zonesL;
+  $('#l-markWater').textContent = s.markWater; $('#l-lc-dams').textContent = s.damsL; $('#l-lc-grid').textContent = s.gridL;
+  syncFuelLegend(); syncGridLegend();
   $('#l-lc-fgoCustom').textContent = s.fgoCustomL; $('#lc-fgoCustom').closest('label').hidden = !themeOf('fgo')?.points?.some(p => p.custom);
   $('#l-ly-party').textContent = s.partyBy?.[st.mode]?.layer || s.partyLayer;
   $('#partyBox').hidden = !c?.party;
@@ -2165,6 +2192,61 @@ function workSource(x, s, y0) {
 // power plants and special zones (econ.js): loaded for the country mode the first time a switch is on
 // the small power plants arrive when the map is zoomed in far enough to show them
 onEconMore(region => { if (st.mode === region) { app.globe?.update(true); redraw(); } });
+// the power plants' symbols, under their switch while it is on: the fuel's colour and pictogram with its name
+function syncFuelLegend() {
+  const box = $('#fuelLegend'); if (!box) return;
+  const on = st.plants && !$('#lc-plants').closest('label').hidden;
+  box.hidden = !on; if (!on) return;
+  const col = st.langInfo.col, key = st.lang;
+  if (box.dataset.lang === key) return;
+  box.dataset.lang = key;
+  box.innerHTML = FUEL.map((f, i) => `<span><canvas data-f="${i}" width="36" height="36"></canvas>${esc(f[1 + col] || f[1])}</span>`).join('');
+  for (const c of box.querySelectorAll('canvas')) { const x = c.getContext('2d'); x.scale(2, 2); drawPlant(x, 9, 9, 16, +c.dataset.f, 0.95); }
+}
+// dams and the high-voltage grid (grid.js): loaded for the country mode the first time a switch is on
+function ensureGrid() { if (GRID_REGIONS.has(st.mode) && (st.dams || st.grid)) loadGrid(st.mode, st.grid).then(() => { syncGridLegend(); app.globe?.update(true); redraw(); }); }
+const GRID_REGIONS = new Set(['taiwan', 'china', 'prc', 'japan', 'korea', 'vietnam', 'thailand', 'indonesia', 'philippines', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'russia', 'poland', 'germany', 'france', 'uk', 'spain', 'italy', 'usa', 'mexico', 'brazil', 'argentina']);
+app.gridLayer = () => (GRID_REGIONS.has(st.mode) && (st.dams || st.grid) && gridData(st.mode)
+  ? { region: st.mode, dams: st.dams, grid: st.grid, year: isChina() ? regionYearMonth(reg(), st.cm)[0] + (regionYearMonth(reg(), st.cm)[1] - 1) / 12 : st.year, col: st.langInfo.col } : null);
+// the voltage classes of the lines, under the grid switch while it is on
+function syncGridLegend() {
+  const box = $('#gridLegend'); if (!box) return;
+  const on = (st.grid || st.dams) && !$('#lc-grid').closest('label').hidden;
+  box.hidden = !on; if (!on) return;
+  const s = t(st.lang), key = st.lang + (st.grid ? 'g' : '') + (st.dams ? 'd' : '') + (gridData(st.mode)?.kv || '');
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  const kv = gridData(st.mode)?.kv;
+  const cls = KV_CLASS.map((c, i) => `<span><i style="background:${c[1]};height:${Math.max(2, c[2])}px"></i>${i === KV_CLASS.length - 1 && kv ? `${kv}–299 kV` : c[3]}</span>`).join('');
+  box.innerHTML = (st.dams ? `<span><canvas data-k="dam" width="36" height="36"></canvas>${esc(s.damKind)}</span>` : '')
+    + (st.grid ? `<span><canvas data-k="sub" width="36" height="36"></canvas>${esc(s.subKind)}</span>${cls}<small>${esc(s.gridNote.replace('{y}', GRID_FROM))}</small>` : '');
+  for (const c of box.querySelectorAll('canvas')) { const x = c.getContext('2d'); x.scale(2, 2); c.dataset.k === 'dam' ? drawDam(x, 9, 9, 14) : drawSub(x, 9, 9, 11, 345); }
+}
+function showDam(m) {
+  const s = t(st.lang), col = st.langInfo.col, name = m.n[col] || m.n[0] || m.n[1] || m.n[3];
+  const others = [...new Set(m.n.filter(x => x && x !== name))];
+  const box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
+  box.innerHTML = `<button class="x" aria-label="close">×</button>
+    <h2>${esc(name)}</h2>${others.length ? `<p class="alt">${others.map(esc).join(' / ')}</p>` : ''}
+    <p class="kind">${esc(s.damKind)}</p>
+    <table class="facts"><tr><th>${esc(s.damYear)}</th><td>${m.a != null ? m.a : esc(s.damYearUnknown)}</td></tr>
+    ${m.h ? `<tr><th>${esc(s.damHeight)}</th><td>${m.h} m</td></tr>` : ''}</table>
+    <p class="src">${esc(s.damSrc)}：<a href="https://www.wikidata.org/wiki/${esc(m.q)}" target="_blank" rel="noopener">Wikidata ${esc(m.q)}</a></p>`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+  if (m.w) wikiLinksAndPicture(box, m.w, s);
+}
+function showSub(x) {
+  const s = t(st.lang), col = st.langInfo.col, name = x.n[col] || x.n[0] || x.n[1] || x.n[3] || s.subKind;
+  const box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
+  box.innerHTML = `<button class="x" aria-label="close">×</button>
+    <h2>${esc(name)}</h2>
+    <p class="kind">${esc(x.dc ? s.subKindDc : s.subKind)}</p>
+    <table class="facts"><tr><th>${esc(s.subVolt)}</th><td>${x.v} kV</td></tr>
+    ${x.a ? `<tr><th>${esc(s.damYear)}</th><td>${x.a}</td></tr>` : ''}
+    ${x.o ? `<tr><th>${esc(s.plantOwner)}</th><td>${esc(x.o)}</td></tr>` : ''}</table>
+    <p class="src">${esc(s.gridSrc)}：<a href="https://www.openstreetmap.org/${esc(x.u)}" target="_blank" rel="noopener">OpenStreetMap</a></p>`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+}
 function ensureEcon() { if (REGIONS.includes(st.mode) && (st.plants || st.zones)) loadEcon(st.mode).then(() => { app.globe?.update(true); redraw(); }); }
 app.econLayer = () => (REGIONS.includes(st.mode) && (st.plants || st.zones) && econData(st.mode)
   ? { region: st.mode, plants: st.plants, zones: st.zones, year: isChina() ? regionYearMonth(reg(), st.cm)[0] + (regionYearMonth(reg(), st.cm)[1] - 1) / 12 : st.year, col: st.langInfo.col } : null);
@@ -2174,7 +2256,7 @@ function showPlant(p) {
   const src = d?.sources?.[p.s];
   const box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
   box.innerHTML = `<button class="x" aria-label="close">×</button>
-    <h2><span class="star" style="color:${fuel[0]}">●</span>${esc(p.n)}</h2>
+    <h2><span class="plantbadge" data-f="${p.f}"></span>${esc(p.n)}</h2>
     <p class="kind">${esc(s.plantKind)}・${esc(fuelName(p.f))}${p.of?.length ? '（' + p.of.map(fuelName).map(esc).join('、') + '）' : ''}</p>
     <table class="facts"><tr><th>${s.plantCap}</th><td>${p.mu ? esc(s.plantCapUnknown) : p.mw.toLocaleString() + ' MW'}</td></tr>
     <tr><th>${s.plantYear}</th><td>${p.k ? p.a : esc(s.plantYearUnknown.replace('{y}', p.a))}</td></tr>
@@ -2182,6 +2264,28 @@ function showPlant(p) {
     ${p.o ? `<tr><th>${s.plantOwner}</th><td>${esc(p.o)}</td></tr>` : ''}</table>
     <p class="src">${esc(p.s === 'OpenStreetMap' ? s.plantSrcOsm : s.plantSrc)}${p.s ? '<br>' + esc(s.plantOrig) + '：' + (p.u || src ? `<a href="${esc(p.u || src)}" target="_blank" rel="noopener">${esc(p.s)}</a>` : esc(p.s)) : ''}</p>`;
   box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+  // the symbol as on the map
+  { const b = box.querySelector('.plantbadge'); const c = document.createElement('canvas'); c.width = c.height = 40; b.append(c); const x = c.getContext('2d'); x.scale(2, 2); drawPlant(x, 10, 10, 17, p.f, 1); }
+  // its Wikipedia articles (plant-wiki.mjs) and the picture of one of them
+  if (p.w) wikiLinksAndPicture(box, p.w, s);
+}
+// links to an item's articles w = [zh, en, ja, 'xx:Title'] (in the reader's language first) and the picture of one
+function wikiLinksAndPicture(box, w, s) {
+  const p = { w };
+  {
+    const order = { 'zh-Hant': [0, 1, 2], 'zh-Hans': [0, 1, 2], en: [1, 0, 2], ja: [2, 1, 0] }[st.lang] || [1, 0, 2];
+    const wl = ['zh', 'en', 'ja'], arts = order.filter(i => p.w[i]).map(i => [wl[i], p.w[i]]);
+    if (p.w[3]) { const k = p.w[3].indexOf(':'); arts.push([p.w[3].slice(0, k), p.w[3].slice(k + 1)]); }
+    const url = ([l, t]) => `https://${l}.wikipedia.org/${l === 'zh' ? (st.lang === 'zh-Hans' ? 'zh-cn' : 'zh-tw') : 'wiki'}/${encodeURIComponent(t.replace(/ /g, '_'))}`;
+    const links = document.createElement('p'); links.className = 'links';
+    links.innerHTML = `${esc(s.links)}：` + arts.map(a => `<a href="${url(a)}" target="_blank" rel="noopener">${esc(a[1])}</a>`).join(' · ');
+    box.querySelector('table.facts').after(links);
+    const pic = [[1, 'en'], [0, 'zh'], [2, 'ja']].find(([i]) => p.w[i]) || (p.w[3] ? [3, p.w[3].slice(0, p.w[3].indexOf(':'))] : null);
+    if (pic) {
+      const title = pic[0] === 3 ? p.w[3].slice(p.w[3].indexOf(':') + 1) : p.w[pic[0]];
+      pageImage(title, pic[1]).then(i => { if (!i || box.hidden || !box.contains(links)) return; links.insertAdjacentHTML('beforebegin', figureHtml(i, s.imgSource || '圖片', esc)); });
+    }
+  }
 }
 function showZone(z) {
   const s = t(st.lang), col = st.langInfo.col, Z = ZONE[z.kind];

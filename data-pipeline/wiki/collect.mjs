@@ -28,7 +28,7 @@ export function walkUnlinked(x, names, fn) {
 // the data files and the country mode each belongs to (public/data/<region>.json, econ/<region>.json, …)
 export function dataFiles(ROOT) {
   const out = [];
-  const dir = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (!/chunks|outlines/.test(f)) dir(p); } else if (f.endsWith('.json')) out.push(p); } };
+  const dir = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (!/chunks|outlines|econ|detail|^s$/.test(f)) dir(p); } else if (f.endsWith('.json')) out.push(p); } };
   dir(path.join(ROOT, 'public', 'data'));
   return out.map(p => { const b = path.basename(p, '.json').replace(/_units$/, ''); return { p, region: b in LANG_OF_REGION ? b : null }; });
 }

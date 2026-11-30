@@ -63,7 +63,7 @@ const { WORLD_EVENTS, MODE_EVENTS = {} } = await import(new URL('src/worldEvents
 const EVENTS = WORLD_EVENTS.map(e => ({ ...e, n: [e.n[2], e.n[0], e.n[1], e.n[3]] }));        // [en, zh-Hant, zh-Hans, ja]
 const MODE_EVS = Object.entries(MODE_EVENTS).flatMap(([m, l]) => l.map(e => ({ ...e, n: [e.n[2], e.n[0], e.n[1], e.n[3]], ctx: m, t: e.y })));
 const REGIONS = ['china', 'qing', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'germany', 'poland', 'italy', 'spain', 'india', 'prc', 'usa', 'france', 'egypt', 'iran', 'turkey', 'uk', 'mexico', 'morocco', 'brazil', 'argentina', 'thailand', 'indonesia', 'philippines'];
-const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster'];
+const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster', 'popculture'];
 const events = EVENTS.map(e => ({ ...e, ctx: 'world', t: e.y })).concat(MODE_EVS);
 const pageReq = new Map();                                     // "wl:title" → [wl, title]
 const addPage = (wl, title) => { title = (title || '').trim(); if (title) pageReq.set(wl + ':' + title, [wl, title]); };
@@ -89,6 +89,27 @@ for (const t of THEMES) {
   if (T.areaPictures) for (const a of T.areas) if (a.w?.[1]) addPage('en', a.w[1]);
 }
 for (const p of data('people.json')) { addPage('en', p.w); addPage('zh', p.n[1]); }
+// power plants with Wikipedia articles (econ/plant-wiki.mjs): the picture of the English article, else the Chinese,
+// Japanese or local one
+{ const ECON = new URL('public/data/econ/', ROOT);
+  for (const f of readdirSync(ECON).filter(f => /^[a-z]+\.json$/.test(f))) {
+    let d; try { d = JSON.parse(readFileSync(new URL(f, ECON), 'utf8')); } catch { continue; }
+    for (const p of d.plants || []) {
+      const w = p.w; if (!w) continue;
+      if (w[1]) addPage('en', w[1]); else if (w[0]) addPage('zh', w[0]); else if (w[2]) addPage('ja', w[2]);
+      else if (w[3]) { const i = w[3].indexOf(':'); addPage(w[3].slice(0, i), w[3].slice(i + 1)); }
+    }
+  } }
+// dams with Wikipedia articles (grid/build-grid.mjs), the same way
+{ const GRID = new URL('public/data/grid/', ROOT);
+  if (existsSync(GRID)) for (const f of readdirSync(GRID).filter(f => /^[a-z]+\.json$/.test(f))) {
+    let d; try { d = JSON.parse(readFileSync(new URL(f, GRID), 'utf8')); } catch { continue; }
+    for (const m of d.dams || []) {
+      const w = m.w; if (!w) continue;
+      if (w[1]) addPage('en', w[1]); else if (w[0]) addPage('zh', w[0]); else if (w[2]) addPage('ja', w[2]);
+      else if (w[3]) { const i = w[3].indexOf(':'); addPage(w[3].slice(0, i), w[3].slice(i + 1)); }
+    }
+  } }
 // the art-history works (ids only, read from the source so the browser module needn't be loaded here)
 const artSrc = readFileSync(new URL('src/artworks.js', ROOT), 'utf8');
 for (const m of artSrc.slice(artSrc.indexOf('ART_WORKS = {'), artSrc.indexOf('};', artSrc.indexOf('ART_WORKS = {'))).matchAll(/'(Q\d+)'/g)) workIds.add(m[1]);

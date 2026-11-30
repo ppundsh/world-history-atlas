@@ -11,7 +11,7 @@ export function hitKey(h) {
   if (!h) return null;
   if (h.marker) return 'm:' + (h.marker.kind || 'gov') + ':' + h.marker.id;
   if (h.pulse) return 'p:' + h.pulse.key;
-  if (h.econ) return h.econ.plant ? 'e:p:' + h.econ.plant.n + ':' + h.econ.plant.x : 'e:z:' + h.econ.zone.id;
+  if (h.econ) return h.econ.plant ? 'e:p:' + h.econ.plant.n + ':' + h.econ.plant.x : h.econ.dam ? 'g:d:' + h.econ.dam.q : h.econ.sub ? 'g:s:' + h.econ.sub.u : 'e:z:' + h.econ.zone.id;
   if (h.polity != null) return h.unit != null ? 'u:' + h.polity + ':' + h.unit : 'f:' + h.polity;
   return null;
 }

@@ -118,3 +118,5 @@
 1896-05	lanyu	indig/japan
 1915-01	lanyu	japan
 1945-10	lanyu	roc
+# 1949 年 12 月中華民國中央政府遷臺：此後英文稱 Taiwan（中文、日文名稱不變）
+1949-12	mt_wulai,mt_fuxing,mt_hsinchu,mt_taian,mt_heping,mt_nantou,mt_alishan,mt_kaohsiung,mt_pingtung,mt_yilan,mt_hualien,mt_taitung,tpe_core,tpe_ext,tpe_ym,taichung_city,tainan_city,kaohsiung_city,puli,hengchun,lanyu,keelung,newtaipei,taoyuan,hsinchu_city,hsinchu_co,miaoli,taichung_co,changhua,nantou,yunlin,chiayi_city,chiayi_co,tainan_co,kaohsiung_co,pingtung,yilan,hualien,taitung,penghu,kinmen,matsu	roctw

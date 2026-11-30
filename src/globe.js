@@ -1,5 +1,6 @@
 import { drawLang, pathFromProject, lineAt, labelsMoving } from './langlayer.js';
 import { drawEcon, econAt } from './econ.js';
+import { drawGrid } from './grid.js';
 import { drawPulses, reservePulses, pulseAt } from './eventdots.js';
 import { takeSliding } from './flat.js';
 import { reliefFor } from './relief.js';
@@ -521,6 +522,8 @@ export class GlobeMap {
     }
     const pproj = ll => { if (geoDistance(ll, center) > 1.4) return null; const q = m.project(ll); return [q.x, q.y]; };
     this.econHits = [];
+    const GL = this.app.gridLayer?.();
+    if (GL) drawGrid(ctx, pproj, { ...GL, k: Math.pow(2, m.getZoom() - 1) * 1.6, font: S.label.font }, this.econHits);
     const EL = this.app.econLayer?.();
     if (EL) drawEcon(ctx, pproj, { ...EL, k: Math.pow(2, m.getZoom() - 1) * 1.6, font: S.label.font }, this.econHits);
     const placed = [], hits = this.markerHits = [];

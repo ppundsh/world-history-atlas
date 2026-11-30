@@ -34,7 +34,7 @@ const monthYear = (start, m) => start[0] + Math.floor((m + start[1] - 1) / 12);
 const cut = s => (s || '').split(/[（(、,]/)[0].trim();
 const LANGS = { 'zh-Hant': { wl: 'zh', col: 1 }, 'zh-Hans': { wl: 'zh', col: 2 }, en: { wl: 'en', col: 0 }, ja: { wl: 'ja', col: 3 } };
 const REGIONS = ['china', 'qing', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'germany', 'poland', 'italy', 'spain', 'india', 'prc', 'usa', 'france', 'egypt', 'iran', 'turkey', 'uk', 'mexico', 'morocco', 'brazil', 'argentina', 'thailand', 'indonesia', 'philippines'];
-const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster'];
+const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster', 'popculture'];
 
 // events (keyed like fetch.mjs / eventinfo.js)
 const { WORLD_EVENTS, MODE_EVENTS = {} } = await import(new URL('src/worldEvents.gen.js', ROOT));
