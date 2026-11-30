@@ -58,3 +58,16 @@
 1962-07	algeria	algeria
 1975-11	sahara_n	morocco/sahrawi
 1979-08	sahara_n	morocco/sahrawi
+# 穆瓦希德王朝 1230 年代失去中馬格里布：阿爾及爾一帶由齊亞尼德與哈夫斯王朝爭奪；1516 年阿魯奇（巴巴羅薩）取阿爾及爾，西班牙守佩尼翁要塞到 1529 年
+1236-01	algiers	zayyanid/hafsid
+1516-09	algiers	ottoman/castile
+# 葡萄牙據休達（1415，1640 年後歸西班牙）、阿西拉與丹吉爾（1471–1661）、馬扎甘（1502–1769）
+1472-01	tangier	wattasid/portugal
+1554-01	tangier	saadi/portugal
+1659-01	tangier	other/castile
+1666-01	tangier	alaouite/castile
+1502-01	casablanca	wattasid/portugal
+1554-01	casablanca	saadi/portugal
+1659-01	casablanca	other/portugal
+1666-01	casablanca	alaouite/portugal
+1769-03	casablanca	alaouite

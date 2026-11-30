@@ -23,15 +23,20 @@ export async function loadReligions() {
 }
 
 // Regional modes (China 1911–1951, Taiwan 1600–2026): hand-made unit maps with month-by-month control
-const UNIT_FILES = { china: 'china_provinces.json', taiwan: 'taiwan_units.json', japan: 'japan_units.json', russia: 'russia_units.json', korea: 'korea_units.json', vietnam: 'vietnam_units.json', germany: 'germany_units.json', poland: 'poland_units.json', italy: 'italy_units.json', spain: 'spain_units.json', india: 'india_units.json', prc: 'prc_units.json', usa: 'usa_units.json' , france: 'france_units.json', egypt: 'egypt_units.json', iran: 'iran_units.json', turkey: 'turkey_units.json', uk: 'uk_units.json', mexico: 'mexico_units.json', morocco: 'morocco_units.json', brazil: 'brazil_units.json', argentina: 'argentina_units.json', thailand: 'thailand_units.json', philippines: 'philippines_units.json', indonesia: 'indonesia_units.json' };
+const UNIT_FILES = { china: 'china_provinces.json', qing: 'qing_units.json', taiwan: 'taiwan_units.json', japan: 'japan_units.json', russia: 'russia_units.json', korea: 'korea_units.json', vietnam: 'vietnam_units.json', germany: 'germany_units.json', poland: 'poland_units.json', italy: 'italy_units.json', spain: 'spain_units.json', india: 'india_units.json', prc: 'prc_units.json', usa: 'usa_units.json' , france: 'france_units.json', egypt: 'egypt_units.json', iran: 'iran_units.json', turkey: 'turkey_units.json', uk: 'uk_units.json', mexico: 'mexico_units.json', morocco: 'morocco_units.json', brazil: 'brazil_units.json', argentina: 'argentina_units.json', thailand: 'thailand_units.json', philippines: 'philippines_units.json', indonesia: 'indonesia_units.json' };
 // regional modes that have an administrative-division layer next to the control layer
 export const LAYERED = ['china', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'germany', 'poland', 'italy', 'spain', 'india', 'prc', 'usa', 'france', 'egypt', 'iran', 'turkey', 'uk', 'mexico', 'morocco', 'brazil', 'argentina', 'thailand', 'indonesia', 'philippines'];
 const OVERSEAS_GOVS = new Set(['taihoku', 'keijo', 'toyohara', 'ryojun', 'koror', 'shinkyo']);
 export const REGIONS = Object.keys(UNIT_FILES);
+// a regional mode opened by a link: its two files are requested at once, alongside the world data, instead of after it
+const early = new Map();
+const fetchOnce = p => { if (!early.has(p)) early.set(p, json(p)); return early.get(p); };
+export function prefetchRegion(name) { if (UNIT_FILES[name]) { fetchOnce(name + '.json').catch(() => {}); fetchOnce(UNIT_FILES[name]).catch(() => {}); } }
 export async function loadRegion(name) {
   store.regions ||= {};
   if (store.regions[name]) return store.regions[name];
-  const [data, topo] = await Promise.all([json(name + '.json'), json(UNIT_FILES[name])]);
+  const [data, topo] = await Promise.all([fetchOnce(name + '.json'), fetchOnce(UNIT_FILES[name])]);
+  early.delete(name + '.json'); early.delete(UNIT_FILES[name]);
   const units = feature(topo, topo.objects[Object.keys(topo.objects)[0]]).features;
   data.topo = topo; data.topoObj = topo.objects[Object.keys(topo.objects)[0]];
   for (const f of units) {

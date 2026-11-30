@@ -36,7 +36,7 @@
 0698-01	CN-JL,hlj_s,pri_s,hamgyong,KP-04	balhae
 0719-01	KP-03	balhae
 0735-01	KP-01,KP-02	silla
-0820-01	liao_e	balhae/tang
+0820-01	liao_e	balhae
 0900-01	baekje_l	hubaekje
 0901-01	han_basin,gangwon_s,KP-07,hwanghae,KP-01,KP-02	taebong
 0918-07	han_basin,gangwon_s,KP-07,hwanghae,KP-01,KP-02	goryeo
@@ -104,3 +104,7 @@
 1951-01	KR-11,KR-41,KR-28,KR-42	dprk/rok
 1951-03	KR-11,KR-41,KR-28,KR-42	rok
 1951-04	gw38n	rok
+# 百濟 660 年滅亡後，耽羅 662 年改向新羅稱臣
+0662-01	KR-49	tamna/silla
+# 新羅 935 年降高麗後，耽羅短暫自主，938 年向高麗稱臣
+0935-11	KR-49	tamna

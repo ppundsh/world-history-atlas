@@ -113,3 +113,10 @@
 1991-12	caucasus,transoxiana	other
 2003-04	mesopotamia	usa
 2004-06	mesopotamia	iraq
+# 薩珊 651 年滅亡後，阿富汗由突厥沙希、贊布爾等政權控制，阿拉伯人只在西部與南部推進
+0651-01	afghanistan	hephthalite/caliphate
+# 伊兒汗國 1335 年瓦解，赫拉特的卡爾特王朝等自立
+1335-12	afghanistan	chagatai/fragment
+# 大塞爾柱 1194 年滅亡；外高加索由埃爾迪居茲（阿塞拜疆阿塔貝格）與喬治亞控制，1225 年花剌子模奪取
+1194-01	caucasus	other
+1225-01	caucasus	khwarazm

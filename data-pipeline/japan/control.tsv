@@ -237,3 +237,7 @@
 1955-05	o_kwantung	prc
 1986-11	o_nanyo	micronesia
 1991-12	o_karafuto	rf
+# 1868 年大政奉還與戊辰戰爭：幕府領與箱館奉行所移交明治政府；奄美、吐噶喇屬薩摩藩，琉球王國改受明治政府（薩摩）節制
+1868-01	amami,tokara	meiji
+1868-01	oki_c,yaeyama,oki_s,oki_n,oki_w,miyako	ryukyu/meiji
+1868-05	h_石狩,h_後志,h_胆振,h_北見,h_釧路,h_十勝,h_天塩,h_根室,kunashiri,h_日高	meiji/ainu

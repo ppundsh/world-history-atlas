@@ -1,0 +1,33 @@
+# 大清帝國模式：統治中心（★）。欄位：id	起	迄	經度	緯度	是否為主要政權(1/0)	勢力id	繁中	簡中	English	日本語
+mukden	1636-05	1644-09	123.45	41.80	1	qing	盛京（瀋陽）	盛京（沈阳）	Mukden (Shenyang)	盛京（瀋陽）
+beijing	1644-10	1912-02	116.39	39.91	1	qing	北京	北京	Beijing	北京
+ming_bj	1636-05	1644-04	116.39	39.91	0	ming	北京（明）	北京（明）	Beijing (Ming)	北京（明）
+shun_xa	1644-02	1644-04	108.94	34.26	0	shun	西安（大順）	西安（大顺）	Xi'an (Shun)	西安（大順）
+shun_bj	1644-04	1644-05	116.39	39.91	0	shun	北京（大順）	北京（大顺）	Beijing (Shun)	北京（大順）
+xi_cd	1644-12	1646-09	104.07	30.67	0	xi	成都（大西）	成都（大西）	Chengdu (Xi)	成都（大西）
+nm_nj	1644-06	1645-05	118.78	32.06	0	nanming	南京（弘光）	南京（弘光）	Nanjing (Hongguang)	南京（弘光）
+nm_fz	1645-08	1646-09	119.30	26.08	0	nanming	福州（隆武）	福州（隆武）	Fuzhou (Longwu)	福州（隆武）
+nm_zq	1646-12	1647-02	112.47	23.05	0	nanming	肇慶（永曆）	肇庆（永历）	Zhaoqing (Yongli)	肇慶（永暦）
+nm_al	1652-02	1656-03	105.47	25.12	0	nanming	安龍（永曆）	安龙（永历）	Anlong (Yongli)	安龍（永暦）
+nm_km	1656-04	1659-01	102.71	25.04	0	nanming	昆明（永曆）	昆明（永历）	Kunming (Yongli)	昆明（永暦）
+zheng_xm	1650-10	1663-11	118.09	24.48	0	zheng	廈門（思明州）	厦门（思明州）	Xiamen (Siming)	廈門（思明州）
+zheng_tn	1662-02	1683-09	120.20	23.00	0	zheng	承天府（臺南）	承天府（台南）	Chengtian (Tainan)	承天府（台南）
+zeelandia	1636-05	1662-02	120.16	23.00	0	dutch	熱蘭遮城	热兰遮城	Fort Zeelandia	ゼーランディア城
+sf_km	1673-12	1678-03	102.71	25.04	0	sanfan	昆明（吳三桂）	昆明（吴三桂）	Kunming (Wu Sangui)	昆明（呉三桂）
+sf_hy	1678-03	1679-03	112.57	26.89	0	sanfan	衡州（吳周）	衡州（吴周）	Hengzhou (Wu Zhou)	衡州（呉周）
+sf_km2	1679-03	1681-12	102.71	25.04	0	sanfan	昆明（吳世璠）	昆明（吴世璠）	Kunming (Wu Shifan)	昆明（呉世璠）
+shigatse	1636-05	1642-03	88.88	29.27	0	tsang	日喀則（藏巴汗）	日喀则（藏巴汗）	Shigatse (Tsangpa)	シガツェ（ツァンパ）
+lhasa	1642-04	1912-02	91.13	29.65	0	ganden	拉薩	拉萨	Lhasa	ラサ
+ili_dz	1636-05	1755-06	81.32	43.92	0	dzungar	伊犁（準噶爾）	伊犁（准噶尔）	Ili (Dzungar)	イリ（ジュンガル）
+yarkand	1636-05	1680-05	77.24	38.42	0	yarkent	葉爾羌	叶尔羌	Yarkand	ヤルカンド
+kashgar_k	1757-06	1759-07	75.99	39.47	0	khoja	喀什噶爾（大小和卓）	喀什噶尔（大小和卓）	Kashgar (Khojas)	カシュガル（大小ホージャ）
+huiyuan	1763-01	1912-02	80.90	43.95	0	qing	惠遠城（伊犁將軍）	惠远城（伊犁将军）	Huiyuan (Ili General)	恵遠城（イリ将軍）
+tianjing	1853-03	1864-07	118.78	32.06	0	taiping	天京（南京）	天京（南京）	Tianjing (Nanjing)	天京（南京）
+dali	1856-09	1872-12	100.16	25.69	0	dali	大理（杜文秀）	大理（杜文秀）	Dali (Du Wenxiu)	大理（杜文秀）
+jinjipu	1862-06	1871-01	106.20	37.98	0	hui	金積堡（馬化龍）	金积堡（马化龙）	Jinjipu (Ma Hualong)	金積堡（馬化竜）
+kashgar_y	1865-01	1877-12	75.99	39.47	0	yettishar	喀什噶爾（阿古柏）	喀什噶尔（阿古柏）	Kashgar (Yakub Beg)	カシュガル（ヤクブ・ベク）
+formosa_tp	1895-05	1895-06	121.51	25.04	0	formosa	臺北（臺灣民主國）	台北（台湾民主国）	Taipei (Republic of Formosa)	台北（台湾民主国）
+formosa_tn	1895-06	1895-10	120.20	23.00	0	formosa	臺南（臺灣民主國）	台南（台湾民主国）	Tainan (Republic of Formosa)	台南（台湾民主国）
+wuchang	1911-10	1911-12	114.30	30.55	0	rev	武昌（湖北軍政府）	武昌（湖北军政府）	Wuchang (Hubei military government)	武昌（湖北軍政府）
+nanjing	1912-01	1912-02	118.78	32.06	0	nanjing	南京（臨時政府）	南京（临时政府）	Nanjing (provisional government)	南京（臨時政府）
+urga	1911-12	1912-02	106.92	47.92	0	bogd	庫倫（博克多汗）	库伦（博克多汗）	Urga (Bogd Khan)	庫倫（ボグド・ハーン）

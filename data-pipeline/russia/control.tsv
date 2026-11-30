@@ -50,7 +50,8 @@
 1240-12	galicia,volhynia	galicia/horde
 1238-01	wildfields,pontic,crimea,don,low_volga,RU-SAR,RU-BEL,RU-VOR,RU-TAM,RU-PNZ,RU-MO,ncauc,UA-77,md,md_tr	horde
 1240-01	kazakh,urals,sibir_kh	horde
-1240-01	central_asia	centralasia/horde
+# 中亞屬察合台汗國等，不屬金帳汗國
+1240-01	central_asia	centralasia
 1237-01	baltic	order/balts
 1253-07	lithuania	lithuania
 1250-01	finland	sweden
@@ -333,3 +334,20 @@
 2022-10	UA-14-2014,UA-09-2014	rf
 2022-11	UA-65	ukraine
 2024-02	UA-14	rf/ukraine
+# 金帳汗國瓦解（1438–1502）：喀山、諾蓋、西伯利亞諸汗國繼起；1480 年烏格拉河對峙後羅斯不再向汗國稱臣
+1440-01	RU-ULY	kazankh
+1440-01	RU-SAM,RU-BA	nogai
+1490-01	RU-SVE	sibirkh
+1480-11	RU-BRY,RU-KRS,RU-ORL,RU-KLU,RU-TUL	rus
+1480-11	RU-RYA,RU-LIP	ryazan
+# 1721 年俄羅斯沙皇國改稱俄羅斯帝國
+1721-11	wildfields	crimeakh/empire_ru
+# 柯尼斯堡（東普魯士）屬德國，1945 年 4 月蘇軍攻佔
+1922-12	RU-KGD	prussia
+1945-04	RU-KGD	ussr
+# 1783 年俄國併吞克里米亞汗國；葉迪桑與布賈克仍屬鄂圖曼，1792 年《雅西條約》葉迪桑歸俄，布賈克到 1812 年
+1783-04	UA-51,UA-48,md_tr	ottoman
+1792-01	UA-51	empire_ru/ottoman
+# 右岸哥薩克酋長國 1699–1714 年間廢除，右岸烏克蘭歸波蘭；左岸酋長國 1764 年廢除
+1712-01	UA-32,UA-71,UA-18,UA-05	plc
+1764-11	UA-30,UA-74,UA-53,UA-59	empire_ru

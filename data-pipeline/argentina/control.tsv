@@ -46,3 +46,8 @@
 1958-05	buenos_aires,litoral,mesopotamia,chaco,cordoba,cuyo,northwest,pampa,patagonia_n,patagonia_s	republic
 1966-06	buenos_aires,litoral,mesopotamia,chaco,cordoba,cuyo,northwest,pampa,patagonia_n,patagonia_s	military
 1973-05	buenos_aires,litoral,mesopotamia,chaco,cordoba,cuyo,northwest,pampa,patagonia_n,patagonia_s	republic
+# 1536 年時印加帝國已被西班牙征服（1533），西北部由迪亞吉塔等原住民控制，直到 1550 年代西班牙建城
+1536-02	ar_a,ar_y,ar_k,ar_f,ar_t,ar_g	indigenous
+# 西班牙 1811 年撤離馬爾維納斯群島，1820 年拉布拉他聯合省宣示主權
+1811-02	malvinas	nobody
+1820-11	malvinas	united

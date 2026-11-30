@@ -47,6 +47,19 @@ for (const { p, region } of dataFiles(ROOT)) {
     const end = typeof x.b === 'number' ? (start ? mYear(x.b) : x.b) : null;
     rows.push({ file, region, name, q, y, end, lon: x.lon, lat: x.lat, rx: x.rx, line: LINEAR.has(x.k) || LINEAR.has(x.kind) || !!x.work || !!x.path, nat: Array.isArray(x.w) ? x.w[3] || '' : '' });
   });
+  // a region mode's factions: the months each one is on the map (as ruler or as the hatched second power) against the
+  // dates of its article's item, so that a state shown before it existed or after it ended (a later name used too early,
+  // an end that was never written) is caught
+  if (start && j.control && Array.isArray(j.factions)) {
+    const span = j.factions.map(() => [Infinity, -1]), last = j.months - 1;
+    for (const l of Object.values(j.control)) l.forEach((e, i) => { const to = i + 1 < l.length ? l[i + 1][0] - 1 : last;
+      for (const k of [e[1], e[2]]) if (k >= 0) { span[k][0] = Math.min(span[k][0], e[0]); span[k][1] = Math.max(span[k][1], to); } });
+    j.factions.forEach((f, i) => {
+      if (span[i][1] < 0 || !f.info?.w) return;
+      const name = nameOf(f), q = qOf(f.info, name); if (!q) return;
+      rows.push({ file, region, name, q, y: mYear(span[i][0]), end: span[i][1] >= last ? null : mYear(span[i][1]), faction: true, nat: f.info.w[3] || '' });
+    });
+  }
 }
 const gen = await import(pathToFileURL(path.join(ROOT, 'src', 'worldEvents.gen.js')).href);
 const fromGen = (list, file) => walkW(list, x => { const name = nameOf(x), q = qOf(x, name); if (q) rows.push({ file, region: null, name, q, y: x.y ?? null, end: null, lon: x.lon, lat: x.lat, nat: Array.isArray(x.w) ? x.w[3] || '' : '' }); });
@@ -101,6 +114,18 @@ for (const r of rows) {
   const f = facts[r.q] || {}, g = r.region || r.file.replace(/^public\/data\//, '').replace(/\.json$/, '');
   const c = per[g] ||= { checked: 0, year: 0, place: 0 };
   let checked = false;
+  if (r.faction) {
+    // a faction is wrong only when it is shown outside its own lifetime; shown later or shorter is normal (the mode starts
+    // later, the state held these lands only part of its life)
+    const s0 = f.start?.length ? Math.min(...f.start) : null, e0 = f.end?.length ? Math.max(...f.end) : null;
+    if (s0 == null && e0 == null) continue;
+    c.checked++;
+    const y0 = Math.floor(r.y), y1 = r.end != null ? Math.floor(r.end) : null;
+    const early = s0 != null && y0 < s0 - YEARS, late = e0 != null && y1 != null && y1 > e0 + YEARS;
+    if (early || late) out.push({ level: '高', kind: '勢力期間', g, name: r.name, ours: y0 + '–' + (y1 ?? '今'), wd: (s0 ?? '?') + '–' + (e0 ?? ''),
+      diff: Math.max(early ? s0 - y0 : 0, late ? y1 - e0 : 0), q: r.q, nat: r.nat, file: r.file });
+    continue;
+  }
   const wy = [...(f.at || []), ...(f.start || [])];
   if (r.y != null && wy.length) {
     checked = true;
@@ -129,7 +154,7 @@ for (const r of rows) {
 const link = t => { if (!t) return ''; const i = t.indexOf(':'); return `https://${t.slice(0, i)}.wikipedia.org/wiki/${encodeURIComponent(t.slice(i + 1).replace(/ /g, '_'))}`; };
 { const before = out.length; for (let i = out.length - 1; i >= 0; i--) if (reviewed.has(out[i].name + '|' + out[i].kind)) out.splice(i, 1); skipped = before - out.length; }
 { const seen = new Set(); for (let i = out.length - 1; i >= 0; i--) { const k = [out[i].kind, out[i].g, out[i].name, out[i].ours].join('|'); if (seen.has(k)) out.splice(i, 1); else seen.add(k); } }
-for (const o of out) { per[o.g][o.kind === '年代' ? 'year' : 'place']++; if (o.level === '高') per[o.g].high = (per[o.g].high || 0) + 1; }
+for (const o of out) { const pk = o.kind === '位置' ? 'place' : 'year'; per[o.g][pk]++; if (o.level === '高') per[o.g].high = (per[o.g].high || 0) + 1; }
 out.sort((a, b) => (a.level === '高' ? 0 : 1) - (b.level === '高' ? 0 : 1) || a.g.localeCompare(b.g) || a.kind.localeCompare(b.kind) || b.diff - a.diff);
 fs.mkdirSync(path.join(ROOT, 'data-pipeline', 'audit'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'data-pipeline', 'audit', 'facts.tsv'),

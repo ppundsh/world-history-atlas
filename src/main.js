@@ -1,3 +1,4 @@
+import { warmOffline } from './offline.js';
 import './style.css';
 import { setHoverLine, setPickLine } from './langlayer.js';
 import { setHover, setPick, hitKey } from './emph.js';
@@ -7,10 +8,8 @@ import { PROJ_METRICS } from './projmetrics.gen.js';
 import { EventLayer, eventsEnabled } from './eventlayer.js';
 import { Relief, availableRelief } from './relief.js';
 import { TaiwanCompare } from './compare.js';
-import { CREDITS } from './credits.gen.js';
 import { BASEMAPS } from './styles.js';
-import { WORLD_EVENTS, MODE_EVENTS } from './worldEvents.gen.js';
-import { LANGS, t, formatYear, detectLang, safeGet, safeSet } from './i18n.js';
+import { LANGS, t, formatYear, detectLang, safeGet, safeSet, loadLang, onLangLoad } from './i18n.js';
 import { FlatMap, cardOffsets, closedCards } from './flat.js';
 import { Music } from './audio.js';
 import { PROJ, grouped } from './projections.js';
@@ -24,7 +23,7 @@ import { pageImage, pagePicture, figureHtml, setPageImageListener } from './page
 import { classIconSvg } from './classicon.js';
 import { loadEcon, econData, FUEL, ZONE } from './econ.js';
 import { loadWorks, worksFor, workTitle, workWiki, setPictureListener } from './artworks.js';
-import { frame, loadRegion, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions } from './modes.js';
+import { frame, loadRegion, prefetchRegion, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions } from './modes.js';
 
 const $ = s => document.querySelector(s);
 const PROJECTIONS = Object.keys(PROJ);
@@ -59,6 +58,7 @@ const posToYearF = p => { for (let i = 1; i < SEG.length; i++) if (p <= SEG[i][1
 const posToYear = p => { for (let i = 1; i < SEG.length; i++) if (p <= SEG[i][1]) { const [y0, p0] = SEG[i - 1], [y1, p1] = SEG[i]; return Math.round(y0 + (p - p0) / (p1 - p0) * (y1 - y0)); } return SEG.at(-1)[0]; };
 const TICKS = [-3000, -2000, -1000, 0, 500, 1000, 1500, 1700, 1800, 1900, 1950, 2000];
 const REGION_TICKS = {
+  qing: [1636, 1683, 1759, 1842, 1864, 1895, 1912],
   china: [1912, 1916, 1920, 1924, 1928, 1931, 1937, 1941, 1945, 1949],
   taiwan: [1624, 1662, 1683, 1723, 1787, 1812, 1875, 1895, 1920, 1945, 1987, 2010],
   japan: [701, 794, 1185, 1336, 1467, 1603, 1868, 1945],
@@ -85,16 +85,16 @@ const REGION_TICKS = {
   philippines: [1521, 1565, 1762, 1896, 1898, 1935, 1942, 1946, 1972, 1986],
   indonesia: [671, 1293, 1527, 1619, 1800, 1942, 1949, 1965, 1998],
 };
-const REGION_RUN = { china: 300, taiwan: 420, japan: 900, russia: 900, korea: 900, vietnam: 900, germany: 600, india: 900, spain: 900, italy: 900, poland: 900, prc: 420, usa: 900, france: 900, egypt: 900, iran: 900, turkey: 900, uk: 900, mexico: 900, morocco: 900, brazil: 900, argentina: 900, thailand: 900, indonesia: 900, philippines: 900 };        // seconds for a full run at 1×
-const REGION_VIEW = { prc: { lon: 104, lat: 35.5, k: 3.2 }, usa: { lon: -97, lat: 39, k: 3.3 }, china: { lon: 106, lat: 36, k: 3.2 }, taiwan: { lon: 120.6, lat: 23.75, k: 36 }, japan: { lon: 137.5, lat: 37.5, k: 6.5 }, russia: { lon: 80, lat: 58, k: 1.9 }, korea: { lon: 127.6, lat: 39.5, k: 9 }, vietnam: { lon: 106.5, lat: 16, k: 7 }, germany: { lon: 13, lat: 51.5, k: 8 }, india: { lon: 79, lat: 22, k: 4 }, spain: { lon: -3.8, lat: 40.2, k: 6.5 }, italy: { lon: 12.5, lat: 42.3, k: 6.5 }, poland: { lon: 23, lat: 52, k: 6 }, france: { lon: 2.8, lat: 46.8, k: 7 }, egypt: { lon: 31.5, lat: 26.5, k: 5 }, iran: { lon: 55, lat: 33.5, k: 4.2 } , turkey: { lon: 34, lat: 39.5, k: 6.5 }, uk: { lon: -4, lat: 54.5, k: 9 }, mexico: { lon: -99, lat: 21.5, k: 4.2 }, morocco: { lon: -4, lat: 32, k: 4.5 }, brazil: { lon: -53, lat: -15, k: 2.7 }, argentina: { lon: -62, lat: -37, k: 2.6 }, thailand: { lon: 101, lat: 14, k: 5 }, indonesia: { lon: 118, lat: -2.5, k: 2.5 }, philippines: { lon: 122, lat: 12.3, k: 10 } };
+const REGION_RUN = { china: 300, qing: 900, taiwan: 420, japan: 900, russia: 900, korea: 900, vietnam: 900, germany: 600, india: 900, spain: 900, italy: 900, poland: 900, prc: 420, usa: 900, france: 900, egypt: 900, iran: 900, turkey: 900, uk: 900, mexico: 900, morocco: 900, brazil: 900, argentina: 900, thailand: 900, indonesia: 900, philippines: 900 };        // seconds for a full run at 1×
+const REGION_VIEW = { qing: { lon: 100, lat: 40, k: 2.4 }, prc: { lon: 104, lat: 35.5, k: 3.2 }, usa: { lon: -97, lat: 39, k: 3.3 }, china: { lon: 106, lat: 36, k: 3.2 }, taiwan: { lon: 120.6, lat: 23.75, k: 36 }, japan: { lon: 137.5, lat: 37.5, k: 6.5 }, russia: { lon: 80, lat: 58, k: 1.9 }, korea: { lon: 127.6, lat: 39.5, k: 9 }, vietnam: { lon: 106.5, lat: 16, k: 7 }, germany: { lon: 13, lat: 51.5, k: 8 }, india: { lon: 79, lat: 22, k: 4 }, spain: { lon: -3.8, lat: 40.2, k: 6.5 }, italy: { lon: 12.5, lat: 42.3, k: 6.5 }, poland: { lon: 23, lat: 52, k: 6 }, france: { lon: 2.8, lat: 46.8, k: 7 }, egypt: { lon: 31.5, lat: 26.5, k: 5 }, iran: { lon: 55, lat: 33.5, k: 4.2 } , turkey: { lon: 34, lat: 39.5, k: 6.5 }, uk: { lon: -4, lat: 54.5, k: 9 }, mexico: { lon: -99, lat: 21.5, k: 4.2 }, morocco: { lon: -4, lat: 32, k: 4.5 }, brazil: { lon: -53, lat: -15, k: 2.7 }, argentina: { lon: -62, lat: -37, k: 2.6 }, thailand: { lon: 101, lat: 14, k: 5 }, indonesia: { lon: 118, lat: -2.5, k: 2.5 }, philippines: { lon: 122, lat: 12.3, k: 10 } };
 // regional modes grouped in the mode menu: East Asia, South-East Asia, South and West Asia, Europe, Africa, the Americas
-const CONTINENTS = [['china', 'prc', 'taiwan', 'japan', 'korea'], ['vietnam', 'thailand', 'indonesia', 'philippines'], ['india', 'iran', 'turkey'],
+const CONTINENTS = [['qing', 'china', 'prc', 'taiwan', 'japan', 'korea'], ['vietnam', 'thailand', 'indonesia', 'philippines'], ['india', 'iran', 'turkey'],
   ['russia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk'], ['egypt', 'morocco'], ['usa', 'mexico', 'brazil', 'argentina']];
 // a flag before each country (China 1911–1951: the Republic of China's flag); drawn with the Twemoji flag font
 const FLAG = { china: '🇹🇼', prc: '🇨🇳', taiwan: '🇹🇼', japan: '🇯🇵', korea: '🇰🇷', vietnam: '🇻🇳', thailand: '🇹🇭', philippines: '🇵🇭', indonesia: '🇮🇩', india: '🇮🇳', iran: '🇮🇷', turkey: '🇹🇷',
   russia: '🇷🇺', germany: '🇩🇪', poland: '🇵🇱', italy: '🇮🇹', spain: '🇪🇸', france: '🇫🇷', uk: '🇬🇧', egypt: '🇪🇬', morocco: '🇲🇦', usa: '🇺🇸', mexico: '🇲🇽', brazil: '🇧🇷', argentina: '🇦🇷' };
 const REGION_FIRST = { china: '1911-10', taiwan: '1600-01' };
-const MODES = ['world', 'religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'fgo', 'china', 'prc', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'thailand', 'philippines', 'indonesia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'usa', 'mexico', 'brazil', 'argentina'];
+const MODES = ['world', 'religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'fgo', 'qing', 'china', 'prc', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'thailand', 'philippines', 'indonesia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'usa', 'mexico', 'brazil', 'argentina'];
 const BEARINGS = { n: 0, e: 90, s: 180, w: -90 };          // MapLibre bearing that puts that direction on top
 // the timeline's events: the mode's own list (thematic modes that have one), otherwise the world events
 // the events of the timeline, the event table and the event places: the world mode has the world's events; the
@@ -118,8 +118,16 @@ function evList() {
   if (app.evMerged?.key !== key) app.evMerged = Object.assign([...EVENTS.filter(e => e.y >= from), ...own].sort((a, b) => a.y - b.y), { key });
   return app.evMerged.slice();
 }
-const EVENTS = WORLD_EVENTS.map(e => ({ ...e, n: [e.n[2], e.n[0], e.n[1], e.n[3]], d: [e.d[2], e.d[0], e.d[1], e.d[3]] }));   // → polity column order
-const MODE_EV = Object.fromEntries(Object.entries(MODE_EVENTS).map(([m, l]) => [m, l.map(e => ({ ...e, n: [e.n[2], e.n[0], e.n[1], e.n[3]], d: [e.d[2], e.d[0], e.d[1], e.d[3]] }))]));
+let EVENTS = [], MODE_EV = {};
+// the world timeline's events (36 kB) are not needed for the first map of a country mode: they load beside the data
+// and, when they arrive after the map, the marks and lists are rebuilt
+let worldEvP = null;
+const loadWorldEv = () => (worldEvP ||= import('./worldEvents.gen.js').then(({ WORLD_EVENTS, MODE_EVENTS }) => {
+  EVENTS = WORLD_EVENTS.map(e => ({ ...e, n: [e.n[2], e.n[0], e.n[1], e.n[3]], d: [e.d[2], e.d[0], e.d[1], e.d[3]] }));   // → polity column order
+  MODE_EV = Object.fromEntries(Object.entries(MODE_EVENTS).map(([m, l]) => [m, l.map(e => ({ ...e, n: [e.n[2], e.n[0], e.n[1], e.n[3]], d: [e.d[2], e.d[0], e.d[1], e.d[3]] }))]));
+  app.evMerged = null;
+  if (app.flat) { buildEventMarks(); buildEvTable?.(); redraw(); }
+}));
 
 let evRows = [];               // history event table rows (declared early: renderYear can run before buildEvTable's section)
 const WIKI = { 'zh-Hant': ['zhwiki', 'zh', '&variant=zh-tw'], 'zh-Hans': ['zhwiki', 'zh', '&variant=zh-cn'], en: ['enwiki', 'en', ''], ja: ['jawiki', 'ja', ''] };
@@ -139,6 +147,7 @@ const app = {
   legendCollapsed: window.innerWidth < 700,          // keep the map visible on phones
 };
 const st = app.state;
+const TERRAIN_MODES = ['china', 'prc', 'qing', 'xinjiang'];   // modes that open on shaded relief
 minorEvents.on = st.minorEv;                       // minor events of the country modes: off unless switched on
 
 // ?tapdebug: a small panel at the foot of the page that names what each tap lands on (the element actually hit, and
@@ -173,20 +182,31 @@ const boot = (i, frac) => {
   if (bar) bar.style.width = Math.round(frac * 100) + '%';
 };
 readHash();
+const langReady = loadLang(st.lang);
+onLangLoad(() => { if (app.flat) { applyLang(); renderYear(); } });
 boot(0, 0.08);
 // what the first picture does not wait for is asked for at once, side by side with the core data, and awaited only
 // where it is used: whether satellite pictures and terrain shading exist (two dozen small files, which were read
 // one after another before the map could appear)
+if (REGIONS.includes(st.mode)) prefetchRegion(st.mode);
 const satReady = detectSatellite(), reliefReady = availableRelief();
-await loadCore();
+await Promise.all([loadCore(), langReady, REGIONS.includes(st.mode) ? null : loadWorldEv()]);
+// the 1:50m coastline arrives after the first map: draw it then (and give it to the globe)
+store.onBase = () => {
+  const m = app.globe?.map; if (m) for (const k of ['land', 'lakes', 'rivers']) m.getSource(k)?.setData(store.base[k]);
+  if (app.flat) redraw();
+};
 boot(1, 0.3);
 SEG[0][0] = WORLD_SEG[0][0] = store.meta.from;
 SEG[SEG.length - 1][0] = maxYear();
 st.year = Math.max(store.meta.from, Math.min(maxYear(), st.year));
 st.pos = yearToPos(st.year);
-await loadChunk(chunkFor(st.year));
+if (!REGIONS.includes(st.mode)) await loadChunk(chunkFor(st.year));        // a regional mode loads the chunk of its own start date below
 boot(2, 0.5);
-if (st.basemap === 'physical') await loadPhysical();
+// China-related modes open on shaded relief (see autoTerrain) unless the link or the reader chose a base map
+if (!app.baseChosen && TERRAIN_MODES.includes(st.mode)) { st.basemap = 'physical'; app.baseAuto = true; if (!safeGet('density')) st.density = 0.55; }
+// the shaded relief (200 kB) is drawn when it arrives: the first map shows the plain base map meanwhile
+if (st.basemap === 'physical') loadPhysical().then(() => { if (app.flat) redraw(); app.globe?.applyBasemap?.(); }).catch(() => {});
 if (st.modern) await loadModern();
 if (st.basemap === 'satellite') await satReady;
 boot(3, 0.62);
@@ -195,7 +215,7 @@ if (st.mode === 'regime') await loadRegimes();
 if (st.mode === 'art') { await loadArt(); loadWorks().then(() => redraw()); }
 if (THEMES.includes(st.mode)) { await loadTheme(st.mode); if (themeOf(st.mode).pictures) loadWorks(st.mode).then(() => redraw()); applySeg(); st.year = Math.max(minYear(), st.year); st.pos = yearToPos(st.year); }
 if (REGIONS.includes(st.mode) && !app.initialView) { const v = { ...REGION_VIEW[st.mode] }; if (st.projection === 'globe') v.k *= st.mode === 'taiwan' ? 0.5 : 0.7; app.initialView = v; }
-if (REGIONS.includes(st.mode)) { await loadRegion(st.mode); if (!app.hashT) st.cm = regionStart(); st.year = regionYearMonth(reg(), st.cm)[0]; await loadChunk(chunkFor(st.year)); st.pos = st.cm / (reg().months - 1); }
+if (REGIONS.includes(st.mode)) { await loadRegion(st.mode); if (!app.hashT) st.cm = regionStart(); st.year = regionYearMonth(reg(), st.cm)[0]; const c0 = chunkFor(st.year); if (c0) loadChunk(c0).then(() => { const r = store.regions?.[st.mode]; if (r) r.ctxYear = null; if (app.flat) redraw(); }).catch(() => {}); st.pos = st.cm / (reg().months - 1); }
 
 boot(4, 0.8);
 app.flat = new FlatMap($('#flat'), app);
@@ -270,7 +290,7 @@ if (isChina()) startEvents();                  // opened on a country at its sta
 boot(4, 1);
 // once the map is up: the capitals (only for their markers and cards), and the neighbouring periods' borders, so
 // that playing or dragging the timeline into them does not wait for the download
-afterFirstPaint(() => { ensureCapitals(); prefetchChunks(); ensureEcon(); });
+afterFirstPaint(() => { loadWorldEv(); ensureCapitals(); prefetchChunks(); ensureEcon(); setTimeout(warmOffline, 3000); });
 document.documentElement.classList.add('ready');
 $('#loading').classList.add('done');
 setTimeout(() => $('#loading')?.remove(), 500);
@@ -668,7 +688,23 @@ function legendDrag() {
   }).observe(stage);
 }
 
+// China's history follows its terrain (the Tibetan plateau, the Hexi corridor, the Sichuan basin, the Yangtze), so
+// these modes open on the shaded-relief base map unless the reader picked a base map; leaving them puts back the plain
+// one that was swapped out
+async function autoTerrain(mode) {
+  if (app.baseChosen) return;
+  const want = TERRAIN_MODES.includes(mode) ? 'physical' : app.baseAuto ? 'plain' : null;
+  if (!want || want === st.basemap) return;
+  app.baseAuto = want === 'physical';
+  st.basemap = want; $('#base').value = want;
+  // lighter colours so the relief shows through, unless the reader set the strength themselves
+  if (!safeGet('density')) { st.density = want === 'physical' ? 0.55 : 0.85; $('#density').value = st.density; }
+  if (want === 'physical') await loadPhysical();
+  document.body.dataset.base = st.basemap;
+  app.globe?.applyBasemap(); projTags?.();
+}
 async function setMode(mode) {
+  if (!REGIONS.includes(mode)) await loadWorldEv();
   // the timeline stops while the new mode loads, then carries on if it was playing (the music never stops)
   const wasPlaying = st.playing;
   if (wasPlaying) { st.playing = false; cancelAnimationFrame(rafId); }
@@ -686,6 +722,7 @@ async function setMode(mode) {
   if (mode === 'regime') await loadRegimes();
   if (mode === 'art') { await loadArt(); loadWorks().then(() => redraw()); }
   modeMusic(mode, prev);
+  await autoTerrain(mode);
   if (THEMES.includes(mode)) { await loadTheme(mode); if (themeOf(mode).pictures) loadWorks(mode).then(() => redraw()); }
   ensureCapitals();
   $('#layerBox').hidden = !LAYERED.includes(mode); $('#overseasBox').hidden = mode !== 'japan'; $('#toWorld').hidden = !REGIONS.includes(mode); syncMarkMenu();
@@ -911,7 +948,7 @@ function buildUI() {
   legendDrag();
   $('#lang').innerHTML = LANGS.map(l => `<option value="${l.id}">${l.label}</option>`).join('');
   $('#lang').value = st.lang;
-  $('#lang').onchange = e => { st.lang = e.target.value; st.langInfo = LANGS.find(l => l.id === st.lang); safeSet('lang', st.lang); applyLang(); renderYear(); };
+  $('#lang').onchange = async e => { st.lang = e.target.value; st.langInfo = LANGS.find(l => l.id === st.lang); safeSet('lang', st.lang); await loadLang(st.lang); applyLang(); renderYear(); };
   $('#projBtn').onclick = e => { e.stopPropagation(); toggleProjMenu(); import('./globe.js'); };   // start fetching MapLibre while the menu is open
   $('#showBtn').onclick = e => { e.stopPropagation(); $('#showMenu').hidden = !$('#showMenu').hidden; $('#projMenu').hidden = true; $('#markMenu').hidden = true; };
   $('#showMenu').onclick = e => e.stopPropagation();
@@ -935,6 +972,7 @@ function buildUI() {
   $('#density').value = st.density;
   $('#density').oninput = e => { st.density = +e.target.value; safeSet('density', e.target.value); app.globe?.applyBasemap(); redraw(); };
   $('#base').onchange = async e => {
+    app.baseChosen = true; app.baseAuto = false;
     st.basemap = e.target.value;
     if (st.basemap === 'physical') await loadPhysical();
     if (st.basemap === 'satellite' && st.projection !== 'globe') { app.flat.setRaster(await loadSatImage()); if (app.flat.view.k >= 2.5) loadSatRegions(); }
@@ -1254,10 +1292,10 @@ function applyLang() {
   if (app.pin) renderPin();
   $('#aboutBtn').textContent = s.about; $('#moreBtn').textContent = s.more; $('#aboutClose').textContent = s.close; $('#aboutTitle').textContent = s.about;
   // About: every data source, project, music and software with its licence (data-pipeline/credits.mjs)
-  { const c = st.langInfo.col;
+  import('./credits.gen.js').then(({ CREDITS }) => { const c = st.langInfo.col;
     $('#credits').innerHTML = CREDITS.map(sec => `<h3>${esc(sec.t[c])}</h3><table class="credits">` + sec.items.map(i =>
       `<tr><td><a href="${i.url}" target="_blank" rel="noopener">${esc(i.n[c])}</a>${i.u[c] ? `<br><small>${esc(i.u[c])}</small>` : ''}</td>` +
-      `<td>${i.licUrl ? `<a href="${i.licUrl}" target="_blank" rel="noopener">${esc(i.lic[c])}</a>` : esc(i.lic[c])}</td></tr>`).join('') + '</table>').join(''); }
+      `<td>${i.licUrl ? `<a href="${i.licUrl}" target="_blank" rel="noopener">${esc(i.lic[c])}</a>` : esc(i.lic[c])}</td></tr>`).join('') + '</table>').join(''); });
   $('#aboutText').textContent = s.aboutText;
   $('#aboutWhy').textContent = s.aboutWhy;
   $('#aboutQuoteText').textContent = s.aboutQuote;
@@ -2230,7 +2268,7 @@ function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.has('y')) st.year = +h.get('y');
   if (PROJECTIONS.includes(h.get('p'))) st.projection = h.get('p');
-  if (BASES.includes(h.get('b'))) st.basemap = h.get('b');
+  if (BASES.includes(h.get('b'))) { st.basemap = h.get('b'); app.baseChosen = true; }
   if (h.has('v')) st.pov = h.get('v');
   if (MODES.includes(h.get('m'))) st.mode = h.get('m');
   if (h.has('t')) { st.cm = +h.get('t') || 0; app.hashT = true; }

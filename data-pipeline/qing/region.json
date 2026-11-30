@@ -1,0 +1,12 @@
+{
+ "start": "1636-05",
+ "end": "1912-02",
+ "units": "qing_units.geojson",
+ "merge": true,
+ "groups": {
+  "manchuria": ["liaoning", "jilin", "heilongjiang"],
+  "north": ["zhili", "shandong", "shanxi", "henan"],
+  "south": ["jiangsu", "anhui", "zhejiang", "jiangxi", "fujian", "guangdong", "guangxi", "hunan", "hubei", "yunnan", "guizhou", "sichuan"],
+  "proper": ["zhili", "shandong", "shanxi", "henan", "shaanxi", "gansu", "jiangsu", "anhui", "zhejiang", "jiangxi", "fujian", "guangdong", "guangxi", "hunan", "hubei", "yunnan", "guizhou", "sichuan"]
+ }
+}

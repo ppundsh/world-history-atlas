@@ -11,8 +11,10 @@ export const store = {
 };
 
 export async function loadCore() {
-  const [meta, polities, base, disputed, base110] = await Promise.all([
-    json('meta.json'), json('polities.json'), json('base50.json'), json('disputed.json'), json('base110.json'),
+  // the first map needs only the coarse 1:110m land: the 1:50m coastline (260 kB) follows in the background and
+  // replaces it when it arrives (store.onBase redraws), so a slow connection gets a map sooner
+  const [meta, polities, disputed, base110, anchors] = await Promise.all([
+    json('meta.json'), json('polities.json'), json('disputed.json'), json('base110.json'), json('anchors.json').catch(() => ({})),
   ]);
   // coarse 1:110m land, used while the map is being dragged (re-projecting 1:50m every frame is slow)
   const o = Object.keys(base110.objects);
@@ -20,12 +22,16 @@ export async function loadCore() {
   store.meta = meta;
   store.polities = polities;
   // modern countries' own label points (anchors.py): label a polity in its home part, not its biggest piece
-  store.anchors = await json('anchors.json').catch(() => ({}));
-  store.base = {
-    land: feature(base, base.objects.ne_50m_land),
-    lakes: feature(base, base.objects.ne_50m_lakes),
-    rivers: feature(base, base.objects.ne_50m_rivers_lake_centerlines),
-  };
+  store.anchors = anchors;
+  store.base = store.coarse;
+  store.baseReady = json('base50.json').then(base => {
+    store.base = {
+      land: feature(base, base.objects.ne_50m_land),
+      lakes: feature(base, base.objects.ne_50m_lakes),
+      rivers: feature(base, base.objects.ne_50m_rivers_lake_centerlines),
+    };
+    store.onBase?.();
+  }).catch(() => {});
   store.disputed = feature(disputed, disputed.objects.disputed).features;
   for (const f of store.disputed) f.properties.lp = labelPoint(f);
   return store;

@@ -1,7 +1,7 @@
 // The local-language Wikipedias: for each country mode, and for each country (ISO 3166-1 alpha-2) the editions in
 // its own languages, most used first. Where a country has several, fetch-wikilinks.mjs takes the longest article.
 export const LANG_OF_REGION = {
-  china: ['zh'], prc: ['zh'], taiwan: ['zh'], japan: ['ja'], korea: ['ko'], vietnam: ['vi'], thailand: ['th'],
+  china: ['zh'], qing: ['zh'], prc: ['zh'], taiwan: ['zh'], japan: ['ja'], korea: ['ko'], vietnam: ['vi'], thailand: ['th'],
   philippines: ['tl', 'en'], indonesia: ['id'], india: ['hi', 'en'], iran: ['fa'], turkey: ['tr'], egypt: ['ar'],
   morocco: ['ar', 'fr'], russia: ['ru'], germany: ['de'], poland: ['pl'], italy: ['it'], spain: ['es'], france: ['fr'],
   uk: ['en'], usa: ['en'], mexico: ['es'], brazil: ['pt'], argentina: ['es'],

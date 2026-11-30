@@ -68,7 +68,7 @@
 1336-01	IN-KA,IN-AP	vijayanagara
 1347-08	IN-MH,IN-TG	bahmani
 1352-01	IN-WB,BGD,IN-BR	rsult
-1378-01	IN-TN,IN-KL	vijayanagara
+1378-01	IN-TN	vijayanagara
 1394-01	IN-UP	rsult/delhi
 1398-12	PK-PB,PK-KP,PK-SD	local
 1407-01	IN-GJ,IN-MP	rsult
@@ -78,7 +78,12 @@
 1540-05	punjab,IN-UP,IN-HR,IN-DL,IN-UT,IN-BR,IN-WB,BGD,IN-RJ,IN-MP,PK-SD	suri
 1540-05	afg_e,PK-KP	mughal
 1555-07	punjab,IN-HR,IN-DL	mughal
-1556-11	IN-UP,IN-UT	mughal
+1556-11	IN-UP	mughal
+# 加爾瓦爾、庫馬盎諸王國向蒙兀兒稱臣；1790–1804 年廓爾喀（尼泊爾）征服，1815 年英尼戰爭後歸英國與德里－加爾瓦爾土邦
+1556-11	IN-UT	local/mughal
+1790-01	IN-UT	local/nepal
+1804-01	IN-UT	nepal
+1815-05	IN-UT	eic/princely
 1574-08	IN-BR	mughal
 1565-01	IN-KA,IN-AP	vijayanagara/bahmani
 1568-01	IN-RJ,IN-MP	mughal
@@ -141,3 +146,15 @@
 1961-12	IN-GA	india
 1971-12	BGD	bangladesh
 1975-05	IN-SK	india
+# 西方總督在俾路支的統治止於 1 世紀；此後為帕拉塔拉加等地方王國
+0100-01	PK-BA	local
+# 印度－希臘人在旁遮普的統治約在西元 10 年前後由印度－塞種人取代
+0010-01	IN-PB	sakas
+# 奧德納瓦布 1722 年起自治，名義上屬蒙兀兒
+1722-09	IN-UP	local/mughal
+# 拉吉普諸國在奧朗則布之後實際自主，1750 年代起向馬拉塔納貢
+1720-01	IN-RJ	rajput/mughal
+1750-01	IN-RJ	rajput/maratha
+# 1772 年沙阿拉姆二世在馬拉塔（辛迪亞）護送下回到德里，蒙兀兒皇帝此後受馬拉塔保護
+1772-01	IN-DL	maratha/mughal
+1858-08	IN-UT	raj/princely

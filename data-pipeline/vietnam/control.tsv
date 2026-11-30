@@ -2,7 +2,9 @@
 # 單元為今日越南各省的歷史分區，以及兩廣、海南、寮國、柬埔寨；邊界以單元為單位概略標示。
 # 主要來源（維基百科各條目）：北屬時期、林邑、占婆、南進、吳朝至阮朝各條目、鄭阮紛爭、西山朝、法屬印度支那、第一次印度支那戰爭、越南戰爭
 0001-01	north,qb_n,qb_s,qt,hue,quangnam,china_s	china
-0001-01	vijaya,kauthara,panduranga	champa
+# 南部沿海在占婆成形前為沙黃文化諸部；占婆（林邑）192 年立國於北部，南部的古笪羅、賓童龍約 2–3 世紀起見於碑銘（以 200 年概略表示）
+0001-01	vijaya,kauthara,panduranga	sahuynh
+0200-01	vijaya,kauthara,panduranga	champa
 0001-01	highlands,LAO	tribes
 0001-01	saigon,mekong,hatien,KHM	khmer
 0040-03	delta,thanh,nghe	trung
@@ -46,12 +48,17 @@
 1777-06	panduranga,saigon,mekong,hatien	tayson
 1786-06	qb_s,qt,hue	tayson
 1786-08	trinh_l,ne	tayson
-1788-09	saigon,mekong,hatien	nguyen
+1788-09	saigon,mekong,hatien	nguyen_l
 1788-12	delta	china/tayson
 1789-02	delta	tayson
-1793-01	panduranga,kauthara	nguyen
-1799-06	vijaya	nguyen
-1801-06	qb_s,qt,hue,quangnam	nguyen
+# 阮福映（阮主）收復南方；占婆順城鎮作為藩屬存續到 1832 年明命帝廢除
+1793-01	kauthara	nguyen_l
+1793-01	panduranga	nguyen_l/champa
+1799-06	vijaya	nguyen_l
+1801-06	qb_s,qt,hue,quangnam	nguyen_l
+# 1802 年 6 月阮福映稱帝（嘉隆），阮朝建立
+1802-06	saigon,mekong,hatien,kauthara,vijaya,qb_s,qt,hue,quangnam	nguyen
+1802-06	panduranga	nguyen/champa
 1802-07	trinh_l,ne	nguyen
 1832-01	panduranga	nguyen
 1834-01	KHM	nguyen/khmer

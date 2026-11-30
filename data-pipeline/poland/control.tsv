@@ -109,3 +109,10 @@
 1991-08	belarus_l	belarus
 1991-08	ukraine_l	ukraine
 1991-12	smolensk,kgd	russia
+# 1422 年《梅爾諾條約》：薩莫吉希亞歸立陶宛，梅梅爾（克萊佩達）仍屬條頓騎士團，1525 年起屬普魯士公國
+1422-09	memel	teutonic
+1525-04	memel	prussia
+# 大北方戰爭：1710 年 7 月里加向俄軍投降，瑞屬利沃尼亞歸俄（1721 年《尼斯塔德條約》確認）
+1710-07	livonia	russia
+# 右岸哥薩克酋長國 1699–1714 年間廢除
+1712-01	UA-71,UA-05	poland

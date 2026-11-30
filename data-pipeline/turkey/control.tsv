@@ -24,7 +24,7 @@
 1243-06	east	ilkhanate
 1256-01	cappadocia,erzurum	ilkhanate
 1261-07	istanbul,thrace	byzantium
-1261-07	bithynia,mysia,ionia	byzantium
+1261-07	bithynia,mysia,ionia,caria	byzantium
 1268-05	hatay,syria	mamluk
 1300-01	caria,ionia,phrygia,antalya,mysia,ankara,paphlagonia	beyliks
 1300-01	konya	karaman
@@ -55,12 +55,19 @@
 1829-09	greece	greece/ottoman
 1878-03	bulgaria	bulgaria/ottoman
 1878-07	cyprus	britain
-1878-07	erzurum	ottoman/allies
+# 1828 年《土庫曼恰伊條約》伊格德爾歸俄；1878 年《柏林條約》卡爾斯、阿爾達漢歸俄（卡爾斯州）
+1878-07	tr_36,tr_75	russia
+# 一戰俄軍佔領埃爾祖魯姆（1916-02）、埃爾津詹（1916-07），1918 年初鄂圖曼收復
+1916-02	tr_25,tr_04	russia
+1916-07	tr_24	russia
+1918-03	tr_25,tr_04,tr_24	ottoman
 1912-11	greece	greece
 1908-10	bulgaria	bulgaria
 1918-10	syria,hatay	france
 1918-11	istanbul	allies
-1918-05	erzurum	armenia/ottoman
+# 1918 年 4 月鄂圖曼依《布列斯特－立陶夫斯克條約》收復卡爾斯；停戰後撤出，1919 年 4 月亞美尼亞接管卡爾斯州
+1918-04	tr_36,tr_75,tr_76	ottoman
+1919-04	tr_36,tr_75,tr_76	armenia
 1919-05	ionia	greece
 1919-05	antalya	italy
 1919-11	cilicia,urfa	france
@@ -75,3 +82,14 @@
 1939-07	hatay	turkey
 1960-08	cyprus	cyprus
 1974-08	cyprus	cyprus/turkey
+1828-03	tr_76	russia
+# 伊兒汗國 1335 年瓦解：安納托利亞東部由埃雷特納、黑羊等諸侯分治
+1336-01	tr_75,tr_73,tr_30,tr_76,tr_04,tr_65,tr_36,tr_47,tr_63,tr_79,tr_27,tr_58,tr_38,tr_66,tr_24,tr_62,tr_46,tr_49,tr_25,tr_44,tr_23,tr_13,tr_12,tr_02,tr_21,tr_72,tr_56	beyliks
+# 大塞爾柱 1194 年滅亡：東安納托利亞為薩爾圖克、門居杰克、阿爾圖克等諸侯，1202–1234 年陸續被羅姆蘇丹國吞併（以 1230 年亞瑟切門之戰為準）
+1194-01	tr_75,tr_73,tr_30,tr_76,tr_04,tr_65,tr_36,tr_47,tr_63,tr_79,tr_27,tr_24,tr_62,tr_46,tr_49,tr_25,tr_44,tr_23,tr_13,tr_12,tr_02,tr_21,tr_72,tr_56	beyliks
+1230-08	tr_75,tr_73,tr_30,tr_76,tr_04,tr_65,tr_36,tr_47,tr_63,tr_79,tr_27,tr_24,tr_62,tr_46,tr_49,tr_25,tr_44,tr_23,tr_13,tr_12,tr_02,tr_21,tr_72,tr_56	rum
+# 敘利亞塞爾柱 1117 年後分裂，阿勒坡由贊吉、阿尤布王朝統治
+1117-01	syria	other
+# 羅姆蘇丹國 1308 年終結：黑海沿岸內陸由伊兒汗國總督統治，1336 年後為埃雷特納、卡迪・布爾漢丁
+1308-01	tr_52,tr_55,tr_60,tr_19,tr_05	ilkhanate
+1336-01	tr_52,tr_55,tr_60,tr_19,tr_05	beyliks

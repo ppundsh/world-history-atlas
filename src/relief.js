@@ -18,6 +18,7 @@ export const RELIEF_REGIONS = [
 // data-pipeline/relief/make-relief.mjs into public/relief/<id> (index.json says which modes use which box)
 const TERRAIN_CREDIT = { 'zh-Hant': '地形陰影：Terrain Tiles（SRTM、GMTED2010、ETOPO1 等）加工製作', 'zh-Hans': '地形阴影：Terrain Tiles（SRTM、GMTED2010、ETOPO1 等）加工制作', en: 'Hillshade: made from Terrain Tiles (SRTM, GMTED2010, ETOPO1 …)', ja: '陰影起伏：Terrain Tiles（SRTM・GMTED2010・ETOPO1 など）を加工して作成' };
 const OWN = { taiwan: ['tw'], japan: ['jp'] };
+const SHARE = { qing: ['china', 'russia'] };
 
 // which regions a mode shows: a country mode always its own hill shading on the physical base map (a mode never
 // fetches another country's tiles); the world modes Taiwan's and Japan's, with "detailed terrain" on
@@ -30,17 +31,21 @@ const json = async u => { try { const m = await fetch(u); if (m.ok && (m.headers
 // local regions are used only when their tiles exist
 export async function availableRelief() {
   const out = [];
-  for (const r of RELIEF_REGIONS) {
-    if (!r.local) { out.push(r); continue; }
-    const m = await json(BASE + 'relief/' + r.id + '/meta.json'); if (m) out.push({ ...r, ...m });
-  }
-  const idx = await json(BASE + 'relief/index.json');
-  for (const [id, modes] of Object.entries(idx?.regions || {})) {
-    if (RELIEF_REGIONS.some(r => r.id === id)) continue;
-    const m = await json(BASE + 'relief/' + id + '/meta.json'); if (!m) continue;
+  // all the small meta files at once, not one after another (two dozen round trips on a slow line)
+  const [own, idx] = await Promise.all([
+    Promise.all(RELIEF_REGIONS.map(async r => { if (!r.local) return r; const m = await json(BASE + 'relief/' + r.id + '/meta.json'); return m ? { ...r, ...m } : null; })),
+    json(BASE + 'relief/index.json'),
+  ]);
+  out.push(...own.filter(Boolean));
+  const extra = Object.entries(idx?.regions || {}).filter(([id]) => !RELIEF_REGIONS.some(r => r.id === id));
+  const metas = await Promise.all(extra.map(([id]) => json(BASE + 'relief/' + id + '/meta.json')));
+  extra.forEach(([id, modes], i) => {
+    const m = metas[i]; if (!m) return;
     out.push({ id, local: true, bounds: m.bounds, minzoom: m.minzoom, maxzoom: m.maxzoom, tiles: BASE + 'relief/' + id + '/{z}/{x}/{y}.' + (m.ext || 'png'), credit: TERRAIN_CREDIT });
     for (const mode of modes) (OWN[mode] ||= []).push(id);
-  }
+  });
+  // the Qing mode has no box of its own: China's, with Russia's for the lands lost north of the Amur and east of the Ussuri
+  for (const [mode, from] of Object.entries(SHARE)) if (!OWN[mode]) { const ids = from.flatMap(m => OWN[m] || []); if (ids.length) OWN[mode] = [...new Set(ids)]; }
   return out;
 }
 

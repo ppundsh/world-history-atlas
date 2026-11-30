@@ -138,13 +138,17 @@ if (manualBad.length) console.log(`manual.tsv 裡 ${manualBad.length} 個條目�
 const manualOf = e => manual.get(e.name) || e.w.map((t, i) => t && manual.get(`${L3[i]}:${t}`)).find(Boolean);
 // ---- each entry's item: English first, then Chinese, then Japanese; disagreements are reported
 const conflicts = [], unresolved = [];
+// conflicts_reviewed.tsv: disagreements checked by hand and accepted (one language has no article on the exact topic and
+// links a broader one): key (the entry's name, or for unnamed entries its titles "zh / en / ja"), reason
+const RVC = path.join(path.dirname(fileURLToPath(import.meta.url)), 'conflicts_reviewed.tsv');
+const okConflict = new Set(fs.existsSync(RVC) ? fs.readFileSync(RVC, 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => l.split('\t')[0]) : []);
 for (const e of entries) {
   const qs = L3.map((l, i) => (e.w[i] && qOf[l][e.w[i]]) || '').map(q => q.startsWith('!') ? '' : q);
   const m = manualOf(e);
   if (m) { e.q = m; continue; }
   e.q = qs[1] || qs[0] || qs[2] || '';
   const other = [...new Set(qs.filter(Boolean))];
-  if (other.length > 1) conflicts.push([e.file, e.name, e.w.join(' / '), qs.join(' / ')]);
+  if (other.length > 1 && !okConflict.has(e.name || e.w.join(' / '))) conflicts.push([e.file, e.name, e.w.join(' / '), qs.join(' / ')]);
   if (!e.q && !srcOf[e.name] && !directOf[e.name]) unresolved.push(e);
 }
 const items = [...new Set(entries.map(e => e.q).filter(Boolean))];

@@ -85,3 +85,14 @@
 1939-04	spain_l	franco
 1956-04	ceuta	spain
 1975-11	spain_l	spain_d
+# 休達：1031 年後屬哈穆德泰法，1084 年穆拉比特、1147 年穆瓦希德，13 世紀後屬摩洛哥諸王朝；1415 年葡萄牙攻佔，1668 年《里斯本條約》歸西班牙
+1031-11	ceuta	taifas
+1084-01	ceuta	almoravids
+1147-10	ceuta	almohads
+1249-03	ceuta	morocco
+1415-08	ceuta	portugal
+# 魯西永：988 年後諸伯國實際自主，1172 年歸亞拉岡；1463–1493 年被法國佔據；1659 年《庇里牛斯條約》歸法國
+0988-01	roussillon	barcelona
+1172-01	roussillon	aragon
+1463-01	roussillon	france/aragon
+1493-01	roussillon	spain

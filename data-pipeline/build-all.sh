@@ -56,6 +56,9 @@ python3 data-pipeline/taiwan/rivers_tw.py data-pipeline/build/rivers_tw.geojson
 $MS -i data-pipeline/build/rivers_tw.geojson name=rivers -filter-fields -o format=topojson quantization=100000 $OUT/rivers_tw.json >/dev/null 2>&1
 node data-pipeline/finalize.mjs
 node data-pipeline/build_region.mjs china
+python3 data-pipeline/qing/units.py "$NE" data-pipeline/build/china_provinces.geojson data-pipeline/build/qing_units.geojson
+$MS -i data-pipeline/build/qing_units.geojson snap snap-interval=0.001 -clean gap-fill-area=0.05km2 -simplify 8% keep-shapes -o format=topojson quantization=100000 $OUT/qing_units.json >/dev/null 2>&1
+node data-pipeline/build_region.mjs qing
 # railway and road routes of the regional modes, laid on Natural Earth 1:10m railroads / roads (routes.json)
 if [ -f "$NE/ne_10m_railroads.geojson" ]; then python3 data-pipeline/snap_routes.py "$NE"; fi
 node data-pipeline/build_region.mjs taiwan

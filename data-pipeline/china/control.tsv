@@ -18,16 +18,17 @@
 1911-12	shandong	qing/germany
 1911-12	shanxi	qing/rev
 1911-12	waimeng	bogd
+1911-12	tuva	uriankhai/bogd
 1912-01	hubei,hunan,shaanxi,jiangxi,yunnan,guizhou,shanghai,zhejiang,jiangsu,guangxi,anhui,fujian,guangdong,hainan,sichuan,xikang	nanjing
 1912-01	xinjiang	qing/rev
 1912-01	xingan	bogd
-1912-01	tuva	tuva
 # 清帝退位（2 月 12 日），袁世凱繼任臨時大總統
 1912-02	zhili,rehe,chahar,suiyuan,henan,gansu,ningxia,qinghai,liaoning,jilin,heilongjiang	beiyang
 1912-02	shandong	beiyang/germany
 1912-02	shanxi	beiyang
 1912-02	tibet	beiyang/tibet
 1912-02	qinghai	beiyang/ma
+1912-02	gansu	beiyang/ma
 1912-02	xinjiang	beiyang/rev
 # 臨時政府北遷（4 月），南方各省名義上歸北京
 1912-04	hubei,hunan,shaanxi,jiangxi,shanghai,zhejiang,jiangsu,anhui,fujian,guangdong,hainan	beiyang
@@ -51,13 +52,17 @@
 1915-01	qinghai	ma
 
 # ---- 洪憲帝制與護國戰爭
-1915-12	zhili,rehe,chahar,suiyuan,henan,gansu,ningxia,liaoning,jilin,heilongjiang,hubei,hunan,shaanxi,jiangxi,shanghai,zhejiang,jiangsu,anhui,fujian,guangdong,hainan,sichuan,xikang	hongxian
+1915-12	zhili,rehe,chahar,suiyuan,henan,liaoning,jilin,heilongjiang,hubei,hunan,shaanxi,jiangxi,shanghai,zhejiang,jiangsu,anhui,fujian,guangdong,hainan,sichuan,xikang	hongxian
+1915-12	gansu	hongxian/ma
+1915-12	ningxia	ma
 1915-12	shandong	hongxian/japan
 1915-12	yunnan	huguo
 1915-11	xingan	beiyang
 1916-01	guizhou	huguo
 1916-03	guangxi	huguo
-1916-03	zhili,rehe,chahar,suiyuan,henan,gansu,ningxia,liaoning,jilin,heilongjiang,hubei,hunan,shaanxi,jiangxi,shanghai,zhejiang,jiangsu,anhui,fujian,guangdong,hainan,sichuan,xikang	beiyang
+1916-03	zhili,rehe,chahar,suiyuan,henan,liaoning,jilin,heilongjiang,hubei,hunan,shaanxi,jiangxi,shanghai,zhejiang,jiangsu,anhui,fujian,guangdong,hainan,sichuan,xikang	beiyang
+1916-03	gansu	beiyang/ma
+1916-03	ningxia	ma
 1916-03	shandong	beiyang/japan
 1916-04	guangdong,hainan,zhejiang	huguo
 1916-04	liaoning	fengtian
@@ -78,7 +83,9 @@
 1917-09	hunan	anhui
 1917-11	hunan	hunan/oldgx
 1918-03	hunan	anhui/zhili
+1918-04	xikang	sichuan/tibet
 1918-08	fujian	anhui/yue
+1919-06	tuva	beiyang
 1919-07	jilin	fengtian
 1919-11	waimeng	beiyang
 1920-01	xingan	fengtian
@@ -89,7 +96,8 @@
 1920-08	shandong	zhili/japan
 1920-09	fujian	zhili
 1920-10	guangdong,hainan	yue
-1920-11	sichuan,xikang	sichuan
+1920-11	sichuan	sichuan
+1920-11	xikang	sichuan/tibet
 1921-02	waimeng	bogd
 1921-05	shaanxi	zhili
 1921-07	waimeng	mongolia
@@ -109,7 +117,7 @@
 1925-01	jiangsu,shanghai,anhui	fengtian
 1925-04	shandong	fengtian
 1925-07	guangxi	newgx
-1925-09	gansu,ningxia	guominjun
+1925-09	gansu,ningxia	guominjun/ma
 1925-09	shaanxi	guominjun
 1925-11	jiangsu,shanghai,anhui,zhejiang,fujian,jiangxi	suncf
 1925-11	guangdong,hainan	kmt
@@ -134,7 +142,7 @@
 1928-05	shandong	kmt/japan
 1928-06	zhili	shanxi
 1928-06	chahar	shanxi
-1928-10	ningxia	guominjun
+1928-10	ningxia	guominjun/ma
 1929-05	shandong	kmt
 
 # 東北易幟（1928 年 12 月）後東北名義上歸南京，實際仍由奉系控制
@@ -160,7 +168,7 @@
 1933-11	xinjiang	xinjiang/etr
 1934-01	fujian	kmt
 1934-05	xinjiang	xinjiang
-1935-01	xikang	liuwh
+1935-01	xikang	liuwh/tibet
 1935-03	sichuan	sichuan/kmt
 1935-04	guizhou	kmt
 1935-06	zhili	kmt
@@ -242,8 +250,10 @@
 1949-09	xinjiang	ccp/etr
 1949-10	guangdong	ccp
 1949-11	guizhou	ccp
-1949-12	guangxi,sichuan,yunnan,xikang	ccp
+1949-12	guangxi,sichuan,yunnan	ccp
+1949-12	xikang	ccp/tibet
 1949-12	xinjiang	ccp
 1950-05	hainan	ccp
 1950-10	tibet	tibet/ccp
+1950-10	xikang	ccp
 1951-10	tibet	ccp

@@ -32,6 +32,12 @@
   <meta name="twitter:title" content="世界國家演變 — 互動式歷史地圖" />
   <meta name="twitter:description" content="互動式世界歷史地圖：從西元前 3400 年到 2026 年，逐年看全世界國家疆域、政權與首都的演變；另有台灣、中國、日本、韓國、美國等 25 個國家與時期的逐月地圖，以及宗教、政體、語言、藝術、金融、網際網路與人為災害等主題。" />
   <meta name="twitter:image" content="https://ppundsh.github.io/world-history-atlas/og.jpg" />
+  <!-- the data every first map needs: requested at once, while the code is still downloading -->
+  <link rel="preload" href="data/meta.json" as="fetch" crossorigin />
+  <link rel="preload" href="data/polities.json" as="fetch" crossorigin />
+  <link rel="preload" href="data/base110.json" as="fetch" crossorigin />
+  <link rel="preload" href="data/disputed.json" as="fetch" crossorigin />
+  <link rel="preload" href="data/anchors.json" as="fetch" crossorigin />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icons/icon-180.png" />
   <script type="application/ld+json">
@@ -133,15 +139,15 @@
           <label class="picsize" data-modes="internet"><span id="l-cableW"></span><input id="cableW" type="range" min="0.4" max="4" step="0.1" /></label>
           <label class="picsize" data-modes="internet"><span id="l-cableStyle"></span><select id="cableStyle"><option value="shade"></option><option value="kind"></option><option value="era"></option><option value="steam"></option></select></label>
           <label class="switch" data-modes="language finance internet disaster"><input type="checkbox" id="t-thPoints" /><i></i><span id="l-thPoints"></span></label>
-          <label class="switch" data-modes="china prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="t-warFlows" /><i></i><span id="l-warFlows"></span></label>
-          <label class="switch" data-modes="china prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-feud" /><i></i><span id="l-lc-feud"></span></label>
-          <label class="switch" data-modes="china prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-power" /><i></i><span id="l-lc-power"></span></label>
-          <label class="switch" data-modes="china prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-us" /><i></i><span id="l-lc-us"></span></label>
-          <label class="switch" data-modes="china prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-works" /><i></i><span id="l-lc-works"></span></label>
-          <label class="switch" data-modes="china prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-network" /><i></i><span id="l-lc-network"></span></label>
-          <label class="switch" data-modes="china prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-backbone" /><i></i><span id="l-lc-backbone"></span></label>
-          <label class="switch" data-modes="china prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-plants" /><i></i><span id="l-lc-plants"></span></label>
-          <label class="switch" data-modes="china prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-zones" /><i></i><span id="l-lc-zones"></span></label>
+          <label class="switch" data-modes="china qing prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="t-warFlows" /><i></i><span id="l-warFlows"></span></label>
+          <label class="switch" data-modes="china qing prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-feud" /><i></i><span id="l-lc-feud"></span></label>
+          <label class="switch" data-modes="china qing prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-power" /><i></i><span id="l-lc-power"></span></label>
+          <label class="switch" data-modes="china qing prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-us" /><i></i><span id="l-lc-us"></span></label>
+          <label class="switch" data-modes="china qing prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-works" /><i></i><span id="l-lc-works"></span></label>
+          <label class="switch" data-modes="china qing prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-network" /><i></i><span id="l-lc-network"></span></label>
+          <label class="switch" data-modes="china qing prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-backbone" /><i></i><span id="l-lc-backbone"></span></label>
+          <label class="switch" data-modes="china qing prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-plants" /><i></i><span id="l-lc-plants"></span></label>
+          <label class="switch" data-modes="china qing prc usa taiwan japan russia korea vietnam germany poland italy spain india france egypt iran turkey uk mexico morocco brazil argentina thailand indonesia philippines"><input type="checkbox" id="lc-zones" /><i></i><span id="l-lc-zones"></span></label>
         </div>
       </div></div>
       <div class="showpick"><button id="showBtn" type="button" class="text"></button>
