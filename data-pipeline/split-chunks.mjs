@@ -1,7 +1,7 @@
 // Cuts the world map's period files (public/data/chunks/<from>_<to>.json, one per century or so) into shorter
 // slices. A period file held every polity shape of its whole period (800–1,200), while any one year shows only
 // 100–150 of them: the first map of a year downloaded about 120 kB, mostly shapes of other decades. Each slice now
-// holds at most 1.6 times as many shapes as the busiest single year inside it, so the first map needs a fraction
+// holds at most 2.5 times as many shapes as the busiest single year inside it, so the first map needs a fraction
 // and moving along the timeline loads the next small slice. meta.json's chunk list is rewritten to match.
 // Run by build-all.sh after the period files are made; running it again on cut files changes nothing.
 //   node data-pipeline/split-chunks.mjs
@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'public', 'data'), DIR = path.join(DATA, 'chunks');
 const MS = path.join(ROOT, 'node_modules', 'mapshaper', 'bin', 'mapshaper');
 const meta = JSON.parse(fs.readFileSync(path.join(DATA, 'meta.json'), 'utf8'));
-const FACTOR = 1.6;
+const FACTOR = 2.5;
 const out = [];
 let made = 0;
 for (const c of meta.chunks) {

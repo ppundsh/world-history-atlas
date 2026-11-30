@@ -315,11 +315,22 @@ async function detectSatellite() {
 }
 function afterFirstPaint(fn) { requestAnimationFrame(() => setTimeout(() => (window.requestIdleCallback || setTimeout)(fn, { timeout: 1500 }), 0)); }
 // the periods' borders next to the one on screen (both ways), read while the browser is idle
+// After the first map, every period slice of the world map is fetched in the background, nearest to the year on
+// screen first, one at a time when the browser is idle, so that a jump along the timeline finds its slice already
+// there (about 2.7 MB in all). With the browser's data saver on, or on a 2G connection, only the neighbours are.
+let prefetchRun = 0;
 function prefetchChunks() {
-  if (isChina() || !store.meta) return;
-  const cs = store.meta.chunks, i = cs.findIndex(c => st.year >= c.from && st.year <= c.to);
-  const next = [i + 1, i - 1, i + 2].map(j => cs[j]).filter(c => c && !store.chunks.has(c.id));
-  const one = () => { const c = next.shift(); if (c) loadChunk(c).then(() => (window.requestIdleCallback || setTimeout)(one, { timeout: 2000 })).catch(() => {}); };
+  if (!store.meta) return;
+  const cs = store.meta.chunks, i = Math.max(0, cs.findIndex(c => st.year >= c.from && st.year <= c.to));
+  const conn = navigator.connection, light = conn?.saveData || /2g/.test(conn?.effectiveType || '');
+  const order = cs.map((c, j) => [c, Math.abs(j - i) + (j < i ? 0.5 : 0)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  // a country mode needs the world map only around itself, within its own timeline
+  const R = REGIONS.includes(st.mode) && store.regions?.[st.mode], y0 = R ? R.start[0] : -Infinity, y1 = R ? R.start[0] + R.months / 12 : Infinity;
+  const inRange = c => c.to >= y0 && c.from <= y1;
+  const next = (light ? order.slice(0, 4) : order).filter(c => inRange(c) && !store.chunks.has(c.id));
+  const run = ++prefetchRun;                         // a later call (the year moved) restarts from the new place
+  const idle = fn => (window.requestIdleCallback || setTimeout)(fn, { timeout: 2000 });
+  const one = () => { if (run !== prefetchRun) return; const c = next.shift(); if (c) loadChunk(c).then(() => idle(one)).catch(() => idle(one)); };
   one();
 }
 function satAvailable() { return !!(app.satTiles || app.satImageUrl); }
@@ -1002,6 +1013,8 @@ function buildUI() {
         await app.compare.load(); app.compare.on = st.twCompare;
         if (st.twCompare) { const v = currentView(); app.compare.center = [v.lon, Math.max(-60, Math.min(60, v.lat))]; app.compare.infoKey = null; }
       }
+      // the detailed terrain shading shows only on the physical base map: turning it on switches to that map
+      if (k === 'relief' && st.relief && st.basemap !== 'physical') { const b = $('#base'); b.value = 'physical'; await b.onchange({ target: b }); }
       if (k === 'relief') { app.flat.reliefChanged(); await app.globe?.applyBasemap(); }
       if (k === 'modern' && st.modern) await loadModern();
       if (k === 'rivers' && st.rivers && currentView().k >= 4) await loadDetail(currentView());
