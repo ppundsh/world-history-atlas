@@ -192,7 +192,16 @@ for (const lang in evOut) { for (const k in evOut[lang]) if (Array.isArray(evOut
 // remembered in the bundle), or none if the article has no other usable picture.
 const normF = f => (f || '').replace(/_/g, ' ');
 const NOT_PHOTO = /flag|coat of arms|emblem|logo|icon|symbol|seal of|commons|wikiquote|wiktionary|portal|ambox|question|edit-|disambig|padlock|loudspeaker|speaker icon|\.svg$|\.ogv$|\.webm$|\.ogg$|\.oga$|\.mid$|\.pdf$|\.tif$|\.djvu$/i;
-const imagesOf = new Map();                                    // "wl:title" → [files]
+// "wl:title" → [files]: each article's picture list. Kept between runs in data-pipeline/sources/offline (not
+// published): without it every run asked Wikipedia again for some 2,000 articles (about half an hour) just to
+// replace map and flag thumbnails it had already replaced before. --refresh starts over.
+const IMG_CACHE = new URL('data-pipeline/sources/offline/images_of.json', ROOT);
+const imagesOf = new Map(REFRESH ? [] : (() => { try { return Object.entries(JSON.parse(readFileSync(IMG_CACHE, 'utf8'))); } catch { return []; } })());
+let imgSaved = imagesOf.size;
+const saveImagesOf = (force = false) => {
+  if (!force && imagesOf.size - imgSaved < 100) return;
+  mkdirSync(new URL('.', IMG_CACHE), { recursive: true }); writeFileSync(IMG_CACHE, JSON.stringify(Object.fromEntries(imagesOf))); imgSaved = imagesOf.size;
+};
 // a lead picture that is a map (of a battle, of the territory), a flag or an emblem says nothing on a map site:
 // another photograph from the same article takes its place (the site does the same when it is online)
 const MAPLIKE = /(^|[\s_(,-])maps?([\s_.),-]|$)|locator|location|orthographic|projection|territor|extent|borders?\b|boundar|\bcarte\b|\bkarte\b|\bmapa\b|地図|地圖|地图|版圖|版图|疆域|位置|flag|coat of arms|emblem|seal of|logo|\.svg$/i;
@@ -235,8 +244,10 @@ async function photosOf(wl, title) {
     const alt = (await photosOf(LANGS[lang].wl, r[0]))[0] || null;
     r[3] = alt; if (alt) wantFile(alt, W_EVENT);
     progress('[1/4] 以照片替換地圖、國旗縮圖', ++n, n);
+    saveImagesOf();
   }
   if (n) process.stdout.write('\n');
+  saveImagesOf(true);
 }
 let dupDone = 0, dupTodo = 0;
 for (const lang of Object.keys(evOut)) {
@@ -260,11 +271,13 @@ for (const lang of Object.keys(evOut)) {
       r[3] = alt || null;
       if (alt) wantFile(alt, W_EVENT);
       progress('[1/4] 替換相近時間的重複縮圖', ++dupDone, dupDone);
+      saveImagesOf();
     }
   }
   write(`ev/${lang}.json`, evOut[lang]);
 }
 if (dupTodo) process.stdout.write('\n');
+saveImagesOf(true);
 
 // ---------------------------------------------------------------- page pictures
 const pages = REFRESH ? {} : read('pages.json', {});
@@ -407,3 +420,6 @@ for (const [f, [, a, l]] of Object.entries(files).sort()) lines.push(`| [${f.rep
 writeFileSync(new URL('CREDITS.md', OUT), lines.join('\n') + '\n');
 process.stdout.write('\n');
 console.log(`完成：共 ${Object.keys(files).length} 張縮圖，這次送出 ${requests} 次請求，用時 ${mmss(Date.now() - T0)}。`);
+
+// split the lookup tables into small pieces for the site (shard.mjs)
+{ const { shard } = await import('./shard.mjs'); const c = shard(); console.log('離線檔切分：' + Object.entries(c).map(([k, v]) => `${k} ${v}`).join('、') + '（public/offline/s）'); }

@@ -74,6 +74,7 @@ for (const [region, cs] of Object.entries(COUNTRIES)) {
     return { kind, id, a: ym(a), b: b ? ym(b) : 9999, x: +lon, y: +lat, n: [en, hant, toHans(hant), ja], d: [de, dh, toHans(dh), dj], w: [wzh, wen], ...(key === '1' ? { key: 1 } : {}) };
   }) : [];
   fs.writeFileSync(path.join(OUT, region + '.json'), JSON.stringify({ plants, sources, zones }));
+  { const { splitEcon } = await import('./split-econ.mjs'); splitEcon(region); }      // the site reads <region>.big / .small.json
   if (region === 'taiwan') console.log('OpenStreetMap 補充', osmAdded, '座');
   console.log(region.padEnd(12), String(plants.length).padStart(5), 'plants', String(zones.length).padStart(3), 'zones');
 }

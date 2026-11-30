@@ -32,6 +32,8 @@ export const REGIONS = Object.keys(UNIT_FILES);
 const early = new Map();
 const fetchOnce = p => { if (!early.has(p)) early.set(p, json(p)); return early.get(p); };
 export function prefetchRegion(name) { if (UNIT_FILES[name]) { fetchOnce(name + '.json').catch(() => {}); fetchOnce(UNIT_FILES[name]).catch(() => {}); } }
+let geoListener = null;
+export function onRegionGeo(fn) { geoListener = fn; }
 export async function loadRegion(name) {
   store.regions ||= {};
   if (store.regions[name]) return store.regions[name];
@@ -56,6 +58,10 @@ export async function loadRegion(name) {
   data.cache = new Map();
   applyMinorEvents(data);
   for (const a of data.areas) a.feature = { type: 'Feature', properties: { name: a.n, kind: 'ccp' }, geometry: ellipse(a.lon, a.lat, a.rx, a.ry) };
+  // the routes of the line works (<region>.geo.json, data-pipeline/split-geo.mjs) come after the first map
+  data.geoReady = (data.works || []).some(w => w.ln && !w.path)
+    ? json(name + '.geo.json').then(g => { for (const w of data.works) if (g?.[w.id]) Object.assign(w, g[w.id]); geoListener?.(name); }).catch(() => {})
+    : null;
   store.regions[name] = data;
   return data;
 }
@@ -240,7 +246,7 @@ export function frame(st) {
         ...(c.local || []).slice().sort((x, y) => (x.kind === 'feud') - (y.kind === 'feud')).filter(x => ({ feud: st.feuds, power: st.powers, us: st.usForces }[x.kind]) && x.a <= st.cm && st.cm <= x.b)
           .map(x => ({ kind: x.kind, id: x.id, lon: x.lon, lat: x.lat, text: x.n, color: LOCAL_COLOR[x.kind] })),
         // major works with a place (dams, power plants, ports …): an icon, while in service
-        ...(st.works === false ? [] : (c.works || []).filter(w => !w.path && w.a <= st.cm && st.cm <= w.b)
+        ...(st.works === false ? [] : (c.works || []).filter(w => !w.path && !w.ln && w.a <= st.cm && st.cm <= w.b)
           .map(w => ({ kind: 'work', id: w.id, lon: w.lon, lat: w.lat, text: w.n, color: WORK_COLOR[w.kind], icon: WORK_ICON[w.kind], quiet: st.cm - w.a > 36 }))),
         // governments last, so the ★ sits on top of a seat at the same place
         ...(st.capitals === false ? [] : s.govs).map(g => ({ kind: 'gov', id: g.id, lon: g.lon, lat: g.lat, text: g.n, color: P.color(c.offset + g.f), roc: g.roc })),

@@ -125,6 +125,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [020250905 Statue of King Sejong the Great.jpg](https://commons.wikimedia.org/wiki/File:020250905_Statue_of_King_Sejong_the_Great.jpg) | Marsilar | CC BY-SA 4.0 |
 | [020604where are tickets.jpg](https://commons.wikimedia.org/wiki/File:020604where_are_tickets.jpg) | Fk at Japanese Wikipedia | CC BY 3.0 |
 | [021 新幹線 N700 Series Shinkansen high speed train arriving at Kyoto Station, Japan.jpg](https://commons.wikimedia.org/wiki/File:021_%E6%96%B0%E5%B9%B9%E7%B7%9A_N700_Series_Shinkansen_high_speed_train_arriving_at_Kyoto_Station%2C_Japan.jpg) | Marek Ślusarczyk (Tupungato) Photo gallery | CC BY 3.0 |
+| [026 "Jintian Uprising," 1961.jpg](https://commons.wikimedia.org/wiki/File:026_%22Jintian_Uprising%2C%22_1961.jpg) | Gary Lee Todd, Ph.D. | CC0 |
 | [02fengyuxiang-1-.jpg](https://commons.wikimedia.org/wiki/File:02fengyuxiang-1-.jpg) | Unknown, photographed in Republic of China | Public domain |
 | [03-03-2020 Ismail Haniyeh.jpg](https://commons.wikimedia.org/wiki/File:03-03-2020_Ismail_Haniyeh.jpg) | council.gov.ru | CC BY 4.0 |
 | [03-Regno Napoli di qua dal Faro.jpg](https://commons.wikimedia.org/wiki/File:03-Regno_Napoli_di_qua_dal_Faro.jpg) | Unknown authorUnknown author | Public domain |
@@ -321,6 +322,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [1639 Jamestown Church (2883847775).jpg](https://commons.wikimedia.org/wiki/File:1639_Jamestown_Church_(2883847775).jpg) | Tony Fischer | CC BY 2.0 |
 | [1640 Map of Formosa-Taiwan by Dutch 荷蘭人所繪福爾摩沙-臺灣.jpg](https://commons.wikimedia.org/wiki/File:1640_Map_of_Formosa-Taiwan_by_Dutch_%E8%8D%B7%E8%98%AD%E4%BA%BA%E6%89%80%E7%B9%AA%E7%A6%8F%E7%88%BE%E6%91%A9%E6%B2%99-%E8%87%BA%E7%81%A3.jpg) | Johannes Vingboons | Public domain |
 | [1644 Europa Recens Blaeu Crimea.jpg](https://commons.wikimedia.org/wiki/File:1644_Europa_Recens_Blaeu_Crimea.jpg) | 1644_Europa_Recens_Blaeu.jpg: Blaeu, W | Public domain |
+| [1650 Southern Ming cannon HKMCD.JPG](https://commons.wikimedia.org/wiki/File:1650_Southern_Ming_cannon_HKMCD.JPG) | BrokenSphere | CC BY-SA 3.0 |
 | [1655 - Frontispiece of Museum Wormiani Historia.jpg](https://commons.wikimedia.org/wiki/File:1655_-_Frontispiece_of_Museum_Wormiani_Historia.jpg) | Didier Descouens | Public domain |
 | [1665 Girl with a Pearl Earring.jpg](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) | Johannes Vermeer | Public domain |
 | [1676 Leopold-2.JPG](https://commons.wikimedia.org/wiki/File:1676_Leopold-2.JPG) | Unidentified painter | Public domain |
@@ -349,6 +351,8 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [18-09-26-Kassel-RalfR-DJI 0369.jpg](https://commons.wikimedia.org/wiki/File:18-09-26-Kassel-RalfR-DJI_0369.jpg) | Ralf Roletschek | GFDL 1.2 |
 | [18-09-29-Görlitz-RalfR-DJI 0418.jpg](https://commons.wikimedia.org/wiki/File:18-09-29-G%C3%B6rlitz-RalfR-DJI_0418.jpg) | Ralf Roletschek | GFDL 1.2 |
 | [18-9-27, inauguration de l'ossuaire de Douaumont, cercueils des soldats anonymes.jpg](https://commons.wikimedia.org/wiki/File:18-9-27%2C_inauguration_de_l'ossuaire_de_Douaumont%2C_cercueils_des_soldats_anonymes.jpg) | Agence Rol | Public domain |
+| [1800s painting France Qing naval battle Fuzhou.jpg](https://commons.wikimedia.org/wiki/File:1800s_painting_France_Qing_naval_battle_Fuzhou.jpg) | Unknown author 200 years ago | Public domain |
+| [1800s painting Fuzhou attack by France.jpg](https://commons.wikimedia.org/wiki/File:1800s_painting_Fuzhou_attack_by_France.jpg) | AnonymousUnknown author Scan: John Weedy Upload: Happyseeu (talk · contribs) | Public domain |
 | [1801 Cary Map of the East Indies and Southeast Asia signifying Champa.png](https://commons.wikimedia.org/wiki/File:1801_Cary_Map_of_the_East_Indies_and_Southeast_Asia_signifying_Champa.png) | Part of the Map of the East Indies by John Cary, published in Cary's New Universal Atlas,  | CC BY-SA 3.0 |
 | [180922 Nagahama Castle Nagahama Shiga pref Japan01.JPG](https://commons.wikimedia.org/wiki/File:180922_Nagahama_Castle_Nagahama_Shiga_pref_Japan01.JPG) | 663highland | CC BY 2.5 |
 | [1815 Corn Law, An Act to amend the Laws now in force for regulating the Importation of Corn.jpg](https://commons.wikimedia.org/wiki/File:1815_Corn_Law%2C_An_Act_to_amend_the_Laws_now_in_force_for_regulating_the_Importation_of_Corn.jpg) | British Government | Public domain |
@@ -515,6 +519,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [1962-05 1962年 陕西挖掘咸阳秦朝遗址.jpg](https://commons.wikimedia.org/wiki/File:1962-05_1962%E5%B9%B4_%E9%99%95%E8%A5%BF%E6%8C%96%E6%8E%98%E5%92%B8%E9%98%B3%E7%A7%A6%E6%9C%9D%E9%81%97%E5%9D%80.jpg) | 《人民画报》 | Public domain |
 | [1963 march on washington.jpg](https://commons.wikimedia.org/wiki/File:1963_march_on_washington.jpg) | Rowland Scherman | Public domain |
 | [1963-01 1963年 集体化十周年.jpg](https://commons.wikimedia.org/wiki/File:1963-01_1963%E5%B9%B4_%E9%9B%86%E4%BD%93%E5%8C%96%E5%8D%81%E5%91%A8%E5%B9%B4.jpg) | 《人民画报》 | Public domain |
+| [1964-03 1963年 中国新疆伊犁.jpg](https://commons.wikimedia.org/wiki/File:1964-03_1963%E5%B9%B4_%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E4%BC%8A%E7%8A%81.jpg) | 人民画报 | Public domain |
 | [1964-04 1964年 下乡知青.jpg](https://commons.wikimedia.org/wiki/File:1964-04_1964%E5%B9%B4_%E4%B8%8B%E4%B9%A1%E7%9F%A5%E9%9D%92.jpg) | 人民画报 | Public domain |
 | [1965 Indo-Pak War DestroyedShermanTank.jpg](https://commons.wikimedia.org/wiki/File:1965_Indo-Pak_War_DestroyedShermanTank.jpg) | Abhinayrathore at English Wikipedia | Public domain |
 | [1965, VRA - House.png](https://commons.wikimedia.org/wiki/File:1965%2C_VRA_-_House.png) | GOVTRACK.US | Public domain |
@@ -566,6 +571,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [1992 Legislative Yuan Seat Composition.svg](https://commons.wikimedia.org/wiki/File:1992_Legislative_Yuan_Seat_Composition.svg) | QHMuseum | CC BY-SA 3.0 |
 | [1992 Summer Olympics logo.svg](https://commons.wikimedia.org/wiki/File:1992_Summer_Olympics_logo.svg) | — | Public domain |
 | [1992Tube-345017-EalingBdwy-P1460851 (28217176417).jpg](https://commons.wikimedia.org/wiki/File:1992Tube-345017-EalingBdwy-P1460851_(28217176417).jpg) | citytransportinfo | CC0 |
+| [1995년 6월 29일 삼풍백화점 붕괴 사고 4.jpg](https://commons.wikimedia.org/wiki/File:1995%EB%85%84_6%EC%9B%94_29%EC%9D%BC_%EC%82%BC%ED%92%8D%EB%B0%B1%ED%99%94%EC%A0%90_%EB%B6%95%EA%B4%B4_%EC%82%AC%EA%B3%A0_4.jpg) | Seoul Metropolitan Fire &amp; Disaster Headquarters | CC BY-SA 4.0 |
 | [1996 Final Peace Agreement Between the Government of the Republic of The Philippines and the MNLF.webm](https://commons.wikimedia.org/wiki/File:1996_Final_Peace_Agreement_Between_the_Government_of_the_Republic_of_The_Philippines_and_the_MNLF.webm) | Radio Television Malacañang | Public domain |
 | [1999年李登輝視察九二一地震災情.jpg](https://commons.wikimedia.org/wiki/File:1999%E5%B9%B4%E6%9D%8E%E7%99%BB%E8%BC%9D%E8%A6%96%E5%AF%9F%E4%B9%9D%E4%BA%8C%E4%B8%80%E5%9C%B0%E9%9C%87%E7%81%BD%E6%83%85.jpg) | 中華民國總統府 | Attribution |
 | [19th Route Army of the National Revolutionary Army.JPG](https://commons.wikimedia.org/wiki/File:19th_Route_Army_of_the_National_Revolutionary_Army.JPG) | Unknown authorUnknown author | Public domain |
@@ -574,6 +580,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [1bgdgdgd.jpg](https://commons.wikimedia.org/wiki/File:1bgdgdgd.jpg) | Bienkhachthanhchu | CC BY-SA 4.0 |
 | [1er CEPML.jpg](https://commons.wikimedia.org/wiki/File:1er_CEPML.jpg) | davric | Public domain |
 | [1st CPPCC conference.jpg](https://commons.wikimedia.org/wiki/File:1st_CPPCC_conference.jpg) | Unknown authorUnknown author | Public domain |
+| [1st Dalai Lama.jpg](https://commons.wikimedia.org/wiki/File:1st_Dalai_Lama.jpg) | — | Public domain |
 | [1st National Congress of Kuomintang of China.jpg](https://commons.wikimedia.org/wiki/File:1st_National_Congress_of_Kuomintang_of_China.jpg) | Pedist | CC BY-SA 3.0 |
 | [1st Recon Bn Color.jpg](https://commons.wikimedia.org/wiki/File:1st_Recon_Bn_Color.jpg) | US gov | Public domain |
 | [1st Regiment of NPR.JPG](https://commons.wikimedia.org/wiki/File:1st_Regiment_of_NPR.JPG) | Unknown authorUnknown author | Public domain |
@@ -938,6 +945,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [3-Ponti.jpg](https://commons.wikimedia.org/wiki/File:3-Ponti.jpg) | Gabrielesupertramp | CC BY-SA 4.0 |
 | [300622-SanchezOTANSegunda3.jpg](https://commons.wikimedia.org/wiki/File:300622-SanchezOTANSegunda3.jpg) | La Moncloa | Attribution |
 | [3015 at Calais Frethun.jpg](https://commons.wikimedia.org/wiki/File:3015_at_Calais_Frethun.jpg) | Andrewrabbott | CC BY-SA 4.0 |
+| [310 of 'China in Transformation ... With ... maps and diagrams' (11291250283).jpg](https://commons.wikimedia.org/wiki/File:310_of_'China_in_Transformation_..._With_..._maps_and_diagrams'_(11291250283).jpg) | The British Library | No restrictions |
 | [3141 - Athens - Stoà of Attalus Museum - Model granaries - Photo by Giovanni Dall'Orto, Nov 9 2009.jpg](https://commons.wikimedia.org/wiki/File:3141_-_Athens_-_Sto%C3%A0_of_Attalus_Museum_-_Model_granaries_-_Photo_by_Giovanni_Dall'Orto%2C_Nov_9_2009.jpg) | G.dallorto | Attribution |
 | [319008 at Sandling.jpg](https://commons.wikimedia.org/wiki/File:319008_at_Sandling.jpg) | 74009 | CC BY-SA 2.0 |
 | [32 Kaga.jpg](https://commons.wikimedia.org/wiki/File:32_Kaga.jpg) | Utagawa Hiroshige | Public domain |
@@ -951,6 +959,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [340000 - Ligne de Paris-Saint-Lazare au Havre.png](https://commons.wikimedia.org/wiki/File:340000_-_Ligne_de_Paris-Saint-Lazare_au_Havre.png) | Poudou99 | CC BY 4.0 |
 | [344Wagenburg der Hussiten.jpg](https://commons.wikimedia.org/wiki/File:344Wagenburg_der_Hussiten.jpg) | Unknown authorUnknown author | Public domain |
 | [35 Vietnamese boat people 2.JPEG](https://commons.wikimedia.org/wiki/File:35_Vietnamese_boat_people_2.JPEG) | PH2 Phil Eggman | Public domain |
+| [35381-Chengdu (49060360837).jpg](https://commons.wikimedia.org/wiki/File:35381-Chengdu_(49060360837).jpg) | xiquinhosilva | CC BY 2.0 |
 | [36 88339~ jean-etienne-liotard charles-vi-(1685-1740)-holy-roman-emperor,-father-of-empress-maria-theresa-of-austria-(1717-80)-1762.jpg](https://commons.wikimedia.org/wiki/File:36_88339~_jean-etienne-liotard_charles-vi-(1685-1740)-holy-roman-emperor%2C-father-of-empress-maria-theresa-of-austria-(1717-80)-1762.jpg) | Jean-Etienne Liotard | Public domain |
 | [36th Fighter Squadron - General Dynamics F-16C Block 40D Fighting Falcon - 88-0538.jpg](https://commons.wikimedia.org/wiki/File:36th_Fighter_Squadron_-_General_Dynamics_F-16C_Block_40D_Fighting_Falcon_-_88-0538.jpg) | United States Air Force | Public domain |
 | [37 Lyndon Johnson 3x4.jpg](https://commons.wikimedia.org/wiki/File:37_Lyndon_Johnson_3x4.jpg) | Arnold Newman | Public domain |
@@ -1062,6 +1071,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [A TRA Puyuma Express between Yilan and Erjie 20200417.jpg](https://commons.wikimedia.org/wiki/File:A_TRA_Puyuma_Express_between_Yilan_and_Erjie_20200417.jpg) | jason199567 | CC BY-SA 2.0 |
 | [A United Nations Peacekeeper from Nepal provides security at a rice distribution site in Kenscoff, Haiti, Feb. 20, 2010 100220-N-HX866-010.jpg](https://commons.wikimedia.org/wiki/File:A_United_Nations_Peacekeeper_from_Nepal_provides_security_at_a_rice_distribution_site_in_Kenscoff%2C_Haiti%2C_Feb._20%2C_2010_100220-N-HX866-010.jpg) | MCCS Spike Call | Public domain |
 | [A Versailles, à Versailles 5 octobre 1789 - Restoration.jpg](https://commons.wikimedia.org/wiki/File:A_Versailles%2C_%C3%A0_Versailles_5_octobre_1789_-_Restoration.jpg) | Unknown authorUnknown author | Public domain |
+| [A Victory Banquet Given by the Emperor for the Distinguished Officers and Soldiers.jpg](https://commons.wikimedia.org/wiki/File:A_Victory_Banquet_Given_by_the_Emperor_for_the_Distinguished_Officers_and_Soldiers.jpg) | A collaboration between Chinese and European painters. The Jesuit missionaries involved in | Public domain |
 | [A Westerly View of the Colledges in Cambridge New England by Paul Revere.jpeg](https://commons.wikimedia.org/wiki/File:A_Westerly_View_of_the_Colledges_in_Cambridge_New_England_by_Paul_Revere.jpeg) | Paul Revere | Public domain |
 | [A Wind Energy farm and the Cenotaphs, the ancient and the modern, Jaisalmer Rajasthan India.jpg](https://commons.wikimedia.org/wiki/File:A_Wind_Energy_farm_and_the_Cenotaphs%2C_the_ancient_and_the_modern%2C_Jaisalmer_Rajasthan_India.jpg) | Nagarjun Kandukuru | CC BY 2.0 |
 | [A banner in traditional Chinese in Hong Kong.jpg](https://commons.wikimedia.org/wiki/File:A_banner_in_traditional_Chinese_in_Hong_Kong.jpg) | Tony85poon | CC BY-SA 4.0 |
@@ -1096,6 +1106,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [A rock-face relief of Shapur I over the Roman Emperor Valerian.jpg](https://commons.wikimedia.org/wiki/File:A_rock-face_relief_of_Shapur_I_over_the_Roman_Emperor_Valerian.jpg) | Sahand Ace | CC BY-SA 4.0 |
 | [A signboard of the 2017 Summer Universiade in Taipei 20130331.jpg](https://commons.wikimedia.org/wiki/File:A_signboard_of_the_2017_Summer_Universiade_in_Taipei_20130331.jpg) | Chongkian | CC BY-SA 3.0 |
 | [A soldier's grave in Monte Titano (September 1944).jpg](https://commons.wikimedia.org/wiki/File:A_soldier's_grave_in_Monte_Titano_(September_1944).jpg) | Work of British Army personnel | Public domain |
+| [A southern style fixer upper? (2620460813).jpg](https://commons.wikimedia.org/wiki/File:A_southern_style_fixer_upper%3F_(2620460813).jpg) | DearEdward from New York, NY, USA | CC BY 2.0 |
 | [A stitched Port of Saint Petersburg 2009 d.jpg](https://commons.wikimedia.org/wiki/File:A_stitched_Port_of_Saint_Petersburg_2009_d.jpg) | Bin im Garten | CC BY-SA 3.0 |
 | [A tour to visit graves in Suisyou-jima, Habomai.jpg](https://commons.wikimedia.org/wiki/File:A_tour_to_visit_graves_in_Suisyou-jima%2C_Habomai.jpg) | Cabinet Office Northern Territories Affairs Headquarters | CC BY 4.0 |
 | [A typical charminar evening.jpg](https://commons.wikimedia.org/wiki/File:A_typical_charminar_evening.jpg) | Vivekanand pokala | CC BY-SA 4.0 |
@@ -1506,6 +1517,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Alaverdi Gospels (1054).jpg](https://commons.wikimedia.org/wiki/File:Alaverdi_Gospels_(1054).jpg) | Unknown authorUnknown author | Public domain |
 | [Albanycapitolbldg.jpg](https://commons.wikimedia.org/wiki/File:Albanycapitolbldg.jpg) | — | CC BY 1.0 |
 | [Albarracín, Teruel, España, 2014-01-10, DD 051.JPG](https://commons.wikimedia.org/wiki/File:Albarrac%C3%ADn%2C_Teruel%2C_Espa%C3%B1a%2C_2014-01-10%2C_DD_051.JPG) | Diego Delso | CC BY-SA 3.0 |
+| [Albazin.jpg](https://commons.wikimedia.org/wiki/File:Albazin.jpg) | Dutch gravure from the XVII century | Public domain |
 | [Alberta Budget 2009 Sierra Club & Greenpeace.jpg](https://commons.wikimedia.org/wiki/File:Alberta_Budget_2009_Sierra_Club_%26_Greenpeace.jpg) | Dave Cournoyer | CC BY-SA 2.0 |
 | [AlbertiNorte1.jpg](https://commons.wikimedia.org/wiki/File:AlbertiNorte1.jpg) | JonySniuk | CC BY-SA 3.0 |
 | [Albrecht Dürer - Portrait of Maximilian I - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Portrait_of_Maximilian_I_-_Google_Art_Project.jpg) | Albrecht Dürer | Public domain |
@@ -1701,6 +1713,8 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Amtrak Avelia Liberty passing through Readville station April 2025 1.jpg](https://commons.wikimedia.org/wiki/File:Amtrak_Avelia_Liberty_passing_through_Readville_station_April_2025_1.jpg) | 4300streetcar | CC BY 4.0 |
 | [Amun in Barkal.jpg](https://commons.wikimedia.org/wiki/File:Amun_in_Barkal.jpg) | LassiHU | CC BY-SA 4.0 |
 | [Amurbridge2.jpg](https://commons.wikimedia.org/wiki/File:Amurbridge2.jpg) | LostInfidel at English Wikipedia | Public domain |
+| [Amursana in Qing dynasty painting.jpg](https://commons.wikimedia.org/wiki/File:Amursana_in_Qing_dynasty_painting.jpg) | Giuseppe Castiglione | Public domain |
+| [Amursana.jpg](https://commons.wikimedia.org/wiki/File:Amursana.jpg) | Unknown authorUnknown author | Public domain |
 | [Amédée Forestier - Signing of Treaty of Ghent (1814).jpg](https://commons.wikimedia.org/wiki/File:Am%C3%A9d%C3%A9e_Forestier_-_Signing_of_Treaty_of_Ghent_(1814).jpg) | Amédée Forestier | Public domain |
 | [An Duong Vuong Temple Co Loa Golden Turtle Magic Crossbow.jpg](https://commons.wikimedia.org/wiki/File:An_Duong_Vuong_Temple_Co_Loa_Golden_Turtle_Magic_Crossbow.jpg) | Julez A. | CC BY-SA 4.0 |
 | [An Illustrated and Illuminated leaf from a Persian Manuscript, Persia, Safavid, dated 1516.jpg](https://commons.wikimedia.org/wiki/File:An_Illustrated_and_Illuminated_leaf_from_a_Persian_Manuscript%2C_Persia%2C_Safavid%2C_dated_1516.jpg) | Sotheby's | Public domain |
@@ -1874,6 +1888,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Apple park cupertino 2019.jpg](https://commons.wikimedia.org/wiki/File:Apple_park_cupertino_2019.jpg) | Arne Müseler | CC BY-SA 3.0 de |
 | [Apple-lisa-1.jpg](https://commons.wikimedia.org/wiki/File:Apple-lisa-1.jpg) | Timothy Colegrove | CC BY-SA 4.0 |
 | [Apple3.jpg](https://commons.wikimedia.org/wiki/File:Apple3.jpg) | — | CC BY-SA 3.0 |
+| [Approach to Yarkand, 1868.jpg](https://commons.wikimedia.org/wiki/File:Approach_to_Yarkand%2C_1868.jpg) | Robert B. Shaw; first uploaded to en:Image:Approach to Yarkand, 1868.jpg | Public domain |
 | [Approach to the Poqueira valley.jpg](https://commons.wikimedia.org/wiki/File:Approach_to_the_Poqueira_valley.jpg) | Bergerie | CC BY-SA 4.0 |
 | [Approval of National Mobilization Law.jpg](https://commons.wikimedia.org/wiki/File:Approval_of_National_Mobilization_Law.jpg) | Unknown authorUnknown author | Public domain |
 | [Apricot and cross section.jpg](https://commons.wikimedia.org/wiki/File:Apricot_and_cross_section.jpg) | Fir0002 | GFDL 1.2 |
@@ -2423,6 +2438,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Baramulla Public School.jpg](https://commons.wikimedia.org/wiki/File:Baramulla_Public_School.jpg) | Afferninja | CC BY-SA 4.0 |
 | [Baran Temple.jpg](https://commons.wikimedia.org/wiki/File:Baran_Temple.jpg) | Marib Governorate | CC BY-SA 2.0 |
 | [Barao do rio branco 00.jpg](https://commons.wikimedia.org/wiki/File:Barao_do_rio_branco_00.jpg) | Unknown authorUnknown author | Public domain |
+| [Barbar of qing.jpg](https://commons.wikimedia.org/wiki/File:Barbar_of_qing.jpg) | Unknown authorUnknown author | Public domain |
 | [Barbaros minyatür.jpg](https://commons.wikimedia.org/wiki/File:Barbaros_minyat%C3%BCr.jpg) | Nigâri | Public domain |
 | [Barbary macaque and tourists.jpg](https://commons.wikimedia.org/wiki/File:Barbary_macaque_and_tourists.jpg) | Karyn Sig from Spain | CC BY 2.0 |
 | [Barcelona AUGUST 1992 the Olympic Games (Juegos Olímpicos de Barcelona 1992) - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Barcelona_AUGUST_1992_the_Olympic_Games_(Juegos_Ol%C3%ADmpicos_de_Barcelona_1992)_-_panoramio.jpg) | Nikolai Karaneschev | CC BY 3.0 |
@@ -2496,12 +2512,16 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Batalladealmansa.jpg](https://commons.wikimedia.org/wiki/File:Batalladealmansa.jpg) | Philippo Pallotta, Buonaventura Ligli | Public domain |
 | [Batam Harbour Bay Downtown.jpg](https://commons.wikimedia.org/wiki/File:Batam_Harbour_Bay_Downtown.jpg) | Exbeing | CC BY-SA 4.0 |
 | [BathoryErzsebet.jpg](https://commons.wikimedia.org/wiki/File:BathoryErzsebet.jpg) | Unidentified painter | Public domain |
+| [Batlle of Fuzhou map.png](https://commons.wikimedia.org/wiki/File:Batlle_of_Fuzhou_map.png) | Felis domestica | Public domain |
 | [Bato Signage.JPG](https://commons.wikimedia.org/wiki/File:Bato_Signage.JPG) | Elmer nev valenzuela | CC BY-SA 4.0 |
 | [Battaglia del Volturno - combattimento di Porta Romana, verso Santa Maria Maggiore - Perrin - litografia - 1861 (01).jpg](https://commons.wikimedia.org/wiki/File:Battaglia_del_Volturno_-_combattimento_di_Porta_Romana%2C_verso_Santa_Maria_Maggiore_-_Perrin_-_litografia_-_1861_(01).jpg) | Unknown authorUnknown author | Public domain |
 | [BattagliaLegnano.jpg](https://commons.wikimedia.org/wiki/File:BattagliaLegnano.jpg) | The original uploader was Faberh at Italian Wikipedia. | Public domain |
 | [Battle Between the Army of Thailand and the French Army.png](https://commons.wikimedia.org/wiki/File:Battle_Between_the_Army_of_Thailand_and_the_French_Army.png) | Giuseppe Rava | CC0 |
+| [Battle at Liuan.jpg](https://commons.wikimedia.org/wiki/File:Battle_at_Liuan.jpg) | Qingkuan | Public domain |
 | [Battle at Psie Pole - Kronika tho iesth Historya swiata 1564 (109729475).jpg](https://commons.wikimedia.org/wiki/File:Battle_at_Psie_Pole_-_Kronika_tho_iesth_Historya_swiata_1564_(109729475).jpg) | Marcin Bielski | Public domain |
+| [Battle at the River Honbasi.jpg](https://commons.wikimedia.org/wiki/File:Battle_at_the_River_Honbasi.jpg) | Unknown authorUnknown author | Public domain |
 | [Battle at the River Tho-xuong.jpg](https://commons.wikimedia.org/wiki/File:Battle_at_the_River_Tho-xuong.jpg) | A collaboration between Chinese and European painters. The Jesuit missionaries involved in | Public domain |
+| [Battle at the Wei River (Weihe).jpg](https://commons.wikimedia.org/wiki/File:Battle_at_the_Wei_River_(Weihe).jpg) | Qingkuan | Public domain |
 | [Battle from Holkham Bible.jpg](https://commons.wikimedia.org/wiki/File:Battle_from_Holkham_Bible.jpg) | Ian Bremner | Public domain |
 | [Battle of Adrianople 378 en.svg](https://commons.wikimedia.org/wiki/File:Battle_of_Adrianople_378_en.svg) | Bitva_u_Adrianopole.gif: Elias84 derivative work: Dipa_1965 (talk) | Public domain |
 | [Battle of Agincourt, St. Alban's Chronicle by Thomas Walsingham.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Agincourt%2C_St._Alban's_Chronicle_by_Thomas_Walsingham.jpg) | Unknown - Ms 6 f.243 Battle of Agincourt, 1415, English with Flemish illuminations, from t | Public domain |
@@ -2536,6 +2556,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Battle of Haengju.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Haengju.jpg) | Unknown authorUnknown author | CC BY 4.0 |
 | [Battle of Hakodate Nishiki-e by Nagashima Mosai.png](https://commons.wikimedia.org/wiki/File:Battle_of_Hakodate_Nishiki-e_by_Nagashima_Mosai.png) | Utagawa Yoshitora (signed as Nagashima Mosai) | Public domain |
 | [Battle of Heishan.png](https://commons.wikimedia.org/wiki/File:Battle_of_Heishan.png) | 未署名 | Public domain |
+| [Battle of Huanghai 1894.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Huanghai_1894.jpg) | The original uploader was Kallgan at Chinese Wikipedia. | CC BY-SA 3.0 |
 | [Battle of Inchon.png](https://commons.wikimedia.org/wiki/File:Battle_of_Inchon.png) | US Navy | Public domain |
 | [Battle of Issus mosaic - Museo Archeologico Nazionale - Naples 2013-05-16 16-25-06 BW.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Issus_mosaic_-_Museo_Archeologico_Nazionale_-_Naples_2013-05-16_16-25-06_BW.jpg) | Unknown authorUnknown author | Public domain |
 | [Battle of Klushino 1610.PNG](https://commons.wikimedia.org/wiki/File:Battle_of_Klushino_1610.PNG) | Szymon Boguszowicz | Public domain |
@@ -2561,6 +2582,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Battle of New Orleans, Jean Hyacinthe de Laclotte.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_New_Orleans%2C_Jean_Hyacinthe_de_Laclotte.jpg) | Painting by Jean Hyacinthe de Laclotte (1766 - 1829), a member of the Louisiana Militia wh | Public domain |
 | [Battle of New Orleans.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_New_Orleans.jpg) | Edward Percy Moran | Public domain |
 | [Battle of Omdurman-1.JPG](https://commons.wikimedia.org/wiki/File:Battle_of_Omdurman-1.JPG) | Robert Talbot Kelly | Public domain |
+| [Battle of Oroi-Jalatu.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Oroi-Jalatu.jpg) | A collaboration between Chinese and European painters. The Jesuit missionaries involved in | Public domain |
 | [Battle of Paceo.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Paceo.jpg) | Kurz &amp; Allison | Public domain |
 | [Battle of Pavia 1525.PNG](https://commons.wikimedia.org/wiki/File:Battle_of_Pavia_1525.PNG) | Ruprecht Heller | Public domain |
 | [Battle of Pavia.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Pavia.jpg) | Bernard van Orley | Public domain |
@@ -2571,10 +2593,12 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Battle of Rehe-Japanese troops.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Rehe-Japanese_troops.jpg) | Unknown authorUnknown author | Public domain |
 | [Battle of Rạch Gầm - Xoài Mút,jpg.JPG](https://commons.wikimedia.org/wiki/File:Battle_of_R%E1%BA%A1ch_G%E1%BA%A7m_-_Xo%C3%A0i_M%C3%BAt%2Cjpg.JPG) | Tonbi ko | CC BY-SA 4.0 |
 | [Battle of Sakarya 1921.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Sakarya_1921.jpg) | Sfisek | CC BY-SA 3.0 |
+| [Battle of Shanhai Pass.png](https://commons.wikimedia.org/wiki/File:Battle_of_Shanhai_Pass.png) | SY | CC BY-SA 4.0 |
 | [Battle of Shizugatake.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Shizugatake.jpg) | Utagawa Toyonobu | Public domain |
 | [Battle of Siping03.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Siping03.jpg) | Unknown authorUnknown author | Public domain |
 | [Battle of Stamford Bridge, full.png](https://commons.wikimedia.org/wiki/File:Battle_of_Stamford_Bridge%2C_full.png) | Matthew Paris | Public domain |
 | [Battle of Talas.png](https://commons.wikimedia.org/wiki/File:Battle_of_Talas.png) | SY | CC BY-SA 4.0 |
+| [Battle of Tientsin Japanese soldiers.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Tientsin_Japanese_soldiers.jpg) | Unknown authorUnknown author | Public domain |
 | [Battle of Tongcheng.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Tongcheng.jpg) | Qingkuan and others | Public domain |
 | [Battle of Triangle Hill Chinese Infantrymen.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Triangle_Hill_Chinese_Infantrymen.jpg) | Unknown authorUnknown author | Public domain |
 | [Battle of Tsushima, 1905 by Tōjō Shōtarō.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Tsushima%2C_1905_by_T%C5%8Dj%C5%8D_Sh%C5%8Dtar%C5%8D.jpg) | Tōjō Shōtarō | Public domain |
@@ -2599,14 +2623,17 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Battle of salamis.png](https://commons.wikimedia.org/wiki/File:Battle_of_salamis.png) | The Department of History, United States Military Academy | Public domain |
 | [Battle of the Marne - Map.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_the_Marne_-_Map.jpg) | — | Public domain |
 | [Battle of the Yellow Sea by Korechika.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_the_Yellow_Sea_by_Korechika.jpg) | — | Public domain |
+| [Battle of the Yellow Sea by Ōta Kijirō.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_the_Yellow_Sea_by_%C5%8Cta_Kijir%C5%8D.jpg) | 太田喜二郎 | Public domain |
 | [Battle of the boats - Timur Malik's defence of Khujand, 1220.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_the_boats_-_Timur_Malik's_defence_of_Khujand%2C_1220.jpg) | Unknown authorUnknown author | Public domain |
 | [Battle plan of Chausa.svg](https://commons.wikimedia.org/wiki/File:Battle_plan_of_Chausa.svg) | Beylarbey | CC BY-SA 4.0 |
 | [Battle poitiers.jpg](https://commons.wikimedia.org/wiki/File:Battle_poitiers.jpg) | Eugène Delacroix | Public domain |
+| [Battle portrait of the White Lotus rebellion.jpg](https://commons.wikimedia.org/wiki/File:Battle_portrait_of_the_White_Lotus_rebellion.jpg) | Anonymous (Qing dynasty) | Public domain |
 | [Battle-Isly.jpg](https://commons.wikimedia.org/wiki/File:Battle-Isly.jpg) | Horace Vernet | Public domain |
 | [Battle-Ship Island Nagasaki Japan.jpg](https://commons.wikimedia.org/wiki/File:Battle-Ship_Island_Nagasaki_Japan.jpg) | Flickr user: kntrty https://www.flickr.com/photos/kntrty/ | CC BY 2.0 |
 | [Battle-of-Nagashino-Map-Folding-Screen-1575.png](https://commons.wikimedia.org/wiki/File:Battle-of-Nagashino-Map-Folding-Screen-1575.png) | Unknown author (Edo period, circa 18th century) | Public domain |
 | [Battle-of-Tabaruzaka.jpg](https://commons.wikimedia.org/wiki/File:Battle-of-Tabaruzaka.jpg) | Sensai Eitaku (Kobayashi Eitaku) | Public domain |
 | [Battle-poitiers(1356).jpg](https://commons.wikimedia.org/wiki/File:Battle-poitiers(1356).jpg) | Loyset Liédet | Public domain |
+| [BattleFoochow.jpg](https://commons.wikimedia.org/wiki/File:BattleFoochow.jpg) | Joseph Nash | Public domain |
 | [BattleKawanakajima.jpg](https://commons.wikimedia.org/wiki/File:BattleKawanakajima.jpg) | after Katsukawa Shuntei (died in 1824) by Hiroshige(1797-1858) | Public domain |
 | [BattleOf Lincoln.jpg](https://commons.wikimedia.org/wiki/File:BattleOf_Lincoln.jpg) | Unknown authorUnknown author | Public domain |
 | [BattleOfBoyne.png](https://commons.wikimedia.org/wiki/File:BattleOfBoyne.png) | Jan Wyck | Public domain |
@@ -3249,6 +3276,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [CRH380AL-2547@BJX (20150504074621).JPG](https://commons.wikimedia.org/wiki/File:CRH380AL-2547%40BJX_(20150504074621).JPG) | N509FZ | CC BY-SA 4.0 |
 | [CRH380BL near Houshan,Wuxi.JPG](https://commons.wikimedia.org/wiki/File:CRH380BL_near_Houshan%2CWuxi.JPG) | MNXANL | CC BY-SA 4.0 |
 | [CRH5G at Menyuan Railway Station.jpg](https://commons.wikimedia.org/wiki/File:CRH5G_at_Menyuan_Railway_Station.jpg) | Baycrest | CC BY-SA 2.5 |
+| [CRH5G on Lanzhou-Xinjiang High-Speed Railway (Aug 2026).jpg](https://commons.wikimedia.org/wiki/File:CRH5G_on_Lanzhou-Xinjiang_High-Speed_Railway_(Aug_2026).jpg) | AR000 | CC BY 4.0 |
 | [CRS-9 mission (28348649546).jpg](https://commons.wikimedia.org/wiki/File:CRS-9_mission_(28348649546).jpg) | SpaceX | CC0 |
 | [CSIRO ASKAP 2010.jpg](https://commons.wikimedia.org/wiki/File:CSIRO_ASKAP_2010.jpg) | Ant Schinckel, CSIRO. | CC BY-SA 3.0 |
 | [CT169蒸汽火車頭遭八七水災襲擊傾斜.jpg](https://commons.wikimedia.org/wiki/File:CT169%E8%92%B8%E6%B1%BD%E7%81%AB%E8%BB%8A%E9%A0%AD%E9%81%AD%E5%85%AB%E4%B8%83%E6%B0%B4%E7%81%BD%E8%A5%B2%E6%93%8A%E5%82%BE%E6%96%9C.jpg) | 國家發展委員會檔案管理局 | Public domain |
@@ -3352,6 +3380,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Canton Mint.jpg](https://commons.wikimedia.org/wiki/File:Canton_Mint.jpg) | Unknown authorUnknown author | Public domain |
 | [Canton Tower 20220626 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Canton_Tower_20220626_(cropped).jpg) | Tim Wu | CC BY-SA 4.0 |
 | [Canton Tower 20241027.jpg](https://commons.wikimedia.org/wiki/File:Canton_Tower_20241027.jpg) | Tim Wu | CC BY-SA 4.0 |
+| [Canton c1850.jpg](https://commons.wikimedia.org/wiki/File:Canton_c1850.jpg) | AnonymousUnknown author | Public domain |
 | [Canudos-map.jpg](https://commons.wikimedia.org/wiki/File:Canudos-map.jpg) | The original uploader was Rsabbatini at English Wikipedia. | CC BY-SA 3.0 |
 | [Canute and Ælfgifu cropped (Canute).jpg](https://commons.wikimedia.org/wiki/File:Canute_and_%C3%86lfgifu_cropped_(Canute).jpg) | See Description (unknown) | Public domain |
 | [Canyon de Chelly.jpg](https://commons.wikimedia.org/wiki/File:Canyon_de_Chelly.jpg) | Malcolm Andrews Mca3df | CC BY-SA 3.0 |
@@ -3378,6 +3407,8 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Capture of Nuyts by the Japanese in 1629.jpg](https://commons.wikimedia.org/wiki/File:Capture_of_Nuyts_by_the_Japanese_in_1629.jpg) | Morishima, 17th century | Public domain |
 | [Capture of Russians and Vasily Golovnin by Tokugawa c1811 Part 5.png](https://commons.wikimedia.org/wiki/File:Capture_of_Russians_and_Vasily_Golovnin_by_Tokugawa_c1811_Part_5.png) | Unknown authorUnknown author | CC BY-SA 4.0 |
 | [Capture of Shunning, Yunnan (cropped).jpg](https://commons.wikimedia.org/wiki/File:Capture_of_Shunning%2C_Yunnan_(cropped).jpg) | Qingkuan | Public domain |
+| [Capture of Xiebulu.jpg](https://commons.wikimedia.org/wiki/File:Capture_of_Xiebulu.jpg) | A collaboration between Chinese and European painters. The Jesuit missionaries involved in | Public domain |
+| [Capture of Zhengxiong, Yunnan.jpg](https://commons.wikimedia.org/wiki/File:Capture_of_Zhengxiong%2C_Yunnan.jpg) | Unknown authorUnknown author | Public domain |
 | [Capture of the city of Washington LCCN2007683564 (cropped).tif](https://commons.wikimedia.org/wiki/File:Capture_of_the_city_of_Washington_LCCN2007683564_(cropped).tif) | Cundee, J. (James), publisher | Public domain |
 | [CaptureHaiDuong.jpg](https://commons.wikimedia.org/wiki/File:CaptureHaiDuong.jpg) | Alexandre Ferdinandus | Public domain |
 | [CaptureOfLang-Son.jpg](https://commons.wikimedia.org/wiki/File:CaptureOfLang-Son.jpg) | Personal photograph | Public domain |
@@ -3660,6 +3691,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [China H-bomb 1967.jpg](https://commons.wikimedia.org/wiki/File:China_H-bomb_1967.jpg) | Unknown authorUnknown author | Public domain |
 | [China Inner Mongolia.svg](https://commons.wikimedia.org/wiki/File:China_Inner_Mongolia.svg) | Joowwww | Public domain |
 | [China Japan Taiwan Locator 3D.svg](https://commons.wikimedia.org/wiki/File:China_Japan_Taiwan_Locator_3D.svg) | The Account 2 | CC BY-SA 4.0 |
+| [China LOC 2006629398.jpg](https://commons.wikimedia.org/wiki/File:China_LOC_2006629398.jpg) | Adam And Charles Black (Firm); Bartholomew, J. G. (John George) | Public domain |
 | [China Luoyang.png](https://commons.wikimedia.org/wiki/File:China_Luoyang.png) | Flickrmover | CC BY-SA 2.0 |
 | [China National Expressway Network light.svg](https://commons.wikimedia.org/wiki/File:China_National_Expressway_Network_light.svg) | Alan Fan Pei | CC BY-SA 4.0 |
 | [China Qin Dynasty.jpg](https://commons.wikimedia.org/wiki/File:China_Qin_Dynasty.jpg) | Original uploader was Kallgan at zh.wikipedia | CC BY-SA 3.0 |
@@ -3670,6 +3702,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [China Steel Corporation Headquarters 20160109 2.jpg](https://commons.wikimedia.org/wiki/File:China_Steel_Corporation_Headquarters_20160109_2.jpg) | 翁維德(Wei-Te Wong) | CC BY-SA 2.0 |
 | [China USA Locator.svg](https://commons.wikimedia.org/wiki/File:China_USA_Locator.svg) | Canuckguy et al., amended by en:User:Bazonka, The original uploader was Bazonka at English | Public domain |
 | [China USSR E 88.jpg](https://commons.wikimedia.org/wiki/File:China_USSR_E_88.jpg) | — | Public domain |
+| [China Xinjiang Ili.svg](https://commons.wikimedia.org/wiki/File:China_Xinjiang_Ili.svg) | Joowwww | Public domain |
 | [China average annual precipitation (en).png](https://commons.wikimedia.org/wiki/File:China_average_annual_precipitation_(en).png) | Original from Wikimedia Commons: Average_annual_precipitation_in_China(English).png by Ala | CC BY-SA 3.0 |
 | [China coin1.JPG](https://commons.wikimedia.org/wiki/File:China_coin1.JPG) | User 冷玉 on zh.wikipedia | CC BY-SA 3.0 |
 | [China edcp location map.svg](https://commons.wikimedia.org/wiki/File:China_edcp_location_map.svg) | Uwe Dedering | CC BY-SA 3.0 |
@@ -3685,14 +3718,18 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [China.Terracotta statues024.jpg](https://commons.wikimedia.org/wiki/File:China.Terracotta_statues024.jpg) | JoJan | CC BY 3.0 |
 | [ChinaDalianLushunkou.png](https://commons.wikimedia.org/wiki/File:ChinaDalianLushunkou.png) | Slb nsk | CC BY-SA 3.0 |
 | [ChinaOraclebone01.jpg](https://commons.wikimedia.org/wiki/File:ChinaOraclebone01.jpg) | ReijiYamashina777 | CC BY-SA 3.0 |
+| [ChinaQianxinanAnlong.png](https://commons.wikimedia.org/wiki/File:ChinaQianxinanAnlong.png) | Slb nsk | CC BY-SA 4.0 |
 | [ChinaTrip2005-110.jpg](https://commons.wikimedia.org/wiki/File:ChinaTrip2005-110.jpg) | The original uploader was Bobak at English Wikipedia. | CC BY 2.5 |
+| [Chinaboxerprotocolsignature.png](https://commons.wikimedia.org/wiki/File:Chinaboxerprotocolsignature.png) | Unknown authorUnknown author | Public domain |
 | [Chinatown Chicago Gate.jpg](https://commons.wikimedia.org/wiki/File:Chinatown_Chicago_Gate.jpg) | Han Zheng | CC BY-SA 2.0 |
+| [Chinese Character "史" (Shi).png](https://commons.wikimedia.org/wiki/File:Chinese_Character_%22%E5%8F%B2%22_(Shi).png) | User:Itsmine | GPL |
 | [Chinese Eastern Railway-cn.svg](https://commons.wikimedia.org/wiki/File:Chinese_Eastern_Railway-cn.svg) | Chinese Eastern Railway.svg: Voland77 / 中文版：千里走单骑 | CC BY-SA 3.0 |
 | [Chinese Eastern Railway-en.svg](https://commons.wikimedia.org/wiki/File:Chinese_Eastern_Railway-en.svg) | Chinese_Eastern_Railway.svg: Voland77 derivative work: Vmenkov (talk) | CC BY-SA 3.0 |
 | [Chinese People's Political Consultative Conference logo.svg](https://commons.wikimedia.org/wiki/File:Chinese_People's_Political_Consultative_Conference_logo.svg) | Chinese People's Political Consultative Conference | Public domain |
 | [Chinese Present Xi Jinping Jan 2026.jpg](https://commons.wikimedia.org/wiki/File:Chinese_Present_Xi_Jinping_Jan_2026.jpg) | Simon Dawson / No 10 Downing Street | CC BY 4.0 |
 | [Chinese President Hu Jintao in 2011.jpg](https://commons.wikimedia.org/wiki/File:Chinese_President_Hu_Jintao_in_2011.jpg) | Dilma Rousseff from Brasil | CC BY-SA 2.0 |
 | [Chinese Private Enterprise Pavilion.jpg](https://commons.wikimedia.org/wiki/File:Chinese_Private_Enterprise_Pavilion.jpg) | Kimon Berlin | CC BY-SA 2.0 |
+| [Chinese Soldiers in Uniform of Wool Jackets, Velveteen Trousers Covered with a Wrapped Skirt, Hair Wrapped in Turbans. Hami, Xinjiang, China, 1875 WDL1897.png](https://commons.wikimedia.org/wiki/File:Chinese_Soldiers_in_Uniform_of_Wool_Jackets%2C_Velveteen_Trousers_Covered_with_a_Wrapped_Skirt%2C_Hair_Wrapped_in_Turbans._Hami%2C_Xinjiang%2C_China%2C_1875_WDL1897.png) | Adolf Nikolay Boyarsky | Public domain |
 | [Chinese Soviet Republic commencement.jpg](https://commons.wikimedia.org/wiki/File:Chinese_Soviet_Republic_commencement.jpg) | 北京：人民出版社 | Public domain |
 | [Chinese Soviet Republic.jpg](https://commons.wikimedia.org/wiki/File:Chinese_Soviet_Republic.jpg) | National Bank of the Chinese Soviet Republic | Public domain |
 | [Chinese characters logo.svg](https://commons.wikimedia.org/wiki/File:Chinese_characters_logo.svg) | Asoer, Oppashi, Cangjie6 | Public domain |
@@ -3795,6 +3832,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [City of London and Tower of London viewed from the Tower Bridge.jpg](https://commons.wikimedia.org/wiki/File:City_of_London_and_Tower_of_London_viewed_from_the_Tower_Bridge.jpg) | APK | CC BY 4.0 |
 | [City of Naxos.jpg](https://commons.wikimedia.org/wiki/File:City_of_Naxos.jpg) | Sergio Alvarez | CC BY-SA 2.0 |
 | [City of Van (view from Van Kalesi).jpg](https://commons.wikimedia.org/wiki/File:City_of_Van_(view_from_Van_Kalesi).jpg) | EvgenyGenkin | CC BY-SA 4.0 |
+| [City wall of Xi'an 51550-Xian (27959363326).jpg](https://commons.wikimedia.org/wiki/File:City_wall_of_Xi'an_51550-Xian_(27959363326).jpg) | xiquinhosilva | CC BY 2.0 |
 | [Cityscape Berlin.jpg](https://commons.wikimedia.org/wiki/File:Cityscape_Berlin.jpg) | Thomas Wolf, www.foto-tw.de | CC BY-SA 3.0 |
 | [Cityscape of Kaohsiung, Taiwan 202303.jpg](https://commons.wikimedia.org/wiki/File:Cityscape_of_Kaohsiung%2C_Taiwan_202303.jpg) | 臺灣港務股份有限公司高雄港務分公司 | Attribution |
 | [Cityscape of Manila, 2025 (01).jpg](https://commons.wikimedia.org/wiki/File:Cityscape_of_Manila%2C_2025_(01).jpg) | Bahnfrend | CC BY-SA 4.0 |
@@ -3833,6 +3871,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Cmentarz żydowski 1870 rok Kielce Pakosz Dolny 1.jpg](https://commons.wikimedia.org/wiki/File:Cmentarz_%C5%BCydowski_1870_rok_Kielce_Pakosz_Dolny_1.jpg) | Wojciech Domagała | CC BY-SA 3.0 pl |
 | [Co loa Citadel.jpg](https://commons.wikimedia.org/wiki/File:Co_loa_Citadel.jpg) | Vanminhhanoi at Vietnamese Wikipedia | Copyrighted free use |
 | [Coal anthracite.jpg](https://commons.wikimedia.org/wiki/File:Coal_anthracite.jpg) | — | Public domain |
+| [Coalition of Imperial Restoration Orthographic.svg](https://commons.wikimedia.org/wiki/File:Coalition_of_Imperial_Restoration_Orthographic.svg) | PhantomFunds | CC0 |
 | [Coast of Banda Aceh 2-12-05 050212-N-1450G-241.jpg](https://commons.wikimedia.org/wiki/File:Coast_of_Banda_Aceh_2-12-05_050212-N-1450G-241.jpg) | Photographer's Mate 1st Class Jon Gesch, USN | Public domain |
 | [Coat of Arms and Seal of Virginia (side-by-side).png](https://commons.wikimedia.org/wiki/File:Coat_of_Arms_and_Seal_of_Virginia_(side-by-side).png) | Unknown authorUnknown author | Public domain |
 | [Coat of Arms of Bordeaux (Variant with grapes).svg](https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Bordeaux_(Variant_with_grapes).svg) | Tom Lemmens | CC BY-SA 3.0 |
@@ -3893,6 +3932,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Coin of the Kushan king Kujula Kadphises.jpg](https://commons.wikimedia.org/wiki/File:Coin_of_the_Kushan_king_Kujula_Kadphises.jpg) | Classical Numismatic Group;[1] | CC BY-SA 3.0 |
 | [Coin of the Sasanian king Yazdegerd III, 651 mint (Cropped).jpg](https://commons.wikimedia.org/wiki/File:Coin_of_the_Sasanian_king_Yazdegerd_III%2C_651_mint_(Cropped).jpg) | Classical Numismatic Group; [1] | CC BY-SA 3.0 |
 | [Coin-of-Achyuta.jpg](https://commons.wikimedia.org/wiki/File:Coin-of-Achyuta.jpg) | CoinIndia at en.wikipedia | CC BY-SA 3.0 |
+| [Col Younghusband and Amban.JPG](https://commons.wikimedia.org/wiki/File:Col_Younghusband_and_Amban.JPG) | Candler, Edmund (1874-1926) | Public domain |
 | [Cole Thomas The Oxbow (The Connecticut River near Northampton 1836).jpg](https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Oxbow_(The_Connecticut_River_near_Northampton_1836).jpg) | Thomas Cole | Public domain |
 | [Collaegium Maius Poznan front.jpg](https://commons.wikimedia.org/wiki/File:Collaegium_Maius_Poznan_front.jpg) | — | CC BY-SA 3.0 |
 | [Collage - Guerra de Afganistán 1978-1992.jpg](https://commons.wikimedia.org/wiki/File:Collage_-_Guerra_de_Afganist%C3%A1n_1978-1992.jpg) | El Ayudante | CC BY-SA 3.0 |
@@ -3978,6 +4018,8 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Congress of Berlin, 13 July 1878, by Anton von Werner.jpg](https://commons.wikimedia.org/wiki/File:Congress_of_Berlin%2C_13_July_1878%2C_by_Anton_von_Werner.jpg) | Anton von Werner | Public domain |
 | [Congress of Verona.jpg](https://commons.wikimedia.org/wiki/File:Congress_of_Verona.jpg) | — | Public domain |
 | [Conjunto historico-besalu-2011.JPG](https://commons.wikimedia.org/wiki/File:Conjunto_historico-besalu-2011.JPG) | Alberto-g-rovi | CC BY-SA 3.0 es |
+| [Conquest of Yixi, Yiasuo and others.jpg](https://commons.wikimedia.org/wiki/File:Conquest_of_Yixi%2C_Yiasuo_and_others.jpg) | A collaboration between Chinese and European painters. The Jesuit missionaries involved in | Public domain |
+| [Conquest of Zeichao.jpg](https://commons.wikimedia.org/wiki/File:Conquest_of_Zeichao.jpg) | A collaboration between Chinese and European painters. The Jesuit missionaries involved in | Public domain |
 | [Conquest of the Sea-Land by the Kassites—Hutchinson's story of the nations.jpg](https://commons.wikimedia.org/wiki/File:Conquest_of_the_Sea-Land_by_the_Kassites%E2%80%94Hutchinson's_story_of_the_nations.jpg) | Edwin A. Morrow | Public domain |
 | [ConquestOfConstantinopleByTheCrusadersIn1204.jpg](https://commons.wikimedia.org/wiki/File:ConquestOfConstantinopleByTheCrusadersIn1204.jpg) | Loyset Liédet | Public domain |
 | [Conquista de Malaca, estudo - Ernesto Condeixa (cropped).png](https://commons.wikimedia.org/wiki/File:Conquista_de_Malaca%2C_estudo_-_Ernesto_Condeixa_(cropped).png) | Ernesto Ferreira Condeixa | Public domain |
@@ -4013,6 +4055,8 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Control Yuan panoramic building.jpg](https://commons.wikimedia.org/wiki/File:Control_Yuan_panoramic_building.jpg) | 監察院 | Attribution |
 | [Control Yuan.JPG](https://commons.wikimedia.org/wiki/File:Control_Yuan.JPG) | Taiwan Junior | CC BY 2.5 |
 | [Control of the island of Borneo-zh.png](https://commons.wikimedia.org/wiki/File:Control_of_the_island_of_Borneo-zh.png) | File:Control of the island of Borneo.png: Ranking Update derivative work: GnolizX | CC BY-SA 3.0 |
+| [Convention of Chuenpee 1.png](https://commons.wikimedia.org/wiki/File:Convention_of_Chuenpee_1.png) | British and Qing government representatives | Public domain |
+| [Convention of Chuenpeh.jpg](https://commons.wikimedia.org/wiki/File:Convention_of_Chuenpeh.jpg) | Qing Government, China in conjunction with the British in 1841 | Public domain |
 | [Convention of Peking.jpg](https://commons.wikimedia.org/wiki/File:Convention_of_Peking.jpg) | Qing Government, China in conjunction with the Europeans (French, British, Russian) in 186 | Public domain |
 | [Convention of retrocession of the Liatung Peninsula 8 November 1895.jpg](https://commons.wikimedia.org/wiki/File:Convention_of_retrocession_of_the_Liatung_Peninsula_8_November_1895.jpg) | World Imaging | CC BY-SA 3.0 |
 | [Cooke and Wheatstone electric telegraph.jpg](https://commons.wikimedia.org/wiki/File:Cooke_and_Wheatstone_electric_telegraph.jpg) | Geni | CC BY-SA 4.0 |
@@ -4323,6 +4367,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Destroying Chinese war junks, by E. Duncan (1843).jpg](https://commons.wikimedia.org/wiki/File:Destroying_Chinese_war_junks%2C_by_E._Duncan_(1843).jpg) | Edward Duncan | Public domain |
 | [Destruction de la colonne Vendôme.jpg](https://commons.wikimedia.org/wiki/File:Destruction_de_la_colonne_Vend%C3%B4me.jpg) | Bruno Braquehais | Public domain |
 | [Destruction of Pompeii and Herculaneum.jpg](https://commons.wikimedia.org/wiki/File:Destruction_of_Pompeii_and_Herculaneum.jpg) | John Martin | Public domain |
+| [Destruction of opium in 1839.jpg](https://commons.wikimedia.org/wiki/File:Destruction_of_opium_in_1839.jpg) | Chinese artist | Public domain |
 | [Destruction à Conza della Campania suite au Séisme d'Irpinia du 23 novembre 1980.png](https://commons.wikimedia.org/wiki/File:Destruction_%C3%A0_Conza_della_Campania_suite_au_S%C3%A9isme_d'Irpinia_du_23_novembre_1980.png) | Pro Loco Compsa | CC BY-SA 4.0 |
 | [Detail from a map of Ortelius - Magellan's ship Victoria.png](https://commons.wikimedia.org/wiki/File:Detail_from_a_map_of_Ortelius_-_Magellan's_ship_Victoria.png) | Abraham Ortelius | Public domain |
 | [Detail, inscribed, Greek and Parthian script, lower part of a bronze statuette of Hercules, from Seleucia on the Tigris, Iraq. Iraq Museum.jpg](https://commons.wikimedia.org/wiki/File:Detail%2C_inscribed%2C_Greek_and_Parthian_script%2C_lower_part_of_a_bronze_statuette_of_Hercules%2C_from_Seleucia_on_the_Tigris%2C_Iraq._Iraq_Museum.jpg) | Osama Shukir Muhammed Amin FRCP(Glasg) | CC BY-SA 4.0 |
@@ -4451,6 +4496,8 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Downtown Lusaka.JPG](https://commons.wikimedia.org/wiki/File:Downtown_Lusaka.JPG) | Matthew Grollnek | CC BY-SA 4.0 |
 | [Downtown Manhattan, views (40324359112).jpg](https://commons.wikimedia.org/wiki/File:Downtown_Manhattan%2C_views_(40324359112).jpg) | subherwal from London, United Kingdom | CC BY 2.0 |
 | [Downtown Mombasa.jpg](https://commons.wikimedia.org/wiki/File:Downtown_Mombasa.jpg) | Victor Ochieng | CC BY-SA 2.0 |
+| [Downtown NanLong.jpg](https://commons.wikimedia.org/wiki/File:Downtown_NanLong.jpg) | Philippe Semanaz from Paris, France | CC BY-SA 2.0 |
+| [Downtown Tainan(2012) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Downtown_Tainan(2012)_(cropped).jpg) | Mersh | CC BY-SA 3.0 |
 | [DpedroI-brasil-full.jpg](https://commons.wikimedia.org/wiki/File:DpedroI-brasil-full.jpg) | Simplício Rodrigues de Sá | Public domain |
 | [Dprk pyongyang chuche monument 05.jpg](https://commons.wikimedia.org/wiki/File:Dprk_pyongyang_chuche_monument_05.jpg) | Michail Kapustin (http://tripadvisor.ru/content/index.php/%D0%A3%D1%87%D0%B0%D1%81%D1%82%D | CC BY-SA 3.0 |
 | [Dr Mohammad Mosaddeq.jpg](https://commons.wikimedia.org/wiki/File:Dr_Mohammad_Mosaddeq.jpg) | International News Photos | Public domain |
@@ -4477,6 +4524,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Druck Augsburger Reichsfrieden.jpg](https://commons.wikimedia.org/wiki/File:Druck_Augsburger_Reichsfrieden.jpg) | User:Michail | Public domain |
 | [Dry-Amaravathi-at-Karur.JPG](https://commons.wikimedia.org/wiki/File:Dry-Amaravathi-at-Karur.JPG) | Rsrikanth05 | CC BY-SA 3.0 |
 | [Dsc 1150 Mantua.jpg](https://commons.wikimedia.org/wiki/File:Dsc_1150_Mantua.jpg) | User:EdoM | CC BY-SA 3.0 |
+| [Du Wenxiu's Seal.jpg](https://commons.wikimedia.org/wiki/File:Du_Wenxiu's_Seal.jpg) | Emile Rocher | Public domain |
 | [DuanQirui.jpg](https://commons.wikimedia.org/wiki/File:DuanQirui.jpg) | Unknown photographer | Public domain |
 | [Dublin - aerial - 2025-07-07 01.jpg](https://commons.wikimedia.org/wiki/File:Dublin_-_aerial_-_2025-07-07_01.jpg) | 瑞丽江的河水 | CC BY-SA 4.0 |
 | [Dublin - aerial - panorama - 2025-02-06.jpg](https://commons.wikimedia.org/wiki/File:Dublin_-_aerial_-_panorama_-_2025-02-06.jpg) | 瑞丽江的河水 | CC BY-SA 4.0 |
@@ -4487,6 +4535,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Duck-shaped pottery 오리형 토기.jpg](https://commons.wikimedia.org/wiki/File:Duck-shaped_pottery_%EC%98%A4%EB%A6%AC%ED%98%95_%ED%86%A0%EA%B8%B0.jpg) | pressapochista (a flickr user) | CC BY-SA 2.0 |
 | [Duguay-Trouin Rio de Janeiro Navy Battle 1711.jpg](https://commons.wikimedia.org/wiki/File:Duguay-Trouin_Rio_de_Janeiro_Navy_Battle_1711.jpg) | Unknown authorUnknown author | Public domain |
 | [Dulles Technology Corridor.png](https://commons.wikimedia.org/wiki/File:Dulles_Technology_Corridor.png) | Tom Fish · geo.fish · Fish Eye | Public domain |
+| [Dungan Revolt Map.png](https://commons.wikimedia.org/wiki/File:Dungan_Revolt_Map.png) | SY | CC BY-SA 4.0 |
 | [Dunhuang Mogao Ku 2013.12.31 12-30-18.jpg](https://commons.wikimedia.org/wiki/File:Dunhuang_Mogao_Ku_2013.12.31_12-30-18.jpg) | Zhangzhugang | CC BY-SA 4.0 |
 | [Dunhuang.yumenguan.jpg](https://commons.wikimedia.org/wiki/File:Dunhuang.yumenguan.jpg) | Popolon | CC BY-SA 3.0 |
 | [Duong day 500kV Bac-Nam VN.JPG](https://commons.wikimedia.org/wiki/File:Duong_day_500kV_Bac-Nam_VN.JPG) | Vietbook | CC BY 3.0 |
@@ -4500,6 +4549,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Duterte and Medialdea flying to The Hague in 2025.jpg](https://commons.wikimedia.org/wiki/File:Duterte_and_Medialdea_flying_to_The_Hague_in_2025.jpg) | Senator Bong Go | Public domain |
 | [Dworzec Wiedeński w Warszawie ok. 1890.jpg](https://commons.wikimedia.org/wiki/File:Dworzec_Wiede%C5%84ski_w_Warszawie_ok._1890.jpg) | Konrad Brandel | Public domain |
 | [Dybbol Skanse.jpg](https://commons.wikimedia.org/wiki/File:Dybbol_Skanse.jpg) | Jørgen Sonne | Public domain |
+| [Dzungar Tribe Genocide.png](https://commons.wikimedia.org/wiki/File:Dzungar_Tribe_Genocide.png) | A collaboration between Chinese and European painters. The Jesuit missionaries involved in | Public domain |
 | [Déclaration Commune de L’Union des Républiques Socialistes Soviétiques et du Japon, 1956.djvu](https://commons.wikimedia.org/wiki/File:D%C3%A9claration_Commune_de_L%E2%80%99Union_des_R%C3%A9publiques_Socialistes_Sovi%C3%A9tiques_et_du_Japon%2C_1956.djvu) | URSS Japan | Public domain |
 | [Département 05 in France 2016.svg](https://commons.wikimedia.org/wiki/File:D%C3%A9partement_05_in_France_2016.svg) | TUBS | CC BY-SA 3.0 de |
 | [Département 66 in France 2016.svg](https://commons.wikimedia.org/wiki/File:D%C3%A9partement_66_in_France_2016.svg) | TUBS | CC BY-SA 3.0 de |
@@ -4617,6 +4667,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Eight Route Army soldier with Blue Sky Red Sun flag.jpg](https://commons.wikimedia.org/wiki/File:Eight_Route_Army_soldier_with_Blue_Sky_Red_Sun_flag.jpg) | Unknown authorUnknown author | Public domain |
 | [Eighteen Kingdoms.png](https://commons.wikimedia.org/wiki/File:Eighteen_Kingdoms.png) | Nederlandse Leeuw | CC BY-SA 3.0 |
 | [Eiichi Nagasue 197102.jpg](https://commons.wikimedia.org/wiki/File:Eiichi_Nagasue_197102.jpg) | 京都戦後民主運動 歴史資料アーカイブ | CC0 |
+| [Eine-Seite-aus-dem-Zhuangzi.jpg](https://commons.wikimedia.org/wiki/File:Eine-Seite-aus-dem-Zhuangzi.jpg) | Zhuang Zhou | Public domain |
 | [Eiraku Tsuuhou Japanese coin.jpg](https://commons.wikimedia.org/wiki/File:Eiraku_Tsuuhou_Japanese_coin.jpg) | PHGCOM | CC BY-SA 3.0 |
 | [Eiri jiyuu sinbun 1.jpg](https://commons.wikimedia.org/wiki/File:Eiri_jiyuu_sinbun_1.jpg) | 自由党 | Public domain |
 | [Ejercito Libertador cruce de Cordillera de los andes.jpg](https://commons.wikimedia.org/wiki/File:Ejercito_Libertador_cruce_de_Cordillera_de_los_andes.jpg) | Julio Vila y Prades | Public domain |
@@ -4638,6 +4689,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [El rey Don Rodrigo arengando a sus tropas en la batalla de Guadalete (Museo del Prado).jpg](https://commons.wikimedia.org/wiki/File:El_rey_Don_Rodrigo_arengando_a_sus_tropas_en_la_batalla_de_Guadalete_(Museo_del_Prado).jpg) | Bernardo Blanco y Pérez | Public domain |
 | [El-Congreso-de-Tucumán-1816-Francisco-Fortuny.jpg](https://commons.wikimedia.org/wiki/File:El-Congreso-de-Tucum%C3%A1n-1816-Francisco-Fortuny.jpg) | Francisco Fortuny | Public domain |
 | [Elbistan - panoramio - Emin Başar ÖZDEMİR.jpg](https://commons.wikimedia.org/wiki/File:Elbistan_-_panoramio_-_Emin_Ba%C5%9Far_%C3%96ZDEM%C4%B0R.jpg) | Emin Başar ÖZDEMİR | CC BY 3.0 |
+| [Elderly Chinese American Man with Queue.close crop.jpg](https://commons.wikimedia.org/wiki/File:Elderly_Chinese_American_Man_with_Queue.close_crop.jpg) | Laura Adams Armer | Public domain |
 | [Elecciones Argentina 2003.png](https://commons.wikimedia.org/wiki/File:Elecciones_Argentina_2003.png) | N2051 | CC BY-SA 4.0 |
 | [Elecciones Argentina 2015 Primera Vuelta esp.png](https://commons.wikimedia.org/wiki/File:Elecciones_Argentina_2015_Primera_Vuelta_esp.png) | N2051 | CC BY-SA 4.0 |
 | [Elecciones legislativas de Argentina de 1916 - Resultados por distrito.svg](https://commons.wikimedia.org/wiki/File:Elecciones_legislativas_de_Argentina_de_1916_-_Resultados_por_distrito.svg) | FelipeRev | CC BY-SA 4.0 |
@@ -4716,6 +4768,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Emperor Showa.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Showa.jpg) | 宮内省(Imperial Household Agency) | Public domain |
 | [Emperor Taizong Receiving the Tibetan Envoy crop.png](https://commons.wikimedia.org/wiki/File:Emperor_Taizong_Receiving_the_Tibetan_Envoy_crop.png) | Yan Liben | Public domain |
 | [Emperor Wu of Chen2.jpg](https://commons.wikimedia.org/wiki/File:Emperor_Wu_of_Chen2.jpg) | Unknown authorUnknown author | Public domain |
+| [Emperor Yongzheng.PNG](https://commons.wikimedia.org/wiki/File:Emperor_Yongzheng.PNG) | anonymous | Public domain |
 | [EmperorSuleiman.jpg](https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg) | Circle of Titian | Public domain |
 | [Empire akkad.svg](https://commons.wikimedia.org/wiki/File:Empire_akkad.svg) | Middle_East_topographic_map-blank.svg: Sémhur (talk) derivative work: Zunkir (talk) | CC BY-SA 3.0 |
 | [Empire almohade-es.svg](https://commons.wikimedia.org/wiki/File:Empire_almohade-es.svg) | Empire almohade.PNG: Omar-Toons (talk · contribs) derivative work: Rowanwindwhistler (talk | CC BY-SA 3.0 |
@@ -4896,6 +4949,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Facial Chronicle - b.22, p. 202.gif](https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.22%2C_p._202.gif) | Anonymous Russian manuscript illuminators, 1560-1570s Facial Chronicle (Illustrated Chroni | Public domain |
 | [Fahrplan1848-49Oberschlesische Eisenbahn.png](https://commons.wikimedia.org/wiki/File:Fahrplan1848-49Oberschlesische_Eisenbahn.png) | Unknown authorUnknown author | Public domain |
 | [Faith Buddhism Vajra.svg](https://commons.wikimedia.org/wiki/File:Faith_Buddhism_Vajra.svg) | Madboy74 | CC BY-SA 4.0 |
+| [Fall of Beijing to Li Zicheng in 1644.png](https://commons.wikimedia.org/wiki/File:Fall_of_Beijing_to_Li_Zicheng_in_1644.png) | Henry Charles Seppings Wright | Public domain |
 | [Fall of Phnom Penh.jpg](https://commons.wikimedia.org/wiki/File:Fall_of_Phnom_Penh.jpg) | Lt. Gen. Sak Sutsakhan | Public domain |
 | [Fallen timbers.jpg](https://commons.wikimedia.org/wiki/File:Fallen_timbers.jpg) | R. F. Zogbaum | Public domain |
 | [Falls2Map1SthPalDetMegiddo.jpeg](https://commons.wikimedia.org/wiki/File:Falls2Map1SthPalDetMegiddo.jpeg) | Cyril Falls, A. F. Beck | Public domain |
@@ -4903,6 +4957,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Falun Gong emblem.svg](https://commons.wikimedia.org/wiki/File:Falun_Gong_emblem.svg) | Original: Unknown author Vector: Ixitixel; redrawn by Doc Taxon | Public domain |
 | [Family of African American picking cotton in Georgia, circa 1880.jpg](https://commons.wikimedia.org/wiki/File:Family_of_African_American_picking_cotton_in_Georgia%2C_circa_1880.jpg) | O. Pierre Havens | Public domain |
 | [Famine Kharkov 1933.jpg](https://commons.wikimedia.org/wiki/File:Famine_Kharkov_1933.jpg) | Alexander Wienerberger | Public domain |
+| [Famine Victims Selling Their Children from The Famine in China, Illustrations by a Native Artist (1878).jpg](https://commons.wikimedia.org/wiki/File:Famine_Victims_Selling_Their_Children_from_The_Famine_in_China%2C_Illustrations_by_a_Native_Artist_(1878).jpg) | Committee of the China Famine Relief Fund | Public domain |
 | [Famine in Vietnam, 1945 (3).jpg](https://commons.wikimedia.org/wiki/File:Famine_in_Vietnam%2C_1945_(3).jpg) | vi:Võ An Ninh | Public domain |
 | [FaminesMapOfIndia1800-1885.jpg](https://commons.wikimedia.org/wiki/File:FaminesMapOfIndia1800-1885.jpg) | Stanford's Geog. Etab. London | Public domain |
 | [Fang binxing.jpg](https://commons.wikimedia.org/wiki/File:Fang_binxing.jpg) | VOA | Public domain |
@@ -5274,6 +5329,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Flag of Tunisia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia.svg) | Various Wikimedia Commons' contributors | Public domain |
 | [Flag of Turkey.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Turkey.svg) | David Benbennick (original author) | Public domain |
 | [Flag of Ulster.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ulster.svg) | Caomhan27 | CC BY-SA 3.0 |
+| [Flag of Uriankhai (1918-1921).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Uriankhai_(1918-1921).svg) | UnknownUnknown , vector image created by User:MS05L | Public domain |
 | [Flag of Uruguay.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Uruguay.svg) | See File history below for details. | Public domain |
 | [Flag of Vicina.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Vicina.svg) | Alex:D | Public domain |
 | [Flag of Vietnam.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg) | See File history below for details. | Public domain |
@@ -5283,6 +5339,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Flag of Wirabraja - Gula Kelapa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Wirabraja_-_Gula_Kelapa.svg) | RaFaDa20631 | CC BY-SA 4.0 |
 | [Flag of World Taiwanese Congress.svg](https://commons.wikimedia.org/wiki/File:Flag_of_World_Taiwanese_Congress.svg) | Lslovexeogi | CC0 |
 | [Flag of Württemberg before 1809.svg](https://commons.wikimedia.org/wiki/File:Flag_of_W%C3%BCrttemberg_before_1809.svg) | Orange Tuesday | Public domain |
+| [Flag of Yettishar (1865-1873).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Yettishar_(1865-1873).svg) | Dekodrak | CC BY-SA 4.0 |
 | [Flag of the Ahmadnagar Sultanate.png](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ahmadnagar_Sultanate.png) | DurChalen123 | CC BY 4.0 |
 | [Flag of the Aq Qoyunlu.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Aq_Qoyunlu.svg) | Samhanin | CC0 |
 | [Flag of the Arab Federation.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Arab_Federation.svg) | Orange Tuesday (talk) | Public domain |
@@ -5471,6 +5528,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Forschungsreaktor München 2.jpg](https://commons.wikimedia.org/wiki/File:Forschungsreaktor_M%C3%BCnchen_2.jpg) | Vuxi | CC BY-SA 3.0 |
 | [Fort Gibson Lake Oklahoma.jpg](https://commons.wikimedia.org/wiki/File:Fort_Gibson_Lake_Oklahoma.jpg) | U.S. Army Corps of Engineers, photographer not specified or unknown | Public domain |
 | [Fort St. George, Chennai 2.jpg](https://commons.wikimedia.org/wiki/File:Fort_St._George%2C_Chennai_2.jpg) | L.vivian.richard at English Wikipedia | Public domain |
+| [Fort Zealandia Taiwan.jpg](https://commons.wikimedia.org/wiki/File:Fort_Zealandia_Taiwan.jpg) | Olfert Dapper | Public domain |
 | [Fort Zeelandia, Anping District, Tainan City (Taiwan).jpg](https://commons.wikimedia.org/wiki/File:Fort_Zeelandia%2C_Anping_District%2C_Tainan_City_(Taiwan).jpg) | — | CC BY-SA 4.0 |
 | [FortNassauMouri.JPG](https://commons.wikimedia.org/wiki/File:FortNassauMouri.JPG) | — | Public domain |
 | [FortSumter2009.jpg](https://commons.wikimedia.org/wiki/File:FortSumter2009.jpg) | Bubba73 (talk), (Jud McCranie) | CC BY-SA 3.0 |
@@ -5621,6 +5679,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Funafuti township.jpg](https://commons.wikimedia.org/wiki/File:Funafuti_township.jpg) | Davidarfonjones | CC BY-SA 3.0 |
 | [Funeral of Ruhollah Khomeini, 4 June 1989 (5).jpg](https://commons.wikimedia.org/wiki/File:Funeral_of_Ruhollah_Khomeini%2C_4_June_1989_(5).jpg) | Khamenei.ir | CC BY 4.0 |
 | [Funeral of the Emperor Showa.jpg](https://commons.wikimedia.org/wiki/File:Funeral_of_the_Emperor_Showa.jpg) | 宮内庁（Imperial Household Agency） | CC BY 4.0 |
+| [Fuzhou Taixi CBD.jpg](https://commons.wikimedia.org/wiki/File:Fuzhou_Taixi_CBD.jpg) | Listwiseafford | CC BY-SA 4.0 |
 | [FvfIntramurosb0790 02.JPG](https://commons.wikimedia.org/wiki/File:FvfIntramurosb0790_02.JPG) | Judgefloro | Public domain |
 | [Féron - Gilles de Rais (1405-1440) - MV 962.jpg](https://commons.wikimedia.org/wiki/File:F%C3%A9ron_-_Gilles_de_Rais_(1405-1440)_-_MV_962.jpg) | Éloi Firmin Féron | Public domain |
 | [G. Ebers (ed.), Papyros Ebers, 1875 Wellcome L0016592.jpg](https://commons.wikimedia.org/wiki/File:G._Ebers_(ed.)%2C_Papyros_Ebers%2C_1875_Wellcome_L0016592.jpg) | — | CC BY 4.0 |
@@ -5667,6 +5726,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Galley - Layard - Ninive page 324 detail.png](https://commons.wikimedia.org/wiki/File:Galley_-_Layard_-_Ninive_page_324_detail.png) | Austen Henry Layard | Public domain |
 | [Gallipoli1915.jpg](https://commons.wikimedia.org/wiki/File:Gallipoli1915.jpg) | — | Public domain |
 | [Galvihara-sunny2.jpg](https://commons.wikimedia.org/wiki/File:Galvihara-sunny2.jpg) | Lankapic | CC BY 2.5 |
+| [Ganden Phodrang Orthographic Locator.svg](https://commons.wikimedia.org/wiki/File:Ganden_Phodrang_Orthographic_Locator.svg) | PhantomFunds | CC0 |
 | [Gandhara Buddha (tnm).jpeg](https://commons.wikimedia.org/wiki/File:Gandhara_Buddha_(tnm).jpeg) | World Imaging | Public domain |
 | [Gandhi Smriti Delhi.jpg](https://commons.wikimedia.org/wiki/File:Gandhi_Smriti_Delhi.jpg) | Wilson Loo Kok Wee | CC BY-SA 2.0 |
 | [Gandhisonia05052007.jpg](https://commons.wikimedia.org/wiki/File:Gandhisonia05052007.jpg) | Ricardo Stuckert/PR | CC BY 3.0 br |
@@ -6163,6 +6223,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Headquarters of Liberal Democratic Party (Japan), 2024-09-15 (1).jpg](https://commons.wikimedia.org/wiki/File:Headquarters_of_Liberal_Democratic_Party_(Japan)%2C_2024-09-15_(1).jpg) | Lombroso | CC BY-SA 4.0 |
 | [Headquarters of the Democratic Party of Japan (2009.09 2).jpg](https://commons.wikimedia.org/wiki/File:Headquarters_of_the_Democratic_Party_of_Japan_(2009.09_2).jpg) | Lombroso | Public domain |
 | [Heart's Content Cable Station.JPG](https://commons.wikimedia.org/wiki/File:Heart's_Content_Cable_Station.JPG) | Robthepiper | CC BY-SA 3.0 |
+| [Heavenly hat (5811935408).jpg](https://commons.wikimedia.org/wiki/File:Heavenly_hat_(5811935408).jpg) | Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China | CC BY-SA 2.0 |
 | [Heavenly study (5811936512).jpg](https://commons.wikimedia.org/wiki/File:Heavenly_study_(5811936512).jpg) | Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China | CC BY-SA 2.0 |
 | [Hector Cassandra Pomarici Santomasi.jpg](https://commons.wikimedia.org/wiki/File:Hector_Cassandra_Pomarici_Santomasi.jpg) | Jastrow | Public domain |
 | [HedwigManuscriptLiegnitz b.jpg](https://commons.wikimedia.org/wiki/File:HedwigManuscriptLiegnitz_b.jpg) | unknown / (of the reproduction) Wroclaw University Library / T. Zoltowska-Huszcza (sorry f | Public domain |
@@ -6258,6 +6319,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Historic City of Ayutthaya-111221.jpg](https://commons.wikimedia.org/wiki/File:Historic_City_of_Ayutthaya-111221.jpg) | Francesco Bandarin | CC BY-SA 3.0 igo |
 | [Historical Indonesian Youth Pledge, Sumpah Pemuda in 1928.jpg](https://commons.wikimedia.org/wiki/File:Historical_Indonesian_Youth_Pledge%2C_Sumpah_Pemuda_in_1928.jpg) | Edogang1 | CC BY 4.0 |
 | [Historical peninsula and modern skyline of Istanbul.jpg](https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg) | Hunanuk | CC0 |
+| [History of China.png](https://commons.wikimedia.org/wiki/File:History_of_China.png) | Original: ChongDae UnknownUnknown Probably zh:User:地狱牌咖啡壶 | Copyrighted free use |
 | [History of Korea (Goguryeo) 476 jp.png](https://commons.wikimedia.org/wiki/File:History_of_Korea_(Goguryeo)_476_jp.png) | User:Historiographer, User:KEIM, User:KEIMS | CC BY-SA 3.0 |
 | [History of Korea 576 ja.png](https://commons.wikimedia.org/wiki/File:History_of_Korea_576_ja.png) | Historiographer at English Wikipedia | CC BY-SA 3.0 |
 | [History of Korea-Goryeo Period-1389 CE.gif](https://commons.wikimedia.org/wiki/File:History_of_Korea-Goryeo_Period-1389_CE.gif) | KJS615 | CC BY-SA 3.0 |
@@ -6389,6 +6451,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Hyksos invasion as imagined in the 19th century by Hermann Vogel.jpg](https://commons.wikimedia.org/wiki/File:Hyksos_invasion_as_imagined_in_the_19th_century_by_Hermann_Vogel.jpg) | Hermann Vogel (1854 - 1921) | Public domain |
 | [Hyondo-rom.png](https://commons.wikimedia.org/wiki/File:Hyondo-rom.png) | Xakyntos at Korean Wikipedia | CC BY-SA 3.0 |
 | [Hyundai heavy industries.jpg](https://commons.wikimedia.org/wiki/File:Hyundai_heavy_industries.jpg) | SarahTz | CC BY 2.0 |
+| [Hëytgah Mosque, Kashi (20230923100109).jpg](https://commons.wikimedia.org/wiki/File:H%C3%ABytgah_Mosque%2C_Kashi_(20230923100109).jpg) | N509FZ | CC BY-SA 4.0 |
 | [Höchstädt an der Donau - Schloss.JPG](https://commons.wikimedia.org/wiki/File:H%C3%B6chst%C3%A4dt_an_der_Donau_-_Schloss.JPG) | Franzfoto | CC BY-SA 3.0 |
 | [Hōgen no ran.jpg](https://commons.wikimedia.org/wiki/File:H%C5%8Dgen_no_ran.jpg) | Unknown authorUnknown author | Public domain |
 | [Hōjō Tokimune.jpg](https://commons.wikimedia.org/wiki/File:H%C5%8Dj%C5%8D_Tokimune.jpg) | Unknown | Public domain |
@@ -6875,6 +6938,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Jingkeciqinwang.png](https://commons.wikimedia.org/wiki/File:Jingkeciqinwang.png) | Unknown authorUnknown author | Public domain |
 | [Jinnah1945c.jpg](https://commons.wikimedia.org/wiki/File:Jinnah1945c.jpg) | Unknown authorUnknown author | Public domain |
 | [Jinrichengsquare.JPG](https://commons.wikimedia.org/wiki/File:Jinrichengsquare.JPG) | Xiehechaotian | CC BY-SA 3.0 |
+| [Jintian Uprising Site (7).jpg](https://commons.wikimedia.org/wiki/File:Jintian_Uprising_Site_(7).jpg) | STW932 | CC BY-SA 4.0 |
 | [Jisc logo.png](https://commons.wikimedia.org/wiki/File:Jisc_logo.png) | Jisc | Public domain |
 | [Jiuquan Satellite Launch Center building.jpg](https://commons.wikimedia.org/wiki/File:Jiuquan_Satellite_Launch_Center_building.jpg) | — | CC BY-SA 2.5 |
 | [Jiuquan Satellite Launch Center with sign.jpg](https://commons.wikimedia.org/wiki/File:Jiuquan_Satellite_Launch_Center_with_sign.jpg) | Sparktour | CC BY-SA 4.0 |
@@ -6907,6 +6971,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Joint Communique of Japan and China.jpg](https://commons.wikimedia.org/wiki/File:Joint_Communique_of_Japan_and_China.jpg) | 外務省 | CC BY 4.0 |
 | [Joint blog close PS-0774.jpg](https://commons.wikimedia.org/wiki/File:Joint_blog_close_PS-0774.jpg) | White House (Pete Souza) | Public domain |
 | [Joint session of Philippine Legislature.jpg](https://commons.wikimedia.org/wiki/File:Joint_session_of_Philippine_Legislature.jpg) | U.S. National Archives | Public domain |
+| [Jokhang,Gushi Khan Fresco.Color.jpg](https://commons.wikimedia.org/wiki/File:Jokhang%2CGushi_Khan_Fresco.Color.jpg) | Photography: Brian J. McMorrow, fresco: UnknownUnknown | Public domain |
 | [Joko Widodo 2019 official portrait.jpg](https://commons.wikimedia.org/wiki/File:Joko_Widodo_2019_official_portrait.jpg) | Ministry of State Secretariat of the Republic of Indonesia (Kementerian Sekretariat Negara | Public domain |
 | [Joko Widodo planting tree in Sumbu Kebangsaan, December 2023.jpg](https://commons.wikimedia.org/wiki/File:Joko_Widodo_planting_tree_in_Sumbu_Kebangsaan%2C_December_2023.jpg) | BPMI President's Secretariat/Muchlis Jr | Public domain |
 | [Jolo island S2.jpg](https://commons.wikimedia.org/wiki/File:Jolo_island_S2.jpg) | ESA Copernicus Sentinel-2 | Attribution |
@@ -6946,6 +7011,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Julian's campaign-en.svg](https://commons.wikimedia.org/wiki/File:Julian's_campaign-en.svg) | Rowanwindwhistler | CC0 |
 | [Juliancng8851obverse.jpg](https://commons.wikimedia.org/wiki/File:Juliancng8851obverse.jpg) | Classical Numismatic Group | CC BY-SA 2.5 |
 | [Julius Caesar Coustou Louvre MR1798.jpg](https://commons.wikimedia.org/wiki/File:Julius_Caesar_Coustou_Louvre_MR1798.jpg) | Nicolas Coustou | Public domain |
+| [Jun Ji Chu.jpg](https://commons.wikimedia.org/wiki/File:Jun_Ji_Chu.jpg) | Gisling | CC BY 3.0 |
 | [June 2023 PMC Wagner Mutiny zh-hans.svg](https://commons.wikimedia.org/wiki/File:June_2023_PMC_Wagner_Mutiny_zh-hans.svg) | Translated by 百战天虫; Originated by Rr016 and derived from File:European Russia laea locatio | CC BY-SA 4.0 |
 | [June 2023 PMC Wagner Mutiny.svg](https://commons.wikimedia.org/wiki/File:June_2023_PMC_Wagner_Mutiny.svg) | Rr016 | CC BY-SA 4.0 |
 | [June 2026 Official Portrait of Donald J. Trump by Daniel Torok (cropped).jpg](https://commons.wikimedia.org/wiki/File:June_2026_Official_Portrait_of_Donald_J._Trump_by_Daniel_Torok_(cropped).jpg) | Daniel Torok | Public domain |
@@ -7026,6 +7092,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Kalisz aerial view 2019 P07.jpg](https://commons.wikimedia.org/wiki/File:Kalisz_aerial_view_2019_P07.jpg) | Fallaner | CC BY-SA 4.0 |
 | [Kalon-Ensemble Buchara.jpg](https://commons.wikimedia.org/wiki/File:Kalon-Ensemble_Buchara.jpg) | Euyasik | CC BY-SA 3.0 |
 | [Kalydon Aetolias 01.JPG](https://commons.wikimedia.org/wiki/File:Kalydon_Aetolias_01.JPG) | Tony Esopi | CC BY-SA 3.0 |
+| [Kam Tin Tree House - 2007-09-30 14h01m58s SN200799.jpg](https://commons.wikimedia.org/wiki/File:Kam_Tin_Tree_House_-_2007-09-30_14h01m58s_SN200799.jpg) | Stewart~惡龍 | CC BY-SA 2.5 |
 | [Kamakura Budda Daibutsu front 1885.jpg](https://commons.wikimedia.org/wiki/File:Kamakura_Budda_Daibutsu_front_1885.jpg) | Dirk Beyer | CC BY-SA 3.0 |
 | [Kamakura historical sites area Aerial photograph.1988.jpg](https://commons.wikimedia.org/wiki/File:Kamakura_historical_sites_area_Aerial_photograph.1988.jpg) | 国土交通省 | Attribution |
 | [Kamakura-buddha-1.jpg](https://commons.wikimedia.org/wiki/File:Kamakura-buddha-1.jpg) | Thyes | Public domain |
@@ -7094,6 +7161,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Kasato Maru ship (cruise line to Brazil).png](https://commons.wikimedia.org/wiki/File:Kasato_Maru_ship_(cruise_line_to_Brazil).png) | Unknown authorUnknown author | Public domain |
 | [Kasbah des Oudaias P1060348.JPG](https://commons.wikimedia.org/wiki/File:Kasbah_des_Oudaias_P1060348.JPG) | Pline | CC BY-SA 3.0 |
 | [Kasbah des Oudaias P1060356.JPG](https://commons.wikimedia.org/wiki/File:Kasbah_des_Oudaias_P1060356.JPG) | Pline | CC BY-SA 3.0 |
+| [Kashgar Id Kah Moschee.jpg](https://commons.wikimedia.org/wiki/File:Kashgar_Id_Kah_Moschee.jpg) | See58 | CC BY-SA 3.0 |
 | [Kashgar, China Bebop Drone 2015-09-13T194555+0000 18F943.jpg](https://commons.wikimedia.org/wiki/File:Kashgar%2C_China_Bebop_Drone_2015-09-13T194555%2B0000_18F943.jpg) | w0zny | CC BY-SA 3.0 |
 | [Kashi Vimshatika.jpg](https://commons.wikimedia.org/wiki/File:Kashi_Vimshatika.jpg) | Fred Cherrygarden | CC BY-SA 4.0 |
 | [Kashiwazaki-Kariwa 04780017 (8388173865).jpg](https://commons.wikimedia.org/wiki/File:Kashiwazaki-Kariwa_04780017_(8388173865).jpg) | IAEA Imagebank | CC BY-SA 2.0 |
@@ -7236,6 +7304,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Kingdom of Lydia.png](https://commons.wikimedia.org/wiki/File:Kingdom_of_Lydia.png) | Ennomus | CC BY-SA 4.0 |
 | [Kingdom of Middag Locator.svg](https://commons.wikimedia.org/wiki/File:Kingdom_of_Middag_Locator.svg) | PhantomFunds | CC0 |
 | [Kingdom of Tungning.svg](https://commons.wikimedia.org/wiki/File:Kingdom_of_Tungning.svg) | Luuva | CC BY 3.0 |
+| [Kingdom of asturias.gif](https://commons.wikimedia.org/wiki/File:Kingdom_of_asturias.gif) | Husar de la Princesa | CC0 |
 | [Kinmen Koxinga Shrine.JPG](https://commons.wikimedia.org/wiki/File:Kinmen_Koxinga_Shrine.JPG) | The original uploader was Koika at Chinese Wikipedia. | CC BY-SA 3.0 |
 | [Kinmen Montage.png](https://commons.wikimedia.org/wiki/File:Kinmen_Montage.png) | Sleepingstar | CC BY-SA 4.0 |
 | [Kinnick-hs-school-front-03.webp](https://commons.wikimedia.org/wiki/File:Kinnick-hs-school-front-03.webp) | Department of Defense Education Activity | Public domain |
@@ -7351,6 +7420,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Kuninaga.jpg](https://commons.wikimedia.org/wiki/File:Kuninaga.jpg) | Andeecms | CC BY-SA 3.0 |
 | [Kuniyoshi Tsuchiyama.jpg](https://commons.wikimedia.org/wiki/File:Kuniyoshi_Tsuchiyama.jpg) | Utagawa Kuniyoshi | Public domain |
 | [Kuniyoshi Utagawa, Heroes of china and Japan 3.jpg](https://commons.wikimedia.org/wiki/File:Kuniyoshi_Utagawa%2C_Heroes_of_china_and_Japan_3.jpg) | — | Public domain |
+| [Kunming montage.png](https://commons.wikimedia.org/wiki/File:Kunming_montage.png) | ASDFGHJ (talk) | CC BY-SA 3.0 |
 | [Kunsan air base with F-16s.jpg](https://commons.wikimedia.org/wiki/File:Kunsan_air_base_with_F-16s.jpg) | USAF | Public domain |
 | [Kunstkamera SPB 01.jpg](https://commons.wikimedia.org/wiki/File:Kunstkamera_SPB_01.jpg) | Florstein (Telegram:WikiPhoto.Space) | CC BY-SA 4.0 |
 | [Kuosheng Nuclear Power Plant-P1020606.JPG](https://commons.wikimedia.org/wiki/File:Kuosheng_Nuclear_Power_Plant-P1020606.JPG) | Ellery | CC BY-SA 3.0 |
@@ -7376,6 +7446,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Kwame Nkrumah (JFKWHP-AR6409-A).jpg](https://commons.wikimedia.org/wiki/File:Kwame_Nkrumah_(JFKWHP-AR6409-A).jpg) | Abbie Rowe | Public domain |
 | [Kwantung Army Headquarters.JPG](https://commons.wikimedia.org/wiki/File:Kwantung_Army_Headquarters.JPG) | Unknown authorUnknown author | Public domain |
 | [Kwun Tong Road 1945.jpg](https://commons.wikimedia.org/wiki/File:Kwun_Tong_Road_1945.jpg) | Unknown authorUnknown author | Public domain |
+| [Kyahta.s gory.JPG](https://commons.wikimedia.org/wiki/File:Kyahta.s_gory.JPG) | Аркадий Зарубин | CC BY-SA 3.0 |
 | [Kyiv (234807751).jpeg](https://commons.wikimedia.org/wiki/File:Kyiv_(234807751).jpeg) | Francisco Anzola | CC BY 3.0 |
 | [Kylian Mbappe France v Senegal 16 June 2026-391 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg) | Bryan Berlin | CC BY-SA 4.0 |
 | [Kyoho starvation memorial stele at Takatsuka.JPG](https://commons.wikimedia.org/wiki/File:Kyoho_starvation_memorial_stele_at_Takatsuka.JPG) | Nissy-KITAQ | CC BY-SA 3.0 |
@@ -7464,6 +7535,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Lahore collage.jpg](https://commons.wikimedia.org/wiki/File:Lahore_collage.jpg) | User:Muh.Ashar, User:Rohaan Bhatti, User:Moizee, User:Holosoft, User:Jawad.hassan89, User: | CC BY-SA 3.0 |
 | [Lainate - area di servizio Villoresi ovest.jpg](https://commons.wikimedia.org/wiki/File:Lainate_-_area_di_servizio_Villoresi_ovest.jpg) | ghedo | CC BY-SA 2.0 |
 | [Lake Anosy, Central Antananarivo, Capital of Madagascar, Photo by Sascha Grabow.jpg](https://commons.wikimedia.org/wiki/File:Lake_Anosy%2C_Central_Antananarivo%2C_Capital_of_Madagascar%2C_Photo_by_Sascha_Grabow.jpg) | Sascha Grabow www.saschagrabow.com | CC BY-SA 3.0 |
+| [Lake Kanas.jpg](https://commons.wikimedia.org/wiki/File:Lake_Kanas.jpg) | Wang Xiaozhe and Meng Jie Taken in Jul. 2005 | CC BY-SA 3.0 |
 | [Lake Urmia 13970826 20.jpg](https://commons.wikimedia.org/wiki/File:Lake_Urmia_13970826_20.jpg) | Ali Entezari علی انتظاری | CC BY 4.0 |
 | [Lake Urmia Causeway 2019-03-31 02.jpg](https://commons.wikimedia.org/wiki/File:Lake_Urmia_Causeway_2019-03-31_02.jpg) | Vahid Abdi | CC BY 4.0 |
 | [Lake urmia 1984.jpg](https://commons.wikimedia.org/wiki/File:Lake_urmia_1984.jpg) | NASA | Public domain |
@@ -7579,6 +7651,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Levni signature.jpg](https://commons.wikimedia.org/wiki/File:Levni_signature.jpg) | Levni | Public domain |
 | [Lewis and Clark.jpg](https://commons.wikimedia.org/wiki/File:Lewis_and_Clark.jpg) | — | Public domain |
 | [Lexington Battle Green, Lexington MA.jpg](https://commons.wikimedia.org/wiki/File:Lexington_Battle_Green%2C_Lexington_MA.jpg) | John Phelan | CC BY 3.0 |
+| [LhaBzangKhan.jpg](https://commons.wikimedia.org/wiki/File:LhaBzangKhan.jpg) | — | Public domain |
 | [Lhasa - Potála - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Lhasa_-_Pot%C3%A1la_-_panoramio.jpg) | Pavel Špindler | CC BY 3.0 |
 | [Lhasa Potala.jpg](https://commons.wikimedia.org/wiki/File:Lhasa_Potala.jpg) | René Heise | CC0 |
 | [Lhasa from Potala.JPG](https://commons.wikimedia.org/wiki/File:Lhasa_from_Potala.JPG) | — | CC BY-SA 3.0 |
@@ -7589,6 +7662,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Li-Yuan-Hung---Li-Yuanhong-FER-Mar-1925.jpg](https://commons.wikimedia.org/wiki/File:Li-Yuan-Hung---Li-Yuanhong-FER-Mar-1925.jpg) | George Bronson Rea ( deceased 1936) | Public domain |
 | [Liang Guanglie.jpg](https://commons.wikimedia.org/wiki/File:Liang_Guanglie.jpg) | Staff Sgt. D. Myles Cullen, USAF | Public domain |
 | [Liang Qichao portrait.jpg](https://commons.wikimedia.org/wiki/File:Liang_Qichao_portrait.jpg) | Unknown authorUnknown author | Public domain |
+| [Liang qichao.jpg](https://commons.wikimedia.org/wiki/File:Liang_qichao.jpg) | Unknown authorUnknown author | Public domain |
 | [Lianhelijian 2024A zhmap.svg](https://commons.wikimedia.org/wiki/File:Lianhelijian_2024A_zhmap.svg) | 王桁霽 | CC BY-SA 4.0 |
 | [Liao Shangjing view soutth.jpg](https://commons.wikimedia.org/wiki/File:Liao_Shangjing_view_soutth.jpg) | BabelStone | CC BY-SA 3.0 |
 | [Liao circuits.png](https://commons.wikimedia.org/wiki/File:Liao_circuits.png) | SY | CC BY-SA 4.0 |
@@ -7619,6 +7693,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Limestone formations in Perlis.jpg](https://commons.wikimedia.org/wiki/File:Limestone_formations_in_Perlis.jpg) | Nicolai Bangsgaard | CC BY 2.0 |
 | [Lin Biao in 1959.jpg](https://commons.wikimedia.org/wiki/File:Lin_Biao_in_1959.jpg) | Unknown authorUnknown author | Public domain |
 | [Lin Hsiung-cheng.jpg](https://commons.wikimedia.org/wiki/File:Lin_Hsiung-cheng.jpg) | derivative work: Luuva (talk) Lin_Hsiung-cheng_Koo_Hsien-jung.jpg: unknown | Public domain |
+| [Lin Qing.jpg](https://commons.wikimedia.org/wiki/File:Lin_Qing.jpg) | Unknown person of the Qing dynasty | Public domain |
 | [Linbiao2.jpg](https://commons.wikimedia.org/wiki/File:Linbiao2.jpg) | unknown author | Public domain |
 | [Lince ibérico (Lynx pardinus), Almuradiel, Ciudad Real, España, 2021-12-19, DD 07.jpg](https://commons.wikimedia.org/wiki/File:Lince_ib%C3%A9rico_(Lynx_pardinus)%2C_Almuradiel%2C_Ciudad_Real%2C_Espa%C3%B1a%2C_2021-12-19%2C_DD_07.jpg) | Diego Delso | CC BY-SA 4.0 |
 | [Lincoln Theater Cheyenne.JPG](https://commons.wikimedia.org/wiki/File:Lincoln_Theater_Cheyenne.JPG) | Smallbones | CC0 |
@@ -7733,6 +7808,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Lord Clive meeting with Mir Jafar after the Battle of Plassey.jpg](https://commons.wikimedia.org/wiki/File:Lord_Clive_meeting_with_Mir_Jafar_after_the_Battle_of_Plassey.jpg) | Francis Hayman | Public domain |
 | [Lord Rama with arrows.jpg](https://commons.wikimedia.org/wiki/File:Lord_Rama_with_arrows.jpg) | Unknown authorUnknown author | Public domain |
 | [LordCromer.jpg](https://commons.wikimedia.org/wiki/File:LordCromer.jpg) | Contemporary photograph. Image part of the Hulton archive. Getty image library lists no na | Public domain |
+| [LordMacartneyEmbassyToChina1793.jpg](https://commons.wikimedia.org/wiki/File:LordMacartneyEmbassyToChina1793.jpg) | William Alexander | Public domain |
 | [Lorenzo de Medici.jpg](https://commons.wikimedia.org/wiki/File:Lorenzo_de_Medici.jpg) | Workshop of Bronzino | Public domain |
 | [Lorenzo de' Medici-ritratto.jpg](https://commons.wikimedia.org/wiki/File:Lorenzo_de'_Medici-ritratto.jpg) | Girolamo Macchietti | Public domain |
 | [Lot-10907-1 (27288019645).jpg](https://commons.wikimedia.org/wiki/File:Lot-10907-1_(27288019645).jpg) | National Museum of the U.S. Navy | Public domain |
@@ -8038,6 +8114,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Map of the European Migrant Crisis 2015.png](https://commons.wikimedia.org/wiki/File:Map_of_the_European_Migrant_Crisis_2015.png) | Maximilian Dörrbecker (Chumwa) | CC BY-SA 2.0 |
 | [Map of the Golden Horde (with text).png](https://commons.wikimedia.org/wiki/File:Map_of_the_Golden_Horde_(with_text).png) | naturalearthdata.com, offered to the Public Domain per Terms of Use | CC0 |
 | [Map of the Japanese Diaspora in the World.svg](https://commons.wikimedia.org/wiki/File:Map_of_the_Japanese_Diaspora_in_the_World.svg) | Allice Hunter | CC BY-SA 4.0 |
+| [Map of the Kalmyk Khanate.png](https://commons.wikimedia.org/wiki/File:Map_of_the_Kalmyk_Khanate.png) | naturalearthdata.com, offered to the Public Domain per Terms of Use | CC BY-SA 4.0 |
 | [Map of the Khwarazmian Empire and the Mongol Federation circa 1200 CE.png](https://commons.wikimedia.org/wiki/File:Map_of_the_Khwarazmian_Empire_and_the_Mongol_Federation_circa_1200_CE.png) | Ktrinko | CC BY-SA 4.0 |
 | [Map of the Kushan Empire.png](https://commons.wikimedia.org/wiki/File:Map_of_the_Kushan_Empire.png) | Map created from DEMIS Mapserver, which are public domain. Koba-chan. Reference: Schwartzb | CC BY-SA 3.0 |
 | [Map of the Lam Sơn uprising (2).png](https://commons.wikimedia.org/wiki/File:Map_of_the_Lam_S%C6%A1n_uprising_(2).png) | Leeaan | CC BY 4.0 |
@@ -8211,6 +8288,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Mediterranean Sea 16.61811E 38.99124N.jpg](https://commons.wikimedia.org/wiki/File:Mediterranean_Sea_16.61811E_38.99124N.jpg) | of the modification : Eric Gaba (Sting) | Public domain |
 | [Medusa by Carvaggio.jpg](https://commons.wikimedia.org/wiki/File:Medusa_by_Carvaggio.jpg) | Caravaggio | Public domain |
 | [Meeting during the 35th Munich Security Conference (cropped).jpg](https://commons.wikimedia.org/wiki/File:Meeting_during_the_35th_Munich_Security_Conference_(cropped).jpg) | DoD photo by Helene C. Stikkel | Public domain |
+| [Meeting with tibetans.jpg](https://commons.wikimedia.org/wiki/File:Meeting_with_tibetans.jpg) | Unknown authorUnknown author | Public domain |
 | [Mehmedpasha.jpg](https://commons.wikimedia.org/wiki/File:Mehmedpasha.jpg) | Unknown authorUnknown author | Public domain |
 | [Mehrabad Airport Terminal 1&2.jpg](https://commons.wikimedia.org/wiki/File:Mehrabad_Airport_Terminal_1%262.jpg) | Chrisrabinson | CC BY-SA 4.0 |
 | [Mehrabad airport - 2024 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Mehrabad_airport_-_2024_(cropped).jpg) | Standardwhale | CC BY-SA 4.0 |
@@ -8301,6 +8379,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Military Flag of Goguryeo.svg (Tonggu No. 12).svg](https://commons.wikimedia.org/wiki/File:Military_Flag_of_Goguryeo.svg_(Tonggu_No._12).svg) | Samhanin | CC0 |
 | [Military exercise of NPR1.JPG](https://commons.wikimedia.org/wiki/File:Military_exercise_of_NPR1.JPG) | Unknown authorUnknown author | Public domain |
 | [Military flag of Baekje.svg](https://commons.wikimedia.org/wiki/File:Military_flag_of_Baekje.svg) | Hookhookddd | CC BY-SA 4.0 |
+| [Military of the Qing entered Lhasa.jpg](https://commons.wikimedia.org/wiki/File:Military_of_the_Qing_entered_Lhasa.jpg) | Unknown authorUnknown author | Public domain |
 | [Military spiritual poles and pens pattern.svg](https://commons.wikimedia.org/wiki/File:Military_spiritual_poles_and_pens_pattern.svg) | Terragean | CC0 |
 | [Military-practical conference on the results of the special operation in Syria 10 (Shoygu and Gerasimov).jpg](https://commons.wikimedia.org/wiki/File:Military-practical_conference_on_the_results_of_the_special_operation_in_Syria_10_(Shoygu_and_Gerasimov).jpg) | Пресс-служба Президента Российской Федерации | CC BY 4.0 |
 | [Mille a Capua Vizzotto2.JPG](https://commons.wikimedia.org/wiki/File:Mille_a_Capua_Vizzotto2.JPG) | Battaglia_di_San_Martino_Affresco_003.JPG: Frizzoni (?), Bergamo derivative work: Ligabo ( | Public domain |
@@ -8352,6 +8431,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Moctezuma II.jpg](https://commons.wikimedia.org/wiki/File:Moctezuma_II.jpg) | N. Mathew | Public domain |
 | [Moctezuma Mendoza.jpg](https://commons.wikimedia.org/wiki/File:Moctezuma_Mendoza.jpg) | Unknown authorUnknown author | Public domain |
 | [Model of Fort Cristina.jpg](https://commons.wikimedia.org/wiki/File:Model_of_Fort_Cristina.jpg) | Stilfehler | CC BY-SA 3.0 |
+| [Model of Lin Zexu Destroying Opium at Canton, 1839 (42781660312).jpg](https://commons.wikimedia.org/wiki/File:Model_of_Lin_Zexu_Destroying_Opium_at_Canton%2C_1839_(42781660312).jpg) | Gary Todd, Professor of History, Sias University (郑州西亚斯学院), Xinzheng, Henan, China. | CC0 |
 | [Model of the Akkuyu Nuclear Power Plant.jpg](https://commons.wikimedia.org/wiki/File:Model_of_the_Akkuyu_Nuclear_Power_Plant.jpg) | Akkuyu Nükleer A.Ş. (VOA) | Public domain |
 | [Modena Motor Valley Fest.jpg](https://commons.wikimedia.org/wiki/File:Modena_Motor_Valley_Fest.jpg) | Interncraq | CC BY-SA 4.0 |
 | [Modern Japan prefectures map in 1872.jpg](https://commons.wikimedia.org/wiki/File:Modern_Japan_prefectures_map_in_1872.jpg) | Yoshida Togo (1860-1932) et al | Public domain |
@@ -8428,7 +8508,10 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Monument of Kaerikumo Castle Ruins 001.JPG](https://commons.wikimedia.org/wiki/File:Monument_of_Kaerikumo_Castle_Ruins_001.JPG) | NALA Wiki (talk) | CC BY-SA 3.0 |
 | [Monument of King Taksin in Wat Kungtapao 1.jpg](https://commons.wikimedia.org/wiki/File:Monument_of_King_Taksin_in_Wat_Kungtapao_1.jpg) | ภีมเดช อมรสุคนธ์ ผู้สร้างสรรค์ผลงาน/ส่งข้อมูลเก็บในคลังข้อมูลเสรีวิกิมีเดียคอมมอนส์ - เทวป | CC BY-SA 2.5 |
 | [Monument of Meijiishin Fushimi no senseki.jpg](https://commons.wikimedia.org/wiki/File:Monument_of_Meijiishin_Fushimi_no_senseki.jpg) | Photo memories 1868 | CC BY-SA 4.0 |
+| [Monument of Satsu Do Toubaku no Mitsuyaku.jpg](https://commons.wikimedia.org/wiki/File:Monument_of_Satsu_Do_Toubaku_no_Mitsuyaku.jpg) | Japan historical photo | CC BY-SA 4.0 |
+| [Monument of birthplace of Tongmenghui.jpg](https://commons.wikimedia.org/wiki/File:Monument_of_birthplace_of_Tongmenghui.jpg) | Takeo Tamashiro | CC BY 4.0 |
 | [Monument to the Ghetto Heroes in Warsaw 05 (cropped).JPG](https://commons.wikimedia.org/wiki/File:Monument_to_the_Ghetto_Heroes_in_Warsaw_05_(cropped).JPG) | Adrian Grycuk | CC BY-SA 3.0 pl |
+| [Monument to the Martyrs of the Railway Protection Movement, 2017-09-18 01.jpg](https://commons.wikimedia.org/wiki/File:Monument_to_the_Martyrs_of_the_Railway_Protection_Movement%2C_2017-09-18_01.jpg) | Siyuwj | CC BY-SA 4.0 |
 | [Monumento a la Libertad. Xunqueira de Espadanedo.JPG](https://commons.wikimedia.org/wiki/File:Monumento_a_la_Libertad._Xunqueira_de_Espadanedo.JPG) | La fabrica de nubes | CC BY-SA 3.0 |
 | [Monumento a los Fueros (Pamplona).jpg](https://commons.wikimedia.org/wiki/File:Monumento_a_los_Fueros_(Pamplona).jpg) | José Luis Filpo Cabana | CC BY-SA 4.0 |
 | [Monuments de l'indépendance et Palais des congrès de Lomé.jpg](https://commons.wikimedia.org/wiki/File:Monuments_de_l'ind%C3%A9pendance_et_Palais_des_congr%C3%A8s_de_Lom%C3%A9.jpg) | Hermannkass | CC BY-SA 4.0 |
@@ -8734,6 +8817,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Nhat Tan Bridge at night 2016.jpg](https://commons.wikimedia.org/wiki/File:Nhat_Tan_Bridge_at_night_2016.jpg) | cloud.shepherd | CC BY 2.0 |
 | [Niagara Falls, New York from Skylon Tower.jpg](https://commons.wikimedia.org/wiki/File:Niagara_Falls%2C_New_York_from_Skylon_Tower.jpg) | No machine-readable author provided. Mav assumed (based on copyright claims). | CC BY-SA 2.5 |
 | [Niamey from grand mosque theatre 2006.jpg](https://commons.wikimedia.org/wiki/File:Niamey_from_grand_mosque_theatre_2006.jpg) | Roland Huziaker | CC BY-SA 2.0 |
+| [Nian Rebellion.png](https://commons.wikimedia.org/wiki/File:Nian_Rebellion.png) | SY | CC BY-SA 4.0 |
 | [Nicaea icon.jpg](https://commons.wikimedia.org/wiki/File:Nicaea_icon.jpg) | Unknown authorUnknown author | Public domain |
 | [Nicaea theatre 990.jpg](https://commons.wikimedia.org/wiki/File:Nicaea_theatre_990.jpg) | QuartierLatin1968 | CC BY-SA 3.0 |
 | [Nicholas II, Russian Emperor (cropped 2).jpg](https://commons.wikimedia.org/wiki/File:Nicholas_II%2C_Russian_Emperor_(cropped_2).jpg) | Unknown author (originally uploaded to Wikimedia Commons on 22 August 2012 by Peruanec) | Public domain |
@@ -8880,6 +8964,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Obelisco 20Dic01.jpg](https://commons.wikimedia.org/wiki/File:Obelisco_20Dic01.jpg) | Doncentu | CC0 |
 | [Oberschlesien 1921.png](https://commons.wikimedia.org/wiki/File:Oberschlesien_1921.png) | Ulamm | CC BY 3.0 |
 | [Obninsk 2021.jpg](https://commons.wikimedia.org/wiki/File:Obninsk_2021.jpg) | Philip Alon | CC BY-SA 4.0 |
+| [Oboi.jpg](https://commons.wikimedia.org/wiki/File:Oboi.jpg) | Anonymous Qing court painter | Public domain |
 | [Obreros Patagonia Rebelde Identificados.jpg](https://commons.wikimedia.org/wiki/File:Obreros_Patagonia_Rebelde_Identificados.jpg) | Unknown authorUnknown author | Public domain |
 | [Obrona Pragi 1794.JPG](https://commons.wikimedia.org/wiki/File:Obrona_Pragi_1794.JPG) | — | Public domain |
 | [Occupy Taiwan Legislature by VOA (1).jpg](https://commons.wikimedia.org/wiki/File:Occupy_Taiwan_Legislature_by_VOA_(1).jpg) | Voice of America | Public domain |
@@ -8960,6 +9045,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Operation Torch.jpg](https://commons.wikimedia.org/wiki/File:Operation_Torch.jpg) | S.W.Roskill | Public domain |
 | [Operation Wisła. 1947.jpg](https://commons.wikimedia.org/wiki/File:Operation_Wis%C5%82a._1947.jpg) | Unknown authorUnknown author | Public domain |
 | [Operationajax.jpg](https://commons.wikimedia.org/wiki/File:Operationajax.jpg) | Unknown authorUnknown author | Public domain |
+| [Opium Wars, storming of the Taku Forts by British troops, 1860.JPG](https://commons.wikimedia.org/wiki/File:Opium_Wars%2C_storming_of_the_Taku_Forts_by_British_troops%2C_1860.JPG) | William Heysham Overend | Public domain |
 | [Opole - Wieża Piastowska 01.jpg](https://commons.wikimedia.org/wiki/File:Opole_-_Wie%C5%BCa_Piastowska_01.jpg) | Lestat (Jan Mehlich) | CC BY-SA 3.0 |
 | [Opole 0001.7 - widok na Stare Miasto.jpg](https://commons.wikimedia.org/wiki/File:Opole_0001.7_-_widok_na_Stare_Miasto.jpg) | SuperGlob | CC BY 3.0 |
 | [Oppenheimer (cropped).jpg](https://commons.wikimedia.org/wiki/File:Oppenheimer_(cropped).jpg) | Unknown authorUnknown author | Public domain |
@@ -9056,6 +9142,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Pablo picasso 1.jpg](https://commons.wikimedia.org/wiki/File:Pablo_picasso_1.jpg) | Argentina. Revista Vea y Lea | Public domain |
 | [Pacenotes.jpg](https://commons.wikimedia.org/wiki/File:Pacenotes.jpg) | gordonflood.com | CC BY 2.0 |
 | [Pacific war tile picture.png](https://commons.wikimedia.org/wiki/File:Pacific_war_tile_picture.png) | Pacific-War---tile-picyture.png: Tompot derivative work: F l a n k e r (talk) | CC BY-SA 3.0 |
+| [Pacification of the Dzungars.jpg](https://commons.wikimedia.org/wiki/File:Pacification_of_the_Dzungars.jpg) | 钱维城 | Public domain |
 | [Pacioli.jpg](https://commons.wikimedia.org/wiki/File:Pacioli.jpg) | Attributed to Jacopo de' Barbari | Public domain |
 | [Padova Cappella degli Scrovegni Innen Langhaus West 5.jpg](https://commons.wikimedia.org/wiki/File:Padova_Cappella_degli_Scrovegni_Innen_Langhaus_West_5.jpg) | Zairon | CC BY-SA 4.0 |
 | [Padre Manoel da Nobrega.jpg](https://commons.wikimedia.org/wiki/File:Padre_Manoel_da_Nobrega.jpg) | Rapha Souza | CC BY-SA 4.0 |
@@ -9079,6 +9166,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Palapa Ring Project.png](https://commons.wikimedia.org/wiki/File:Palapa_Ring_Project.png) | Kementrian Komunikasi dan Informatika Republik Indonesia | Public domain |
 | [Palastexamen-SongDynastie-Kaiser.jpg](https://commons.wikimedia.org/wiki/File:Palastexamen-SongDynastie-Kaiser.jpg) | — | Public domain |
 | [Palazzo Ducale Modena.jpg](https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_Modena.jpg) | Dread83 | CC BY-SA 4.0 |
+| [Palazzo San Georgio Genova W.jpg](https://commons.wikimedia.org/wiki/File:Palazzo_San_Georgio_Genova_W.jpg) | Jensens | Public domain |
 | [Palazzo di Giustizia di Milano.jpg](https://commons.wikimedia.org/wiki/File:Palazzo_di_Giustizia_di_Milano.jpg) | Davide Oliva | CC BY-SA 2.0 |
 | [Palenque railway station.jpg](https://commons.wikimedia.org/wiki/File:Palenque_railway_station.jpg) | Ananari | CC BY-SA 4.0 |
 | [Palermo collage.png](https://commons.wikimedia.org/wiki/File:Palermo_collage.png) | Waldgang | CC BY-SA 4.0 |
@@ -9435,7 +9523,9 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Portrait of James V of Scotland (1512 - 1542).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_James_V_of_Scotland_(1512_-_1542).jpg) | Corneille de Lyon | Public domain |
 | [Portrait of King Charles VIII of France (1470–1498), by anonymous artist, 16th century (cropped) 2.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_King_Charles_VIII_of_France_(1470%E2%80%931498)%2C_by_anonymous_artist%2C_16th_century_(cropped)_2.jpg) | anonymous / After Jean Perréal | Public domain |
 | [Portrait of Lin Zexu.jpeg](https://commons.wikimedia.org/wiki/File:Portrait_of_Lin_Zexu.jpeg) | Lam Qua | Public domain |
+| [Portrait of Louis XIV of France in Coronation Robes (by Hyacinthe Rigaud) - Louvre Museum.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Louis_XIV_of_France_in_Coronation_Robes_(by_Hyacinthe_Rigaud)_-_Louvre_Museum.jpg) | Hyacinthe Rigaud | Public domain |
 | [Portrait of Miyamoto Musashi (detail).webp](https://commons.wikimedia.org/wiki/File:Portrait_of_Miyamoto_Musashi_(detail).webp) | Miyamoto Musashi | Public domain |
+| [Portrait of Oboi.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Oboi.jpg) | Anonymous Qing court painter | Public domain |
 | [Portrait of Okita Sōji.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Okita_S%C5%8Dji.jpg) | Unknown authorUnknown author | Public domain |
 | [Portrait of Philip II of Spain by Sofonisba Anguissola - 002b.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Philip_II_of_Spain_by_Sofonisba_Anguissola_-_002b.jpg) | Sofonisba Anguissola | Public domain |
 | [Portrait of Pope Francis (2021).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Pope_Francis_(2021).jpg) | Presidenza della Repubblica | Attribution |
@@ -9447,6 +9537,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Portrait of Yamamoto Isoroku.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Yamamoto_Isoroku.jpg) | Unknown authorUnknown author | Public domain |
 | [Portrait of a Man, Said to be Christopher Columbus.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_a_Man%2C_Said_to_be_Christopher_Columbus.jpg) | Sebastiano del Piombo | Public domain |
 | [Portrait of a Pharaoh of the Saite Dynasty.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_a_Pharaoh_of_the_Saite_Dynasty.jpg) | Jona Lendering | CC0 |
+| [Portrait of the Yongzheng Emperor in Court Dress.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_the_Yongzheng_Emperor_in_Court_Dress.jpg) | anonymous | Public domain |
 | [Portrait painting of King Bhumibol Adulyadej.jpg](https://commons.wikimedia.org/wiki/File:Portrait_painting_of_King_Bhumibol_Adulyadej.jpg) | Government of Thailand | CC BY 2.0 |
 | [PortraitVanYusufKaramanli.jpg](https://commons.wikimedia.org/wiki/File:PortraitVanYusufKaramanli.jpg) | Unknown authorUnknown author | Public domain |
 | [Portraits of 13 nationalists executed in Yen-Bay on 17 June 1930.png](https://commons.wikimedia.org/wiki/File:Portraits_of_13_nationalists_executed_in_Yen-Bay_on_17_June_1930.png) | Monde | Public domain |
@@ -9608,6 +9699,9 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Qin empire 210 BCE TC.jpg](https://commons.wikimedia.org/wiki/File:Qin_empire_210_BCE_TC.jpg) | — | CC BY-SA 3.0 |
 | [QinShiHuang19century.jpg](https://commons.wikimedia.org/wiki/File:QinShiHuang19century.jpg) | Unknown (18??–18??) | Public domain |
 | [Qing Dynasty 1820.png](https://commons.wikimedia.org/wiki/File:Qing_Dynasty_1820.png) | Pryaltonian | CC BY-SA 3.0 |
+| [Qing Dynasty Xinjiang map 1911.svg](https://commons.wikimedia.org/wiki/File:Qing_Dynasty_Xinjiang_map_1911.svg) | Stevenliuyi | CC BY-SA 4.0 |
+| [Qing and Konbaung before Sino Burmese War.png](https://commons.wikimedia.org/wiki/File:Qing_and_Konbaung_before_Sino_Burmese_War.png) | w:User:Soewinhan | Public domain |
+| [Qing artillery and musketeers.jpg](https://commons.wikimedia.org/wiki/File:Qing_artillery_and_musketeers.jpg) | 范承烈 (Fan Chenglie) | Public domain |
 | [Qing dynasty and Mongolia.jpg](https://commons.wikimedia.org/wiki/File:Qing_dynasty_and_Mongolia.jpg) | Kallgan, Cartakes | CC BY-SA 3.0 |
 | [Qingpu, Taoyuan City Skyline 2024.jpg](https://commons.wikimedia.org/wiki/File:Qingpu%2C_Taoyuan_City_Skyline_2024.jpg) | Foxy1219 | CC BY-SA 4.0 |
 | [Qingtuiweizhaoshu.JPG](https://commons.wikimedia.org/wiki/File:Qingtuiweizhaoshu.JPG) | 清遜帝 | Public domain |
@@ -9689,6 +9783,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Raid at elk lake.jpg](https://commons.wikimedia.org/wiki/File:Raid_at_elk_lake.jpg) | Archives of Ontario, C.H.J. Snider fonds, Reference Code F 1194 S 15000, I0015265. | Public domain |
 | [Raigad Fort-Rigad.JPG](https://commons.wikimedia.org/wiki/File:Raigad_Fort-Rigad.JPG) | Gbaadkar | CC BY-SA 3.0 |
 | [RaigadFort3.jpg](https://commons.wikimedia.org/wiki/File:RaigadFort3.jpg) | Swapnaannjames at English Wikipedia | CC BY-SA 3.0 |
+| [Rail Bhavan in New Delhi 05.jpg](https://commons.wikimedia.org/wiki/File:Rail_Bhavan_in_New_Delhi_05.jpg) | Pinakpani | CC BY-SA 4.0 |
 | [Railway network map of India - Schematic.svg](https://commons.wikimedia.org/wiki/File:Railway_network_map_of_India_-_Schematic.svg) | This Image was created by User:PlaneMad. If you are using the image under the creative com | CC BY-SA 3.0 |
 | [Railways in Egypt.svg](https://commons.wikimedia.org/wiki/File:Railways_in_Egypt.svg) | Jkan997 | CC BY-SA 3.0 |
 | [Rainbow Bridge (Tokyo) at night 8.jpg](https://commons.wikimedia.org/wiki/File:Rainbow_Bridge_(Tokyo)_at_night_8.jpg) | Kakidai | CC BY-SA 4.0 |
@@ -9768,6 +9863,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Reflejos de la Catedrales de Salamanca.jpg](https://commons.wikimedia.org/wiki/File:Reflejos_de_la_Catedrales_de_Salamanca.jpg) | Santiagova | CC BY-SA 3.0 es |
 | [Reform War 31 December 1858.png](https://commons.wikimedia.org/wiki/File:Reform_War_31_December_1858.png) | Delirium333 | CC BY 4.0 |
 | [Refugee center in Manej Athletics Center, Chișinău, Moldova - mar 2022 - 02.jpg](https://commons.wikimedia.org/wiki/File:Refugee_center_in_Manej_Athletics_Center%2C_Chi%C8%99in%C4%83u%2C_Moldova_-_mar_2022_-_02.jpg) | Gikü (talk) | CC0 |
+| [Regaining Jinling.jpg](https://commons.wikimedia.org/wiki/File:Regaining_Jinling.jpg) | Wu Youru | Public domain |
 | [Regaining the Provincial City Anqing2.jpg](https://commons.wikimedia.org/wiki/File:Regaining_the_Provincial_City_Anqing2.jpg) | Wu Youru | Public domain |
 | [Regensburg 08 2006 2.jpg](https://commons.wikimedia.org/wiki/File:Regensburg_08_2006_2.jpg) | No machine-readable author provided. Grizurgbg assumed (based on copyright claims). | CC BY-SA 3.0 |
 | [Regensburger Altstadt von oben .jpg](https://commons.wikimedia.org/wiki/File:Regensburger_Altstadt_von_oben_.jpg) | Geschichtsfanatiker | CC BY-SA 4.0 |
@@ -9779,6 +9875,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [RegistanSquare Samarkand.jpg](https://commons.wikimedia.org/wiki/File:RegistanSquare_Samarkand.jpg) | Registan_-_Gusjer.jpg: Gustavo Jeronimo from Aranjuez, Spain derivative work: MrPanyGoff | CC BY 2.0 |
 | [Regnonormanno1160.jpg](https://commons.wikimedia.org/wiki/File:Regnonormanno1160.jpg) | Nuovopitagorico | CC BY-SA 3.0 |
 | [Reichsgesetzblatt34 1878.jpg](https://commons.wikimedia.org/wiki/File:Reichsgesetzblatt34_1878.jpg) | — | Public domain |
+| [Reichskolonialflagge.svg](https://commons.wikimedia.org/wiki/File:Reichskolonialflagge.svg) | Original: Imperial Colonial Office of the German Empire Vector: David Liuzzo | Public domain |
 | [Reichskrone.jpg](https://commons.wikimedia.org/wiki/File:Reichskrone.jpg) | user:Finanzer | Public domain |
 | [Reichstagsbrand.jpg](https://commons.wikimedia.org/wiki/File:Reichstagsbrand.jpg) | Unknown authorUnknown author | Public domain |
 | [Reichstagsgebaeude.jpg](https://commons.wikimedia.org/wiki/File:Reichstagsgebaeude.jpg) | Unknown authorUnknown author | Public domain |
@@ -9971,6 +10068,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Ruhollah Khomeini by Jamaran 1.jpg](https://commons.wikimedia.org/wiki/File:Ruhollah_Khomeini_by_Jamaran_1.jpg) | Different | Public domain |
 | [Ruhollah Khomeini’s residency 06.jpg](https://commons.wikimedia.org/wiki/File:Ruhollah_Khomeini%E2%80%99s_residency_06.jpg) | Mohammad Ali Marizad | CC BY 4.0 |
 | [Ruinas de Sao Miguel das Missoes.jpg](https://commons.wikimedia.org/wiki/File:Ruinas_de_Sao_Miguel_das_Missoes.jpg) | Goldemberg Fonseca de Almeida from Dourados - MS, Brazil | CC BY 2.0 |
+| [Ruins of Dashuifa 20130126.jpg](https://commons.wikimedia.org/wiki/File:Ruins_of_Dashuifa_20130126.jpg) | New house in the Summer Palace (颐园新居) | CC BY-SA 3.0 |
 | [Ruins of Tanis.jpg](https://commons.wikimedia.org/wiki/File:Ruins_of_Tanis.jpg) | Original uploader was Markh at en.wikipedia | Public domain |
 | [Ruins of a burnt apartment building in Gori.jpg](https://commons.wikimedia.org/wiki/File:Ruins_of_a_burnt_apartment_building_in_Gori.jpg) | Lt. Jim Hoeft, U.S. Navy | Public domain |
 | [Ruins of the Reichstag in Berlin, 3 June 1945. BU8573.jpg](https://commons.wikimedia.org/wiki/File:Ruins_of_the_Reichstag_in_Berlin%2C_3_June_1945._BU8573.jpg) | No 5 Army Film &amp; Photographic Unit, Hewitt (Sgt) | Public domain |
@@ -9986,6 +10084,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Russia 10 stamps 850 years of Moscow 1997.jpg](https://commons.wikimedia.org/wiki/File:Russia_10_stamps_850_years_of_Moscow_1997.jpg) | scanned and uploaded by Vizu | Public domain |
 | [Russia stamp 3053 2023.jpg](https://commons.wikimedia.org/wiki/File:Russia_stamp_3053_2023.jpg) | Московец А. АО "Марка" | Public domain |
 | [Russian Black Sea Fleet after the battle of Synope 1853.jpg](https://commons.wikimedia.org/wiki/File:Russian_Black_Sea_Fleet_after_the_battle_of_Synope_1853.jpg) | Nikolay Krassovsky | Public domain |
+| [Russian Empire MKL Bd. 18 1890 (128622860).jpg](https://commons.wikimedia.org/wiki/File:Russian_Empire_MKL_Bd._18_1890_(128622860).jpg) | Unknown authorUnknown author | Public domain |
 | [Russian Occupation of Kherson Oblast.svg](https://commons.wikimedia.org/wiki/File:Russian_Occupation_of_Kherson_Oblast.svg) | Physeters, WikiForMen (reorganize switches, reduce css overhead and add more translations) | CC BY-SA 4.0 |
 | [Russian State Duma 1995-2000.svg](https://commons.wikimedia.org/wiki/File:Russian_State_Duma_1995-2000.svg) | Алэксандр | CC0 |
 | [Russian chapel at Fort Ross (2016).jpg](https://commons.wikimedia.org/wiki/File:Russian_chapel_at_Fort_Ross_(2016).jpg) | Frank Schulenburg | CC BY-SA 4.0 |
@@ -10367,6 +10466,8 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Shi Jingtang (Jin Gaozu).jpg](https://commons.wikimedia.org/wiki/File:Shi_Jingtang_(Jin_Gaozu).jpg) | Unknown authorUnknown author | Public domain |
 | [Shibam Wadi Hadhramaut Yemen.jpg](https://commons.wikimedia.org/wiki/File:Shibam_Wadi_Hadhramaut_Yemen.jpg) | Jialiang Gao www.peace-on-earth.org [dead link] | CC BY-SA 3.0 |
 | [Shibboleth (Internet2).jpg](https://commons.wikimedia.org/wiki/File:Shibboleth_(Internet2).jpg) | Shibboleth Implementation Team Documentation: Nate Klingenstein / Internet2 Chad La Joie / | Apache License 2.0 |
+| [Shigatse Dzong, Tibet.jpg](https://commons.wikimedia.org/wiki/File:Shigatse_Dzong%2C_Tibet.jpg) | 钉钉 | CC BY-SA 4.0 |
+| [Shigatse Dzong.jpg](https://commons.wikimedia.org/wiki/File:Shigatse_Dzong.jpg) | Antoine Taveneaux | CC BY-SA 4.0 |
 | [Shigenobu Ōkuma as a young man.jpg](https://commons.wikimedia.org/wiki/File:Shigenobu_%C5%8Ckuma_as_a_young_man.jpg) | Unknown authorUnknown author | Public domain |
 | [Shigeru Yoshida suit.jpg](https://commons.wikimedia.org/wiki/File:Shigeru_Yoshida_suit.jpg) | Unknown authorUnknown author | Public domain |
 | [Shih Ming-teh 20141201 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Shih_Ming-teh_20141201_(cropped).jpg) | 美國之音 張永泰 | Public domain |
@@ -10390,6 +10491,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Shipai Stele, Beitou.jpg](https://commons.wikimedia.org/wiki/File:Shipai_Stele%2C_Beitou.jpg) | Peellden | CC BY-SA 4.0 |
 | [Shippingport Reactor.jpg](https://commons.wikimedia.org/wiki/File:Shippingport_Reactor.jpg) | — | Public domain |
 | [Shipyard in klaksvik, faroe islands.jpg](https://commons.wikimedia.org/wiki/File:Shipyard_in_klaksvik%2C_faroe_islands.jpg) | Erik Christensen, en:Porkeri (Website - Contact) | CC BY-SA 3.0 |
+| [Shitao-autoportrait.jpg](https://commons.wikimedia.org/wiki/File:Shitao-autoportrait.jpg) | Shitao (石濤) | Public domain |
 | [Shiva as the Lord of Dance LACMA edit.jpg](https://commons.wikimedia.org/wiki/File:Shiva_as_the_Lord_of_Dance_LACMA_edit.jpg) | — | Public domain |
 | [Shivaji British Museum.jpg](https://commons.wikimedia.org/wiki/File:Shivaji_British_Museum.jpg) | Unknown authorUnknown author | Public domain |
 | [Short-notice, A new way to exercise 141204-F-QI259-167.jpg](https://commons.wikimedia.org/wiki/File:Short-notice%2C_A_new_way_to_exercise_141204-F-QI259-167.jpg) | Senior Airman Derek Vanhorn | Public domain |
@@ -10434,6 +10536,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Siege of La Rochelle 1881 Henri Motte.png](https://commons.wikimedia.org/wiki/File:Siege_of_La_Rochelle_1881_Henri_Motte.png) | Henri-Paul Motte | Public domain |
 | [Siege of Nicaea.jpg](https://commons.wikimedia.org/wiki/File:Siege_of_Nicaea.jpg) | unidentified 13th century ms | Public domain |
 | [Siege of Paris (885–886).jpeg](https://commons.wikimedia.org/wiki/File:Siege_of_Paris_(885%E2%80%93886).jpeg) | Jean Victor Schnetz | Public domain |
+| [Siege of Peking, Boxer Rebellion.jpg](https://commons.wikimedia.org/wiki/File:Siege_of_Peking%2C_Boxer_Rebellion.jpg) | H. Charles McBarron, Jr. | Public domain |
 | [Siege of Valencia by El Cid, 1092-1094.png](https://commons.wikimedia.org/wiki/File:Siege_of_Valencia_by_El_Cid%2C_1092-1094.png) | Josep Serra i Porsón | Public domain |
 | [Siege orleans.jpg](https://commons.wikimedia.org/wiki/File:Siege_orleans.jpg) | AnonymousUnknown author | Public domain |
 | [Siege-of-Busanjin-1592.jpg](https://commons.wikimedia.org/wiki/File:Siege-of-Busanjin-1592.jpg) | Unknown authorUnknown author | Public domain |
@@ -10543,6 +10646,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Soldier of Anti-Japanese Volunteer Armies.JPG](https://commons.wikimedia.org/wiki/File:Soldier_of_Anti-Japanese_Volunteer_Armies.JPG) | Unknown authorUnknown author | Public domain |
 | [Soldiers at a burial for the dead at Wounded Knee, South Dakota, c. 1891.jpg](https://commons.wikimedia.org/wiki/File:Soldiers_at_a_burial_for_the_dead_at_Wounded_Knee%2C_South_Dakota%2C_c._1891.jpg) | Northwestern Photo Co. | Public domain |
 | [Soldiers from the Un'yō attacking the Yeongjong castle on a Korean island (woodblock print, 1876).jpg](https://commons.wikimedia.org/wiki/File:Soldiers_from_the_Un'y%C5%8D_attacking_the_Yeongjong_castle_on_a_Korean_island_(woodblock_print%2C_1876).jpg) | Unknown authorUnknown author. | Public domain |
+| [Soldiers of the Japanese expedition in Taiwan.jpg](https://commons.wikimedia.org/wiki/File:Soldiers_of_the_Japanese_expedition_in_Taiwan.jpg) | Anonymous Japanese photograph | Public domain |
 | [Soldiers the Brandenburger Tor during the Spartacist uprising Jan 7 1919.jpg](https://commons.wikimedia.org/wiki/File:Soldiers_the_Brandenburger_Tor_during_the_Spartacist_uprising_Jan_7_1919.jpg) | New-York Tribune | Public domain |
 | [Solid green flag.png](https://commons.wikimedia.org/wiki/File:Solid_green_flag.png) | Orange Tuesday at English Wikipedia | Public domain |
 | [Solina Lake aerial 10.jpg](https://commons.wikimedia.org/wiki/File:Solina_Lake_aerial_10.jpg) | Jendrusk | CC BY-SA 4.0 |
@@ -10761,8 +10865,11 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Sumaura park05 2000.JPG](https://commons.wikimedia.org/wiki/File:Sumaura_park05_2000.JPG) | Tak1701d | Public domain |
 | [Sumpat, Bintan.JPG](https://commons.wikimedia.org/wiki/File:Sumpat%2C_Bintan.JPG) | Bintan info | Public domain |
 | [Sun Chuanfang.jpg](https://commons.wikimedia.org/wiki/File:Sun_Chuanfang.jpg) | Unknown authorUnknown author | Public domain |
+| [Sun Dianying 孙殿英.jpg](https://commons.wikimedia.org/wiki/File:Sun_Dianying_%E5%AD%99%E6%AE%BF%E8%8B%B1.jpg) | Unknown authorUnknown author | Public domain |
+| [Sun Dianying.jpg](https://commons.wikimedia.org/wiki/File:Sun_Dianying.jpg) | Unknown; scanned by 天竺鼠 | Public domain |
 | [Sun Moon Lake Sentinel-2B MSI 2024-04-04.jpg](https://commons.wikimedia.org/wiki/File:Sun_Moon_Lake_Sentinel-2B_MSI_2024-04-04.jpg) | Original data: ESA Copernicus Sentinel-2 Processed by Tiouraren (Y.-C. Tsai) | Attribution |
 | [Sun Quan Tang.jpg](https://commons.wikimedia.org/wiki/File:Sun_Quan_Tang.jpg) | Yan Liben | Public domain |
+| [Sun Yat Sen Historial Trail Marker 3.jpg](https://commons.wikimedia.org/wiki/File:Sun_Yat_Sen_Historial_Trail_Marker_3.jpg) | MowerBreeze at English Wikipedia | CC0 |
 | [Sun Yat-sen Mausoleum - 54400198691.jpg](https://commons.wikimedia.org/wiki/File:Sun_Yat-sen_Mausoleum_-_54400198691.jpg) | xiquinhosilva | CC BY 2.0 |
 | [Sunflower (Green symbol).svg](https://commons.wikimedia.org/wiki/File:Sunflower_(Green_symbol).svg) | Sunflower_(Green_symbol).png: Bündnis 90/Die Grünen derivative work: Rehua | CC BY-SA 3.0 |
 | [Sunflower Movement collage.jpg](https://commons.wikimedia.org/wiki/File:Sunflower_Movement_collage.jpg) | KOKUYO合併 | CC BY-SA 3.0 |
@@ -10881,6 +10988,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Tainan Airport logo.svg](https://commons.wikimedia.org/wiki/File:Tainan_Airport_logo.svg) | 臺南機場,Tainan Airport | Attribution |
 | [Tainan Airport.jpg](https://commons.wikimedia.org/wiki/File:Tainan_Airport.jpg) | koika | CC BY-SA 3.0 |
 | [Tainan City Government Logo.svg](https://commons.wikimedia.org/wiki/File:Tainan_City_Government_Logo.svg) | Tainan City Government | Public domain |
+| [Tainan City's cover.jpg](https://commons.wikimedia.org/wiki/File:Tainan_City's_cover.jpg) | The idea was come from the user ASDFGH's "Kaohsiung\Taipei montage.png" | CC BY-SA 3.0 |
 | [Taipei 101 2009 amk-EditMylius.jpg](https://commons.wikimedia.org/wiki/File:Taipei_101_2009_amk-EditMylius.jpg) | AngMoKio | CC BY-SA 3.0 |
 | [Taipei 101 from Xiangshan 20240729.jpg](https://commons.wikimedia.org/wiki/File:Taipei_101_from_Xiangshan_20240729.jpg) | Sinsyuan | CC BY-SA 4.0 |
 | [Taipei 101 logo.svg](https://commons.wikimedia.org/wiki/File:Taipei_101_logo.svg) | Taipei Financial Center Corporation | Public domain |
@@ -10890,6 +10998,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Taipei Songshan Airport 1st Terminal Building 20090926.JPG](https://commons.wikimedia.org/wiki/File:Taipei_Songshan_Airport_1st_Terminal_Building_20090926.JPG) | 玄史生 | CC BY-SA 3.0 |
 | [Taipei main station exterior 2018.png](https://commons.wikimedia.org/wiki/File:Taipei_main_station_exterior_2018.png) | User:Stck w | CC BY-SA 4.0 |
 | [Taiping Heavenly Kingdom map zh-cn.svg](https://commons.wikimedia.org/wiki/File:Taiping_Heavenly_Kingdom_map_zh-cn.svg) | Translated by Jeffchu2014; Originated by M.Bitton and derived from File:China 1820 de.svg | CC BY 4.0 |
+| [Taiping Heavenly Kingdom map.svg](https://commons.wikimedia.org/wiki/File:Taiping_Heavenly_Kingdom_map.svg) | M.Bitton | CC BY-SA 4.0 |
 | [Taiping2.PNG](https://commons.wikimedia.org/wiki/File:Taiping2.PNG) | Zolo | CC BY-SA 3.0 |
 | [Taira no Kiyomori Portrait by Fujiwara Tamenobu and Takenobu.png](https://commons.wikimedia.org/wiki/File:Taira_no_Kiyomori_Portrait_by_Fujiwara_Tamenobu_and_Takenobu.png) | Artist: Fujiwara Tamenobu (藤原為信 - ためのぶ) and Takenobu (豪信 たけのぶ) (both dates of birth and de | Public domain |
 | [Taira no Kiyomori,TenshiSekkanMiei.jpg](https://commons.wikimedia.org/wiki/File:Taira_no_Kiyomori%2CTenshiSekkanMiei.jpg) | Fujiwara no Gōshin | Public domain |
@@ -10937,6 +11046,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Takedono no Rakugan 高殿落雁 (BM 2008,3037.19902 1).jpg](https://commons.wikimedia.org/wiki/File:Takedono_no_Rakugan_%E9%AB%98%E6%AE%BF%E8%90%BD%E9%9B%81_(BM_2008%2C3037.19902_1).jpg) | Print artist: Utagawa Kuniyoshi (歌川国芳) Published by: Enshuya Matabei (遠州屋又兵衛) | Public domain |
 | [Takhte Soleyman (whole view).JPG](https://commons.wikimedia.org/wiki/File:Takhte_Soleyman_(whole_view).JPG) | Babak.golparian | CC BY-SA 4.0 |
 | [Taking of Jerusalem by the Crusaders, 15th July 1099.jpg](https://commons.wikimedia.org/wiki/File:Taking_of_Jerusalem_by_the_Crusaders%2C_15th_July_1099.jpg) | Émile Signol | Public domain |
+| [Taku Forts Landing.JPG](https://commons.wikimedia.org/wiki/File:Taku_Forts_Landing.JPG) | Unknown authorUnknown author | Public domain |
 | [Talgarth Town Hall (geograph 5962957) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Talgarth_Town_Hall_(geograph_5962957)_(cropped).jpg) | Fabian Musto | CC BY-SA 2.0 |
 | [Talleres Vasena restos, Plaza Martín Fierro 01.JPG](https://commons.wikimedia.org/wiki/File:Talleres_Vasena_restos%2C_Plaza_Mart%C3%ADn_Fierro_01.JPG) | Roberto Fiadone | CC BY-SA 4.0 |
 | [Tallinna vanalinn 2015.jpg](https://commons.wikimedia.org/wiki/File:Tallinna_vanalinn_2015.jpg) | Hiiumaamudeliklubi | CC BY-SA 4.0 |
@@ -10968,6 +11078,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Tanjung priok2.jpg](https://commons.wikimedia.org/wiki/File:Tanjung_priok2.jpg) | Hullie | CC BY-SA 3.0 |
 | [Tanks Destroyed Sinai.jpg](https://commons.wikimedia.org/wiki/File:Tanks_Destroyed_Sinai.jpg) | United States Army Heritage and Education Center | Public domain |
 | [Tannenberg3008.jpg](https://commons.wikimedia.org/wiki/File:Tannenberg3008.jpg) | US-Army under www.dean.usma.edu | Public domain |
+| [Tannu Uriankhai Recreated Banner.png](https://commons.wikimedia.org/wiki/File:Tannu_Uriankhai_Recreated_Banner.png) | DankMorocco | CC0 |
 | [Taokas.jpg](https://commons.wikimedia.org/wiki/File:Taokas.jpg) | Bellenion | CC BY-SA 4.0 |
 | [Taoyuan City Montages New.png](https://commons.wikimedia.org/wiki/File:Taoyuan_City_Montages_New.png) | Foxy1219(montage), Wang0857, vegafish, Mnb, KCS, Melonfly, Pipi. | CC BY-SA 4.0 |
 | [Taoyuan County Government 20080427.jpg](https://commons.wikimedia.org/wiki/File:Taoyuan_County_Government_20080427.jpg) | Mnb | CC BY-SA 3.0 |
@@ -11083,12 +11194,14 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [The Ci-Xi Imperial Dowager Empress (9.2).PNG](https://commons.wikimedia.org/wiki/File:The_Ci-Xi_Imperial_Dowager_Empress_(9.2).PNG) | John Yu Shuinling | Public domain |
 | [The City (198895997).jpeg](https://commons.wikimedia.org/wiki/File:The_City_(198895997).jpeg) | Marcelo Campi | CC BY-SA 3.0 |
 | [The Colombo Queen run aground during Linfa.jpg](https://commons.wikimedia.org/wiki/File:The_Colombo_Queen_run_aground_during_Linfa.jpg) | nolativ | CC BY 2.0 |
+| [The Complete Library in Four Sections (Siku Quanshu) WDL3020.jpg](https://commons.wikimedia.org/wiki/File:The_Complete_Library_in_Four_Sections_(Siku_Quanshu)_WDL3020.jpg) | Ji, Yun, 1724-1805 | Public domain |
 | [The Crystal Palace in Hyde Park for Grand International Exhibition of 1851.jpg](https://commons.wikimedia.org/wiki/File:The_Crystal_Palace_in_Hyde_Park_for_Grand_International_Exhibition_of_1851.jpg) | Read &amp; Co. Engravers &amp; Printers | Public domain |
 | [The Dalai Lama and Lobsang Sangay visit to Boston.jpg](https://commons.wikimedia.org/wiki/File:The_Dalai_Lama_and_Lobsang_Sangay_visit_to_Boston.jpg) | *christopher* | CC BY 2.0 |
 | [The Death of Gaston de Foix in the Battle of Ravenna.jpg](https://commons.wikimedia.org/wiki/File:The_Death_of_Gaston_de_Foix_in_the_Battle_of_Ravenna.jpg) | Ary Scheffer | Public domain |
 | [The Death of King Arthur by John Garrick.jpg](https://commons.wikimedia.org/wiki/File:The_Death_of_King_Arthur_by_John_Garrick.jpg) | John Mulcaster Carrick | Public domain |
 | [The Democratic Progressive Party Logo.svg](https://commons.wikimedia.org/wiki/File:The_Democratic_Progressive_Party_Logo.svg) | 民主進步黨、Smallabc改色 | Public domain |
 | [The Dubhlinn Gardens Dublin Castle 01.JPG](https://commons.wikimedia.org/wiki/File:The_Dubhlinn_Gardens_Dublin_Castle_01.JPG) | J.-H. Janßen | CC BY-SA 3.0 |
+| [The Emperor at the Kherlen river.jpg](https://commons.wikimedia.org/wiki/File:The_Emperor_at_the_Kherlen_river.jpg) | 禹之鼎 (Yu Zhiding) 范承烈 (Fan Chenglie) | Public domain |
 | [The Europa series 200 € obverse side.jpg](https://commons.wikimedia.org/wiki/File:The_Europa_series_200_%E2%82%AC_obverse_side.jpg) | Robert Kalina, redesign by Reinhold Gerstetter | ECB decisions ECB/2003/4 and ECB/2003/5 |
 | [The Execution of Jalal-al-Din Firuzshah II (r1290-96), Jami al-Tawarikh (Alauddin Khalji detail).jpg](https://commons.wikimedia.org/wiki/File:The_Execution_of_Jalal-al-Din_Firuzshah_II_(r1290-96)%2C_Jami_al-Tawarikh_(Alauddin_Khalji_detail).jpg) | 14th century author | Public domain |
 | [The Family of the King of Etruria (cropped).jpg](https://commons.wikimedia.org/wiki/File:The_Family_of_the_King_of_Etruria_(cropped).jpg) | François-Xavier Fabre | Public domain |
@@ -11186,6 +11299,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [They crashed into Persian army with tremendous force.jpg](https://commons.wikimedia.org/wiki/File:They_crashed_into_Persian_army_with_tremendous_force.jpg) | Walter Crane | Public domain |
 | [Thimphu-12-vom Buddha Dordenma-2015-gje.jpg](https://commons.wikimedia.org/wiki/File:Thimphu-12-vom_Buddha_Dordenma-2015-gje.jpg) | Gerd Eichmann | CC BY-SA 4.0 |
 | [Thingvellir.jpg](https://commons.wikimedia.org/wiki/File:Thingvellir.jpg) | Andreas Tille | CC BY-SA 4.0 |
+| [Third Battle of Nanking.jpg](https://commons.wikimedia.org/wiki/File:Third_Battle_of_Nanking.jpg) | Unknown 19th century | Public domain |
 | [Third Taiwan Strait Crisis map.png](https://commons.wikimedia.org/wiki/File:Third_Taiwan_Strait_Crisis_map.png) | BlueHypercane761 | CC0 |
 | [Thirdimamateflag.svg](https://commons.wikimedia.org/wiki/File:Thirdimamateflag.svg) | Thirdimamateflag.gif: Mikewazhere derivative work: Hydrox (talk) | Public domain |
 | [This plate on the way of bridge.jpg](https://commons.wikimedia.org/wiki/File:This_plate_on_the_way_of_bridge.jpg) | Horiuchi | Public domain |
@@ -11197,6 +11311,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Thomas Stewart – Chevalier d'Eon.jpg](https://commons.wikimedia.org/wiki/File:Thomas_Stewart_%E2%80%93_Chevalier_d'Eon.jpg) | Thomas Stewart | Public domain |
 | [Thomson, King Mongkut of Siam (crop).jpg](https://commons.wikimedia.org/wiki/File:Thomson%2C_King_Mongkut_of_Siam_(crop).jpg) | — | Public domain |
 | [Three Campaigns of Chinese Civil War.png](https://commons.wikimedia.org/wiki/File:Three_Campaigns_of_Chinese_Civil_War.png) | SY | CC BY-SA 4.0 |
+| [Three Feudatories.png](https://commons.wikimedia.org/wiki/File:Three_Feudatories.png) | SY | CC BY-SA 4.0 |
 | [Three Kingdoms of Korea Map.png](https://commons.wikimedia.org/wiki/File:Three_Kingdoms_of_Korea_Map.png) | — | CC BY-SA 3.0 |
 | [Three Mile Island (color)-2.jpg](https://commons.wikimedia.org/wiki/File:Three_Mile_Island_(color)-2.jpg) | United States Department of Energy | Public domain |
 | [Three Mile Island (color).jpg](https://commons.wikimedia.org/wiki/File:Three_Mile_Island_(color).jpg) | United States Department of Energy | Public domain |
@@ -11672,6 +11787,8 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Vercors 001.jpg](https://commons.wikimedia.org/wiki/File:Vercors_001.jpg) | Johan N | CC BY-SA 3.0 |
 | [Vercors Glandasse.jpg](https://commons.wikimedia.org/wiki/File:Vercors_Glandasse.jpg) | — | CC BY-SA 3.0 |
 | [Verdun Treaty 843.svg](https://commons.wikimedia.org/wiki/File:Verdun_Treaty_843.svg) | FlyingPC | CC BY-SA 3.0 |
+| [Vereshchagin-Ruins-in-Chuguchak.JPG](https://commons.wikimedia.org/wiki/File:Vereshchagin-Ruins-in-Chuguchak.JPG) | Vasily Vereshchagin | Public domain |
+| [Vereshchagin-Ruins-of-the-Theater-in-Chuguchak.jpg](https://commons.wikimedia.org/wiki/File:Vereshchagin-Ruins-of-the-Theater-in-Chuguchak.jpg) | Vasily Vereshchagin | Public domain |
 | [Vergina Sun WIPO.svg](https://commons.wikimedia.org/wiki/File:Vergina_Sun_WIPO.svg) | ‍Philly boy92 | CC BY-SA 3.0 |
 | [Vernet - Bataille d'Isly - 1846.jpg](https://commons.wikimedia.org/wiki/File:Vernet_-_Bataille_d'Isly_-_1846.jpg) | Horace Vernet | Public domain |
 | [Verrazano - Narrows Bridge4.jpg](https://commons.wikimedia.org/wiki/File:Verrazano_-_Narrows_Bridge4.jpg) | Joe Mazzola | CC BY-SA 2.0 |
@@ -11680,6 +11797,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Versailles Palace (FRA) – Equestrian Olympic Venue.jpg](https://commons.wikimedia.org/wiki/File:Versailles_Palace_(FRA)_%E2%80%93_Equestrian_Olympic_Venue.jpg) | ToucanWings | CC BY-SA 3.0 |
 | [Versailles chateau.jpg](https://commons.wikimedia.org/wiki/File:Versailles_chateau.jpg) | Marc Vassal | CC BY-SA 3.0 |
 | [Vertrag von Verdun zh.svg](https://commons.wikimedia.org/wiki/File:Vertrag_von_Verdun_zh.svg) | File:Vertrag von Verdun.svg: Furfur derivative work: GnolizX | CC BY-SA 4.0 |
+| [Veselovski-1898-Yakub-Bek.jpg](https://commons.wikimedia.org/wiki/File:Veselovski-1898-Yakub-Bek.jpg) | Unknown authorUnknown author | Public domain |
 | [Vesper bell at Todaiji.jpg](https://commons.wikimedia.org/wiki/File:Vesper_bell_at_Todaiji.jpg) | — | Public domain |
 | [Vessillo della Repubblica Ambrosiana (1447-1450).jpg](https://commons.wikimedia.org/wiki/File:Vessillo_della_Repubblica_Ambrosiana_(1447-1450).jpg) | — | Public domain |
 | [Vesuvius from Pompeii.jpg](https://commons.wikimedia.org/wiki/File:Vesuvius_from_Pompeii.jpg) | — | CC BY-SA 3.0 |
@@ -11704,6 +11822,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Victoria Cross 2.jpg](https://commons.wikimedia.org/wiki/File:Victoria_Cross_2.jpg) | Arghya1999 | CC BY-SA 3.0 |
 | [Victoria Memorial situated in Kolkata.jpg](https://commons.wikimedia.org/wiki/File:Victoria_Memorial_situated_in_Kolkata.jpg) | Subhrajyoti07 | CC BY-SA 4.0 |
 | [Victoria view from Bel Eau asv2024-09 img3.jpg](https://commons.wikimedia.org/wiki/File:Victoria_view_from_Bel_Eau_asv2024-09_img3.jpg) | A.Savin | FAL |
+| [Victory banquet at the Ziguangge (Hall of Purple Glaze).jpg](https://commons.wikimedia.org/wiki/File:Victory_banquet_at_the_Ziguangge_(Hall_of_Purple_Glaze).jpg) | A collaboration between Chinese and European painters. The Jesuit missionaries involved in | Public domain |
 | [Victory in Battle of Dien Bien Phu.jpg](https://commons.wikimedia.org/wiki/File:Victory_in_Battle_of_Dien_Bien_Phu.jpg) | Vietnam People's Army | Public domain |
 | [Vienna Battle 1683.jpg](https://commons.wikimedia.org/wiki/File:Vienna_Battle_1683.jpg) | Frans Geffels | Public domain |
 | [Vienna rail station, Warsaw.jpg](https://commons.wikimedia.org/wiki/File:Vienna_rail_station%2C_Warsaw.jpg) | Unknown authorUnknown author | Public domain |
@@ -11728,6 +11847,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [View from Busan Tower in 2018 (east).jpg](https://commons.wikimedia.org/wiki/File:View_from_Busan_Tower_in_2018_(east).jpg) | Christophe95 | CC BY-SA 4.0 |
 | [View from Castle.JPG](https://commons.wikimedia.org/wiki/File:View_from_Castle.JPG) | — | CC BY-SA 3.0 |
 | [View of Assandh town from the Stupa.jpg](https://commons.wikimedia.org/wiki/File:View_of_Assandh_town_from_the_Stupa.jpg) | Anamdas | CC BY-SA 4.0 |
+| [View of Canton factories.jpg](https://commons.wikimedia.org/wiki/File:View_of_Canton_factories.jpg) | William Daniell | Public domain |
 | [View of Empire State Building from Rockefeller Center New York City dllu (cropped).jpg](https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg) | Dllu | CC BY-SA 4.0 |
 | [View of Herat in 2009.jpg](https://commons.wikimedia.org/wiki/File:View_of_Herat_in_2009.jpg) | Employee of the U.S. State Department | Public domain |
 | [View of Kairouan from the Minaret of the Great Mosque - Tunisia - 1899.jpg](https://commons.wikimedia.org/wiki/File:View_of_Kairouan_from_the_Minaret_of_the_Great_Mosque_-_Tunisia_-_1899.jpg) | Unknown authorUnknown author | Public domain |
@@ -11847,6 +11967,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Vytautas the Great Bridge from hill, Kaunas, Lithuania - Diliff.jpg](https://commons.wikimedia.org/wiki/File:Vytautas_the_Great_Bridge_from_hill%2C_Kaunas%2C_Lithuania_-_Diliff.jpg) | Diliff | CC BY-SA 3.0 |
 | [Văn Miếu Môn.jpg](https://commons.wikimedia.org/wiki/File:V%C4%83n_Mi%E1%BA%BFu_M%C3%B4n.jpg) | Thuydaonguyen | CC BY-SA 3.0 |
 | [W. & A.K. Johnston. Asia Minor. 1911 A.jpg](https://commons.wikimedia.org/wiki/File:W._%26_A.K._Johnston._Asia_Minor._1911_A.jpg) | Alexander Keith Johnston | Public domain |
+| [W. A. P. Martin & faculty.jpg](https://commons.wikimedia.org/wiki/File:W._A._P._Martin_%26_faculty.jpg) | Not identified | Public domain |
 | [W020090827535348204915.jpg](https://commons.wikimedia.org/wiki/File:W020090827535348204915.jpg) | People's Liberation Army | Public domain |
 | [W88 warhead diagram-num.svg](https://commons.wikimedia.org/wiki/File:W88_warhead_diagram-num.svg) | Ayack | CC BY-SA 3.0 |
 | [WBK -battle of Bzura 1939.jpg](https://commons.wikimedia.org/wiki/File:WBK_-battle_of_Bzura_1939.jpg) | Unknown authorUnknown author | Public domain |
@@ -12025,6 +12146,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Wu Sangui.jpg](https://commons.wikimedia.org/wiki/File:Wu_Sangui.jpg) | Author in Qing Dynasty | Public domain |
 | [Wu in China.png](https://commons.wikimedia.org/wiki/File:Wu_in_China.png) | ASDFGHJ | CC BY-SA 3.0 |
 | [WuSangui.jpg](https://commons.wikimedia.org/wiki/File:WuSangui.jpg) | Unknown authorUnknown author | Public domain |
+| [WuchangUprising.jpg](https://commons.wikimedia.org/wiki/File:WuchangUprising.jpg) | Mongol | CC BY-SA 3.0 |
 | [Wufi-1991.jpg](https://commons.wikimedia.org/wiki/File:Wufi-1991.jpg) | Chngthengteng | CC BY-SA 4.0 |
 | [Wuhan 1938.jpg](https://commons.wikimedia.org/wiki/File:Wuhan_1938.jpg) | 唐古樵 | Public domain |
 | [Wuhan Yangtze River Bridge-1.jpg](https://commons.wikimedia.org/wiki/File:Wuhan_Yangtze_River_Bridge-1.jpg) | Fllee | CC BY-SA 3.0 |
@@ -12036,6 +12158,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Władysław Gomułka 1960.jpg](https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Gomu%C5%82ka_1960.jpg) | unknown-anonymous | Public domain |
 | [Władysław Warneńczyk seal 1438 (cropped).PNG](https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Warne%C5%84czyk_seal_1438_(cropped).PNG) | AnonymousUnknown author | Public domain |
 | [Władysław Łokietek and Florian Szary in 1331.PNG](https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_%C5%81okietek_and_Florian_Szary_in_1331.PNG) | Anonymous plate | Public domain |
+| [XM - Khorgos Port - Qing-Russia conference.jpg](https://commons.wikimedia.org/wiki/File:XM_-_Khorgos_Port_-_Qing-Russia_conference.jpg) | User:CatOnMars | CC BY 4.0 |
 | [XXX Church Logo black.png](https://commons.wikimedia.org/wiki/File:XXX_Church_Logo_black.png) | XXXchurch.com | CC BY-SA 4.0 |
 | [Xanadu (54565367991).jpg](https://commons.wikimedia.org/wiki/File:Xanadu_(54565367991).jpg) | xiquinhosilva | CC BY 2.0 |
 | [Xela to Lake Atitlan Trek (Guatemala, February 2020) - 8 (49991937477).jpg](https://commons.wikimedia.org/wiki/File:Xela_to_Lake_Atitlan_Trek_(Guatemala%2C_February_2020)_-_8_(49991937477).jpg) | Bruno Rijsman | CC BY-SA 2.0 |
@@ -12043,6 +12166,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Xi Jinping March 2017.jpg](https://commons.wikimedia.org/wiki/File:Xi_Jinping_March_2017.jpg) | U.S. Department of State from United States | Public domain |
 | [Xi Jinping on August 18, 2026 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Xi_Jinping_on_August_18%2C_2026_(cropped).jpg) | Presidencia de la República del Ecuador | Public domain |
 | [Xi Zhongxun, Saifuddin Azizi, Burhan Shahidi (cropped).jpg](https://commons.wikimedia.org/wiki/File:Xi_Zhongxun%2C_Saifuddin_Azizi%2C_Burhan_Shahidi_(cropped).jpg) | Unknown authorUnknown author | Public domain |
+| [Xiamen night cityscape 2018 - Flickr - Jaykhuang.jpg](https://commons.wikimedia.org/wiki/File:Xiamen_night_cityscape_2018_-_Flickr_-_Jaykhuang.jpg) | Jay Huang from Pleasanton, USA | CC BY 2.0 |
 | [Xian Great Mosque 07 (5458567815).jpg](https://commons.wikimedia.org/wiki/File:Xian_Great_Mosque_07_(5458567815).jpg) | Ronnie Macdonald from Chelmsford, United Kingdom | CC BY 2.0 |
 | [Xian museum.jpg](https://commons.wikimedia.org/wiki/File:Xian_museum.jpg) | user:Robin Chen | Public domain |
 | [Xiang Yu.jpg](https://commons.wikimedia.org/wiki/File:Xiang_Yu.jpg) | ShangGuan Zhou（上官周） | Public domain |
@@ -12053,6 +12177,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Xilaian Incident.jpg](https://commons.wikimedia.org/wiki/File:Xilaian_Incident.jpg) | Unknown authorUnknown author | Public domain |
 | [Xinban Special District 20241203 (54182542495).jpg](https://commons.wikimedia.org/wiki/File:Xinban_Special_District_20241203_(54182542495).jpg) | xiangyang17 | CC BY 2.0 |
 | [Xincai County aerial view.jpg](https://commons.wikimedia.org/wiki/File:Xincai_County_aerial_view.jpg) | Windmemories | CC BY-SA 4.0 |
+| [Xinhai Qiu Baolu Sishi Jinianbei, Chengdu.jpg](https://commons.wikimedia.org/wiki/File:Xinhai_Qiu_Baolu_Sishi_Jinianbei%2C_Chengdu.jpg) | M. Weitzel | CC BY 3.0 |
 | [Xinjiang prfc map2.png](https://commons.wikimedia.org/wiki/File:Xinjiang_prfc_map2.png) | ASDFGH | Public domain |
 | [Xinjiang regions simplified.png](https://commons.wikimedia.org/wiki/File:Xinjiang_regions_simplified.png) | Quigley | CC BY-SA 3.0 |
 | [Xinyang backyard furnaces.jpg](https://commons.wikimedia.org/wiki/File:Xinyang_backyard_furnaces.jpg) | Unknown authorUnknown author | Public domain |
@@ -12084,8 +12209,11 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [YanQing.PNG](https://commons.wikimedia.org/wiki/File:YanQing.PNG) | Chen Hongshou | Public domain |
 | [Yang Guifei by Uemura Shoen (Shohaku Art Museum).jpg](https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg) | Shoen Uemura | Public domain |
 | [Yangshan-Port-Containers.jpg](https://commons.wikimedia.org/wiki/File:Yangshan-Port-Containers.jpg) | Reb42 | CC BY 3.0 |
+| [Yangzhou massacre.jpg](https://commons.wikimedia.org/wiki/File:Yangzhou_massacre.jpg) | Unknown authorUnknown author | Public domain |
 | [Yaoundé view from central market (2014).JPG](https://commons.wikimedia.org/wiki/File:Yaound%C3%A9_view_from_central_market_(2014).JPG) | Bdx | CC BY-SA 4.0 |
 | [YaranKudeta3Esfand1299.jpg](https://commons.wikimedia.org/wiki/File:YaranKudeta3Esfand1299.jpg) | Unknown authorUnknown author | Public domain |
+| [Yarkand-aman-is-khan-d03.jpg](https://commons.wikimedia.org/wiki/File:Yarkand-aman-is-khan-d03.jpg) | Colegota | CC BY-SA 2.5 es |
+| [Yarkand-calles-d01.jpg](https://commons.wikimedia.org/wiki/File:Yarkand-calles-d01.jpg) | Colegota | CC BY-SA 2.5 es |
 | [Yaroslavovo Dvorische 01.jpg](https://commons.wikimedia.org/wiki/File:Yaroslavovo_Dvorische_01.jpg) | Lite | CC BY-SA 3.0 |
 | [Yasuda Auditorium.jpg](https://commons.wikimedia.org/wiki/File:Yasuda_Auditorium.jpg) | Wiiii | CC BY-SA 3.0 |
 | [YatsushiroSeaN700.jpg](https://commons.wikimedia.org/wiki/File:YatsushiroSeaN700.jpg) | Junpei5885 | CC BY-SA 3.0 |
@@ -12094,7 +12222,9 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Yavuz sultan selim köprüsü (cropped).jpg](https://commons.wikimedia.org/wiki/File:Yavuz_sultan_selim_k%C3%B6pr%C3%BCs%C3%BC_(cropped).jpg) | Ezzeldin.Elbaksawy | CC BY-SA 4.0 |
 | [Yaxchilan Lintel 24.jpg](https://commons.wikimedia.org/wiki/File:Yaxchilan_Lintel_24.jpg) | — | CC BY-SA 3.0 |
 | [YazdegerdIICoinHistoryofIran.jpg](https://commons.wikimedia.org/wiki/File:YazdegerdIICoinHistoryofIran.jpg) | Classical Numismatic Group; [1] | CC BY-SA 3.0 |
+| [Yellow Crane Tower 61491-Wuhan (49150476391).jpg](https://commons.wikimedia.org/wiki/File:Yellow_Crane_Tower_61491-Wuhan_(49150476391).jpg) | xiquinhosilva | CC BY 2.0 |
 | [Yellow River Flooded Area 1938.svg](https://commons.wikimedia.org/wiki/File:Yellow_River_Flooded_Area_1938.svg) | Stevenliuyi | CC BY-SA 4.0 |
+| [Yellow River watercourse change 1855.svg](https://commons.wikimedia.org/wiki/File:Yellow_River_watercourse_change_1855.svg) | Stevenliuyi | CC BY-SA 4.0 |
 | [Yellow flag waving.svg](https://commons.wikimedia.org/wiki/File:Yellow_flag_waving.svg) | .mw-parser-output .ubx-floatdefault[dir="ltr"],.mw-parser-output .ubx-floatopposite[dir="r | CC BY-SA 3.0 |
 | [Yellow ribbons for memorial of the sinking of MV Sewol (20140507).png](https://commons.wikimedia.org/wiki/File:Yellow_ribbons_for_memorial_of_the_sinking_of_MV_Sewol_(20140507).png) | Korea.net | CC BY-SA 2.0 |
 | [YellowFeverVirus.jpg](https://commons.wikimedia.org/wiki/File:YellowFeverVirus.jpg) | Erskine Palmer, Ph.D. | Public domain |
@@ -12134,6 +12264,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [YuanEmperorAlbumGenghisPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg) | Unknown authorUnknown author | Public domain |
 | [YuanEmperorAlbumKhubilaiPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumKhubilaiPortrait.jpg) | Araniko | Public domain |
 | [YuanShikaiPresidente1915.jpg](https://commons.wikimedia.org/wiki/File:YuanShikaiPresidente1915.jpg) | Photo by Rio V. De Sieux [1] | Public domain |
+| [Yuanmingyuan Ruins of Dashuifa 20120715.JPG](https://commons.wikimedia.org/wiki/File:Yuanmingyuan_Ruins_of_Dashuifa_20120715.JPG) | 颐园新居 | CC BY-SA 3.0 |
 | [Yuen Dynasty 1294 - Goryeo as vassal.png](https://commons.wikimedia.org/wiki/File:Yuen_Dynasty_1294_-_Goryeo_as_vassal.png) | Yuen_Dynasty_1294.png: Ian Kiu derivative work: Idh0854 (talk) | CC BY 3.0 |
 | [Yuet-Meng 1.jpg](https://commons.wikimedia.org/wiki/File:Yuet-Meng_1.jpg) | zh.wikipedia user:Betoseha | Public domain |
 | [Yueyu-vector.svg](https://commons.wikimedia.org/wiki/File:Yueyu-vector.svg) | LiliCharlie | CC BY-SA 4.0 |
@@ -12179,6 +12310,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [ZhangXunLibroDePutnamWeale.jpg](https://commons.wikimedia.org/wiki/File:ZhangXunLibroDePutnamWeale.jpg) | Rowanwindwhistler | CC BY-SA 3.0 |
 | [Zhangxun.jpg](https://commons.wikimedia.org/wiki/File:Zhangxun.jpg) | Unknown, photographed in Republic of China | Public domain |
 | [Zhangzuolin.jpg](https://commons.wikimedia.org/wiki/File:Zhangzuolin.jpg) | B. Nagakiya | Public domain |
+| [Zhaoqing Qixing Yan 2013.10.13 10-10-56.jpg](https://commons.wikimedia.org/wiki/File:Zhaoqing_Qixing_Yan_2013.10.13_10-10-56.jpg) | Zhangzhugang | CC BY-SA 4.0 |
 | [Zhenbao island.png](https://commons.wikimedia.org/wiki/File:Zhenbao_island.png) | Zhuwq | CC BY-SA 3.0 |
 | [Zheng He statue (cropped).jpg](https://commons.wikimedia.org/wiki/File:Zheng_He_statue_(cropped).jpg) | 22Kartika | CC BY-SA 3.0 |
 | [ZhengHeShips.gif](https://commons.wikimedia.org/wiki/File:ZhengHeShips.gif) | — | Public domain |
@@ -12199,6 +12331,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Zonaro GatesofConst.jpg](https://commons.wikimedia.org/wiki/File:Zonaro_GatesofConst.jpg) | Fausto Zonaro | Public domain |
 | [Zone portuaire calais phare.jpg](https://commons.wikimedia.org/wiki/File:Zone_portuaire_calais_phare.jpg) | Romainberth | CC BY-SA 3.0 |
 | [Zone urbaine (VICHY,FR03).jpg](https://commons.wikimedia.org/wiki/File:Zone_urbaine_(VICHY%2CFR03).jpg) | jean-louis Zimmermann | CC BY 2.0 |
+| [Zongli Yamen.jpg](https://commons.wikimedia.org/wiki/File:Zongli_Yamen.jpg) | Enrique Stanko Vráz | Public domain |
 | [Zoser Pyramid (2347235367).jpg](https://commons.wikimedia.org/wiki/File:Zoser_Pyramid_(2347235367).jpg) | Francisco Anzola | CC BY 2.0 |
 | [Zubia jun.jpg](https://commons.wikimedia.org/wiki/File:Zubia_jun.jpg) | Javier Mediavilla Ezquibela Esta imagen tiene una licencia libre (que puedes ver abajo), p | CC BY-SA 2.0 |
 | [Zugdidi Montage by Gaeser.png](https://commons.wikimedia.org/wiki/File:Zugdidi_Montage_by_Gaeser.png) | File:Dadiani-Old.jpg by unknown auter the rest by Lika (ლიკა) derivative work: George Mel  | CC BY-SA 3.0 |
@@ -12258,6 +12391,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Депортація українців у рамках акції «Вісла», квітень 1947 р.jpg](https://commons.wikimedia.org/wiki/File:%D0%94%D0%B5%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D1%86%D1%96%D1%8F_%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%86%D1%96%D0%B2_%D1%83_%D1%80%D0%B0%D0%BC%D0%BA%D0%B0%D1%85_%D0%B0%D0%BA%D1%86%D1%96%D1%97_%C2%AB%D0%92%D1%96%D1%81%D0%BB%D0%B0%C2%BB%2C_%D0%BA%D0%B2%D1%96%D1%82%D0%B5%D0%BD%D1%8C_1947_%D1%80.jpg) | Unknown authorUnknown author | Public domain |
 | [Дніпрогес з висоти.jpg](https://commons.wikimedia.org/wiki/File:%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE%D0%B3%D0%B5%D1%81_%D0%B7_%D0%B2%D0%B8%D1%81%D0%BE%D1%82%D0%B8.jpg) | Anatoliy Volkov | CC BY-SA 4.0 |
 | [Дніпрогес.jpg](https://commons.wikimedia.org/wiki/File:%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE%D0%B3%D0%B5%D1%81.jpg) | A1 | CC BY 3.0 |
+| [Дом товарищества «Кунст и Альберс» (Приморский край, Владивосток, Светланская улица, 33) 2.jpg](https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC_%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B8%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%B0_%C2%AB%D0%9A%D1%83%D0%BD%D1%81%D1%82_%D0%B8_%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%81%C2%BB_(%D0%9F%D1%80%D0%B8%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9%2C_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA%2C_%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C_33)_2.jpg) | Genkayo | CC BY-SA 3.0 |
 | [Донские казаки ст. Ново-Николаевской, начало XX в.jpg](https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BD%D1%81%D0%BA%D0%B8%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B0%D0%BA%D0%B8_%D1%81%D1%82._%D0%9D%D0%BE%D0%B2%D0%BE-%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B9%2C_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D0%BE_XX_%D0%B2.jpg) | not specified | Public domain |
 | [Друцкое городище.jpg](https://commons.wikimedia.org/wiki/File:%D0%94%D1%80%D1%83%D1%86%D0%BA%D0%BE%D0%B5_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%89%D0%B5.jpg) | Δημήτριος | CC BY-SA 4.0 |
 | [Дутов.jpg](https://commons.wikimedia.org/wiki/File:%D0%94%D1%83%D1%82%D0%BE%D0%B2.jpg) | unknown; photo retake by George Shuklin (talk) | Public domain |
@@ -12265,6 +12399,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Карло Боссоли. Ханский дворец.jpg](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%BB%D0%BE_%D0%91%D0%BE%D1%81%D1%81%D0%BE%D0%BB%D0%B8._%D0%A5%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86.jpg) | Carlo Bossoli | Public domain |
 | [Карта Ивана Львова.jpg](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D1%82%D0%B0_%D0%98%D0%B2%D0%B0%D0%BD%D0%B0_%D0%9B%D1%8C%D0%B2%D0%BE%D0%B2%D0%B0.jpg) | Иван Львов | Public domain |
 | [Карта Северо-западного Кавказа (1816―1826).jpg](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D1%82%D0%B0_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BE-%D0%B7%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE_%D0%9A%D0%B0%D0%B2%D0%BA%D0%B0%D0%B7%D0%B0_(1816%E2%80%951826).jpg) | Военно-исторический отдел штаба Кавказского военного округа | Public domain |
+| [Карта бассейна реки Или.png](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D1%82%D0%B0_%D0%B1%D0%B0%D1%81%D1%81%D0%B5%D0%B9%D0%BD%D0%B0_%D1%80%D0%B5%D0%BA%D0%B8_%D0%98%D0%BB%D0%B8.png) | С.Н. Велецкий (1864 -?) | Public domain |
 | [Карта боевых действий на Востоке Украины.svg](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D1%82%D0%B0_%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D1%85_%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B9_%D0%BD%D0%B0_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D0%BA%D0%B5_%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D1%8B.svg) | Marktaff, ZomBear | CC BY-SA 4.0 |
 | [Киров Сергей Миронович (фото М. Калашникова).jpg](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%BE%D0%B2_%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9_%D0%9C%D0%B8%D1%80%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_(%D1%84%D0%BE%D1%82%D0%BE_%D0%9C._%D0%9A%D0%B0%D0%BB%D0%B0%D1%88%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0).jpg) | Mikhail Mikhaylovich Kalashnikov | Public domain |
 | [Князь Андрей Боголюбский.jpg](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BD%D1%8F%D0%B7%D1%8C_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D0%BB%D1%8E%D0%B1%D1%81%D0%BA%D0%B8%D0%B9.jpg) | Viktor Vasnetsov | Public domain |
@@ -12311,6 +12446,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Римський договір.jpg](https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B8%D0%BC%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D1%96%D1%80.jpg) | Рома | CC0 |
 | [СШ ГЭС.jpg](https://commons.wikimedia.org/wiki/File:%D0%A1%D0%A8_%D0%93%D0%AD%D0%A1.jpg) | Yury Marchenko | CC BY 3.0 |
 | [Святой Георгий Победоносец, фреска 12 века, Старая Ладога.jpg](https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B9_%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D0%BE%D0%BD%D0%BE%D1%81%D0%B5%D1%86%2C_%D1%84%D1%80%D0%B5%D1%81%D0%BA%D0%B0_12_%D0%B2%D0%B5%D0%BA%D0%B0%2C_%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F_%D0%9B%D0%B0%D0%B4%D0%BE%D0%B3%D0%B0.jpg) | Dion Art | CC BY-SA 4.0 |
+| [Сражение при Ешилькуле, 1759, уйгуры-кашкарцыvsманьчжуро-монголы-ханьцы.jpg](https://commons.wikimedia.org/wiki/File:%D0%A1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BF%D1%80%D0%B8_%D0%95%D1%88%D0%B8%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D0%B5%2C_1759%2C_%D1%83%D0%B9%D0%B3%D1%83%D1%80%D1%8B-%D0%BA%D0%B0%D1%88%D0%BA%D0%B0%D1%80%D1%86%D1%8Bvs%D0%BC%D0%B0%D0%BD%D1%8C%D1%87%D0%B6%D1%83%D1%80%D0%BE-%D0%BC%D0%BE%D0%BD%D0%B3%D0%BE%D0%BB%D1%8B-%D1%85%D0%B0%D0%BD%D1%8C%D1%86%D1%8B.jpg) | "Qing troops battling moslem insurgents" | Public domain |
 | [Стартовый комплекс космодрома Восточный перед первым пуском.jpg](https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%B4%D1%80%D0%BE%D0%BC%D0%B0_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4_%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%BC_%D0%BF%D1%83%D1%81%D0%BA%D0%BE%D0%BC.jpg) | Владислав Ларкин | CC BY-SA 4.0 |
 | [Стелла с обозначением места города Искер.jpg](https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B5%D0%BB%D0%BB%D0%B0_%D1%81_%D0%BE%D0%B1%D0%BE%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC_%D0%BC%D0%B5%D1%81%D1%82%D0%B0_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%98%D1%81%D0%BA%D0%B5%D1%80.jpg) | Дмитрий Кошелев | CC BY-SA 4.0 |
 | [Судоходный канал.JPG](https://commons.wikimedia.org/wiki/File:%D0%A1%D1%83%D0%B4%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB.JPG) | Дмитрий Николенко | Public domain |
@@ -12377,6 +12513,8 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [ベールイドーム.jpg](https://commons.wikimedia.org/wiki/File:%E3%83%99%E3%83%BC%E3%83%AB%E3%82%A4%E3%83%89%E3%83%BC%E3%83%A0.jpg) | Bergmann at Japanese Wikipedia | CC BY 3.0 |
 | [ホラズム遠征１.png](https://commons.wikimedia.org/wiki/File:%E3%83%9B%E3%83%A9%E3%82%BA%E3%83%A0%E9%81%A0%E5%BE%81%EF%BC%91.png) | トムル | CC0 |
 | [レインボーブリッジ.JPG](https://commons.wikimedia.org/wiki/File:%E3%83%AC%E3%82%A4%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8.JPG) | Hirokazu Sasao | CC BY-SA 3.0 |
+| [七星岩往市区方向远眺.JPG](https://commons.wikimedia.org/wiki/File:%E4%B8%83%E6%98%9F%E5%B2%A9%E5%BE%80%E5%B8%82%E5%8C%BA%E6%96%B9%E5%90%91%E8%BF%9C%E7%9C%BA.JPG) | Jeffery Law | CC BY-SA 4.0 |
+| [七星岩牌坊.jpg](https://commons.wikimedia.org/wiki/File:%E4%B8%83%E6%98%9F%E5%B2%A9%E7%89%8C%E5%9D%8A.jpg) | 星星 | CC BY-SA 4.0 |
 | [三一运动.jpg](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%B8%80%E8%BF%90%E5%8A%A8.jpg) | Unknown authorUnknown author | Public domain |
 | [三十年戰爭圖集.png](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%8D%81%E5%B9%B4%E6%88%B0%E7%88%AD%E5%9C%96%E9%9B%86.png) | Waylon1104 | Public domain |
 | [三国行政区划(繁).png](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%9B%BD%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%92(%E7%B9%81).png) | 玖巧仔 | CC BY-SA 3.0 |
@@ -12405,10 +12543,13 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [乾隆皇帝朝服像轴.png](https://commons.wikimedia.org/wiki/File:%E4%B9%BE%E9%9A%86%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E8%BD%B4.png) | Giuseppe Castiglione | Public domain |
 | [乾隆皇帝老年肖像.jpg](https://commons.wikimedia.org/wiki/File:%E4%B9%BE%E9%9A%86%E7%9A%87%E5%B8%9D%E8%80%81%E5%B9%B4%E8%82%96%E5%83%8F.jpg) | Qing Dynasty Imperial Painter | Public domain |
 | [二層橋02 (仁德湖內).JPG](https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E5%B1%A4%E6%A9%8B02_(%E4%BB%81%E5%BE%B7%E6%B9%96%E5%85%A7).JPG) | Pbdragonwang | CC BY-SA 3.0 |
+| [五华区与盘龙区天际线 - 航拍 - 2025-05-16 03.jpg](https://commons.wikimedia.org/wiki/File:%E4%BA%94%E5%8D%8E%E5%8C%BA%E4%B8%8E%E7%9B%98%E9%BE%99%E5%8C%BA%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_2025-05-16_03.jpg) | 瑞丽江的河水 | CC BY-SA 4.0 |
+| [五华区天际线 - 航拍 - 2025-05-16 04.jpg](https://commons.wikimedia.org/wiki/File:%E4%BA%94%E5%8D%8E%E5%8C%BA%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_2025-05-16_04.jpg) | 瑞丽江的河水 | CC BY-SA 4.0 |
 | [五铢钱 海昏侯国遗址2.jpg](https://commons.wikimedia.org/wiki/File:%E4%BA%94%E9%93%A2%E9%92%B1_%E6%B5%B7%E6%98%8F%E4%BE%AF%E5%9B%BD%E9%81%97%E5%9D%802.jpg) | 三猎 | CC BY-SA 4.0 |
 | [井手の沢古戦場碑.jpg](https://commons.wikimedia.org/wiki/File:%E4%BA%95%E6%89%8B%E3%81%AE%E6%B2%A2%E5%8F%A4%E6%88%A6%E5%A0%B4%E7%A2%91.jpg) | C2revenge | CC BY-SA 4.0 |
 | [今帰仁城跡 (Nakijin Castle Site) 23 Jul, 2011 - panoramio.jpg](https://commons.wikimedia.org/wiki/File:%E4%BB%8A%E5%B8%B0%E4%BB%81%E5%9F%8E%E8%B7%A1_(Nakijin_Castle_Site)_23_Jul%2C_2011_-_panoramio.jpg) | Hiroaki Kaneko | CC BY-SA 3.0 |
 | [仏心寺（佐賀市大財）の享保の飢饉供養塔「本州庶民餓死累葬之墓」.jpg](https://commons.wikimedia.org/wiki/File:%E4%BB%8F%E5%BF%83%E5%AF%BA%EF%BC%88%E4%BD%90%E8%B3%80%E5%B8%82%E5%A4%A7%E8%B2%A1%EF%BC%89%E3%81%AE%E4%BA%AB%E4%BF%9D%E3%81%AE%E9%A3%A2%E9%A5%89%E4%BE%9B%E9%A4%8A%E5%A1%94%E3%80%8C%E6%9C%AC%E5%B7%9E%E5%BA%B6%E6%B0%91%E9%A4%93%E6%AD%BB%E7%B4%AF%E8%91%AC%E4%B9%8B%E5%A2%93%E3%80%8D.jpg) | Peka | CC BY-SA 4.0 |
+| [伊犁将军府院内.jpg](https://commons.wikimedia.org/wiki/File:%E4%BC%8A%E7%8A%81%E5%B0%86%E5%86%9B%E5%BA%9C%E9%99%A2%E5%86%85.jpg) | HaziiDozen | CC BY-SA 4.0 |
 | [伏波山.JPG](https://commons.wikimedia.org/wiki/File:%E4%BC%8F%E6%B3%A2%E5%B1%B1.JPG) | Gisling | CC BY-SA 3.0 |
 | [余清芳紀念碑.JPG](https://commons.wikimedia.org/wiki/File:%E4%BD%99%E6%B8%85%E8%8A%B3%E7%B4%80%E5%BF%B5%E7%A2%91.JPG) | Pbdragonwang | CC BY-SA 3.0 |
 | [光绪帝.jpg](https://commons.wikimedia.org/wiki/File:%E5%85%89%E7%BB%AA%E5%B8%9D.jpg) | AnonymousUnknown author | Public domain |
@@ -12417,6 +12558,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [兰州皋兰山201905.jpg](https://commons.wikimedia.org/wiki/File:%E5%85%B0%E5%B7%9E%E7%9A%8B%E5%85%B0%E5%B1%B1201905.jpg) | Pieceofmetalwork | CC BY-SA 4.0 |
 | [共匪紅衛兵刊物「武漢鋼二司」報頭文章.jpg](https://commons.wikimedia.org/wiki/File:%E5%85%B1%E5%8C%AA%E7%B4%85%E8%A1%9B%E5%85%B5%E5%88%8A%E7%89%A9%E3%80%8C%E6%AD%A6%E6%BC%A2%E9%8B%BC%E4%BA%8C%E5%8F%B8%E3%80%8D%E5%A0%B1%E9%A0%AD%E6%96%87%E7%AB%A0.jpg) | 中央通訊社 | Public domain |
 | [兴教寺塔CNSN-029-014.jpg](https://commons.wikimedia.org/wiki/File:%E5%85%B4%E6%95%99%E5%AF%BA%E5%A1%94CNSN-029-014.jpg) | 汤馥鳞 | CC BY-SA 4.0 |
+| [军机处.JPG](https://commons.wikimedia.org/wiki/File:%E5%86%9B%E6%9C%BA%E5%A4%84.JPG) | Temlsth | CC BY-SA 3.0 |
 | [凤阳县－小岗村景色 - panoramio.jpg](https://commons.wikimedia.org/wiki/File:%E5%87%A4%E9%98%B3%E5%8E%BF%EF%BC%8D%E5%B0%8F%E5%B2%97%E6%9D%91%E6%99%AF%E8%89%B2_-_panoramio.jpg) | luchangjiang~鲁昌江 | CC BY-SA 3.0 |
 | [初中時期鄭南榕 (cropped).jpg](https://commons.wikimedia.org/wiki/File:%E5%88%9D%E4%B8%AD%E6%99%82%E6%9C%9F%E9%84%AD%E5%8D%97%E6%A6%95_(cropped).jpg) | Unknown authorUnknown author | Public domain |
 | [前瞻基礎建設計畫.png](https://commons.wikimedia.org/wiki/File:%E5%89%8D%E7%9E%BB%E5%9F%BA%E7%A4%8E%E5%BB%BA%E8%A8%AD%E8%A8%88%E7%95%AB.png) | 中華民國行政院 | Attribution |
@@ -12430,6 +12572,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [北宋疆域图（繁）.png](https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%AE%8B%E7%96%86%E5%9F%9F%E5%9B%BE%EF%BC%88%E7%B9%81%EF%BC%89.png) | 玖巧仔 | CC BY 3.0 |
 | [北陸新幹線からの浅間山20220330-P1340433.jpg](https://commons.wikimedia.org/wiki/File:%E5%8C%97%E9%99%B8%E6%96%B0%E5%B9%B9%E7%B7%9A%E3%81%8B%E3%82%89%E3%81%AE%E6%B5%85%E9%96%93%E5%B1%B120220330-P1340433.jpg) | くろふね | CC BY 4.0 |
 | [华州站轨道.jpg](https://commons.wikimedia.org/wiki/File:%E5%8D%8E%E5%B7%9E%E7%AB%99%E8%BD%A8%E9%81%93.jpg) | Liuxingy | CC BY-SA 4.0 |
+| [南京总统府西花厅2024.3.jpg](https://commons.wikimedia.org/wiki/File:%E5%8D%97%E4%BA%AC%E6%80%BB%E7%BB%9F%E5%BA%9C%E8%A5%BF%E8%8A%B1%E5%8E%852024.3.jpg) | ScareCriterion12 | CC0 |
 | [南京长江大桥·东北.jpg](https://commons.wikimedia.org/wiki/File:%E5%8D%97%E4%BA%AC%E9%95%BF%E6%B1%9F%E5%A4%A7%E6%A1%A5%C2%B7%E4%B8%9C%E5%8C%97.jpg) | Legolas1024 | CC BY-SA 4.0 |
 | [南橫一景 - panoramio.jpg](https://commons.wikimedia.org/wiki/File:%E5%8D%97%E6%A9%AB%E4%B8%80%E6%99%AF_-_panoramio.jpg) | Daniel Guo | CC BY-SA 3.0 |
 | [印尼入侵东帝汶示意图.png](https://commons.wikimedia.org/wiki/File:%E5%8D%B0%E5%B0%BC%E5%85%A5%E4%BE%B5%E4%B8%9C%E5%B8%9D%E6%B1%B6%E7%A4%BA%E6%84%8F%E5%9B%BE.png) | 苏你妹~ | CC BY-SA 4.0 |
@@ -12450,6 +12593,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [台灣省參議員郭雨新.jpg](https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E7%9C%81%E5%8F%83%E8%AD%B0%E5%93%A1%E9%83%AD%E9%9B%A8%E6%96%B0.jpg) | 宜蘭縣政府文化局 | Public domain |
 | [台灣省政府.jpg](https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E7%9C%81%E6%94%BF%E5%BA%9C.jpg) | Rasputinemark | CC BY-SA 4.0 |
 | [史明歐里桑 (8443398083) (cropped).jpg](https://commons.wikimedia.org/wiki/File:%E5%8F%B2%E6%98%8E%E6%AD%90%E9%87%8C%E6%A1%91_(8443398083)_(cropped).jpg) | Siegfy from Taipei, Taiwan | CC BY-SA 2.0 |
+| [叶尔羌位置图1820.svg](https://commons.wikimedia.org/wiki/File:%E5%8F%B6%E5%B0%94%E7%BE%8C%E4%BD%8D%E7%BD%AE%E5%9B%BE1820.svg) | 瑞丽江的河水 | CC BY-SA 4.0 |
 | [后三国.jpg](https://commons.wikimedia.org/wiki/File:%E5%90%8E%E4%B8%89%E5%9B%BD.jpg) | Aueak | CC BY-SA 3.0 |
 | [呂秀蓮副總統 1.jpg](https://commons.wikimedia.org/wiki/File:%E5%91%82%E7%A7%80%E8%93%AE%E5%89%AF%E7%B8%BD%E7%B5%B1_1.jpg) | 外交部 | Attribution |
 | [唐后行從圖 (局部) - 武則天.png](https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%90%8E%E8%A1%8C%E5%BE%9E%E5%9C%96_(%E5%B1%80%E9%83%A8)_-_%E6%AD%A6%E5%89%87%E5%A4%A9.png) | Likely to be Zhang Xuan (张萱) | Public domain |
@@ -12505,10 +12649,12 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [延平王鄭經及兩名侍者.png](https://commons.wikimedia.org/wiki/File:%E5%BB%B6%E5%B9%B3%E7%8E%8B%E9%84%AD%E7%B6%93%E5%8F%8A%E5%85%A9%E5%90%8D%E4%BE%8D%E8%80%85.png) | 郑经彩像（清人绘） | Public domain |
 | [張宗昌張作相孫傳芳吴俊陞貢桑諾爾布潘復.jpg](https://commons.wikimedia.org/wiki/File:%E5%BC%B5%E5%AE%97%E6%98%8C%E5%BC%B5%E4%BD%9C%E7%9B%B8%E5%AD%AB%E5%82%B3%E8%8A%B3%E5%90%B4%E4%BF%8A%E9%99%9E%E8%B2%A2%E6%A1%91%E8%AB%BE%E7%88%BE%E5%B8%83%E6%BD%98%E5%BE%A9.jpg) | 不詳 | Public domain |
 | [張忠謀.jpg](https://commons.wikimedia.org/wiki/File:%E5%BC%B5%E5%BF%A0%E8%AC%80.jpg) | 總統府 | Attribution |
+| [張獻忠.jpg](https://commons.wikimedia.org/wiki/File:%E5%BC%B5%E7%8D%BB%E5%BF%A0.jpg) | （清）松排山人（編）；《古本小說集成》編委會 | Public domain |
 | [彭布的喪葬石碑.jpg](https://commons.wikimedia.org/wiki/File:%E5%BD%AD%E5%B8%83%E7%9A%84%E5%96%AA%E8%91%AC%E7%9F%B3%E7%A2%91.jpg) | 丘崈 | CC0 |
 | [彭明敏出席著作簽書分享會.jpg](https://commons.wikimedia.org/wiki/File:%E5%BD%AD%E6%98%8E%E6%95%8F%E5%87%BA%E5%B8%AD%E8%91%97%E4%BD%9C%E7%B0%BD%E6%9B%B8%E5%88%86%E4%BA%AB%E6%9C%83.jpg) | Information Bureau, Taichung City Government | Attribution |
 | [徐世昌大总统.jpg](https://commons.wikimedia.org/wiki/File:%E5%BE%90%E4%B8%96%E6%98%8C%E5%A4%A7%E6%80%BB%E7%BB%9F.jpg) | Unknown authorUnknown author | Public domain |
 | [恆春古城.jpg](https://commons.wikimedia.org/wiki/File:%E6%81%86%E6%98%A5%E5%8F%A4%E5%9F%8E.jpg) | 李順發 | CC BY-SA 4.0 |
+| [惠远古城遗址（新城东侧城墙）8.jpg](https://commons.wikimedia.org/wiki/File:%E6%83%A0%E8%BF%9C%E5%8F%A4%E5%9F%8E%E9%81%97%E5%9D%80%EF%BC%88%E6%96%B0%E5%9F%8E%E4%B8%9C%E4%BE%A7%E5%9F%8E%E5%A2%99%EF%BC%898.jpg) | HaziiDozen | CC BY-SA 4.0 |
 | [护国战争.svg](https://commons.wikimedia.org/wiki/File:%E6%8A%A4%E5%9B%BD%E6%88%98%E4%BA%89.svg) | Rowanwindwhistler, translated by Buernia | CC BY-SA 3.0 |
 | [拿破崙戰爭合成圖.jpg](https://commons.wikimedia.org/wiki/File:%E6%8B%BF%E7%A0%B4%E5%B4%99%E6%88%B0%E7%88%AD%E5%90%88%E6%88%90%E5%9C%96.jpg) | Waylon1104 | Public domain |
 | [教学楼远眺 - panoramio (1).jpg](https://commons.wikimedia.org/wiki/File:%E6%95%99%E5%AD%A6%E6%A5%BC%E8%BF%9C%E7%9C%BA_-_panoramio_(1).jpg) | 王登高 | CC BY 3.0 |
@@ -12527,6 +12673,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [早春图轴.北宋.郭熙绘.绢本浅设色.宋神宗熙宁五年.台北故宫博物院藏.tif](https://commons.wikimedia.org/wiki/File:%E6%97%A9%E6%98%A5%E5%9B%BE%E8%BD%B4.%E5%8C%97%E5%AE%8B.%E9%83%AD%E7%86%99%E7%BB%98.%E7%BB%A2%E6%9C%AC%E6%B5%85%E8%AE%BE%E8%89%B2.%E5%AE%8B%E7%A5%9E%E5%AE%97%E7%86%99%E5%AE%81%E4%BA%94%E5%B9%B4.%E5%8F%B0%E5%8C%97%E6%95%85%E5%AE%AB%E5%8D%9A%E7%89%A9%E9%99%A2%E8%97%8F.tif) | Guo Xi | Public domain |
 | [明人《岳飞像》轴.jpg](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E4%BA%BA%E3%80%8A%E5%B2%B3%E9%A3%9E%E5%83%8F%E3%80%8B%E8%BD%B4.jpg) | Unknown authorUnknown author | Public domain |
 | [明人绘 《诸葛亮像》（南薰殿本）.jpg](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E4%BA%BA%E7%BB%98_%E3%80%8A%E8%AF%B8%E8%91%9B%E4%BA%AE%E5%83%8F%E3%80%8B%EF%BC%88%E5%8D%97%E8%96%B0%E6%AE%BF%E6%9C%AC%EF%BC%89.jpg) | Unknown authorUnknown author | Public domain |
+| [明永历皇帝陵 2026-08-04 01.jpg](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E6%B0%B8%E5%8E%86%E7%9A%87%E5%B8%9D%E9%99%B5_2026-08-04_01.jpg) | Kcx36 | CC BY-SA 4.0 |
 | [明石海峡大橋 - panoramio (1) (cropped).jpg](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E7%9F%B3%E6%B5%B7%E5%B3%A1%E5%A4%A7%E6%A9%8B_-_panoramio_(1)_(cropped).jpg) | clear_and_sunny | CC BY 3.0 |
 | [明石海峡大橋 - panoramio (1).jpg](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E7%9F%B3%E6%B5%B7%E5%B3%A1%E5%A4%A7%E6%A9%8B_-_panoramio_(1).jpg) | clear_and_sunny | Public domain |
 | [昔の硬貨.jpg](https://commons.wikimedia.org/wiki/File:%E6%98%94%E3%81%AE%E7%A1%AC%E8%B2%A8.jpg) | 新幹線沿線民 | CC BY-SA 4.0 |
@@ -12546,6 +12693,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [李登輝總統玉照 001 cropped.jpg](https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E7%99%BB%E8%BC%9D%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7_001_cropped.jpg) | 國史館 | Attribution |
 | [李總統登輝先生玉照 (cropped).jpg](https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E7%B8%BD%E7%B5%B1%E7%99%BB%E8%BC%9D%E5%85%88%E7%94%9F%E7%8E%89%E7%85%A7_(cropped).jpg) | 中華民國總統府(國史館提供) | Attribution |
 | [李自成行宫 (cropped).png](https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E8%87%AA%E6%88%90%E8%A1%8C%E5%AE%AB_(cropped).png) | Sunatnight | CC BY-SA 3.0 |
+| [杜文秀墓.jpg](https://commons.wikimedia.org/wiki/File:%E6%9D%9C%E6%96%87%E7%A7%80%E5%A2%93.jpg) | Kcx36 | CC BY-SA 4.0 |
 | [杭州湾大桥上的高速岛式服务区.jpeg](https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E6%B9%BE%E5%A4%A7%E6%A1%A5%E4%B8%8A%E7%9A%84%E9%AB%98%E9%80%9F%E5%B2%9B%E5%BC%8F%E6%9C%8D%E5%8A%A1%E5%8C%BA.jpeg) | David290 | CC BY-SA 4.0 |
 | [東大寺 大仏殿（2024年）.jpg](https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E5%A4%A7%E5%AF%BA_%E5%A4%A7%E4%BB%8F%E6%AE%BF%EF%BC%882024%E5%B9%B4%EF%BC%89.jpg) | Mont Blank rich | CC0 |
 | [東明寺 川越夜戦碑.jpg](https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%98%8E%E5%AF%BA_%E5%B7%9D%E8%B6%8A%E5%A4%9C%E6%88%A6%E7%A2%91.jpg) | Uk4192 | CC BY-SA 4.0 |
@@ -12563,18 +12711,28 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [永乐年间的明朝（简）.png](https://commons.wikimedia.org/wiki/File:%E6%B0%B8%E4%B9%90%E5%B9%B4%E9%97%B4%E7%9A%84%E6%98%8E%E6%9C%9D%EF%BC%88%E7%AE%80%EF%BC%89.png) | 玖巧仔 | CC BY-SA 3.0 |
 | [江都嵩山路 - panoramio.jpg](https://commons.wikimedia.org/wiki/File:%E6%B1%9F%E9%83%BD%E5%B5%A9%E5%B1%B1%E8%B7%AF_-_panoramio.jpg) | 东京村子 | CC BY-SA 3.0 |
 | [汪精衛照片.jpg](https://commons.wikimedia.org/wiki/File:%E6%B1%AA%E7%B2%BE%E8%A1%9B%E7%85%A7%E7%89%87.jpg) | Unknown authorUnknown author | Public domain |
+| [沈阳浑河大桥天际线.jpg](https://commons.wikimedia.org/wiki/File:%E6%B2%88%E9%98%B3%E6%B5%91%E6%B2%B3%E5%A4%A7%E6%A1%A5%E5%A4%A9%E9%99%85%E7%BA%BF.jpg) | KangTyngrwey | CC BY-SA 4.0 |
+| [沈阳青年公园.jpg](https://commons.wikimedia.org/wiki/File:%E6%B2%88%E9%98%B3%E9%9D%92%E5%B9%B4%E5%85%AC%E5%9B%AD.jpg) | E2568 | CC0 |
 | [治警事件入獄正義章與出獄紀念章.jpg](https://commons.wikimedia.org/wiki/File:%E6%B2%BB%E8%AD%A6%E4%BA%8B%E4%BB%B6%E5%85%A5%E7%8D%84%E6%AD%A3%E7%BE%A9%E7%AB%A0%E8%88%87%E5%87%BA%E7%8D%84%E7%B4%80%E5%BF%B5%E7%AB%A0.jpg) | 寺人孟子 | CC BY-SA 4.0 |
 | [津浦铁路路徽.jpg](https://commons.wikimedia.org/wiki/File:%E6%B4%A5%E6%B5%A6%E9%93%81%E8%B7%AF%E8%B7%AF%E5%BE%BD.jpg) | 津浦铁路局 | Public domain |
 | [浅草キッド (32256187).jpg](https://commons.wikimedia.org/wiki/File:%E6%B5%85%E8%8D%89%E3%82%AD%E3%83%83%E3%83%89_(32256187).jpg) | veroyama from Meguro, Japan | CC BY-SA 2.0 |
+| [海兰泡惨案.jpg](https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%85%B0%E6%B3%A1%E6%83%A8%E6%A1%88.jpg) | Unknown authorUnknown author | Public domain |
+| [海军公所 - panoramio.jpg](https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%86%9B%E5%85%AC%E6%89%80_-_panoramio.jpg) | 宋迎利 | CC BY-SA 3.0 |
 | [海原大地震的MMI烈度图.jpg](https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%8E%9F%E5%A4%A7%E5%9C%B0%E9%9C%87%E7%9A%84MMI%E7%83%88%E5%BA%A6%E5%9B%BE.jpg) | ShakeMap/USGS | Public domain |
 | [海洋竹南離岸風力發電場.jpg](https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E6%B4%8B%E7%AB%B9%E5%8D%97%E9%9B%A2%E5%B2%B8%E9%A2%A8%E5%8A%9B%E7%99%BC%E9%9B%BB%E5%A0%B4.jpg) | 苗栗縣政府 | Attribution |
 | [海能離岸風力發電場.jpg](https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E8%83%BD%E9%9B%A2%E5%B2%B8%E9%A2%A8%E5%8A%9B%E7%99%BC%E9%9B%BB%E5%A0%B4.jpg) | 中華民國經濟部 | Attribution |
 | [淡水 Tamchuy - Couple from Tamsui, Taiwan - Boxer Codex (1590).jpg](https://commons.wikimedia.org/wiki/File:%E6%B7%A1%E6%B0%B4_Tamchuy_-_Couple_from_Tamsui%2C_Taiwan_-_Boxer_Codex_(1590).jpg) | Boxer Codex (1590) - Unknown Spanish Author with Chinese Illustrator in Early Spanish Colo | Public domain |
 | [淡水紅毛城.jpg](https://commons.wikimedia.org/wiki/File:%E6%B7%A1%E6%B0%B4%E7%B4%85%E6%AF%9B%E5%9F%8E.jpg) | Men1399 | CC BY-SA 3.0 |
 | [深圳赤湾货柜码头.jpg](https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E8%B5%A4%E6%B9%BE%E8%B4%A7%E6%9F%9C%E7%A0%81%E5%A4%B4.jpg) | JHH755 | CC BY-SA 3.0 |
+| [清 佚名 《清世祖顺治皇帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E4%B8%96%E7%A5%96%E9%A1%BA%E6%B2%BB%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) | Unknown authorUnknown author | Public domain |
 | [清 佚名 《清圣祖康熙皇帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E5%9C%A3%E7%A5%96%E5%BA%B7%E7%86%99%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) | AnonymousUnknown author Qing Dynasty Court Painter | Public domain |
+| [清 佚名 《清太宗崇德皇帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E5%A4%AA%E5%AE%97%E5%B4%87%E5%BE%B7%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) | AnonymousUnknown author Qing Dynasty Court Painter | Public domain |
 | [清 佚名 《清太祖天命皇帝朝服像》 1361x1869.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E5%A4%AA%E7%A5%96%E5%A4%A9%E5%91%BD%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B_1361x1869.jpg) | Unknown authorUnknown author | Public domain |
 | [清 佚名 《清太祖天命皇帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E3%80%8A%E6%B8%85%E5%A4%AA%E7%A5%96%E5%A4%A9%E5%91%BD%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) | Unknown authorUnknown author | Public domain |
+| [清 郎世宁绘《清高宗乾隆帝朝服像》.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E9%83%8E%E4%B8%96%E5%AE%81%E7%BB%98%E3%80%8A%E6%B8%85%E9%AB%98%E5%AE%97%E4%B9%BE%E9%9A%86%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F%E3%80%8B.jpg) | Giuseppe Castiglione | Public domain |
+| [清世祖顺治皇帝朝服像.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85%E4%B8%96%E7%A5%96%E9%A1%BA%E6%B2%BB%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F.jpg) | Unknown authorUnknown author | Public domain |
+| [清人画皇太极朝服像轴 2418 x 3564.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85%E4%BA%BA%E7%94%BB%E7%9A%87%E5%A4%AA%E6%9E%81%E6%9C%9D%E6%9C%8D%E5%83%8F%E8%BD%B4_2418_x_3564.jpg) | Anonymous Qing Dynasty Court Painter | Public domain |
+| [清军收复新疆之战.png](https://commons.wikimedia.org/wiki/File:%E6%B8%85%E5%86%9B%E6%94%B6%E5%A4%8D%E6%96%B0%E7%96%86%E4%B9%8B%E6%88%98.png) | 竹围墙 | CC BY-SA 3.0 |
 | [清圣祖康熙皇帝朝服像.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%85%E5%9C%A3%E7%A5%96%E5%BA%B7%E7%86%99%E7%9A%87%E5%B8%9D%E6%9C%9D%E6%9C%8D%E5%83%8F.jpg) | AnonymousUnknown author Qing Dynasty Court Painter | Public domain |
 | [渤海国上京龙泉府宫城遗址 2.jpg](https://commons.wikimedia.org/wiki/File:%E6%B8%A4%E6%B5%B7%E5%9B%BD%E4%B8%8A%E4%BA%AC%E9%BE%99%E6%B3%89%E5%BA%9C%E5%AE%AB%E5%9F%8E%E9%81%97%E5%9D%80_2.jpg) | 호고호 | CC0 |
 | [溥仪.jpg](https://commons.wikimedia.org/wiki/File:%E6%BA%A5%E4%BB%AA.jpg) | Unknown authorUnknown author | Public domain |
@@ -12628,6 +12786,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [西九州新幹線N700S-8000系かもめ Y4編成 新大村.jpg](https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E4%B9%9D%E5%B7%9E%E6%96%B0%E5%B9%B9%E7%B7%9AN700S-8000%E7%B3%BB%E3%81%8B%E3%82%82%E3%82%81_Y4%E7%B7%A8%E6%88%90_%E6%96%B0%E5%A4%A7%E6%9D%91.jpg) | Sevenstars20 | CC BY-SA 4.0 |
 | [西南交通大学学生悼念乌鲁木齐火灾逝者 01.jpg](https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%8D%97%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6%E5%AD%A6%E7%94%9F%E6%82%BC%E5%BF%B5%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%E7%81%AB%E7%81%BE%E9%80%9D%E8%80%85_01.jpg) | Date20221127 | CC0 |
 | [西南交通大学学生悼念乌鲁木齐火灾逝者 10.jpg](https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%8D%97%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6%E5%AD%A6%E7%94%9F%E6%82%BC%E5%BF%B5%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%E7%81%AB%E7%81%BE%E9%80%9D%E8%80%85_10.jpg) | Date20221127 | CC0 |
+| [西安钟楼2020 (1).jpg](https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC2020_(1).jpg) | ScareCriterion12 | CC BY-SA 4.0 |
 | [西安革命公园.jpg](https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E9%9D%A9%E5%91%BD%E5%85%AC%E5%9B%AD.jpg) | 木靈芝 | CC BY-SA 4.0 |
 | [西寺復元模型.jpg](https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AF%BA%E5%BE%A9%E5%85%83%E6%A8%A1%E5%9E%8B.jpg) | Wikiwikiyarou | Public domain |
 | [西沙海战示意图.png](https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E6%B2%99%E6%B5%B7%E6%88%98%E7%A4%BA%E6%84%8F%E5%9B%BE.png) | StefanTsingtauer | CC BY-SA 4.0 |
@@ -12662,11 +12821,13 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [陳水扁總統 1.jpg](https://commons.wikimedia.org/wiki/File:%E9%99%B3%E6%B0%B4%E6%89%81%E7%B8%BD%E7%B5%B1_1.jpg) | 總統府 | Attribution |
 | [陳水扁總統.jpg](https://commons.wikimedia.org/wiki/File:%E9%99%B3%E6%B0%B4%E6%89%81%E7%B8%BD%E7%B5%B1.jpg) | 總統府 | Attribution |
 | [隋滅陳形勢圖.png](https://commons.wikimedia.org/wiki/File:%E9%9A%8B%E6%BB%85%E9%99%B3%E5%BD%A2%E5%8B%A2%E5%9C%96.png) | Jason22 | CC BY-SA 3.0 |
+| [雍正朝服像轴.jpg](https://commons.wikimedia.org/wiki/File:%E9%9B%8D%E6%AD%A3%E6%9C%9D%E6%9C%8D%E5%83%8F%E8%BD%B4.jpg) | Unknown authorUnknown author | Public domain |
 | [雪山下的成都市天际线 Chengdu skyline with snow capped mountains.jpg](https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E5%B1%B1%E4%B8%8B%E7%9A%84%E6%88%90%E9%83%BD%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF_Chengdu_skyline_with_snow_capped_mountains.jpg) | FISU | CC BY 3.0 |
 | [雷震.jpg](https://commons.wikimedia.org/wiki/File:%E9%9B%B7%E9%9C%87.jpg) | Unknown authorUnknown author | Public domain |
 | [革命圣地井冈山啊.JPG](https://commons.wikimedia.org/wiki/File:%E9%9D%A9%E5%91%BD%E5%9C%A3%E5%9C%B0%E4%BA%95%E5%86%88%E5%B1%B1%E5%95%8A.JPG) | 上海道台 | CC BY-SA 4.0 |
 | [頂下郊拼示意圖.jpg](https://commons.wikimedia.org/wiki/File:%E9%A0%82%E4%B8%8B%E9%83%8A%E6%8B%BC%E7%A4%BA%E6%84%8F%E5%9C%96.jpg) | own work | CC BY-SA 3.0 |
 | [馬公風櫃尾荷蘭城堡 peiiunwu.jpg](https://commons.wikimedia.org/wiki/File:%E9%A6%AC%E5%85%AC%E9%A2%A8%E6%AB%83%E5%B0%BE%E8%8D%B7%E8%98%AD%E5%9F%8E%E5%A0%A1_peiiunwu.jpg) | 吳沛芸 | CC BY-SA 3.0 |
+| [驻藏大臣衙门.png](https://commons.wikimedia.org/wiki/File:%E9%A9%BB%E8%97%8F%E5%A4%A7%E8%87%A3%E8%A1%99%E9%97%A8.png) | 何藻翔 | Public domain |
 | [高句丽鼎盛时期的版图.jpg](https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%8F%A5%E4%B8%BD%E9%BC%8E%E7%9B%9B%E6%97%B6%E6%9C%9F%E7%9A%84%E7%89%88%E5%9B%BE.jpg) | Historiographer， KEIM | Public domain |
 | [高鐵448次，高鐵台中站北 (Flickr id 4628910232).jpg](https://commons.wikimedia.org/wiki/File:%E9%AB%98%E9%90%B5448%E6%AC%A1%EF%BC%8C%E9%AB%98%E9%90%B5%E5%8F%B0%E4%B8%AD%E7%AB%99%E5%8C%97_(Flickr_id_4628910232).jpg) | Cheng-en Cheng | CC BY-SA 2.0 |
 | [高雄國際機場.JPG](https://commons.wikimedia.org/wiki/File:%E9%AB%98%E9%9B%84%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4.JPG) | 龍本 | CC BY-SA 3.0 |

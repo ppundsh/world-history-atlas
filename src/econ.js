@@ -3,8 +3,24 @@ import { isEmph, ring } from './emph.js';
 // own switch. Loaded the first time either switch is on in that mode; drawn over the map, under the other markers.
 const BASE = import.meta.env.BASE_URL + 'data/econ/';
 const cache = new Map();
+// First the zones and the large plants (<region>.big.json, data-pipeline/econ/split-econ.mjs); the small ones
+// (<region>.small.json) once the map is zoomed in far enough to show them. A build without the split: the whole file.
+const get = u => fetch(BASE + u).then(r => (r.ok ? r.json() : null)).catch(() => null);
+const EMPTY = { plants: [], zones: [] };
+let moreListener = null;
+export function onEconMore(fn) { moreListener = fn; }
+const moreLoading = new Set();
+function loadMore(region, d) {
+  if (!d.more || moreLoading.has(region)) return;
+  moreLoading.add(region);
+  get(region + '.small.json').then(s => {
+    if (!s?.plants?.length) return;
+    d.plants = [...d.plants, ...s.plants].sort((a, b) => a.i - b.i); d.more = false;
+    moreListener?.(region);
+  });
+}
 export function loadEcon(region) {
-  if (!cache.has(region)) cache.set(region, fetch(BASE + region + '.json').then(r => (r.ok ? r.json() : { plants: [], zones: [] })).catch(() => ({ plants: [], zones: [] })).then(d => { cache.set(region, d); return d; }));
+  if (!cache.has(region)) cache.set(region, get(region + '.big.json').then(d => d || get(region + '.json')).then(d => d || EMPTY).then(d => { cache.set(region, d); return d; }));
   const v = cache.get(region);
   return v instanceof Promise ? v : Promise.resolve(v);
 }
@@ -35,6 +51,7 @@ export function drawEcon(ctx, project, { region, plants: showPlants, zones: show
   ctx.save();
   const boxes = [], free = bx => !boxes.some(q => bx[0] < q[2] && q[0] < bx[2] && bx[1] < q[3] && q[1] < bx[3]);
   if (showPlants) {
+    if (k >= 6 && d.more) loadMore(region, d);
     const lim = minMW(k), list = d.plants, W = ctx.canvas.clientWidth || 2000, H = ctx.canvas.clientHeight || 2000;
     // the 300 largest on screen (the list is sorted by size; size unknown, from OpenStreetMap, only zoomed in),
     // drawn largest last so they sit on top

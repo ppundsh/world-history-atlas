@@ -27,6 +27,8 @@ const len = (a, b) => Math.hypot(a[0] - b[0], (a[1] - b[1]));
 
 for (const r of regions) {
   const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', r + '.json'), 'utf8'));
+  // the line works' routes live in <region>.geo.json (split-geo.mjs)
+  try { const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', r + '.geo.json'), 'utf8')); for (const w of d.works || []) if (g[w.id]) Object.assign(w, g[w.id]); } catch { /* no routes */ }
   const topo = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', UNIT_FILES[r]), 'utf8'));
   const units = feature(topo, topo.objects[Object.keys(topo.objects)[0]]);
   let [[x0, y0], [x1, y1]] = geoBounds(units);

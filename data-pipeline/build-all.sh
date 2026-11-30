@@ -16,6 +16,7 @@ for f in data-pipeline/build/chunks/*.geojson; do
   id=$(basename "$f" .geojson)
   $MS -i "$f" -simplify 15% weighted keep-shapes -o format=topojson quantization=200000 "$OUT/chunks/$id.json" >/dev/null 2>&1
 done
+node data-pipeline/split-chunks.mjs          # shorter period slices, so a year's map downloads only its own shapes
 $MS -i data-pipeline/build/disputed.geojson -simplify 30% keep-shapes -o format=topojson quantization=100000 $OUT/disputed.json >/dev/null 2>&1
 $MS -i "$NE/ne_50m_land.geojson" "$NE/ne_50m_lakes.geojson" "$NE/ne_50m_rivers_lake_centerlines.geojson" combine-files \
     -simplify 40% keep-shapes -o format=topojson quantization=100000 $OUT/base50.json >/dev/null 2>&1
@@ -31,11 +32,13 @@ $MS -i "$NE/ne_50m_glaciated_areas.geojson" "$NE/ne_50m_antarctic_ice_shelves_po
     -merge-layers name=ice force -filter-fields -simplify 30% keep-shapes -o $TMP/ice.geojson >/dev/null 2>&1
 $MS -i $TMP/bathy.geojson $TMP/regions.geojson $TMP/ice.geojson combine-files -o format=topojson quantization=50000 $OUT/physical.json >/dev/null 2>&1
 rm -rf $TMP
+node data-pipeline/make-physical-lo.mjs      # light terrain drawn first, the full one when zoomed in
 # modern borders overlay and the 1:10m detail layers used when zoomed in
 $MS -i "$NE/ne_50m_admin_0_boundary_lines_land.geojson" name=modern -filter-fields -simplify 40% keep-shapes -o format=topojson quantization=100000 $OUT/modern.json >/dev/null 2>&1
 $MS -i "$NE/ne_10m_rivers_lake_centerlines.geojson" name=rivers -filter-fields -simplify 25% \
     -i "$NE/ne_10m_lakes.geojson" name=lakes -filter 'scalerank<=8' -filter-fields -simplify 20% keep-shapes \
     -o format=topojson quantization=200000 target=* combine-layers $OUT/detail.json >/dev/null 2>&1
+node data-pipeline/split-detail.mjs          # 20° tiles: only the ones on screen are loaded
 node data-pipeline/build_projinfo.mjs
 node data-pipeline/build_events.mjs
 node data-pipeline/people/build.mjs             # people named in cards -> public/data/people.json

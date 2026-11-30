@@ -217,6 +217,7 @@ if (!CHECK && done) {
       if (parts.length > 1) w.parts = parts; else delete w.parts;
     }
     fs.writeFileSync(jf, JSON.stringify(d));
+    const { splitGeo } = await import('../split-geo.mjs'); splitGeo(region);   // routes back to <region>.geo.json
   }
 }
 console.log(`海纜：重建 ${done} 條${waiting ? `，${waiting} 條等待 TeleGeography 資料（執行 fetch-offline.ps1 -CablesOnly）` : ''}，${((Date.now() - t0) / 1000).toFixed(0)} 秒`);

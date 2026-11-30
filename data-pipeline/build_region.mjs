@@ -174,5 +174,7 @@ if (exists('info.tsv')) {
   }
 }
 fs.writeFileSync(OUT, JSON.stringify(data));
+// the line works' routes go to <region>.geo.json, loaded after the first map (split-geo.mjs)
+{ const { splitGeo } = await import('./split-geo.mjs'); splitGeo(region); }
 console.log(`${region}.json:`, factions.list.length, 'factions,', units.length, 'units,', governments.length, 'governments,',
   events.length, 'events', data.divisions ? `, ${data.divisions.length} divisions` : '');

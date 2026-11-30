@@ -354,6 +354,7 @@ for (const r of REGIONS) {
     x.src = o.src; x.net = o.net; x.osm = o.osm; n++;
   }
   if (!await save(f, JSON.stringify(d))) { failed.push(r); continue; }
+  { const { splitGeo } = await import('../split-geo.mjs'); splitGeo(r); }   // routes back to <region>.geo.json
   const lines = works.filter(w => w.region === r).length;
   console.log(`${r}: ${n} routes from OpenStreetMap` + (n < lines ? `（其餘 ${lines - n} 條在 OSM 找不到對應的路線關係，沿用 Natural Earth）` : ''));
 }

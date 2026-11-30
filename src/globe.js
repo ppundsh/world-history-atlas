@@ -295,7 +295,7 @@ export class GlobeMap {
     }
     if ((F.adminLines || null) !== this.adminSet) { this.adminSet = F.adminLines || null; m.getSource('aborder').setData(this.adminSet || EMPTY); }
     if ((F.rocOutline || null) !== this.rocSet) { this.rocSet = F.rocOutline || null; m.getSource('roc').setData(this.rocSet || EMPTY); }
-    if (store.detail && !this.detailSet) { m.getSource('rivers10').setData(store.detail.rivers); m.getSource('lakes10').setData(store.detail.lakes); if (store.detail.local) m.getSource('riversLocal').setData(store.detail.local); this.detailSet = true; }
+    if (store.detail && this.detailSet !== store.detailV) { m.getSource('rivers10').setData(store.detail.rivers); m.getSource('lakes10').setData(store.detail.lakes); if (store.detail.local) m.getSource('riversLocal').setData(store.detail.local); this.detailSet = store.detailV; }
     for (const id of ['rivers10', 'riversLocal', 'rivers10-case', 'riversLocal-case']) m.setLayoutProperty(id, 'visibility', st.rivers ? 'visible' : 'none');
     m.triggerRepaint();
   }

@@ -2,7 +2,7 @@ import { warmOffline } from './offline.js';
 import './style.css';
 import { setHoverLine, setPickLine } from './langlayer.js';
 import { setHover, setPick, hitKey } from './emph.js';
-import { loadCore, loadChunk, chunkFor, countFor, store, P, loadPhysical, featuresFor, loadModern, loadDetail } from './data.js';
+import { loadCore, loadChunk, chunkFor, countFor, store, P, loadPhysical, loadPhysicalFull, featuresFor, loadModern, loadDetail } from './data.js';
 import { PROJ_INFO } from './projinfo.gen.js';
 import { PROJ_METRICS } from './projmetrics.gen.js';
 import { EventLayer, eventsEnabled } from './eventlayer.js';
@@ -21,9 +21,9 @@ import { loadCapitals, capitalsReady, cityThumb, capitalOf, flagOf } from './cap
 import { countryPhoto, nativeName } from './photos.js';
 import { pageImage, pagePicture, figureHtml, setPageImageListener } from './pageimage.js';
 import { classIconSvg } from './classicon.js';
-import { loadEcon, econData, FUEL, ZONE } from './econ.js';
+import { loadEcon, econData, onEconMore, FUEL, ZONE } from './econ.js';
 import { loadWorks, worksFor, workTitle, workWiki, setPictureListener } from './artworks.js';
-import { frame, loadRegion, prefetchRegion, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions } from './modes.js';
+import { frame, loadRegion, prefetchRegion, onRegionGeo, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions } from './modes.js';
 
 const $ = s => document.querySelector(s);
 const PROJECTIONS = Object.keys(PROJ);
@@ -189,6 +189,8 @@ boot(0, 0.08);
 // where it is used: whether satellite pictures and terrain shading exist (two dozen small files, which were read
 // one after another before the map could appear)
 if (REGIONS.includes(st.mode)) prefetchRegion(st.mode);
+// a regional mode's railway and road routes arrive after its first map: draw them then
+onRegionGeo(name => { if (st.mode !== name) return; if (app.flat) redraw(); app.globe?.update?.(true); });
 const satReady = detectSatellite(), reliefReady = availableRelief();
 await Promise.all([loadCore(), langReady, REGIONS.includes(st.mode) ? null : loadWorldEv()]);
 // the 1:50m coastline arrives after the first map: draw it then (and give it to the globe)
@@ -206,7 +208,7 @@ boot(2, 0.5);
 // China-related modes open on shaded relief (see autoTerrain) unless the link or the reader chose a base map
 if (!app.baseChosen && TERRAIN_MODES.includes(st.mode)) { st.basemap = 'physical'; app.baseAuto = true; if (!safeGet('density')) st.density = 0.55; }
 // the shaded relief (200 kB) is drawn when it arrives: the first map shows the plain base map meanwhile
-if (st.basemap === 'physical') loadPhysical().then(() => { if (app.flat) redraw(); app.globe?.applyBasemap?.(); }).catch(() => {});
+if (st.basemap === 'physical') loadPhysical().then(() => { if (app.flat) redraw(); app.globe?.applyBasemap?.(); if (currentView().k >= 3) loadPhysicalFull().then(c => { if (c) redraw(); }); }).catch(() => {});
 if (st.modern) await loadModern();
 if (st.basemap === 'satellite') await satReady;
 boot(3, 0.62);
@@ -413,7 +415,8 @@ app.upBearing = () => BEARINGS[st.bearing] ?? 0;
 app.onViewChange = () => {
   writeHashSoon();
   const k = currentView().k;
-  if (k >= 4 && !store.detail) loadDetail().then(() => redraw());
+  if (k >= 4) loadDetail(currentView()).then(changed => { if (changed) redraw(); });
+  if (k >= 3 && st.basemap === 'physical' && store.physical && !store.physicalFull) loadPhysicalFull().then(changed => { if (changed) redraw(); });
   if (k >= 2.5 && st.basemap === 'satellite' && st.projection !== 'globe') loadSatRegions();
   if (st.projection === 'globe') syncBearing();
 };
@@ -699,7 +702,7 @@ async function autoTerrain(mode) {
   st.basemap = want; $('#base').value = want;
   // lighter colours so the relief shows through, unless the reader set the strength themselves
   if (!safeGet('density')) { st.density = want === 'physical' ? 0.55 : 0.85; $('#density').value = st.density; }
-  if (want === 'physical') await loadPhysical();
+  if (want === 'physical') { await loadPhysical(); if (currentView().k >= 3) loadPhysicalFull().then(c => { if (c) redraw(); }); }
   document.body.dataset.base = st.basemap;
   app.globe?.applyBasemap(); projTags?.();
 }
@@ -974,7 +977,7 @@ function buildUI() {
   $('#base').onchange = async e => {
     app.baseChosen = true; app.baseAuto = false;
     st.basemap = e.target.value;
-    if (st.basemap === 'physical') await loadPhysical();
+    if (st.basemap === 'physical') { await loadPhysical(); if (currentView().k >= 3) loadPhysicalFull().then(c => { if (c) redraw(); }); }
     if (st.basemap === 'satellite' && st.projection !== 'globe') { app.flat.setRaster(await loadSatImage()); if (app.flat.view.k >= 2.5) loadSatRegions(); }
     document.body.dataset.base = st.basemap;
     app.globe?.applyBasemap();
@@ -1001,7 +1004,7 @@ function buildUI() {
       }
       if (k === 'relief') { app.flat.reliefChanged(); await app.globe?.applyBasemap(); }
       if (k === 'modern' && st.modern) await loadModern();
-      if (k === 'rivers' && st.rivers && currentView().k >= 4) await loadDetail();
+      if (k === 'rivers' && st.rivers && currentView().k >= 4) await loadDetail(currentView());
       if (k === 'events') { buildEventMarks(); renderYear(); }
       // minor events: the country's event list, timeline marks, table, caption and places all follow
       if (k === 'minorEv') { minorEvents.on = el.checked; loadedRegions().forEach(applyMinorEvents); clearPulses(); holdPulse(null); $('#evPop').hidden = true; app.popKey = null; buildEventMarks(); buildEvTable(); renderYear(); }
@@ -1719,8 +1722,8 @@ function syncLocalLabels() {
   const s = t(st.lang), c = REGIONS.includes(st.mode) ? store.regions?.[st.mode] : null;
   for (const k of ['feud', 'power', 'us']) { $('#l-lc-' + k).textContent = localLabel(k); $('#lc-' + k).closest('label').hidden = !(c?.local || []).some(x => x.kind === k); }
   $('#l-lc-works').textContent = t(st.lang).worksL; $('#lc-works').closest('label').hidden = !(c?.works || []).length;
-  $('#l-lc-network').textContent = t(st.lang).networkL; $('#lc-network').closest('label').hidden = !(c?.works || []).some(w => w.path && !BACKBONE.has(w.kind));
-  $('#l-lc-backbone').textContent = t(st.lang).backboneL; $('#lc-backbone').closest('label').hidden = !(c?.works || []).some(w => w.path && BACKBONE.has(w.kind));
+  $('#l-lc-network').textContent = t(st.lang).networkL; $('#lc-network').closest('label').hidden = !(c?.works || []).some(w => (w.path || w.ln) && !BACKBONE.has(w.kind));
+  $('#l-lc-backbone').textContent = t(st.lang).backboneL; $('#lc-backbone').closest('label').hidden = !(c?.works || []).some(w => (w.path || w.ln) && BACKBONE.has(w.kind));
   $('#l-lc-plants').textContent = s.plantsL; $('#l-lc-zones').textContent = s.zonesL;
   $('#l-lc-fgoCustom').textContent = s.fgoCustomL; $('#lc-fgoCustom').closest('label').hidden = !themeOf('fgo')?.points?.some(p => p.custom);
   $('#l-ly-party').textContent = s.partyBy?.[st.mode]?.layer || s.partyLayer;
@@ -2136,7 +2139,7 @@ function showSeat(id, kind = 'seat') {
 }
 // where a work's place and route come from (shown under its description)
 function workSource(x, s, y0) {
-  if (!x.path) return s.workSrc;
+  if (!x.path && !x.ln) return s.workSrc;
   const net = x.net === 'rail' ? s.netRail : s.netRoad;
   const route = { ne: s.workSrcNe, mixed: s.workSrcMixed, sketch: s.workSrcSketch, osm: s.workSrcOsm, 'osm-mixed': s.workSrcOsmMixed }[x.src] || s.workSrcLine;
   const old = x.kind === 'road' && x.src && x.src !== 'sketch' && y0 < 1850 ? ' ' + s.workSrcOld : '';
@@ -2147,6 +2150,8 @@ function workSource(x, s, y0) {
   return s.workSrc + '<br>' + route.replace('{net}', net) + old + links;
 }
 // power plants and special zones (econ.js): loaded for the country mode the first time a switch is on
+// the small power plants arrive when the map is zoomed in far enough to show them
+onEconMore(region => { if (st.mode === region) { app.globe?.update(true); redraw(); } });
 function ensureEcon() { if (REGIONS.includes(st.mode) && (st.plants || st.zones)) loadEcon(st.mode).then(() => { app.globe?.update(true); redraw(); }); }
 app.econLayer = () => (REGIONS.includes(st.mode) && (st.plants || st.zones) && econData(st.mode)
   ? { region: st.mode, plants: st.plants, zones: st.zones, year: isChina() ? regionYearMonth(reg(), st.cm)[0] + (regionYearMonth(reg(), st.cm)[1] - 1) / 12 : st.year, col: st.langInfo.col } : null);

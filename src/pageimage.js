@@ -1,7 +1,7 @@
 // The lead picture of a Wikipedia article, for places, buildings, banks and currencies mentioned in the modes.
 // Only pictures hosted on Wikimedia Commons are used (free licences), with their author and licence.
 
-import { isOffline, offlineJson, offlineFile } from './offline.js';
+import { isOffline, offlineFile, offlineLookup } from './offline.js';
 import { MAPLIKE, altPhoto } from './photos.js';
 
 const info = new Map(), imgs = new Map();
@@ -13,7 +13,7 @@ export function pageImage(title, wl = 'en') {
   const key = wl + ':' + title;
   if (!info.has(key)) info.set(key, (async () => {
     if (await isOffline()) {                          // offline/pages.json: "wl:title" → Commons file
-      const f = await offlineFile((await offlineJson('pages.json'))?.[key]);
+      const f = await offlineFile(await offlineLookup('pages', key));
       return f && { thumb: f.thumb, page: f.page, credit: f.credit };
     }
     const j = await (await fetch(`https://${wl}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail|name&pithumbsize=320&titles=`

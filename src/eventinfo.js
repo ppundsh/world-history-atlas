@@ -4,7 +4,7 @@ import { MAPLIKE, altPhoto } from './photos.js';
 // hosted on Wikimedia Commons are used, shown with their author and licence; the text is an excerpt of
 // the article's introduction (CC BY-SA 4.0) with a link to it.
 
-import { isOffline, offlineJson, offlineFile } from './offline.js';
+import { isOffline, offlineFile, offlineLookup } from './offline.js';
 import { pageImage } from './pageimage.js';
 
 const cache = new Map();
@@ -21,7 +21,7 @@ export function eventInfo(ev, lang, col) {
 async function load(ev, lang, col) {
   // bundled: offline/ev/<lang>.json, keyed like eventKey → [title, url, extract, Commons file, [lon, lat]]
   if (await isOffline()) {
-    const e = (await offlineJson('ev/' + lang + '.json'))?.[eventKey(ev, lang)]; if (!e) return null;
+    const e = await offlineLookup('ev-' + lang, eventKey(ev, lang)); if (!e) return null;
     const out = { title: e[0], url: e[1], extract: e[2] || '' };
     if (e[4]) out.ll = e[4];
     const f = e[3] && await offlineFile(e[3]);

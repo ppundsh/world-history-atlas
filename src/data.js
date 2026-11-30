@@ -37,15 +37,24 @@ export async function loadCore() {
   return store;
 }
 
+const physOf = t => ({
+  bathy: feature(t, t.objects.bathy).features.sort((a, b) => +a.properties.depth - +b.properties.depth),
+  regions: feature(t, t.objects.regions).features,
+  ice: feature(t, t.objects.ice),
+});
+// the terrain base map: first the light version (physical_lo.json, data-pipeline/make-physical-lo.mjs), the full
+// one when the map is zoomed in (loadPhysicalFull)
 export async function loadPhysical() {
   if (store.physical) return store.physical;
-  const t = await json('physical.json');
-  store.physical = {
-    bathy: feature(t, t.objects.bathy).features.sort((a, b) => +a.properties.depth - +b.properties.depth),
-    regions: feature(t, t.objects.regions).features,
-    ice: feature(t, t.objects.ice),
-  };
-  return store.physical;
+  store.physicalP ||= json('physical_lo.json').catch(() => { store.physicalFull = true; return json('physical.json'); })
+    .then(t => (store.physical ||= physOf(t)));
+  return store.physicalP;
+}
+let physFullP = null;
+// resolves true when the full terrain has replaced the light one
+export function loadPhysicalFull() {
+  if (store.physicalFull) return Promise.resolve(false);
+  return (physFullP ||= json('physical.json').then(t => { store.physical = physOf(t); store.physicalFull = true; return true; }).catch(() => false));
 }
 
 // present-day borders (Natural Earth 1:50m land boundary lines) for the "modern borders" overlay
@@ -56,19 +65,37 @@ export async function loadModern() {
   return store.modern;
 }
 // 1:10m rivers and lakes, used when zoomed in; plus local river sets (Taiwan) where Natural Earth has none
-export async function loadDetail() {
-  if (store.detail) return store.detail;
-  store.pendingDetail ||= (async () => {
-    const t = await json('detail.json');
-    const d = { rivers: feature(t, t.objects.rivers), lakes: feature(t, t.objects.lakes) };
-    try {
-      const r = await fetch(BASE + 'rivers_tw.json');
-      if (r.ok) { const tw = await r.json(); d.local = feature(tw, tw.objects[Object.keys(tw.objects)[0]]); }
-    } catch { /* optional */ }
-    store.detail = d;
-    return d;
-  })();
-  return store.pendingDetail;
+// The detailed rivers and lakes come in 20° tiles (data/detail, data-pipeline/split-detail.mjs): only the tiles
+// around the part of the map on screen are loaded. view: { lon, lat, k }. Resolves true when something new arrived
+// (store.detail then holds every tile loaded so far, store.detailV counts the changes).
+const detailTiles = new Map();                     // "x_y" → Promise<{ rivers, lakes }>
+let detailIndex = null, twRivers = null;
+export async function loadDetail(view = { lon: 0, lat: 0, k: 4 }) {
+  detailIndex ||= json('detail/index.json').catch(() => null);
+  twRivers ||= fetch(BASE + 'rivers_tw.json').then(r => (r.ok ? r.json() : null)).then(tw => tw && feature(tw, tw.objects[Object.keys(tw.objects)[0]])).catch(() => null);
+  const I = await detailIndex;
+  let want;
+  if (!I) want = ['all'];                           // a build without tiles: the whole file
+  else {
+    const T = I.tile, have = new Set(I.tiles), r = Math.min(180, 220 / Math.max(1, view.k));
+    const lat0 = Math.max(-90, view.lat - r * 0.6), lat1 = Math.min(90, view.lat + r * 0.6);
+    want = [];
+    for (let x = Math.floor((view.lon - r) / T); x <= Math.floor((view.lon + r) / T); x++)
+      for (let y = Math.floor(lat0 / T); y <= Math.floor(Math.min(89.9, lat1) / T); y++) {
+        const n = 360 / T, xx = (((x + n / 2) % n) + n) % n - n / 2, key = `${xx}_${y}`;   // across the date line
+        if (have.has(key) && !want.includes(key)) want.push(key);
+      }
+  }
+  const fresh = want.filter(k => !detailTiles.has(k));
+  for (const k of fresh) detailTiles.set(k, json(k === 'all' ? 'detail.json' : `detail/${k}.json`)
+    .then(t => ({ rivers: feature(t, t.objects.rivers).features, lakes: feature(t, t.objects.lakes).features })).catch(() => null));
+  if (!fresh.length && store.detail) return false;
+  await Promise.all(want.map(k => detailTiles.get(k)));
+  const all = (await Promise.all([...detailTiles.values()])).filter(Boolean);
+  store.detail = { rivers: { type: 'FeatureCollection', features: all.flatMap(t => t.rivers) },
+    lakes: { type: 'FeatureCollection', features: all.flatMap(t => t.lakes) }, local: await twRivers };
+  store.detailV = (store.detailV || 0) + 1;
+  return true;
 }
 
 export function chunkFor(year) {

@@ -152,3 +152,6 @@ let removed = 0;
 for (const f of readdirSync(new URL('sheets/', OUT))) if (!used.has(f)) { try { unlinkSync(new URL('sheets/' + f, OUT)); removed++; } catch { /* keep */ } }
 const bytes = sheets.reduce((t, s) => { try { return t + statSync(new URL(s.f, OUT)).size; } catch { return t; } }, 0);
 console.log(`完成：${sheets.length} 張大圖（共 ${(bytes / 1048576).toFixed(1)} MB），新做 ${made}、沿用 ${kept}、移除舊的 ${removed}；讀取縮圖尺寸 ${opened} 張。`);
+
+// split the lookup tables into small pieces for the site (shard.mjs)
+{ const { shard } = await import('./shard.mjs'); const c = shard(); console.log('離線檔切分：' + Object.entries(c).map(([k, v]) => `${k} ${v}`).join('、') + '（public/offline/s）'); }
