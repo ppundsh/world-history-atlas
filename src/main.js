@@ -26,6 +26,7 @@ import { classIconSvg } from './classicon.js';
 import { loadEcon, econData, onEconMore, drawPlant, FUEL, ZONE, capacityByFuel, plantName } from './econ.js';
 import { loadGrid, gridData, drawDam, drawSub, KV_CLASS, GRID_FROM, chain as gridChain } from './grid.js';
 import { loadRenew, renewData, fmtMW, SOLAR, WIND } from './renew.js';
+import { ASOF } from './asof.gen.js';
 import { loadOfficial, officialData, regionName } from './official.js';
 import { hidden, setHidden as hideKeys } from './filter.js';
 import { loadReservoirs, onReservoirs, reservoirTimer, resState, reading, waterColor, RES_SOURCES, loadSupply, supplyData, LINK } from './reservoir.js';
@@ -1019,9 +1020,11 @@ function capitalPictures(F) {
 // - the graticule and the height bands: drawn on the flat maps only
 function closeModeMenu() { $('#modeMenu').hidden = true; $('#modeBtn').setAttribute('aria-expanded', 'false'); }
 function modeLabel(m, s = t(st.lang)) { return (FLAG[m] ? FLAG[m] + ' ' : '') + s.modes[m]; }
+// a water and power mode's name carries the newest month its statistics describe (asof.gen.js; Taiwan's live reservoirs aside)
+function childLabel(m, s = t(st.lang)) { const n = s.modeChild?.[m] || s.modes[m], d = ASOF[m]; return d ? (st.lang === 'en' ? `${n} (${d})` : `${n}（${d}）`) : n; }
 function syncModeBtn() {
   const s = t(st.lang), p = CHILD_OF[st.mode];
-  $('#modeBtn').textContent = p ? `${modeLabel(p, s)} › ${s.modeChild?.[st.mode] || s.modes[st.mode]}` : modeLabel(st.mode, s);
+  $('#modeBtn').textContent = p ? (FLAG[p] ? FLAG[p] + ' ' : '') + childLabel(st.mode, s) : modeLabel(st.mode, s);   // a country's water and power mode: its flag and the date are enough
   $('#modeMenu').querySelectorAll('.cur').forEach(x => x.classList.remove('cur'));
   $('#modeMenu').querySelectorAll(`[data-m="${st.mode}"]`).forEach(b => { for (let li = b.closest('li'); li; li = li.parentElement.closest('li')) li.classList.add('cur'); });
 }
@@ -1036,7 +1039,7 @@ function buildModeMenu(s, hidden) {
     const kids = (MODE_CHILDREN[m] || []).filter(c => MODES.includes(c));
     const btn = `<button type="button" role="menuitem" data-m="${m}">${esc2(modeLabel(m, s))}</button>`;
     if (!kids.length) return `<li>${btn}</li>`;
-    return `<li class="has">${btn}<button type="button" class="arrow" data-open aria-label="${esc2(s.modes[m])}">▸</button><ul>${kids.map(c => `<li><button type="button" role="menuitem" data-m="${c}">${esc2(s.modeChild?.[c] || s.modes[c])}</button></li>`).join('')}</ul></li>`;
+    return `<li class="has">${btn}<button type="button" class="arrow" data-open aria-label="${esc2(s.modes[m])}">▸</button><ul>${kids.map(c => `<li><button type="button" role="menuitem" data-m="${c}">${esc2(childLabel(c, s))}</button></li>`).join('')}</ul></li>`;
   };
   const group = (name, list) => `<li class="grp"><button type="button" data-open>${esc2(name)}<span>▸</span></button><ul>${list.map(item).join('')}</ul></li>`;
   const world = MODES.filter(m => !REGIONS.includes(m) && !CHILD_OF[m] && !hidden(m));

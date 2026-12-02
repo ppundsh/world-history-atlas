@@ -271,3 +271,4 @@ def argentina():
 if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     korea(); prc(); japan(); usa(); brazil(); mexico(); argentina()
+    import asof; asof.build()

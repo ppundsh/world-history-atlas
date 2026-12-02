@@ -135,3 +135,5 @@ tmp = OUT + '.tmp'
 with open(tmp, 'w', encoding='utf-8') as f: json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
 os.replace(tmp, OUT)
 print(f'{OUT}: {os.path.getsize(OUT):,} bytes')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import asof; asof.build()
