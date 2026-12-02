@@ -23,6 +23,17 @@ export const KV = { TW: 161, JP: 154, KR: 154, KP: 220, CN: 220, VN: 220, TH: 23
 const args = process.argv.slice(2);
 const regions = args.length ? args : Object.keys(COUNTRIES);
 const read = f => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
+// corrections to Wikidata's statements on a dam, checked against its article in the local language (dam_fixes.tsv
+// beside this script): item, field (zh: the Chinese name, a: the year of completion), value, reason
+function damFixes() {
+  const f = path.join(here, 'dam_fixes.tsv'), out = {};
+  if (!fs.existsSync(f)) return out;
+  for (const l of fs.readFileSync(f, 'utf8').split(/\r?\n/)) {
+    const [q, k, v] = l.split('\t'); if (!q || q.startsWith('#') || !v) continue;
+    (out[q] ||= {})[k] = k === 'a' ? +v : v;
+  }
+  return out;
+}
 // a cable under the sea or under the ground (u 2 or 1): OpenStreetMap's location / submarine tags where they say so,
 // otherwise (and where "underground" is given to a cable that runs mostly at sea) by how much of its length lies
 // off the land (Natural Earth 1:50m, cables/geo.mjs)
@@ -92,6 +103,7 @@ for (const region of regions) {
       }
     }
     const D = read(path.join(DP, 'sources', 'dams', iso + '.json'));
+    const fixes = damFixes();
     const nat = (LANG_OF_REGION[region] || []).find(l => !['zh', 'en', 'ja'].includes(l));
     for (const d of D?.dams || []) {
       const l = d.l || {}, s = d.s || {};
@@ -101,7 +113,10 @@ for (const region of regions) {
       if (!n.some(Boolean)) continue;                      // no name in any language the site shows
       const natW = nat && s[nat] ? `${nat}:${s[nat]}` : '';
       const w = [s.zh || '', s.en || '', s.ja || '', natW];
-      dams.push({ n, x: d.x, y: d.y, ...(d.a != null ? { a: d.a } : {}), ...(d.h ? { h: d.h } : {}), q: d.q, ...(w.some(Boolean) ? { w } : {}) });
+      const fx = fixes[d.q] || {};
+      if (fx.zh) { n[1] = fx.zh; n[2] = toHans(fx.zh); }
+      const a = fx.a ?? d.a;
+      dams.push({ n, x: d.x, y: d.y, ...(a != null ? { a } : {}), ...(d.h ? { h: d.h } : {}), q: d.q, ...(w.some(Boolean) ? { w } : {}) });
     }
   }
   // the dams by height (unknown: as 20 m), the tallest first; the substations by voltage

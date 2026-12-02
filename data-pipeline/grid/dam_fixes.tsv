@@ -1,0 +1,3 @@
+# Wikidata 上水壩資料的錯誤，依當地語言條目查證後在建置時修正（build-grid.mjs）。欄位：Wikidata 項目	欄位（zh：中文名；a：完工年）	值	查證
+Q8048271	zh	八場水壩	Wikidata 的 zh-hant／zh-hans 標籤被誤填為「釣魚臺錄影洩漏事件」；ja:八ッ場ダム
+Q113449895	a	1943	Wikidata 的成立時間 2018 有誤；ja:雨竜第一ダム：1943 年（昭和 18 年）完成

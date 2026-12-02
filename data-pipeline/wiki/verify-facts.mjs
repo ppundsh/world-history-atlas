@@ -39,13 +39,15 @@ for (const { p, region } of dataFiles(ROOT)) {
   const file = path.relative(ROOT, p).replace(/\\/g, '/');
   walkW(j, x => {
     const name = nameOf(x), q = qOf(x, name); if (!q) return;
+    // the grid files (dams, substations) give the position as x, y: there y is the latitude, not a year
+    const xy = typeof x.x === 'number' && typeof x.y === 'number' && x.lon == null;
     let y = null;
     if (typeof x.k?.date === 'string') y = +x.k.date.slice(0, x.k.date.indexOf('-', 1) > 0 ? x.k.date.indexOf('-', 1) : undefined);
-    else if (typeof x.y === 'number') y = x.y;
+    else if (typeof x.y === 'number' && !xy) y = x.y;
     else if (typeof x.m === 'number' && start) y = mYear(x.m);
     else if (typeof x.a === 'number') y = start ? mYear(x.a) : x.a;
     const end = typeof x.b === 'number' ? (start ? mYear(x.b) : x.b) : null;
-    rows.push({ file, region, name, q, y, end, lon: x.lon, lat: x.lat, rx: x.rx, line: LINEAR.has(x.k) || LINEAR.has(x.kind) || !!x.work || !!x.path, nat: Array.isArray(x.w) ? x.w[3] || '' : '' });
+    rows.push({ file, region, name, q, y, end, lon: xy ? x.x : x.lon, lat: xy ? x.y : x.lat, rx: x.rx, line: LINEAR.has(x.k) || LINEAR.has(x.kind) || !!x.work || !!x.path, nat: Array.isArray(x.w) ? x.w[3] || '' : '' });
   });
   // a region mode's factions: the months each one is on the map (as ruler or as the hatched second power) against the
   // dates of its article's item, so that a state shown before it existed or after it ended (a later name used too early,
