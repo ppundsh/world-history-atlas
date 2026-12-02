@@ -1,6 +1,7 @@
 // Drawing for the "development of languages" mode, shared by the flat map and the globe:
 // language areas (tinted ellipses) and migrations (great-circle arrows that grow while they happen).
 import { geoInterpolate, geoDistance } from 'd3-geo';
+import { drawSchematic, drawSchematicLand } from './schematic.js';
 
 // the part of a path from its start to fraction t of its length: its own points, then the moving tip. A drawn
 // LineString is resampled along great circles by d3 anyway, so the points need not be densified here (that used
@@ -17,6 +18,63 @@ function upTo(path, t) {
   let i = 1; while (i < path.length - 1 && c[i] < d) i++;
   const seg = c[i] - c[i - 1], tip = seg ? geoInterpolate(path[i - 1], path[i])(Math.min(1, (d - c[i - 1]) / seg)) : path[i];
   return path.slice(0, i).concat([tip]);
+}
+// A route of several pieces (a cable's trunk and branches) drawn up to fraction t: it grows out from its start
+// through the pieces as they connect (a branch starts growing when the line reaches the point it leaves from),
+// rather than each piece growing from its own first point at once, which drew a cable as scattered dashes.
+// Distances along the network are found once per route (pieces whose ends touch another piece within ~5 km are
+// joined there); a piece not connected to the rest grows from its own start.
+const NETS = new WeakMap(), ALL = new WeakMap();
+function netOf(lines, start) {
+  let n = NETS.get(lines);
+  if (n) return n;
+  const V = [], key = p => Math.round(p[0] * 200) + ',' + Math.round(p[1] * 200), at = new Map();
+  lines.forEach((l, li) => l.forEach((p, vi) => { const id = V.length; V.push({ p, li, vi, adj: [] }); const k = key(p); (at.get(k) || at.set(k, []).get(k)).push(id); }));
+  const first = [], link = (a, b, w) => { V[a].adj.push([b, w]); V[b].adj.push([a, w]); };
+  let id = 0;
+  for (const l of lines) { first.push(id); for (let i = 1; i < l.length; i++) link(id + i - 1, id + i, geoDistance(l[i - 1], l[i])); id += l.length; }
+  for (const ids of at.values()) for (let i = 1; i < ids.length; i++) link(ids[0], ids[i], 0);   // the same point
+  // a piece's end near another piece (not on it exactly): joined to that piece's nearest point
+  lines.forEach((l, li) => { for (const vi of [0, l.length - 1]) {
+    const a = first[li] + vi; let best = -1, bd = 0.0008;
+    for (let b = 0; b < V.length; b++) { if (V[b].li === li) continue; const d = geoDistance(V[a].p, V[b].p); if (d < bd) { bd = d; best = b; } }
+    if (best >= 0) link(a, best, bd);
+  } });
+  // shortest distances from the start (Dijkstra; a few hundred points)
+  const dist = new Float64Array(V.length).fill(Infinity), done = new Uint8Array(V.length);
+  let s0 = 0, sd = Infinity; V.forEach((v, i) => { const d = geoDistance(v.p, start); if (d < sd) { sd = d; s0 = i; } });
+  dist[s0] = 0;
+  for (;;) {
+    let u = -1, ud = Infinity; for (let i = 0; i < V.length; i++) if (!done[i] && dist[i] < ud) { ud = dist[i]; u = i; }
+    if (u < 0) break;
+    done[u] = 1; for (const [w, c] of V[u].adj) if (dist[u] + c < dist[w]) dist[w] = dist[u] + c;
+  }
+  let max = 0; for (const d of dist) if (d < Infinity && d > max) max = d;
+  // unconnected pieces: their own length from their own start
+  lines.forEach((l, li) => { if (dist[first[li]] < Infinity) return; const c = lensOf(l); for (let i = 0; i < l.length; i++) dist[first[li] + i] = c[i] / (c[c.length - 1] || 1) * max; });
+  n = { first, dist, max };
+  NETS.set(lines, n);
+  return n;
+}
+function growNet(lines, start, t, from = 0) {
+  if (t >= 1) return lines.slice(from);
+  const { first, dist, max } = netOf(lines, start), D = Math.max(0, t) * max, out = [];
+  lines.forEach((l, li) => {
+    if (li < from) return;
+    let cur = [];
+    for (let i = 1; i < l.length; i++) {
+      const da = dist[first[li] + i - 1], db = dist[first[li] + i];
+      if (da > D && db > D) { if (cur.length > 1) out.push(cur); cur = []; continue; }
+      if (da <= D && db <= D) { if (!cur.length) cur.push(l[i - 1]); cur.push(l[i]); continue; }
+      // the growing tip inside this leg, from whichever end was reached first
+      const [near, far, dn, df] = da <= D ? [l[i - 1], l[i], da, db] : [l[i], l[i - 1], db, da];
+      const tip = geoInterpolate(near, far)(Math.min(1, (D - dn) / ((df - dn) || 1)));
+      if (da <= D) { if (!cur.length) cur.push(near); cur.push(tip); out.push(cur); cur = []; }
+      else { if (cur.length > 1) out.push(cur); cur = [tip, far]; }
+    }
+    if (cur.length > 1) out.push(cur);
+  });
+  return out;
 }
 // for hit testing: long legs get a few intermediate points so the screen line follows the drawn great circle
 function denseForHits(pts) {
@@ -57,6 +115,7 @@ export function drawLang(ctx, L, path, project, font, zoom = 1) {
   const hits = [], labels = [];
   if (!L) return hits;
   ctx.save();
+  if (L.schematic) drawSchematicLand(ctx, project, L.schematic, L.flows.filter(f => f.g != null && f.pipe !== false), L.lands, L.countryOf, font, L.showBU !== false);
   for (const a of L.areas) {
     ctx.beginPath(); path(a.geometry);
     const fade = 1 - 0.75 * (a.fading || 0);
@@ -65,7 +124,14 @@ export function drawLang(ctx, L, path, project, font, zoom = 1) {
   }
   ctx.globalAlpha = 1;
   if (L.works) drawWorks(ctx, L.works, path, project, font, hits, labels);
-  for (const f of L.flows) {
+  // the cables as a transit diagram (schematic.js): drawn there, and left out of the real routes below
+  let flows = L.flows;
+  if (L.schematic) {
+    const isCable = f => f.g != null && f.pipe !== false;
+    hits.push(...drawSchematic(ctx, project, L.schematic, flows.filter(isCable), { width: L.cableW ?? 1, hot: id => hot('cable', id), font, lands: L.lands, countryOf: L.countryOf, col: L.col ?? 0, showBU: L.showBU !== false }));
+    flows = flows.filter(f => !isCable(f));
+  }
+  for (const f of flows) {
     if (f.p <= 0 || f.alpha <= 0.02) continue;
     const full = f.path || [f.from, f.to], pts = upTo(full, f.p), n = pts.length - 1;
     const interp = t => upTo(full, t).at(-1);
@@ -76,7 +142,9 @@ export function drawLang(ctx, L, path, project, font, zoom = 1) {
       : steam ? (2 + f.wt * 0.8) * (L.cableW ?? 1) * (on ? 1.5 : 1)
       : (0.9 + f.wt * 0.35) * (L.cableW ?? 1) * (on ? 2.4 : 1);
     // branches to other landing points grow together with the main route
-    const extra = (f.parts || []).filter(q => q !== f.path && q.length > 1).map(q => upTo(q, f.p));
+    let net = f.parts && ALL.get(f.parts);          // the trunk and its branches, as one network (kept per route)
+    if (f.parts && !net) ALL.set(f.parts, net = [full, ...f.parts.filter(q => q !== f.path && q.length > 1)]);
+    const extra = net && net.length > 1 ? growNet(net, full[0], f.p, 1) : [];
     ctx.globalAlpha = on ? 1 : f.alpha;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath(); path({ type: 'LineString', coordinates: pts }); for (const o of extra) path({ type: 'LineString', coordinates: o });
@@ -242,7 +310,7 @@ function drawWorks(ctx, W, path, project, font, hits, labels = []) {
   for (const l of W.lines) {
     if (l.p <= 0) continue;
     const st = WORK_STYLE[l.kind] || { w: 2 }, interp = t => upTo(l.path, t).at(-1);
-    const drawn = (l.parts || [l.path]).map(q => upTo(q, l.p));
+    const drawn = l.parts ? growNet(l.parts, l.path?.[0] || l.parts[0][0], l.p) : [upTo(l.path, l.p)];
     const on = hot('work', l.id), k = on ? 2 : 1;
     ctx.globalAlpha = on ? 1 : l.alpha;
     ctx.beginPath(); for (const o of drawn) path({ type: 'LineString', coordinates: o });

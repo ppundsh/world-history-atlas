@@ -189,8 +189,9 @@ function mergeUnits(c, feats, layer) {
     out.push(c.mergeCache.get(ck));
   }
   out.sort((a, b) => b.properties.area - a.properties.area);
-  // borders between different areas (and the coast), for the globe
-  const owner = new Map(feats.map(f => [f.properties.prov.id, keyOf(f)]));
+  // borders between different powers (and the coast): areas of one power that differ only in their second, nominal
+  // or shared one (大清 and 大清 over local chiefs in 川邊) are told apart by their hatching, not by a border line
+  const owner = new Map(feats.map(f => [f.properties.prov.id, String(f.properties.p)]));
   const bkey = [...owner.values()].join();
   c.borderCache ||= new Map(); c.innerCache ||= new Map();
   if (!c.borderCache.has(bkey)) {
@@ -216,6 +217,17 @@ function rocOutline(c, feats, govs) {
     c.rocCache.set(key, mesh(c.topo, c.topoObj, (a, b) => (o(a) != null || o(b) != null) && o(a) !== o(b) || (a === b && o(a) != null)));
   }
   return c.rocCache.get(key);
+}
+
+// the country's administrative divisions as they are now (the regional mode's own data at this month): their
+// inland boundaries and where to name them, for the water and power modes (adminlayer.js)
+export async function latestAdmin(name) {
+  const c = await loadRegion(name);
+  if (c.latestAdmin) return c.latestAdmin;
+  const now = new Date(), m = Math.max(0, Math.min(c.months - 1, monthOf(c, now.getFullYear(), now.getMonth() + 1)));
+  const s = regionState(c, m, 'admin', name === 'japan' ? /^o_/ : null);
+  const mu = mergeUnits(c, s.units, 'admin');
+  return (c.latestAdmin = { lines: mu.inner, names: mu.feats.filter(f => !f.properties.fb && f.properties.p >= (c.divOffset ?? Infinity)).map(f => ({ p: f.properties.p, lp: f.properties.lp, area: f.properties.area })) });
 }
 
 // ---------------------------------------------------------------- the frame
@@ -411,6 +423,9 @@ export const WORK_ICON = { dam: '🌊', hydro: '💧', power: '🏭', nuclear: '
 // themed modes whose areas and points show the lead picture of their Wikipedia article beside the marker (as the
 // finance mode's banks and exchanges do): disasters and the Internet's sites. English article first, then Chinese.
 const MARKER_PICS = new Set(['disaster', 'internet', 'popculture']);
+// modes whose areas last to the present (the popular culture mode: a tea region stays a tea region): only the
+// newest few carry their picture at a time, so pictures come in as things begin and give way to newer ones
+const PIC_CAP = { popculture: 12 };
 const wikiPicture = w => (w?.[1] ? pagePicture(w[1], 'en') : w?.[0] ? pagePicture(w[0], 'zh') : null);
 export const WORK_COLOR = { dam: '#0277bd', hydro: '#0288d1', power: '#6d4c41', nuclear: '#e6a100', wind: '#26a69a', solar: '#f9a825', bridge: '#546e7a', port: '#1565c0', airport: '#5e35b1', tunnel: '#795548', space: '#283593', industry: '#455a64', metro: '#00897b', water: '#039be5', stadium: '#8e24aa', rail: '#37474f', hsr: '#d32f2f', highway: '#ef6c00', road: '#8d6e63', canal: '#1976d2', pipeline: '#616161', fiber: '#7b1fa2', cable: '#00838f', datacenter: '#3949ab', ixp: '#7b1fa2', grid: '#f9a825' };
 export const BACKBONE = new Set(['fiber', 'cable']);
@@ -421,7 +436,7 @@ function regionWorks(c, m, col, mps, st) {
   for (const w of c.works || []) {
     if (!w.path || m < w.a || m > w.b) continue;
     // timed like the war arrows: drawn over at least 2.5 s, highlighted at least 6 s, the highlight fading over its last third
-    const grow = 2.5 * mps, end = w.a + grow, linger = 6 * mps, p = Math.min(1, (m - w.a + 1) / grow);
+    const grow = 2.5 * mps, end = w.a + grow, linger = 6 * mps, p = m >= c.months - 1 ? 1 : Math.min(1, (m - w.a + 1) / grow);   // the last month: all built so far, whole
     const hi = m <= end + linger * 0.66 ? 1 : Math.max(0, 1 - (m - end - linger * 0.66) / (linger * 0.34));
     // internet backbones (fibre lines, submarine cables) have their own switch
     const bb = BACKBONE.has(w.kind);
@@ -563,6 +578,40 @@ export async function loadTheme(mode) {
   return T;
 }
 export const themeOf = mode => store.theme?.[mode] || null;
+// the internet mode's landing stations (data/internet_landings.json, for the cable diagram): fetched the first time
+// the diagram is shown; until then (or without the file) the diagram uses the ends of the cables' pieces
+function landings(T) {
+  if (T.lands !== undefined) return T.lands;
+  T.lands = null;
+  fetch(import.meta.env.BASE_URL + 'data/internet_landings.json').then(r => (r.ok ? r.json() : null)).catch(() => null)
+    .then(d => { if (d?.cables) { T.lands = d.cables; landListener?.(); } });
+  return null;
+}
+let landListener = null;
+// which country of the year a landing station is in: the polity whose shape holds it, or holds a point just inland
+// (stations sit on the coast, where the coarse world shapes may leave them in the sea). One resolver per set of
+// polities, so each station is looked up once while the year stays the same.
+let resolver = { feats: null, col: -1, fn: null };
+function countryResolver(feats, st) {
+  if (resolver.feats === feats && resolver.col === st.langInfo.col) return resolver.fn;
+  const col = st.langInfo.col, cache = new Map();
+  const fn = ll => {
+    const k = ll[0].toFixed(2) + ',' + ll[1].toFixed(2); if (cache.has(k)) return cache.get(k);
+    let hit = null;
+    for (const r of [0, 0.25, 0.5, 0.9]) {
+      for (const [dx, dy] of r ? [[r, 0], [-r, 0], [0, r], [0, -r], [r, r], [-r, r], [r, -r], [-r, -r]] : [[0, 0]]) {
+        const p = [ll[0] + dx, ll[1] + dy];
+        const f = feats.find(f => { const b = bboxOf(f); return p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3] && geoContains(f, p); }); if (f) { hit = f; break; }
+      }
+      if (hit) break;
+    }
+    const id = hit?.properties.p, out = id == null ? null : { id, name: P.name(id, col), color: P.color(id) };
+    cache.set(k, out); return out;
+  };
+  resolver = { feats, col, fn };
+  return fn;
+}
+export function onLandings(fn) { landListener = fn; }
 export const themeColor = (mode, f) => themeOf(mode)?.fam[f]?.color || '#888';
 // the exact (fractional) year while the timeline plays through `year`, otherwise the end of that year: things
 // that spread within a year (a cable being laid, an oil slick) grow smoothly instead of appearing whole
@@ -611,22 +660,27 @@ export function themeActive(mode, year, st = null) {
 function themeFrame(st) {
   const T = themeOf(st.mode);
   const feats = featuresFor(st.year) || [], act = themeActive(st.mode, st.year, st);
-  if (st.thAreas === false) act.areas = [];
+  if (st.thAreas === false || st.projection === 'schematic') act.areas = [];   // the diagram keeps only relative places: no ranges, no points
+  if (st.projection === 'schematic') act.points = [];
   if (st.thFlows === false) act.flows = [];
   if (st.thPoints === false) act.points = [];
   // small areas first, so their labels win over the large ones around them
   const areas = act.areas.slice().sort((a, b) => b.rx * b.ry - a.rx * a.ry);
+  const cap = PIC_CAP[st.mode], newest = cap ? new Set([...areas, ...act.points].filter(x => x.w).sort((a, b) => b.a - a.a).slice(0, cap).map(x => x.id)) : null;
+  const picOk = x => !newest || newest.has(x.id);
   return { feats, color: () => '#ece8df', overlays: [], disputed: false, noLabels: true,
-    lang: { areas, flows: act.flows.map(f => ({ ...f, name: f.n[st.langInfo.col] || f.n[0], label: f.grow != null || f.g != null && st.year - f.a > 2 ? '' : f.n[st.langInfo.col] || f.n[0] })), cableW: st.cableW ?? 1, cableStyle: st.cableStyle || 'shade' },
+    lang: { areas, flows: act.flows.map(f => ({ ...f, name: f.n[st.langInfo.col] || f.n[0], label: f.grow != null || f.g != null && st.year - f.a > 2 ? '' : f.n[st.langInfo.col] || f.n[0] })), cableW: st.cableW ?? 1, cableStyle: st.cableStyle || 'shade',
+      schematic: st.projection === 'schematic' && st.mode === 'internet' ? (T.cableList ||= T.flows.filter(f => f.g != null && PIPED.has(f.f))) : null,
+      lands: st.projection === 'schematic' ? landings(T) : null, countryOf: st.projection === 'schematic' ? countryResolver(feats, st) : null, col: st.langInfo.col, showBU: st.cableBU !== false },
     markers: [
       ...areas.slice().reverse().filter(a => !a.nolabel && !a.faded).map(a => ({ kind: 'langArea', id: a.id, lon: a.lon, lat: a.lat, text: a.n, color: a.color, sym: T.fam[a.f]?.sym || '●',
         ...(a.sz ? { scale: [0, 0.9, 1.15, 1.45][a.sz] } : {}), ...(a.fading ? { alpha: 1 - 0.6 * a.fading } : {}),
         // finance: a picture of the bank, exchange or coin (Wikipedia's lead picture, Commons only)
-        ...((T.areaPictures || MARKER_PICS.has(st.mode)) && st.artPics !== false && st.pics !== false ? { pic: wikiPicture(a.w), picSize: Math.min(st.picSize || 54, 60) } : {}) })),
+        ...((T.areaPictures || MARKER_PICS.has(st.mode)) && picOk(a) && st.artPics !== false && st.pics !== false ? { pic: wikiPicture(a.w), picSize: Math.min(st.picSize || 54, 60) } : {}) })),
       ...act.points.map(p => ({ kind: T.pointsAlways || p.always ? 'langArea' : 'lang', alpha: p.alpha, id: p.id, lon: p.lon, lat: p.lat, text: p.n, color: themeColor(st.mode, p.f), sym: T.fam[p.f]?.sym || '●',
         ...(p.sz ? { scale: [0, 0.9, 1.15, 1.45][p.sz] } : {}),
         ...(T.pictures && st.artPics !== false && st.pics !== false ? themePicture(p, st) : {}),
-        ...(!T.pictures && MARKER_PICS.has(st.mode) && st.artPics !== false && st.pics !== false ? { pic: wikiPicture(p.w), picSize: Math.min(st.picSize || 54, 60) } : {}),
+        ...(!T.pictures && MARKER_PICS.has(st.mode) && picOk(p) && st.artPics !== false && st.pics !== false ? { pic: wikiPicture(p.w), picSize: Math.min(st.picSize || 54, 60) } : {}),
         ...(p.series ? { hi: true } : {}), ...(T.pointsAlways ? { cls: p.f } : {}) })),
     ] };
 }

@@ -1,0 +1,43 @@
+# 臺灣漏收事件候選中「略過」或未設定的事件（2026-12-01 依候選清單的決定，從 taiwan/events.tsv 移出）。
+# 需要時把整行貼回 events.tsv 即可；維基條目對應仍在 wiki/manual.tsv。欄位同 events.tsv。
+1960-09	楊傳廣獲羅馬奧運十項全能銀牌，臺灣首面奧運獎牌	C.K. Yang wins decathlon silver in Rome, Taiwan's first Olympic medal	楊伝広がローマ五輪十種競技で銀、台湾初の五輪メダル		
+1992-12	第二屆立委選舉，國會全面改選	The second Legislative Yuan election: parliament fully re-elected for the first time	第2回立法委員選挙、国会の全面改選	121.52	25.04
+2003-11	立法院通過《公民投票法》	The Referendum Act is passed	国民投票法が成立	121.52	25.04
+1616-05	村山等安奉命出兵臺灣，遇風災無功而返	Murayama Tōan sends a fleet against Taiwan; storms scatter it	村山等安が台湾に出兵、暴風で失敗			minor
+1670-01	劉國軒鎮壓沙轆社（劉國軒屠村事件）	Liu Guoxuan crushes the Salach village	劉国軒が沙轆社を鎮圧	120.57	24.27	minor
+1822-01	朱蔚事件（噶瑪蘭）	The Zhu Wei uprising in Kavalan	朱蔚事件（噶瑪蘭）	121.75	24.75	minor
+1868-01	大南澳事件：英、德商人在南澳私墾	The Dananao affair: British and German traders settle at Nan'ao	大南澳事件：英独の商人が南澳を開墾	121.8	24.46	minor
+1875-02	獅頭社事件：清軍「開山撫番」征討排灣族	The Lion's Head incident: Qing troops attack Paiwan villages	獅頭社事件：清軍がパイワン族を討伐	120.68	22.33	minor
+1877-08	大港口事件：清軍與阿美族衝突	The Takubuwan incident: Qing troops clash with the Amis	大港口事件：清軍とアミ族の衝突	121.5	23.45	minor
+1888-06	大庄事件：花東縱谷民眾抗清	The Dazhuang uprising in the East Rift Valley	大庄事件：花東縦谷の住民が清に抵抗	121.25	23.18	minor
+1895-03	甲午戰爭：日軍攻佔澎湖	First Sino-Japanese War: Japan takes Penghu	日清戦争：日本軍が澎湖を占領	119.58	23.57	minor
+1895-12	觀音山事件：北部抗日軍攻擊日軍	The Guanyinshan incident: resistance fighters attack Japanese posts	観音山事件：北部の抗日軍が日本軍を攻撃	121.42	25.13	minor
+1897-10	高野孟矩事件：總督府罷免高等法院長	The Takano Takenori affair: the chief judge is dismissed	高野孟矩事件：総督府が高等法院長を罷免	121.51	25.04	minor
+1907-05	大豹社事件：枕頭山之役	The Topa incident: the battle of Zhentoushan	大豹社事件：枕頭山の戦い	121.38	24.88	minor
+1912-03	林杞埔事件：竹農不滿竹林收歸日商而起事	The Linqipu incident: bamboo farmers rise over seized groves	林杞埔事件：竹林を奪われた農民の蜂起	120.68	23.76	minor
+1915-05	大分事件：布農族抗日	The Dafen incident: Bunun resistance	大分事件：ブヌン族の抗日	121.15	23.33	minor
+1920-09	薩拉矛事件：泰雅族抗日	The Saramao incident: Atayal resistance	サラマオ事件：タイヤル族の抗日	121.25	24.25	minor
+1937-07	中日戰爭爆發，臺灣進入戰時體制	The Sino-Japanese War begins; Taiwan is put on a war footing	日中戦争勃発、台湾も戦時体制へ	121.51	25.04	minor
+1946-02	員林事件：警民衝突	The Yuanlin incident: police and citizens clash	員林事件：警察と住民の衝突	120.58	23.96	minor
+1952-02	聯合國通過控蘇案，《中蘇友好同盟條約》廢止	The UN passes the complaint against the USSR; the Sino-Soviet treaty is renounced	国連でソ連非難決議、中ソ友好同盟条約を廃棄			minor
+1986-08	韋恩颱風侵臺	Typhoon Wayne strikes Taiwan	台風ウェイン襲来	120.3	23.5	minor
+1990-04	井口真理子命案	The murder of Iguchi Mariko	井口真理子殺害事件	121.51	25.04	minor
+1991-03	汐止吳銘漢夫婦命案（蘇建和案）	The Xizhi double murder (the Su Chien-ho case)	汐止夫婦殺害事件（蘇建和事件）	121.65	25.07	minor
+1993-01	臺北論情西餐廳大火，33人罹難	The Lun Qing restaurant fire in Taipei kills 33	台北の論情レストラン火災、33人死亡	121.52	25.05	minor
+1996-11	劉邦友血案：桃園縣長官邸遭槍殺	The Liu Pang-yu murders at the Taoyuan magistrate's residence	劉邦友事件：桃園県長公邸で銃撃	121.3	24.99	minor
+1997-07	國軍精實案，總兵力開始裁減	The armed forces streamlining plan begins cutting troop numbers	国軍「精実案」で兵力削減開始	121.52	25.04	minor
+1997-08	溫妮颱風，汐止林肯大郡倒塌	Typhoon Winnie; the Lincoln Mansion collapses in Xizhi	台風ウィニー、汐止の林肯大郡が倒壊	121.65	25.06	minor
+1998-10	國航905號班機遭劫持飛抵臺灣	Air China Flight 905 is hijacked to Taiwan	中国国際航空905便がハイジャックされ台湾へ	121.23	25.08	minor
+2003-12	廣電三法修正，黨政軍退出媒體	The broadcasting laws require parties, government and military to leave the media	放送三法改正、党・政・軍のメディア撤退	121.52	25.04	minor
+2004-12	第六屆立委選舉	The sixth Legislative Yuan election	第6回立法委員選挙	121.52	25.04	minor
+2005-08	高雄捷運泰勞抗暴，牽出外勞弊案	Thai workers riot on the Kaohsiung MRT site, exposing a labour scandal	高雄MRTタイ人労働者暴動、外国人労働者汚職発覚	120.3	22.63	minor
+2005-12	縣市長選舉：國民黨大勝	County and city elections: a sweeping Kuomintang win	県市長選挙：国民党が大勝	121.52	25.04	minor
+2006-05	台開案：總統女婿趙建銘被捕	The Taiwan Land Development case: the president's son-in-law is arrested	台開事件：総統の娘婿趙建銘が逮捕	121.52	25.04	minor
+2006-12	直轄市長選舉：郝龍斌、陳菊當選	Municipal elections: Hau Lung-bin and Chen Chu win	直轄市長選挙：郝龍斌・陳菊が当選	121.52	25.04	minor
+2007-09	北京奧運聖火來臺路線談判破裂	Talks on the Beijing Olympic torch route through Taiwan collapse	北京五輪聖火の台湾通過ルート交渉が決裂			minor
+2008-06	聯合號海釣船遭日本巡邏船撞沉	The Lien Ho fishing boat is sunk by a Japanese patrol ship	聯合号が日本の巡視船と衝突し沈没	123.47	25.74	minor
+2009-09	陳水扁家庭密帳案一審判決	First verdict in Chen Shui-bian's family secret accounts case	陳水扁一家の秘密口座事件で一審判決	121.51	25.04	minor
+2012-01	總統選舉：馬英九連任	Presidential election: Ma Ying-jeou is re-elected	総統選挙：馬英九が再選	121.51	25.04	minor
+2014-05	臺北捷運隨機殺人事件	The Taipei Metro stabbing	台北MRT無差別殺傷事件	121.47	25.03	minor
+2017-08	臺北世界大學運動會	Taipei hosts the Summer Universiade	台北でユニバーシアード開催	121.52	25.05	minor
+2020-01	總統與立委選舉：蔡英文連任，民進黨續過半	Elections: Tsai Ing-wen re-elected; the DPP keeps its majority	総統・立法委員選挙：蔡英文が再選、民進党が過半数維持	121.51	25.04	minor

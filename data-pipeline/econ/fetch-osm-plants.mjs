@@ -41,11 +41,13 @@ async function query(iso) {
   }
   return null;
 }
-// "1200 MW", "1.2 GW", "800 kW", "yes" → MW (or null)
+// "1200 MW", "1.2 GW", "800 kW", "1,200 MW", "2,5 MW", "yes" → MW (or null). A comma before three digits groups
+// thousands, any other comma is a decimal point. A number without a unit is read as MW, unless it is larger than any
+// plant on Earth (Three Gorges, 22.5 GW): such a value was written in kW (二軒小屋水力発電所 "26900", 26.9 MW)
 export function mw(v) {
   if (!v) return null;
-  const m = String(v).replace(',', '.').match(/([\d.]+)\s*(gw|mw|kw|w)?/i); if (!m) return null;
-  const x = parseFloat(m[1]), u = (m[2] || 'mw').toLowerCase();
+  const m = String(v).replace(/,(?=\d{3}(?!\d))/g, '').replace(',', '.').match(/([\d.]+)\s*(gw|mw|kw|w)?/i); if (!m) return null;
+  const x = parseFloat(m[1]), u = (m[2] || (x > 23000 ? 'kw' : 'mw')).toLowerCase();
   return u === 'gw' ? x * 1000 : u === 'kw' ? x / 1000 : u === 'w' ? x / 1e6 : x;
 }
 export function reduce(iso, j) {

@@ -12,7 +12,7 @@ button { cursor: pointer; }
 [hidden] { display: none !important; }
 
 /* header */
-#top { display: flex; align-items: center; gap: 16px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); z-index: 5; }
+#top { display: flex; align-items: center; gap: 16px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); z-index: 12; }   /* above the map's panels: the toolbar's menus open over them */
 .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; flex: none; }
 .brand h1 { overflow: hidden; text-overflow: ellipsis; }
 .brand h1 { margin: 0; font: 700 20px var(--serif); letter-spacing: 0.04em; }
@@ -47,7 +47,8 @@ select { background: #1d2a3b; border: 1px solid var(--line); border-radius: 6px;
 
 /* map stage */
 #stage { position: relative; overflow: hidden; background: #0b1424; }
-#flat, #globe, #globe-labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+#flat, #globe, #globe-labels, #hoverLay { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hoverLay { pointer-events: none; }
 #flat { cursor: grab; touch-action: none; outline: none; }
 #flat.grabbing { cursor: grabbing; }
 #globe-labels { pointer-events: none; z-index: 2; }
@@ -590,3 +591,121 @@ button, select, input, label, a { touch-action: manipulation; }
 
 .plantbadge { display: inline-block; vertical-align: -3px; margin-right: 6px; }
 .plantbadge canvas { width: 20px; height: 20px; display: block; }
+
+/* the reservoir mode: no timeline; a panel with the time of the readings, the total and the scale (blues only) */
+body[data-water="1"] #timeline { display: none; }
+body[data-water="1"] #legend, body[data-water="1"] #yearBig, body[data-water="1"] #countBox { display: none; }
+/* the general markers (capitals, events, pictures) mean nothing in the reservoir mode: only its own switches */
+body[data-water="1"] #markMenu > :not(#modeMarks) { display: none; }
+.respanel { position: absolute; left: 14px; bottom: 14px; z-index: 6; max-width: 330px; background: rgba(255,255,255,0.95); color: #0f172a; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.respanel h3 { margin: 0 0 4px; font-size: 14px; }
+.respanel p { margin: 4px 0; }
+.respanel .note { font-size: 11px; opacity: .75; }
+.respanel .err { color: #1e3a8a; font-weight: 600; }
+.resscale { display: flex; align-items: center; gap: 2px; margin: 4px 0; font-size: 11px; }
+.resscale i { width: 26px; height: 10px; display: inline-block; border: 1px solid #1e3a8a33; }
+.resscale span { margin: 0 4px; }
+.respanel h4 { margin: 8px 0 4px; font-size: 13px; }
+.powbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; margin: 2px 0 4px; }
+.powbar i { display: block; height: 100%; }
+.powlist { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 11.5px; }
+.powlist i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 3px; vertical-align: -1px; }
+.restipimg { display: block; max-width: 180px; max-height: 110px; margin: 4px 0 2px; border-radius: 4px; object-fit: cover; }
+.restip { border-collapse: collapse; margin-top: 3px; font-size: 12px; }
+.restip th { text-align: left; font-weight: 500; opacity: .8; padding-right: 10px; }
+.reslinks { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 11px; margin: 4px 0; }
+.reslinks span { display: flex; align-items: center; gap: 4px; }
+.reslinks i { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+.reslinks i.dash { background: repeating-linear-gradient(90deg, #475569 0 5px, transparent 5px 9px); }
+.restipnote { margin: 4px 0 0; font-size: 11.5px; max-width: 320px; white-space: normal; }
+.supcard .restip { font-size: 13px; }
+.supcard b { font-size: 16px; }
+
+/* height bands' key (hypso.js) */
+.hypsolegend { position: absolute; left: 14px; top: 14px; z-index: 5; background: rgba(255,255,255,0.92); color: #1f2937; border-radius: 8px; padding: 6px 9px; font-size: 11.5px; line-height: 1.55; box-shadow: 0 1px 6px rgba(0,0,0,.15); display: flex; flex-direction: column; max-width: 230px; }
+.hypsolegend span i { display: inline-block; width: 14px; height: 10px; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.15); }
+.hypsolegend small { opacity: .75; margin-top: 2px; }
+/* key terrain card (geo.js): its related events, each a button that jumps there */
+.geoev { list-style: none; margin: 2px 0 6px; padding: 0; }
+.geoev button { background: none; border: 0; padding: 2px 0; color: #1d4ed8; cursor: pointer; text-align: left; font: inherit; }
+.geoev button:hover { text-decoration: underline; }
+.fueldot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.siteparts { margin: 2px 0 6px; padding-left: 4px; list-style: none; font-size: 12.5px; }
+/* a card opened in the water and power mode sits over the mode's panel */
+body[data-water="1"] #info:not([hidden]) { z-index: 7; }
+/* a county's solar or wind capacity year by year (renew.js) */
+.rnhist{display:flex;align-items:flex-end;gap:2px;height:54px;margin:6px 0 2px}
+.rnhist span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+.rnhist i{display:block;border-radius:2px 2px 0 0;opacity:.8;min-height:1px}
+.rnhist b{font:500 9px/1.2 inherit;color:#64748b;text-align:center;margin-top:1px}
+#info h2 .fueldot{width:12px;height:12px;margin-right:6px;vertical-align:1px}
+/* the hover-cards switch on the toolbar */
+.dwellsw { font-size: 13px; color: inherit; }
+/* the mode menu: groups opening into their modes, a mode with topics of its own opening into those */
+.modesel { position: relative; display: flex; align-items: center; gap: 6px; }
+#modeBtn { color: var(--text); font: inherit; font-family: 'Twemoji Country Flags', system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; background: #1d2a3b; border: 1px solid #f2c14e; border-radius: 6px; padding: 4px 8px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; cursor: pointer; }
+#modeBtn::after { content: ' ▾'; color: var(--muted); }
+.mm { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; font-family: 'Twemoji Country Flags', system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+.mm ul { list-style: none; margin: 0; padding: 5px 0; min-width: 190px; background: #16212f; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.45); color: var(--text); }
+.mm li { position: relative; display: flex; align-items: stretch; flex-wrap: nowrap; }   /* (a long name with its ▸ stays on one row) */
+.mm li.head { padding: 7px 12px 2px; font-size: 11px; color: var(--muted); font-weight: 600; border-top: 1px solid var(--line); margin-top: 4px; }
+.mm button { flex: 1; display: flex; justify-content: space-between; gap: 12px; text-align: left; background: none; border: 0; color: inherit; font: inherit; font-size: 13px; padding: 5px 14px; white-space: nowrap; cursor: pointer; }
+.mm button:hover, .mm button:focus-visible { background: rgba(255,255,255,.1); outline: none; }
+.mm button span { color: var(--muted); }
+.mm li.has > .arrow { flex: 0 0 auto; padding: 5px 10px; color: var(--muted); }
+.mm li.cur > button:first-child { color: var(--accent, #f2c14e); font-weight: 600; }
+.mm li > ul { display: none; position: absolute; left: 100%; top: -6px; }
+.mm li.open > ul { display: block; }
+@media (hover: hover) and (min-width: 721px) {
+  .mm li:hover > ul, .mm li:focus-within > ul { display: block; }
+}
+/* narrow screens and touch: submenus open in place, indented */
+@media (max-width: 720px) {
+  .mm { position: static; width: 100%; }
+  .mm ul { min-width: 0; box-shadow: none; }
+  .mm li { flex-wrap: wrap; }                      /* the submenu opens under its item */
+  .mm li > ul { position: static; flex-basis: 100%; border: 0; border-left: 2px solid var(--line); border-radius: 0; margin-left: 12px; padding: 0; }
+  .mm button { font-size: 15px; padding: 9px 12px; }
+  #modeBtn { width: 100%; max-width: none; min-height: 44px; font-size: 16px; }
+}
+/* panels with the legend's handles (floatPanel): drag ⠿, fold ▾ / ▸ */
+.fpanel > .lbar { float: right; display: flex; align-items: center; gap: 2px; margin: -2px -6px 0 8px; position: relative; z-index: 1; }
+.fpanel .lgrip { cursor: move; color: #888; font-size: 15px; line-height: 1; padding: 2px 4px; border-radius: 4px; touch-action: none; user-select: none; }
+.fpanel .lfold { border: none; background: none; color: #888; font-size: 12px; line-height: 1; padding: 3px 5px; border-radius: 4px; cursor: pointer; }
+.fpanel .lgrip:hover, .fpanel .lfold:hover { background: rgba(0,0,0,.07); color: #333; }
+.fpanel .phead { cursor: move; }
+.fpanel.folded > :not(.lbar):not(.phead) { display: none !important; }
+.fpanel.folded .phead { margin-bottom: 0; }
+/* the keys to the plants' symbols and the grid's lines, inside the card at the map's lower left */
+.mapkeys { margin: 8px 0 4px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,.08); color: #1f2937; }
+#stage > .mapkeys { display: none; }
+.mapkeys .fuellegend { margin: 2px 0 6px; opacity: 1; }
+#legend.collapsed .mapkeys { display: none; }
+.mm li > ul.flip { left: auto; right: 100%; }
+@media (max-width: 720px) { .mm li > ul.flip { right: auto; } }
+/* phones: the panels small and out of the map's way; their long notes left out */
+@media (max-width: 720px) {
+  .respanel { left: 8px; bottom: 8px; max-width: calc(100% - 16px); max-height: 44dvh; overflow-y: auto; font-size: 12.5px; padding: 8px 10px; }
+  .respanel .note, .hypsolegend small { display: none; }
+  .respanel.folded, .hypsolegend.folded { max-height: none; overflow: visible; }
+  .hypsolegend { left: 8px; top: 8px; font-size: 11.5px; max-width: 60%; }
+  .mapkeys .fuellegend { grid-template-columns: 1fr 1fr; font-size: 11px; }
+  .fpanel .phead { font-size: 13.5px; }
+}
+.fpanel .phead { white-space: nowrap; }
+/* the About box: the current mode's sources, under its Wikipedia figures */
+.wsrc { margin: 4px 0 10px; padding-left: 18px; font-size: 12.5px; line-height: 1.5; }
+.wsrc li { margin: 2px 0; }
+#wsModeSrc h5 { margin: 8px 0 2px; font-size: 13px; }
+/* the keys as filters (filter.js): an item clicked off is greyed and struck through */
+[data-h] { cursor: pointer; user-select: none; }
+.powlist [data-h], .mapkeys [data-h] { border-radius: 4px; transition: opacity .15s; }
+.powlist [data-h]:hover, .mapkeys [data-h]:hover { background: rgba(0,0,0,.05); }
+[data-h].off { opacity: .35; text-decoration: line-through; }
+.powbar i.off { opacity: .15; }
+.hbar { grid-column: 1 / -1; display: flex; gap: 6px; margin: 0 0 4px; }
+.hbar button { font: inherit; font-size: 11px; padding: 1px 8px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; color: #374151; cursor: pointer; }
+.hbar button:hover { background: #f3f4f6; }
+
+/* a switch that belongs to the one above it (行政區名稱 under 行政區界) */
+.switch.sub { padding-left: 22px; font-size: 0.94em; opacity: 0.92; }

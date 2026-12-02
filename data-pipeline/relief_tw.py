@@ -3,8 +3,18 @@
 Taiwan terrain-shading tiles from the Ministry of the Interior 20 m DTM
 (內政部 全台 20 公尺 DEM，政府資料開放授權條款－第1版; https://data.gov.tw/dataset/169807 and later editions).
 
-  python3 data-pipeline/relief_tw.py <DTM .tif or the .zip it came in> [out dir]
+  python3 data-pipeline/relief_tw.py <DTM .tif or the .zip it came in> [out dir] [--fill <another edition's .tif or .zip>]
       → public/relief/tw/{z}/{x}/{y}.png (z 6–12) + meta.json
+  The source files are kept in data-pipeline/sources/terrain/tw/ (not committed), e.g.
+  python3 data-pipeline/relief_tw.py "data-pipeline/sources/terrain/tw/不分幅_全台20MDEM(2025).zip" --fill "data-pipeline/sources/terrain/tw/不分幅_全台20MDEM(2024).zip" --fill data-pipeline/sources/terrain/tw/Copernicus_DSM_COG_10_N24_00_E121_00_DEM.tif
+
+--fill: where the DTM has no data inland, another source's heights. The 2025 and 2024 editions both have a hole
+of about 13 × 13 km over 南庄 and 泰安 (E 250840–263460, N 2704700–2718140). A fill may be another edition (TM2,
+like the DTM) or a GeoTIFF in longitude / latitude, such as the Copernicus GLO-30 DEM tile that covers the hole:
+  https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_E121_00_DEM/Copernicus_DSM_COG_10_N24_00_E121_00_DEM.tif
+(© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European
+Union and ESA; a surface model at 30 m, so trees count, which hill shading does not notice). Reading a compressed
+GeoTIFF needs `pip install tifffile imagecodecs`. Several --fill files are tried in turn.
 
 Needs only numpy and Pillow. The DTM is a single uncompressed float32 GeoTIFF in TWD97 / TM2 121°
 (EPSG:3826); it is read through a memory map, so the whole file is never loaded. Each Web-Mercator pixel
@@ -61,8 +71,48 @@ def merc_px(lon, lat, z):
     n = 256 * 2 ** z; s = math.sin(math.radians(lat))
     return (lon + 180) / 360 * n, (0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi)) * n
 
-def main(src, out):
-    a, x0, y0, cs, nodata = open_dtm(src)
+def open_fill(path):
+    """a fill source: another TM2 edition (as open_dtm), or a GeoTIFF in longitude / latitude, marked 'geo'"""
+    if path.lower().endswith('.zip'): return open_dtm(path)
+    im = Image.open(path); t = im.tag_v2
+    sx, sy = t[33550][:2]; tie = t[33922]
+    if sx > 0.01: return open_dtm(path)                                  # metres: a TM2 grid
+    try:
+        import tifffile; a = tifffile.imread(path).astype('float32')
+    except ImportError:
+        a = np.asarray(im, dtype='float32')
+    lon0, lat0 = tie[3] - tie[0] * sx, tie[4] + tie[1] * sy
+    print(f'fill {os.path.basename(path)}: {a.shape[1]}×{a.shape[0]}, lon {lon0:.3f}, lat {lat0:.3f} (longitude / latitude)')
+    return ('geo', a, lon0, lat0, sx, sy, float(t.get(42113, -32767)))
+
+def sample(dtm, E, Nn, lon=None, lat=None):
+    """bilinear heights of a DTM at TM2 points, or of a longitude / latitude fill at (lon, lat)
+    (nan outside it or where it has no data)"""
+    if isinstance(dtm[0], str):                                         # ('geo', …): longitude / latitude
+        _, a, lon0, lat0, sx, sy, nodata = dtm
+        # in pixel units, so the lines below read it like a TM2 grid with 1 m cells and its corner at (0, 0)
+        E, Nn, cs, x0, y0 = (lon - lon0) / sx, -(lat0 - lat) / sy, 1, 0, 0
+    else:
+        a, x0, y0, cs, nodata = dtm
+    H0, W0 = a.shape
+    fx, fy = (E - x0) / cs - 0.5, (y0 - Nn) / cs - 0.5
+    ix, iy = np.floor(fx).astype(np.int64), np.floor(fy).astype(np.int64)
+    inside = (ix >= 0) & (iy >= 0) & (ix < W0 - 1) & (iy < H0 - 1)
+    if not inside.any(): return np.full(E.shape, np.nan, dtype='float32')
+    ixc, iyc = np.clip(ix, 0, W0 - 2), np.clip(iy, 0, H0 - 2)
+    r0, r1 = int(iyc[inside].min()), int(iyc[inside].max()) + 2
+    blk = np.array(a[r0:r1], dtype='float32')                             # only the DTM rows these points need
+    blk[blk <= nodata + 1] = np.nan
+    wx, wy = fx - ix, fy - iy; yy = iyc - r0
+    v = (blk[yy, ixc] * (1 - wx) * (1 - wy) + blk[yy, ixc + 1] * wx * (1 - wy)
+         + blk[yy + 1, ixc] * (1 - wx) * wy + blk[yy + 1, ixc + 1] * wx * wy)
+    v[~inside] = np.nan
+    return v
+
+def main(src, out, fills=()):
+    a, x0, y0, cs, nodata = dtm = open_dtm(src)
+    extra = [open_fill(f) for f in fills]
+    filled = 0
     H0, W0 = a.shape
     z = ZMAX; n = 256 * 2 ** z
     px0, py1 = merc_px(BOUNDS[0], BOUNDS[1], z); px1, py0 = merc_px(BOUNDS[2], BOUNDS[3], z)
@@ -76,18 +126,14 @@ def main(src, out):
         lat = np.degrees(np.arctan(np.sinh(math.pi * (1 - 2 * (rows + 0.5) / n))))
         LON, LAT = np.meshgrid(lon, lat)
         E, Nn = tm2(LON, LAT)
-        fx, fy = (E - x0) / cs - 0.5, (y0 - Nn) / cs - 0.5
-        ix, iy = np.floor(fx).astype(np.int64), np.floor(fy).astype(np.int64)
-        inside = (ix >= 0) & (iy >= 0) & (ix < W0 - 1) & (iy < H0 - 1)
-        if not inside.any(): continue
-        ixc, iyc = np.clip(ix, 0, W0 - 2), np.clip(iy, 0, H0 - 2)
-        r0, r1 = int(iyc[inside].min()), int(iyc[inside].max()) + 2
-        blk = np.array(a[r0:r1], dtype='float32')                         # only the DTM rows this strip needs
-        blk[blk <= nodata + 1] = np.nan
-        wx, wy = fx - ix, fy - iy; yy = iyc - r0
-        v = (blk[yy, ixc] * (1 - wx) * (1 - wy) + blk[yy, ixc + 1] * wx * (1 - wy)
-             + blk[yy + 1, ixc] * (1 - wx) * wy + blk[yy + 1, ixc + 1] * wx * wy)
-        v[~inside] = np.nan
+        v = sample(dtm, E, Nn)
+        if np.isnan(v).all() and not extra: continue
+        for d in extra:                                                   # holes in the data: another source's heights
+            gap = np.isnan(v)
+            if not gap.any(): break
+            w = sample(d, E[gap], Nn[gap], LON[gap], LAT[gap]); ok = ~np.isnan(w) & (w > 0.5)
+            if ok.any(): idx = np.flatnonzero(gap)[ok]; v.flat[idx] = w[ok]; filled += int(ok.sum())
+        if np.isnan(v).all(): continue
         f = np.nan_to_num(v, nan=0.0)
         k = (res * np.cos(np.radians(lat)))[:, None]
         gy, gx = np.gradient(f)
@@ -119,8 +165,13 @@ def main(src, out):
             big.resize((256, 256), Image.LANCZOS).save(os.path.join(d, f'{y}.png'), optimize=True); tiles += 1
         print(f'z{z}: {len(kids)} tiles', flush=True)
     json.dump({'bounds': list(BOUNDS), 'minzoom': ZMIN, 'maxzoom': ZMAX}, open(os.path.join(out, 'meta.json'), 'w'))
-    print(tiles, 'tiles →', out)
+    print(tiles, 'tiles →', out, f'({filled} pixels filled from {", ".join(fills)})' if fills else '')
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', 'public', 'relief', 'tw'))
+    args, fills = [], []
+    it = iter(sys.argv[1:])
+    for x in it:
+        if x == '--fill': fills.append(next(it))
+        else: args.append(x)
+    main(args[0], args[1] if len(args) > 1 else os.path.join(here, '..', 'public', 'relief', 'tw'), fills)

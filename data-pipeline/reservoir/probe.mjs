@@ -4,7 +4,7 @@
 //   45501 水庫水情資料 (hourly: level, effective storage, percentage)   41568 水庫每日營運狀況 (daily: effective capacity …)
 //   13795 水庫蓄水範圍 (KML outlines of the reservoirs)
 // Saves what it gets in data-pipeline/sources/reservoir/ and writes a short report, probe.txt, beside it.
-//   node data-pipeline/reservoir/probe.mjs
+//   node data-pipeline/reservoir/probe.mjs [dataset id …]   (default: the three above)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +16,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const report = [];
 const say = s => { console.log(s); report.push(s); };
 
-for (const id of [45501, 41568, 13795]) {
+const ids = process.argv.slice(2).filter(a => /^\d+$/.test(a)).map(Number);
+for (const id of ids.length ? ids : [45501, 41568, 13795]) {
   say(`\n== data.gov.tw 資料集 ${id}`);
   let meta;
   try {
@@ -40,5 +41,5 @@ for (const id of [45501, 41568, 13795]) {
     await sleep(1500);
   }
 }
-fs.writeFileSync(path.join(OUT, 'probe.txt'), report.join('\n') + '\n');
+fs.writeFileSync(path.join(OUT, ids.length ? `probe_${ids.join('_')}.txt` : 'probe.txt'), report.join('\n') + '\n');
 console.log(`\n報告已存到 ${path.join(OUT, 'probe.txt')}`);

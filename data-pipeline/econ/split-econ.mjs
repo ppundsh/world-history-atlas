@@ -19,9 +19,20 @@ export function splitEcon(region) {
   fs.writeFileSync(path.join(DIR, region + '.small.json'), JSON.stringify({ plants: plants.filter(p => !big(p)) }));
   return plants.length;
 }
+// index.json: for each country, how many plants and zones it has and the first year any of them shows, so the site
+// can leave out a switch that would do nothing in a mode (no data, or a mode that ends before the first of them)
+export function writeEconIndex() {
+  const out = {};
+  for (const f of fs.readdirSync(DIR).filter(f => /^[a-z]+\.json$/.test(f) && f !== 'index.json')) {
+    const d = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')), first = l => (l.length ? Math.min(...l.map(x => x.a ?? 9999)) : null);
+    out[f.slice(0, -5)] = { p: (d.plants || []).length, z: (d.zones || []).length, pa: first(d.plants || []), za: first(d.zones || []) };
+  }
+  fs.writeFileSync(path.join(DIR, 'index.json'), JSON.stringify(out));
+}
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   let list = process.argv.slice(2);
   if (!list.length) list = fs.readdirSync(DIR).filter(f => /^[a-z]+\.json$/.test(f)).map(f => f.slice(0, -5));
   for (const r of list) splitEcon(r);
+  writeEconIndex();
   console.log(`發電廠與經濟區：${list.length} 個國家分成大型（${BIG_MW} MW 以上）與小型兩個檔`);
 }

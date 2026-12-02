@@ -1,4 +1,5 @@
-# Official generating capacity for the water and power modes of Japan, Korea and the PRC
+# Official generating capacity for the water and power modes of Japan, Korea, the PRC and the Americas (the United
+# States, Mexico, Brazil, Argentina: see the tables' own comment lines in official/)
 # → public/data/econ/official_<region>.json (src/official.js).
 # Each file has the national capacity by fuel (the panel) and, where the agency publishes it, each region's
 # capacity by fuel (circles at the region's middle, like Taiwan's counties).
@@ -183,6 +184,90 @@ def japan():
     write('japan', jp_meti.build(p, middles('japan', lambda q: q.get('pref'))))
 
 
+# ---- the Americas ------------------------------------------------------------------------------------------------
+FUEL_IX = {'Coal': COAL, 'Gas': GAS, 'Oil': OIL, 'Nuclear': NUCLEAR, 'Hydro': HYDRO, 'Wind': WIND, 'Solar': SOLAR, 'Biomass': BIO,
+           'Geothermal': GEO, 'Waste': WASTE, 'Storage': STORAGE, 'Cogeneration': COGEN, 'Petcoke': PETCOKE, 'Other': OTHER, 'Thermal': THERMAL}
+
+
+def table(name):
+    """a TSV of official/ with its source in the comment lines (the line with the http address) and a header row"""
+    lines = open(os.path.join(HERE, name), encoding='utf-8').read().splitlines()
+    import re
+    url = next((re.search(r'https?://\S+', l).group(0) for l in lines if l.startswith('#') and 'http' in l), '')
+    body = [l.split('\t') for l in lines if l.strip() and not l.startswith('#')]
+    return url, body[0], body[1:]
+
+
+def national(name):
+    """a national table: (label, MW, fuel) rows after a 'total' row, checked against it"""
+    url, head, rows_ = table(name)
+    total = float(rows_[0][1]); parts = rows_[1:]
+    check(name, total, [float(r[1]) for r in parts])
+    nat = {}
+    for r in parts: add(nat, FUEL_IX[r[2]], float(r[1]))
+    return url, nat
+
+
+def division_names(mode):
+    """the country mode's own names of its divisions (region json: divisions, by unit id)"""
+    d = json.load(open(os.path.join(DATA, mode + '.json'), encoding='utf-8'))
+    divs = d.get('divisions', [])
+    # each unit's division now: the last entry of its history in admin ([month, division index, …])
+    return {u: divs[h[-1][1]]['n'] for u, h in d.get('admin', {}).items() if h and 0 <= h[-1][1] < len(divs)}
+
+
+def usa():
+    url, head, rows_ = table('us_eia860m_state.tsv')
+    surl, _, small = table('us_eia_smallpv.tsv')
+    sm = {r[0]: float(r[1]) for r in small if r[0] != 'total'}
+    stot = next(float(r[1]) for r in small if r[0] == 'total')
+    mid = middles('usa', lambda p: p.get('id') if len(str(p.get('id', ''))) == 2 else None)
+    names = division_names('usa')
+    nat, reg = {}, {}
+    for r in rows_:
+        st, v = r[0], {}
+        for f, x in zip(head[1:], r[1:]): add(v, FUEL_IX[f], float(x))
+        add(v, SOLAR, sm.get(st, 0))                       # rooftops and other small systems
+        for f, x in v.items(): add(nat, f, x)
+        if st not in mid: sys.exit('USA: no outline for ' + st)
+        reg[st] = {'n': names.get(st, [st] * 4), 'c': mid[st], 'v': v}
+    add(nat, SOLAR, stot - sum(sm.values()))              # small-scale solar of states the table gives no figure for
+    write('usa', {'src': {'t': 'U.S. EIA-860M Monthly Generator Inventory', 'u': url, 'd': '2026-10', 'org': 'U.S. Energy Information Administration'},
+                  'regSrc': {'t': 'EIA Electric Power Monthly, Table 6.2.B (small-scale solar)', 'u': surl, 'd': '2026-09', 'org': 'U.S. Energy Information Administration'},
+                  'nat': nat, 'reg': reg, 'regKinds': [SOLAR, WIND]})
+
+
+def brazil():
+    nurl, nat = national('br_mme_boletim.tsv')
+    url, head, rows_ = table('br_ons_state.tsv')
+    mid = middles('brazil', lambda p: p.get('id') if str(p.get('id', '')).startswith('br_') else None)
+    names = division_names('brazil')
+    reg = {}
+    for r in rows_:
+        uf = r[0]
+        if uf == 'PY': continue                              # Itaipu's Paraguayan half
+        key = 'br_' + uf.lower()
+        if key not in mid: sys.exit('Brazil: no outline for ' + uf)
+        v = {}
+        for f, x in zip(head[1:], r[1:]): add(v, FUEL_IX[f], float(x))
+        reg[uf] = {'n': names.get(key, [uf] * 4), 'c': mid[key], 'v': v}
+    write('brazil', {'src': {'t': 'MME/SNEE Boletim Mensal de Monitoramento do Sistema Elétrico (ANEEL SIGA + MMGD)', 'u': nurl, 'd': '2026-08', 'org': 'Ministério de Minas e Energia'},
+                     'regSrc': {'t': 'ONS Dados Abertos — Capacidade Instalada de Geração (usinas despachadas)', 'u': url, 'd': '2026-12', 'org': 'Operador Nacional do Sistema Elétrico'},
+                     'nat': nat, 'reg': reg, 'regKinds': [SOLAR, WIND]})
+
+
+def mexico():
+    url, nat = national('mx_sener_pdse.tsv')
+    write('mexico', {'src': {'t': 'SENER, Plan de Desarrollo del Sector Eléctrico 2025–2039 (Tabla 2.1 y Generación Distribuida)', 'u': url, 'd': '2024-12', 'org': 'Secretaría de Energía'},
+                     'nat': nat, 'regKinds': []})
+
+
+def argentina():
+    url, nat = national('ar_se_trimestral.tsv')
+    write('argentina', {'src': {'t': 'Secretaría de Energía, Informe Trimestral de Coyuntura Energética (3T 2025)', 'u': url, 'd': '2025-09', 'org': 'Secretaría de Energía'},
+                        'nat': nat, 'regKinds': []})
+
+
 if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    korea(); prc(); japan()
+    korea(); prc(); japan(); usa(); brazil(); mexico(); argentina()

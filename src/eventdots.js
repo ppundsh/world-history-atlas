@@ -86,8 +86,8 @@ export function drawPulses(ctx, font) {
     if (p.out != null && now > p.out) alpha = Math.min(alpha, Math.max(0, 1 - (now - p.out) / OUT_FADE));
     if (alpha <= 0) continue;
     ctx.save(); ctx.globalAlpha = alpha;
-    // ring spreading out once a second
-    const f = (wall % 1200) / 1200, rgb = p.cap ? '202,138,4' : '220,38,38', solid = `rgb(${rgb})`;
+    // ring spreading out once a second (still, half spread, while the timeline is paused)
+    const f = pausedAt != null ? 0.35 : (wall % 1200) / 1200, rgb = p.cap ? '202,138,4' : '220,38,38', solid = `rgb(${rgb})`;
     ctx.beginPath(); ctx.arc(x, y, 6 + f * 16, 0, Math.PI * 2);
     ctx.strokeStyle = `rgba(${rgb},${(1 - f) * 0.8})`; ctx.lineWidth = 2.5; ctx.stroke();
     const em = isEmph('p:' + p.key);

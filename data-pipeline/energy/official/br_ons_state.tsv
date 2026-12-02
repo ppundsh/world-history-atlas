@@ -1,0 +1,29 @@
+# Brasil: ONS Dados Abertos «Capacidade Instalada de Geração» (CAPACIDADE_GERACAO.csv, 2026-12-01): potência efetiva (MW) das unidades geradoras em operação das usinas despachadas pelo ONS (Tipo I, II-A, II-B, II-C), somada por UF e fonte. Não inclui MMGD nem usinas não despachadas. PY = metade paraguaia de Itaipu.
+# https://dados.ons.org.br/dataset/capacidade-geracao
+uf	Coal	Gas	Oil	Nuclear	Hydro	Wind	Solar	Biomass	Other
+AL	0	0	0	0	3162	0	0	0	0
+AM	0	1567.6	0	0	250	0	0	0	0
+AP	0	0	0	0	942	0	0	0	0
+BA	0	316.7	272.8	0	5951.9	11707.8	3074.8	46.8	126.6
+CE	1085.3	220	164	0	0	2735.4	2038	0	218
+ES	0	352.4	174.6	0	288.3	0	0	0	0
+GO	0	0	273.6	0	3660.6	0	350	1072.5	0
+MA	360.1	1886.1	331.5	0	1087	426	0	0	254.8
+MG	0	313	0	0	13383.2	0	8363.6	152.4	0
+MS	0	527.1	0	0	126.5	0	891	977.3	444.7
+MT	0	529.2	0	0	2094.8	0	0	127.7	0
+PA	0	629.4	0	0	22330.7	0	0	0	0
+PB	0	0	510.8	0	0	1599	583.9	0	0
+PE	0	550	1156.9	0	1479.6	958.1	1186.2	0	0
+PI	0	0	0	0	237.3	4416.8	2375.5	0	0
+PR	20	494.5	0	0	14913.3	0	0	12	464.8
+PY	0	0	0	0	7000	0	0	0	0
+RJ	0	8273.8	586	1990	1348.8	0	0	0	490
+RN	0	110	99.6	0	0	10770.3	2088	0	0
+RO	0	121	228	0	7608.6	0	0	0	0
+RR	0	126.3	42.2	0	0	0	0	75.5	0
+RS	695	888.5	0	0	2785.2	2042.5	0	8	312.4
+SC	740	0	0	0	4807.1	222	0	0	0
+SE	0	1593.2	0	0	0	0	0	0	0
+SP	0	1007.3	0	0	14577.3	0	1162.4	1763.2	0
+TO	0	0	0	0	1644.5	0	0	0	0

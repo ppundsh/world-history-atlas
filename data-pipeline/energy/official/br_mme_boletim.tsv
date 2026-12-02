@@ -1,0 +1,15 @@
+# Brasil: MME/SNEE Boletim Mensal de Monitoramento do Sistema Elétrico, agosto de 2026, «Capacidade instalada de geração por fonte» (MW): ANEEL SIGA de 01/09/2026 + MMGD de 31/08/2026
+# https://www.gov.br/mme/pt-br/assuntos/secretarias/secretaria-nacional-energia-eletrica/publicacoes/boletim-de-monitoramento-do-sistema-eletrico/2026/boletim-mensal-agosto-2026.pdf
+fonte	MW	combustível do site
+total	274478	
+Hidráulica (UHE, PCH, CGH, CGH MMGD)	110307	Hydro
+Gás Natural	19999	Gas
+Biomassa	18041	Biomass
+Petróleo	7578	Oil
+Carvão	3926	Coal
+Nuclear	1990	Nuclear
+Outros Fósseis	166	Other
+Térmica MMGD	202	Other
+Eólica (inclui 18 MW MMGD)	34954	Wind
+Solar (23.647 MW centralizada + 53.652 MW MMGD)	77299	Solar
+MMGD sem identificação de fonte	16	Other

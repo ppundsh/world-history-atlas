@@ -1,0 +1,3 @@
+# WRI Global Power Plant Database rows left out by build-econ.mjs, each checked by hand: the row is wrong and the
+# plant is on the map from another source. id (gppd.tsv), name, why
+WRI1070877	Baihetan Dam	placed on Xiluodu (28.26, 103.65), 125 km from the dam, with an under-construction capacity (13,050 MW); Baihetan itself (16,000 MW, 27.22, 102.90) comes from OpenStreetMap relation 14092009

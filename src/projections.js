@@ -42,6 +42,9 @@ export const PROJ = {
   gnomonic:         { make: geoGnomonic, prop: 'perspective', light: 'gnomonic', surface: 'azimuthal', clip: 60 },
   azEquidistant:    { make: geoAzimuthalEquidistant, prop: 'equidistant', surface: 'azimuthal', clip: 179.5 },
   azEqualArea:      { make: geoAzimuthalEqualArea, prop: 'equalArea', surface: 'azimuthal', clip: 179.5 },
+  // not a projection of the earth: the internet mode's cables as a transit diagram (schematic.js), laid out on a
+  // plain lon/lat grid, without the map; listed beside the 3D globe, only in that mode
+  schematic:        { make: geoEquirectangular, prop: 'equidistant', surface: 'cylindrical', schematic: true },
 };
 for (const p of Object.values(PROJ)) if (!p.lat && (p.light === 'gnomonic' || p.prop === 'conformal') && p.surface !== 'azimuthal') p.lat = LAT80;
 
@@ -55,6 +58,7 @@ export const CLASSIFY = {
 export function grouped(by) {
   const groups = CLASSIFY[by].map(k => ({ key: k, ids: [] }));
   for (const [id, p] of Object.entries(PROJ)) {
+    if (p.schematic) continue;
     const k = (by === 'light' ? p.light || 'none' : p[by]);
     groups.find(g => g.key === k)?.ids.push(id);
   }

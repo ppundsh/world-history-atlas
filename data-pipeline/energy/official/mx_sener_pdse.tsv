@@ -1,0 +1,19 @@
+# México: SENER, Plan de Desarrollo del Sector Eléctrico 2025–2039 (DOF), Tabla 2.1 capacidad instalada del SEN a diciembre de 2024 (MW) y sección 2.2.3 Generación Distribuida 2024
+# https://dof.gob.mx/nota_detalle_popup.php?codigo=5770297
+tecnología	MW	combustible del sitio
+total	94993	
+Carboeléctrica	5463	Coal
+Térmica convencional	11300	Thermal
+Combustión interna	717	Oil
+Turbogás	3953	Gas
+Ciclo combinado	35669	Gas
+Nucleoeléctrica	1608	Nuclear
+Cogeneración eficiente	2293	Cogeneration
+Hidroeléctrica	12612	Hydro
+Geotérmica	976	Geothermal
+Eólica	7512	Wind
+Solar fotovoltaica	7961	Solar
+Híbrido FV solar-baterías	92	Solar
+Bioenergía	387	Biomass
+Generación distribuida fotovoltaica	4423	Solar
+Generación distribuida otras	27	Other

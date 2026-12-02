@@ -81,3 +81,15 @@ KOR	KOMIPO Incheon		인천복합 CC 1～3	1462		https://epsis.kpx.or.kr/epsisnew
 KOR	Kori		고리 1호기 2017 영구정지（2호기는 2023 년부터 정지 중이나 설비 목록에 남음）	2550		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Nuclear
 KOR	Shin-Kori		신고리 1·2호기와 새울 1·2호기（옛 신고리 3·4호기）	4800		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Nuclear
 KOR	Wolsong		월성 1호기 2019 영구정지, 2～4호기만	2100		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Nuclear
+# 巴西：WRI（ANEEL 2017 年資料）之後停用或縮減的電廠，依 ONS「Capacidade Instalada de Geração」的停用日期（2026-12 查核；只收 ONS 調度的電廠）
+BRA	Pau Ferro I	2024-01	ONS：全部機組停用			https://dados.ons.org.br/dataset/capacidade-geracao	
+BRA	Termomanaus	2024-01	ONS：全部機組停用			https://dados.ons.org.br/dataset/capacidade-geracao	
+BRA	Igarapé	2021-02	ONS：全部機組停用			https://dados.ons.org.br/dataset/capacidade-geracao	
+BRA	Presidente Médici  A  B	2018-12	ONS：坎迪奧塔燃煤 A、B 機組停用			https://dados.ons.org.br/dataset/capacidade-geracao	
+BRA	Biopav II	2022-01	ONS：停用			https://dados.ons.org.br/dataset/capacidade-geracao	
+BRA	Chapadão Agroenergia	2022-01	ONS：停用			https://dados.ons.org.br/dataset/capacidade-geracao	
+BRA	Senador Arnon Afonso  Farias de Mello (Floresta)	2026-02	ONS：停用			https://dados.ons.org.br/dataset/capacidade-geracao	
+BRA	Monte Cristo	2026-05	ONS：停用			https://dados.ons.org.br/dataset/capacidade-geracao	
+BRA	Potiguar	2006-01	ONS：停用			https://dados.ons.org.br/dataset/capacidade-geracao	
+BRA	Jesus Soares Pereira (Antiga Vale do Açú)		ONS：部分機組停用，現存 110 MW	110		https://dados.ons.org.br/dataset/capacidade-geracao	Gas
+BRA	Aparecida Parte I		ONS：改燒天然氣，現存 166 MW	166		https://dados.ons.org.br/dataset/capacidade-geracao	Gas

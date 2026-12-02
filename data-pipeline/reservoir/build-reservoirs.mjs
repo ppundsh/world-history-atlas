@@ -55,7 +55,11 @@ function simplify(pts, tol) {
 }
 const area = ring => { let s = 0; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) s += (ring[j][0] + ring[i][0]) * (ring[j][1] - ring[i][1]); return s / 2; };
 // names as the two sources write them differ in suffixes (水庫 / 壩 / 攔河堰, 臺 / 台): compare the core
-const core = s => String(s || '').replace(/臺/g, '台').replace(/\s/g, '').replace(/(水庫|水壩|攔河堰|蓄水塘|壩|堰|埤|池)$/, '');
+// the same reservoir spelt differently in the two sources (坂 / 板, 埔 / 浦)
+const ALIAS = { 板里: '坂里', 田浦: '田埔' };
+const core = s => { const c = strip(core0(s)); return ALIAS[c] || c; };
+const core0 = s => String(s || '').replace(/臺/g, '台').replace(/\s/g, '');
+const strip = c => { for (let k = 0; k < 3; k++) c = c.replace(/(水庫|水壩|攔河堰|蓄水塘|壩|堰|埤|池)$/, ''); return c; };
 
 const kml = kmlText(await cachedText('ressub.kml', KML_URL));
 const daily = JSON.parse((await cachedText('daily.json', DAILY_URL)).toString('utf8'));
@@ -75,7 +79,12 @@ for (const pm of marks) {
   const label = hit?.n || cand.find(v => /水庫|壩|堰|潭|湖|埤/.test(v)) || fields.name || '';
   const rings = [...pm.matchAll(/<outerBoundaryIs>[\s\S]*?<coordinates>([\s\S]*?)<\/coordinates>/g)].map(m => m[1].trim().split(/\s+/).map(t => t.split(',').map(Number)).filter(p => isFinite(p[0]) && isFinite(p[1])).map(p => [p[0], p[1]]));
   if (!rings.length) continue;
-  if (!hit) { unmatched.push(label || JSON.stringify(fields).slice(0, 80)); continue; }
+  if (!hit) {
+    unmatched.push(label || JSON.stringify(fields).slice(0, 80));
+    // a named reservoir that reports no readings: its outline is kept, drawn without a level (no name: left out)
+    if (label) { const k = 'x:' + label, r = out.get(k) || { id: '', n: label, cap: null, rings: [] }; r.rings.push(...rings); out.set(k, r); }
+    continue;
+  }
   const r = out.get(hit.id) || { id: hit.id, n: hit.n, cap: hit.cap, rings: [] };
   r.rings.push(...rings); out.set(hit.id, r);
 }
@@ -91,11 +100,29 @@ for (const r of out.values()) {
   const big = rings.reduce((a, b) => (Math.abs(area(b)) > Math.abs(area(a)) ? b : a));
   let cx = 0, cy = 0; for (const p of big) { cx += p[0]; cy += p[1]; } cx /= big.length; cy /= big.length;
   const ys = rings.flat().map(p => p[1]);
-  list.push({ id: r.id, n: r.n, cap: r.cap, x: +cx.toFixed(5), y: +cy.toFixed(5), y0: Math.min(...ys), y1: Math.max(...ys), poly: rings });
+  list.push({ ...(r.id ? { id: r.id } : {}), n: r.n, cap: r.cap, x: +cx.toFixed(5), y: +cy.toFixed(5), y0: Math.min(...ys), y1: Math.max(...ys), poly: rings });
+}
+// storage the agency's outlines and readings leave out but that feeds treatment plants (extra.tsv: shapes from
+// OpenStreetMap, capacity from official sources): drawn like a reservoir that reports no readings
+const EXTRA = path.join(path.dirname(fileURLToPath(import.meta.url)), 'extra.tsv');
+if (fs.existsSync(EXTRA)) for (const l of fs.readFileSync(EXTRA, 'utf8').split('\n')) {
+  if (!l.trim() || l.startsWith('#')) continue;
+  const [n, cap, osm, , shapes] = l.split('\t');
+  const rings = shapes.split('|').map(s => s.slice(s.indexOf(':') + 1).trim().split(/\s+/).map(t => t.split(',').map(Number))).filter(g => g.length >= 4);
+  const all = rings.flat(), ys = all.map(p => p[1]);
+  const cx = all.reduce((s, p) => s + p[0], 0) / all.length, cy = all.reduce((s, p) => s + p[1], 0) / all.length;
+  list.push({ n, cap: +cap || null, x: +cx.toFixed(5), y: +cy.toFixed(5), y0: Math.min(...ys), y1: Math.max(...ys), poly: rings, osm });
+}
+// each one's Wikipedia articles (wiki.tsv): [zh, en, ja]
+const WIKI = path.join(path.dirname(fileURLToPath(import.meta.url)), 'wiki.tsv');
+if (fs.existsSync(WIKI)) {
+  const w = new Map(fs.readFileSync(WIKI, 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => { const [n, zh, en, ja, q] = l.split('\t').map(x => (x || '').trim()); return [n, { w: [zh, en, ja], q }]; }));
+  for (const r of list) { const x = w.get(r.n); if (x) { r.w = x.w; if (x.q) r.q = x.q; } }
 }
 list.sort((a, b) => (b.cap || 0) - (a.cap || 0));
 const txt = JSON.stringify({ made: new Date().toISOString().slice(0, 10), src: 'WRA', list });
-fs.writeFileSync(OUT, txt);
+// written beside it and moved over it: on Windows the old file can refuse a direct write (EPERM) while a rename works
+fs.writeFileSync(OUT + '.tmp', txt); fs.renameSync(OUT + '.tmp', OUT);
 const noShape = daily.filter(r => r.reservoirname && !out.has(r.reservoiridentifier)).map(r => r.reservoirname);
 console.log(`水庫：KML ${marks.length} 個範圍，對上 ${list.length} 座（${(txt.length / 1e3).toFixed(0)} kB）。KML 欄位：${[...fieldsSeen].join('、') || '（只有 name）'}`);
 if (unmatched.length) console.log(`  KML 裡對不上每日營運名單的：${unmatched.slice(0, 60).join('、')}${unmatched.length > 60 ? ` …共 ${unmatched.length} 個` : ''}`);

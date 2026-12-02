@@ -16,6 +16,8 @@ const SITE = 'https://ppundsh.github.io/world-history-atlas/';
 const LANGS = ['zh-Hant', 'zh-Hans', 'en', 'ja'];
 const main = fs.readFileSync(path.join(ROOT, 'src', 'main.js'), 'utf8');
 const MODES = JSON.parse(main.match(/^const MODES = (\[[^\]]*\]);/m)[1].replace(/'/g, '"')).filter(m => m !== 'fgo');   // the hidden mode stays hidden
+// the water and power modes (main.js WATER): today's maps, a little below the history modes in the sitemap
+const WATER = new Set([...main.match(/^const WATER = \{([^}]*)\}/m)[1].matchAll(/(\w+):/g)].map(m => m[1]));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const url = (m, l) => { const q = new URLSearchParams(); if (m !== 'world') q.set('m', m); if (l) q.set('lang', l); const s = q.toString(); return SITE + (s ? '?' + s : ''); };
 
@@ -24,7 +26,7 @@ const today = new Date().toISOString().slice(0, 10);
 const entries = [];
 for (const m of MODES) {
   const alts = LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(url(m, l))}"/>`).concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(url(m))}"/>`).join('\n');
-  for (const l of [null, ...LANGS]) entries.push(`  <url>\n    <loc>${esc(url(m, l))}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${m === 'world' && !l ? '1.0' : l ? '0.5' : '0.7'}</priority>\n${alts}\n  </url>`);
+  for (const l of [null, ...LANGS]) entries.push(`  <url>\n    <loc>${esc(url(m, l))}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${m === 'world' && !l ? '1.0' : l ? '0.5' : WATER.has(m) ? '0.6' : '0.7'}</priority>\n${alts}\n  </url>`);
 }
 fs.writeFileSync(path.join(ROOT, 'public', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`);
 
@@ -48,4 +50,19 @@ const a = html.indexOf('<!-- seo:start'), b = html.indexOf('<!-- seo:end -->');
 if (a < 0 || b < 0) throw new Error('index.html: seo markers missing');
 const head = html.slice(0, html.indexOf('-->', a) + 3);
 fs.writeFileSync(f, head + '\n' + block + '\n  ' + html.slice(b));
-console.log(`sitemap.xml: ${entries.length} addresses (${MODES.length} modes × 5); index.html: noscript block with ${MODES.length} mode links`);
+
+// ---- the static description in <head> (link previews and the first read of search engines): the same words as the
+// app's own, so the counts of countries and modes stay right as modes are added
+{
+  const desc = esc(s.seoDesc);
+  let h = fs.readFileSync(f, 'utf8');
+  h = h.replace(/(<meta name="description" content=")[^"]*(")/, `$1${desc}$2`)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${desc}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${desc}$2`)
+    .replace(/("description": )"[^"]*"/, (m0, k) => k + JSON.stringify(s.seoDesc));
+  fs.writeFileSync(f, h);
+}
+
+// (no robots.txt: on a project site it would sit at /world-history-atlas/robots.txt, which crawlers never read;
+// they read only the domain's root. The sitemap is given to Search Console instead.)
+console.log(`sitemap.xml: ${entries.length} addresses (${MODES.length} modes × ${LANGS.length + 1}); index.html description and <noscript> block`);

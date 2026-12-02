@@ -1,6 +1,10 @@
 import { drawLang, pathFromProject, lineAt, labelsMoving } from './langlayer.js';
 import { drawEcon, econAt } from './econ.js';
 import { drawGrid } from './grid.js';
+import { drawGeo } from './geo.js';
+import { drawReservoirs, drawSupply } from './reservoir.js';
+import { calloutBegin, calloutFlush } from './callouts.js';
+import { drawAdmin } from './adminlayer.js';
 import { drawPulses, reservePulses, pulseAt } from './eventdots.js';
 import { takeSliding } from './flat.js';
 import { reliefFor } from './relief.js';
@@ -18,6 +22,8 @@ import { drawMarker, cardUnder, dragCard, closeAt, unitKey, nextCardFrame } from
 import { EMPH } from './emph.js';
 import { BASEMAPS } from './styles.js';
 import { labelItems, placeLabels } from './labels.js';
+// the water and power modes (main.js WATER): today's plain map, no countries drawn or named
+const isWaterMode = m => m === 'reservoir' || /water$/.test(m);
 
 setWorkerUrl(workerUrl);
 const EMPTY = { type: 'FeatureCollection', features: [] };
@@ -286,7 +292,7 @@ export class GlobeMap {
     m.setLayoutProperty('rivers', 'visibility', st.rivers ? 'visible' : 'none');
     // merged regional modes (Taiwan): unit fills come from feature-state, borders only between areas
     if ((F.border || null) !== this.borderSet) { this.borderSet = F.border || null; m.getSource('rborder').setData(this.borderSet || EMPTY); }
-    for (const x of ['', '2']) m.setLayoutProperty('polity-line' + x, 'visibility', st.borders && !F.border ? 'visible' : 'none');
+    for (const x of ['', '2']) m.setLayoutProperty('polity-line' + x, 'visibility', st.borders && !F.border && !isWaterMode(st.mode) ? 'visible' : 'none');
     m.setLayoutProperty('rborder', 'visibility', st.borders && F.border ? 'visible' : 'none');
     // merged regional units: no anti-aliased seams between neighbouring units of the same colour
     if (!!F.border !== this.seamless) { this.seamless = !!F.border; for (const x of ['', '2']) m.setPaintProperty('polity-fill' + x, 'fill-antialias', !this.seamless); }
@@ -405,7 +411,7 @@ export class GlobeMap {
     if (m.getSource('trans')) m.removeSource('trans');
   }
 
-  fillAlpha() { const st = this.app.state; return Math.min(1, BASEMAPS[st.basemap].polityAlpha * st.density / 0.85); }
+  fillAlpha() { const st = this.app.state; return Math.min(1, BASEMAPS[st.basemap].polityAlpha * st.density / 0.85) * (isWaterMode(st.mode) ? 0 : 1); }
 
   // diagonal-stripe image for a secondary controller; returns the image-name suffix
   stripe(color) {
@@ -428,7 +434,7 @@ export class GlobeMap {
     m.setPaintProperty('ocean', 'background-color', S.ocean);
     m.setPaintProperty('land', 'fill-color', S.land);
     m.setPaintProperty('lakes', 'fill-color', S.lake);
-    const alpha = Math.min(1, S.polityAlpha * st.density / 0.85);
+    const alpha = Math.min(1, S.polityAlpha * st.density / 0.85) * (isWaterMode(st.mode) ? 0 : 1);
     for (const x of ['', '2']) m.setPaintProperty('polity-fill' + x, 'fill-opacity', SHOWN(alpha));
     m.setPaintProperty('polity-stripe', 'fill-opacity', alpha);
     m.setPaintProperty('disputed-owner', 'fill-opacity', alpha);
@@ -486,7 +492,6 @@ export class GlobeMap {
       const m = this.map, cc = m.getCenter(), ctr = [cc.lng, cc.lat];
       this.app.drawCompare(ctx, ll => geoDistance(ll, ctr) > 1.5 ? null : (p => [p.x, p.y])(m.project(ll)), xy => { const l = m.unproject(xy); return [l.lng, l.lat]; });
     }
-    if (!st.labels) return;
     const S = BASEMAPS[st.basemap];
     const m = this.map;
     const c = m.getCenter();
@@ -498,7 +503,7 @@ export class GlobeMap {
     const items = labelItems(lf, st, scale, Math.min(34, this.W / 18),
       lp => geoDistance(lp, center) > 1.35 ? null : (p => [p.x, p.y])(m.project(lp)), this.F?.adminFeats, W, H);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    placeLabels(ctx, items, W, H, S.label);
+    if (st.labels && !this.F?.noLabels && !isWaterMode(st.mode)) placeLabels(ctx, items, W, H, S.label);   // the themed modes name their own things, not states
     this.drawMarkers(ctx, center, S);
   }
 
@@ -522,10 +527,19 @@ export class GlobeMap {
     }
     const pproj = ll => { if (geoDistance(ll, center) > 1.4) return null; const q = m.project(ll); return [q.x, q.y]; };
     this.econHits = [];
+    const WM = this.app.waterMode?.();
+    if (WM) calloutBegin();
+    const AL = this.app.admLayer?.();
+    if (AL) drawAdmin(ctx, pproj, { ...AL, k: Math.pow(2, m.getZoom() - 1) * 1.6, font: S.label.font });   // the divisions as they are now (adminlayer.js), under everything
+    if (this.app.resLayer?.()) drawSupply(ctx, pproj, { k: Math.pow(2, m.getZoom() - 1) * 1.6, font: S.label.font, ...this.app.resLayer() }, this.econHits);
+    if (this.app.resLayer?.()) drawReservoirs(ctx, pproj, { k: Math.pow(2, m.getZoom() - 1) * 1.6, font: S.label.font, ...this.app.resLayer() }, this.econHits);
     const GL = this.app.gridLayer?.();
     if (GL) drawGrid(ctx, pproj, { ...GL, k: Math.pow(2, m.getZoom() - 1) * 1.6, font: S.label.font }, this.econHits);
     const EL = this.app.econLayer?.();
     if (EL) drawEcon(ctx, pproj, { ...EL, k: Math.pow(2, m.getZoom() - 1) * 1.6, font: S.label.font }, this.econHits);
+    const GO = this.app.geoLayer?.();
+    if (GO) drawGeo(ctx, pproj, { ...GO, font: S.label.font }, this.econHits);
+    if (WM) calloutFlush(ctx, ctx.canvas.clientWidth || 2000, ctx.canvas.clientHeight || 2000);
     const placed = [], hits = this.markerHits = [];
     reservePulses(pproj, placed, S.label.font);
     for (const g of this.app.pin?.marks?.length ? [...this.app.pin.marks, ...F.markers] : F.markers) {

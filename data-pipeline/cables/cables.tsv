@@ -133,6 +133,8 @@ internet/fa1	tg:flag-atlantic-1-fa-1			FLAG Atlantic-1 (FA-1)
 internet/eac	tg:eac-c2c			EAC-C2C
 internet/aag	tg:asia-america-gateway-aag-cable-system			Asia-America Gateway (AAG)
 internet/tse1	tg:taiwan-strait-express-1-tse-1			Taiwan Strait Express-1 (TSE-1)
+internet/fnal	tg:flag-north-asia-loopreach-north-asia-loop			FLAG North Asia Loop：香港、韓國、日本、台灣頭城
+internet/cscn	tg:cross-straits-cable-network-cscn			金門古寧頭、慈湖—廈門大嶝、觀音山
 internet/apg	tg:asia-pacific-gateway-apg			Asia Pacific Gateway (APG)
 internet/brusa	tg:brusa			BRUSA (Brazil–US)
 internet/curie	tg:curie			Curie (Google, US–Chile)

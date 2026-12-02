@@ -31,17 +31,47 @@ fs.mkdirSync(GRID, { recursive: true }); fs.mkdirSync(DAMS, { recursive: true })
 
 // ---- the grid from OpenStreetMap: 150 kV and up (the lowest of the countries' thresholds: Indonesia's 150 kV)
 const KV150 = '(^|;)(1[5-9][0-9]|[2-9][0-9][0-9]|1[0-9][0-9][0-9])000($|;)';
+// the United States in one request runs past the servers' limits: it is asked in boxes (south–north, west–east;
+// Alaska and Hawaii on their own), each kept as US.<n>.part.json, and joined into US.json once all are in
+const TILES = { US: [[24, -125, 37, -110], [37, -125, 50, -110], [24, -110, 37, -97], [37, -110, 50, -97], [24, -97, 37, -85], [37, -97, 50, -85],
+  [24, -85, 37, -66], [37, -85, 50, -66], [51, -180, 72, -129], [18, -161, 23, -154]] };
 async function grid(iso) {
   const f = path.join(GRID, iso + '.json');
   if (!REFRESH && fs.existsSync(f)) return 'cached';
-  const q = `[out:json][timeout:900];area["ISO3166-1"="${iso}"][admin_level=2]->.a;
-(nwr["power"="substation"]["voltage"~"${KV150}"](area.a););out center tags;
-(way["power"="line"]["voltage"~"${KV150}"](area.a););out geom tags;`;
+  if (TILES[iso]) {
+    const parts = [];
+    for (const [i, bb] of TILES[iso].entries()) {
+      const pf = path.join(GRID, `${iso}.${i}.part.json`);
+      if (REFRESH || !fs.existsSync(pf)) { line(`電網（OpenStreetMap）：${iso} 第 ${i + 1}/${TILES[iso].length} 區`); const r = await gridQuery(iso, pf, `(${bb.join(',')})`, true); if (!r) return null; await sleep(5000); }
+      parts.push(JSON.parse(fs.readFileSync(pf, 'utf8')));
+    }
+    const seen = new Set(), elements = [];
+    for (const p of parts) for (const e of p.elements) { const k = e.type + e.id; if (!seen.has(k)) { seen.add(k); elements.push(e); } }
+    const txt = JSON.stringify({ ...parts[0], elements });
+    fs.writeFileSync(f, txt);
+    return `${(txt.length / 1e6).toFixed(1)} MB（${TILES[iso].length} 區合併）`;
+  }
+  return gridQuery(iso, f, '');
+}
+// one request: the country's substations and lines (within a box, when given); an empty answer is not kept, except
+// for a box from the main server (whose country areas are built): a box may hold nothing (Hawaii's grid is under 150 kV)
+async function gridQuery(iso, f, box, emptyOk = false, cables = false) {
+  const q = cables ? `[out:json][timeout:900];area["ISO3166-1"="${iso}"][admin_level=2]->.a;
+(way["power"="cable"]["voltage"~"${KV150}"](area.a);); out geom tags;`
+    : `[out:json][timeout:900];area["ISO3166-1"="${iso}"][admin_level=2]->.a;
+(nwr["power"="substation"]["voltage"~"${KV150}"](area.a)${box};);out center tags;
+(way["power"="line"]["voltage"~"${KV150}"](area.a)${box};);out geom tags;`;
   for (let i = 0; i < 6; i++) {
     const url = OVERPASS[i % OVERPASS.length];
     try {
       const r = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, signal: AbortSignal.timeout(1000 * 1000) });
-      if (r.ok) { const txt = await r.text(); fs.writeFileSync(f, txt); return `${(txt.length / 1e6).toFixed(1)} MB`; }
+      if (r.ok) {
+        const txt = await r.text();
+        // an answer with nothing in it comes from a server whose country areas are not built (seen with a mirror):
+        // not kept, and asked of the next server
+        if (!/"type":\s*"(node|way|relation)"/.test(txt.slice(0, 200000)) && !(emptyOk && url === OVERPASS[0] && /"elements"/.test(txt) && !/"remark"\s*:\s*"[^"]*(error|timed out)/i.test(txt))) { await waitNote(`${new URL(url).host} 回傳空的結果`, 10000, i + 1); continue; }
+        fs.writeFileSync(f, txt); return `${(txt.length / 1e6).toFixed(1)} MB`;
+      }
       await waitNote(`${new URL(url).host} 回應 ${r.status}`, 20000 * (i + 1), i + 1);
     } catch (e) { await waitNote(`${new URL(url).host} ${e.name === 'TimeoutError' ? '逾時' : '連線失敗'}`, 20000 * (i + 1), i + 1); }
   }
@@ -89,6 +119,13 @@ for (const iso of want) {
   if (ONLY !== 'dams') {
     line(`電網（OpenStreetMap）：${iso}`);
     const r = await grid(iso); if (!r) failed.push(iso + ' 電網'); else if (r !== 'cached') { process.stdout.write(`\n  ${iso} 電網 ${r}\n`); await sleep(5000); }
+    // the underground and undersea cables (a country may have none: an empty answer from the main server is kept)
+    const cf = path.join(GRID, iso + '.cable.json');
+    if (REFRESH || !fs.existsSync(cf)) {
+      line(`地下電纜（OpenStreetMap）：${iso}`);
+      const c = await gridQuery(iso, cf, '', true, true);
+      if (!c) failed.push(iso + ' 地下電纜'); else { process.stdout.write(`\n  ${iso} 地下電纜 ${c}\n`); await sleep(5000); }
+    }
   }
   if (ONLY !== 'grid') {
     line(`水壩（Wikidata）：${iso}`);

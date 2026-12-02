@@ -1,0 +1,14 @@
+# Argentina: Secretaría de Energía, Informe Trimestral de Coyuntura Energética, tercer trimestre de 2025: potencia instalada en el SADI a septiembre de 2025 (MW; Yacyretá con la potencia firme para Argentina, 1.550 MW)
+# https://www.argentina.gob.ar/sites/default/files/trimestral-3q2025.pdf.pdf
+tecnología	MW	combustible del sitio
+total	43839	
+Ciclos combinados	15077	Gas
+Turbina a gas	4722	Gas
+Turbovapor	3717	Thermal
+Motor diésel	1532	Oil
+Nuclear	1755	Nuclear
+Hidráulica > 50 MW	9639	Hydro
+Hidráulica ≤ 50 MW	524	Hydro
+Eólica	4514	Wind
+Solar	2167	Solar
+Biogás / biomasa	192	Biomass

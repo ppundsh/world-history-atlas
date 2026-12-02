@@ -20,6 +20,21 @@ public/fgo/custom/*
 data-pipeline/.run-request
 data-pipeline/logs/
 
-# 更新包（Claude 送來的暫存檔）
+# 更新包與暫存檔（Claude 送來或同步用的檔案）
 /upd*.tgz
+/upd*.md5
+/t2*.tgz
+/*_sync.tgz
 /patch*.py
+# 原始下載檔一律放在 data-pipeline/sources/（已排除）；萬一下載到專案根目錄也不進版控
+/Copernicus_*.tif
+/*.xlsx
+/*.csv
+/*.tif
+
+# Python 快取
+__pycache__/
+*.pyc
+
+# 只對網域根目錄有效，專案子路徑用不到
+public/robots.txt

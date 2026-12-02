@@ -117,7 +117,7 @@ Flat maps switch to the regional images when zoomed in beyond about 2.5×; the g
 2. World layer:
 
 ```bash
-python3 data-pipeline/make_satellite.py world.topo.bathy.200407.3x5400x2700.jpg
+python3 data-pipeline/make_satellite.py data-pipeline/sources/bmng/world.topo.bathy.200407.3x5400x2700.jpg
 ```
 
 3. Regional layers: crop the area from D1 first (D1 covers 90–180°E, 0–90°N at 240 pixels per degree), then run:
@@ -127,7 +127,7 @@ python3 data-pipeline/make_satellite.py --region ea ea.jpg 95 145 10 50 6 7
 python3 data-pipeline/make_satellite.py --region tw tw.jpg 117.5 123.5 21 27 8 9
 ```
 
-The downloaded source JPGs do not need to be committed (`.gitignore` excludes `world.topo.bathy.*`).
+Keep the downloaded source JPGs in `data-pipeline/sources/bmng/`; they are not committed (`.gitignore` excludes `data-pipeline/sources/` and `world.topo.bathy.*`).
 
 ## Music
 

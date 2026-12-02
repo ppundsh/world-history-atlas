@@ -66,6 +66,7 @@ node data-pipeline/build_region.mjs qing
 if [ -f "$NE/ne_10m_railroads.geojson" ]; then python3 data-pipeline/snap_routes.py "$NE"; fi
 node data-pipeline/build_region.mjs taiwan
 node data-pipeline/build_region.mjs japan
+node data-pipeline/geo/build-geo.mjs          # key terrain of the country modes (地理要地) -> public/data/geo.json
 python3 data-pipeline/russia/units.py "$NE" data-pipeline/build/russia_units.geojson
 NE="$NE" python3 data-pipeline/russia/gen.py
 $MS -i data-pipeline/build/russia_units.geojson snap snap-interval=0.001 -clean gap-fill-area=0.05km2 -simplify 8% keep-shapes -o format=topojson quantization=100000 $OUT/russia_units.json >/dev/null 2>&1

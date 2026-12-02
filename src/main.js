@@ -106,16 +106,16 @@ const CONTINENTS = [['qing', 'china', 'prc', 'taiwan', 'japan', 'korea'], ['viet
 const FLAG = { china: '🇹🇼', prc: '🇨🇳', taiwan: '🇹🇼', japan: '🇯🇵', korea: '🇰🇷', vietnam: '🇻🇳', thailand: '🇹🇭', philippines: '🇵🇭', indonesia: '🇮🇩', india: '🇮🇳', iran: '🇮🇷', turkey: '🇹🇷',
   russia: '🇷🇺', germany: '🇩🇪', poland: '🇵🇱', italy: '🇮🇹', spain: '🇪🇸', france: '🇫🇷', uk: '🇬🇧', egypt: '🇪🇬', morocco: '🇲🇦', usa: '🇺🇸', mexico: '🇲🇽', brazil: '🇧🇷', argentina: '🇦🇷' };
 // modes reached under another in the mode menu (a country's own topics): Taiwan → its water and power data
-const MODE_CHILDREN = { taiwan: ['reservoir'], japan: ['jpwater'], korea: ['krwater'], prc: ['cnwater'] };
+const MODE_CHILDREN = { taiwan: ['reservoir'], japan: ['jpwater'], korea: ['krwater'], prc: ['cnwater'], usa: ['uswater'], mexico: ['mxwater'], brazil: ['brwater'], argentina: ['arwater'] };
 // the water and power modes: today's map of a country's reservoirs, power plants and grid (no timeline); Taiwan's
 // (reservoir) also has the live reservoir readings, the supply areas and the counties' solar
-const WATER = { reservoir: 'taiwan', jpwater: 'japan', krwater: 'korea', cnwater: 'prc' };
+const WATER = { reservoir: 'taiwan', jpwater: 'japan', krwater: 'korea', cnwater: 'prc', uswater: 'usa', mxwater: 'mexico', brwater: 'brazil', arwater: 'argentina' };
 const isWater = m => m in WATER;
 // where a water and power mode opens: Taiwan's own view, else the country mode's
 const waterView = m => ({ ...(m === 'reservoir' ? RES_VIEW : REGION_VIEW[WATER[m]]) });
 const CHILD_OF = Object.fromEntries(Object.entries(MODE_CHILDREN).flatMap(([p, cs]) => cs.map(c => [c, p])));
 const REGION_FIRST = { china: '1911-10', taiwan: '1600-01' };
-const MODES = ['world', 'religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'popculture', 'fgo', 'qing', 'china', 'prc', 'cnwater', 'taiwan', 'reservoir', 'japan', 'jpwater', 'russia', 'korea', 'krwater', 'vietnam', 'thailand', 'philippines', 'indonesia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'usa', 'mexico', 'brazil', 'argentina'];
+const MODES = ['world', 'religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'popculture', 'fgo', 'qing', 'china', 'prc', 'cnwater', 'taiwan', 'reservoir', 'japan', 'jpwater', 'russia', 'korea', 'krwater', 'vietnam', 'thailand', 'philippines', 'indonesia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'usa', 'uswater', 'mexico', 'mxwater', 'brazil', 'brwater', 'argentina', 'arwater'];
 const BEARINGS = { n: 0, e: 90, s: 180, w: -90 };          // MapLibre bearing that puts that direction on top
 // the timeline's events: the mode's own list (thematic modes that have one), otherwise the world events
 // the events of the timeline, the event table and the event places: the world mode has the world's events; the
@@ -171,7 +171,7 @@ const app = {
   legendCollapsed: window.innerWidth < 700,          // keep the map visible on phones
 };
 const st = app.state;
-const TERRAIN_MODES = ['china', 'prc', 'qing', 'xinjiang', 'reservoir', 'jpwater', 'krwater', 'cnwater'];   // modes that open on shaded relief
+const TERRAIN_MODES = ['china', 'prc', 'qing', 'xinjiang', 'reservoir', 'jpwater', 'krwater', 'cnwater', 'uswater', 'mxwater', 'brwater', 'arwater'];   // modes that open on shaded relief
 minorEvents.on = st.minorEv;                       // minor events of the country modes: off unless switched on
 
 // ?tapdebug: a small panel at the foot of the page that names what each tap lands on (the element actually hit, and
@@ -1496,7 +1496,7 @@ function updateSeo() {
   const SITE = 'https://ppundsh.github.io/world-history-atlas/';     // the published site (runs before module constants are set)
   const s = t(st.lang), world = st.mode === 'world', name = s.modes[st.mode] || '';
   const title = world ? `${s.title} — ${s.subtitle}` : `${name}${s.seoMap} — ${s.title}`;
-  const desc = world ? s.seoDesc : REGIONS.includes(st.mode) ? s.seoMode(name) : s.seoTheme(name);
+  const desc = world ? s.seoDesc : isWater(st.mode) ? s.seoWater(name) : REGIONS.includes(st.mode) ? s.seoMode(name) : s.seoTheme(name);
   if (document.title !== title) document.title = title;
   setHead('meta[name="description"]', 'content', desc);
   setHead('meta[property="og:title"]', 'content', title); setHead('meta[property="og:description"]', 'content', desc);
@@ -2504,7 +2504,7 @@ function syncFuelLegend() {
 }
 // the reservoir mode (reservoir.js): drawn when its outlines and readings are in; the panel shows when they are from
 // the other countries' water and power modes: their divisions as they are now (adminlayer.js)
-const ADM = new Map(), ADM_OF = { jpwater: 'japan', krwater: 'korea', cnwater: 'prc' };
+const ADM = new Map(), ADM_OF = { jpwater: 'japan', krwater: 'korea', cnwater: 'prc', uswater: 'usa', mxwater: 'mexico', brwater: 'brazil', arwater: 'argentina' };
 function ensureAdmin() {
   const r = ADM_OF[st.mode]; if (!r || !st.admin || ADM.has(r)) return;
   ADM.set(r, null);
@@ -2660,8 +2660,10 @@ function powerHtml(T) {
 const offLink = x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>（${esc(x.d)}）`;
 function offNote(od, T) {
   const kinds = od.regKinds.map(f => FUEL[f][1 + st.langInfo.col] || FUEL[f][1]).join(T.cmpSep);
-  return `${esc(T.offNat)}：${offLink(od.src)}${od.regSrc ? `<br>${esc(T.offReg.replace('{k}', kinds))}：${offLink(od.regSrc)}` : '<br>' + esc(T.offRegSame.replace('{k}', kinds))}
-    <br>${esc(T.offMap.replace('{k}', kinds))}${st.mode === 'krwater' ? '<br>' + esc(T.offKorea) : ''}${st.mode === 'jpwater' ? '<br>' + esc(T.offJapan) : ''}`;
+  // (no regional figures: Mexico and Argentina publish theirs by technology only, so their plants stay one by one)
+  const regional = kinds ? (od.regSrc ? `<br>${esc(T.offReg.replace('{k}', kinds))}：${offLink(od.regSrc)}` : '<br>' + esc(T.offRegSame.replace('{k}', kinds))) + `<br>${esc(T.offMap.replace('{k}', kinds))}` : '';
+  const extra = T.offBy?.[st.mode];
+  return `${esc(T.offNat)}：${offLink(od.src)}${regional}${st.mode === 'krwater' ? '<br>' + esc(T.offKorea) : ''}${st.mode === 'jpwater' ? '<br>' + esc(T.offJapan) : ''}${extra ? '<br>' + esc(extra) : ''}`;
 }
 function oregTip(o) { const d = officialData(o.region), r = d.reg[o.key]; return `${regionName(r, st.langInfo.col)} ${FUEL[o.f][1 + st.langInfo.col] || FUEL[o.f][1]} ${fmtMW(r.v[o.f])}`; }
 function showOreg(o) {

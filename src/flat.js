@@ -1,12 +1,16 @@
 import { DistortionMask } from './distortion.js';
 import { isEmph, ring, EMPH } from './emph.js';
 import { reliefFor } from './relief.js';
+import { drawGeo } from './geo.js';
 // Flat-map renderer: d3-geo projections drawn on a Canvas, with Google-Maps-style navigation
 // (drag to pan, wheel/pinch to zoom at the cursor, double-click to zoom in, arrow keys, +/-).
 import { drawPulses, reservePulses, pulseAt, pulseCardAt } from './eventdots.js';
 import { drawLang, lineAt, labelsMoving } from './langlayer.js';
 import { drawEcon, econAt } from './econ.js';
 import { drawGrid } from './grid.js';
+import { drawReservoirs, drawSupply } from './reservoir.js';
+import { calloutBegin, calloutFlush } from './callouts.js';
+import { drawAdmin } from './adminlayer.js';
 import { drawClassIcon } from './classicon.js';
 import { geoPath, geoGraticule, geoGraticule10, geoContains, geoDistance } from 'd3-geo';
 import { PROJ } from './projections.js';
@@ -16,6 +20,8 @@ export const ROC_COLOR = '#ffb000';
 import { BASEMAPS } from './styles.js';
 import { labelItems, placeLabels, hatchPattern } from './labels.js';
 import { planTransition, idsAt, fillMasks, ease, decodeIds, idColor, readbackOk } from './transition.js';
+// the water and power modes (main.js WATER): today's plain map, no countries drawn or named
+const isWaterMode = m => m === 'reservoir' || /water$/.test(m);
 
 const SPHERE = { type: 'Sphere' };
 const GRAT = geoGraticule10();
@@ -408,7 +414,7 @@ export class FlatMap {
   markMoving() {
     this.moving = true;
     clearTimeout(this.moveTimer);
-    this.moveTimer = setTimeout(() => { this.moving = false; if (this.coarse) { this.gKey = null; this.request(); } }, 160);
+    this.moveTimer = setTimeout(() => { this.moving = false; if (this.coarse) { this.gKey = null; this.request(); } if (this.econStale) this.request(); }, 160);
   }
 
   zoomAt(factor, mx = this.W / 2, my = this.H / 2) {
@@ -554,11 +560,12 @@ export class FlatMap {
   // what is under the cursor: a disputed area first, then the top-most polity
   hit(x, y) {
     const cl = closeAt(x, y); if (cl) return { close: cl };
-    const pu = pulseAt(x, y); if (pu) return { pulse: pu };
+    const pu = this.app.schematicOn?.() ? null : pulseAt(x, y); if (pu) return { pulse: pu };
     const mk = (this.markerHits || []).find(b => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);
     if (mk) return { marker: mk.m };
     const ec = econAt(this.econHits, x, y); if (ec) return { econ: ec };
     const ln = [0, ...(this.langOffs || [])].reduce((f, o) => f || lineAt(this.lineHits, x - o, y), null); if (ln) return { line: ln };
+    if (this.app.schematicOn?.()) return null;           // the diagram: no countries under the cursor
     const ll = this.proj.invert([x, y]);
     if (!ll || !isFinite(ll[0])) return null;
     if (this.azimuthal && geoDistance(ll, [this.view.lon, this.view.lat]) > this.clipRad) return null;
@@ -711,7 +718,13 @@ export class FlatMap {
       }
       this.lastIds = idB;
     } else if (!this.lastIds || this.lastIds.length !== w * h || !sameView) {
-      this.lastIds = anim ? this.idRaster(feats, w, h, cell) : null;
+      // the territories as they are now, to animate the next change from: read back once the view has stopped
+      // moving, not in every frame of a pan or zoom (a full extra fill and pixel read per frame)
+      this.lastIds = null; clearTimeout(this.idsTimer);
+      if (anim && !this.app.waterMode?.()) this.idsTimer = setTimeout(() => {
+        if (this.viewKey() !== vkey || this.lastFKey !== fkey || this.trans) return;
+        this.lastIds = this.idRaster(feats, w, h, cell);
+      }, 250);
     }
     this.lastFKey = fkey;
   }
@@ -767,10 +780,13 @@ export class FlatMap {
     ctx.save();
     ctx.beginPath();
     if (this.cyl) { const [[, y0], [, y1]] = geoPath(proj).bounds(this.outline); ctx.rect(0, y0, W, y1 - y0); } else live(this.outline);
-    ctx.fillStyle = S.ocean; ctx.fill();
+    // the cables as a transit diagram (schematic.js): no map under it, a plain ground and its own land blocks
+    const schem = this.app.schematicOn?.();
+    ctx.fillStyle = schem ? '#eef2f7' : S.ocean; ctx.fill();
     ctx.clip();
 
-    if (S.raster && this.raster) this.drawRaster();
+    if (schem) { /* no base map */ }
+    else if (S.raster && this.raster) this.drawRaster();
     else {
       this.each(ctx, () => {
         if (st.basemap === 'physical' && store.physical && !this.coarse) for (const b of store.physical.bathy) { ctx.fillStyle = S.bathy[b.properties.depth] || S.ocean; ctx.fill(this.P2(b)); }
@@ -781,6 +797,8 @@ export class FlatMap {
           ctx.fillStyle = S.ice; ctx.fill(this.P2(store.physical.ice));
         }
       });
+      // height bands (hypso.js), under the hill shading
+      if (st.hypso && this.hypso) this.drawHypso('tint');
       // a country mode's own grey hill shading always; the world modes Taiwan's and Japan's with "detailed terrain" on
       const only = st.basemap === 'physical' && this.relief ? reliefFor(st.mode, this.relief.regions, st.relief) : [];
       if (only.length) { this.relief.only = only; this.drawRelief(); }
@@ -807,13 +825,15 @@ export class FlatMap {
     this.drawFills(fillB.getContext('2d'), fillFeats, F);
     this.updateTransition(fillFeats, F, fillB);
     const [pic, prog] = this.composite(fillB);
-    const alpha = Math.min(1, S.polityAlpha * st.density / 0.85);
+    const alpha = Math.min(1, S.polityAlpha * st.density / 0.85) * (isWaterMode(st.mode) || schem ? 0 : 1) * (st.hypso && !schem ? 0.6 : 1);   // height bands on: the countries lighter, so the bands read through   // the reservoir mode: countries only faintly
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = alpha; ctx.drawImage(pic, 0, 0, this.canvas.width, this.canvas.height); ctx.globalAlpha = 1;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // the main height breaks over the political colours, so a basin's or a plateau's rim shows through them
+    if (st.hypso && this.hypso && !schem) this.drawHypso('edge');
 
     // disputed areas: owner colour under the chosen point of view, always hatched
-    const disp = F.disputed ? store.disputed.filter(d => d.properties.a <= st.year && st.year <= d.properties.b) : [];
+    const disp = F.disputed && !schem ? store.disputed.filter(d => d.properties.a <= st.year && st.year <= d.properties.b) : [];
     this.hatch ||= hatchPattern(ctx);
     this.each(ctx, a => {
       if (disp.length && st.pov !== 'defacto') {
@@ -827,20 +847,22 @@ export class FlatMap {
         ctx.setLineDash([4 / a, 3 / a]); ctx.strokeStyle = 'rgba(20,20,20,0.8)'; ctx.lineWidth = lw(1, a); ctx.stroke(p); ctx.setLineDash([]);
       }
       // CCP base areas (approximate)
-      for (const o of F.overlays) {
+      if (!schem) for (const o of F.overlays) {
         const p = this.P2(o);
         ctx.fillStyle = 'rgba(211,47,47,0.35)'; ctx.fill(p);
         ctx.setLineDash([5 / a, 3 / a]); ctx.strokeStyle = '#b71c1c'; ctx.lineWidth = lw(1.4, a); ctx.stroke(p); ctx.setLineDash([]);
       }
       // borders (cross-fading while a transition runs)
-      if (st.borders) {
+      if (st.borders && !isWaterMode(st.mode) && !schem) {   // the reservoir mode: the plain base map only
         const bw = lw(S.borderW * Math.min(2, 0.8 + this.view.k * 0.1), a);
         ctx.strokeStyle = S.border; ctx.lineWidth = bw;
         if (prog != null && this.trans?.prevFeats) {
           ctx.globalAlpha = 1 - prog; for (const f of this.trans.prevFeats) ctx.stroke(this.P2(f));
           ctx.globalAlpha = prog;
         }
-        for (const f of feats) ctx.stroke(this.P2(f));
+        // the country modes: the lines between different powers (areas that differ only in a nominal second power
+        // are told apart by their hatching); elsewhere each area's outline
+        if (F.border) ctx.stroke(this.P2(F.border)); else for (const f of feats) ctx.stroke(this.P2(f));
         ctx.globalAlpha = 1;
       }
       // both layers: control areas as a ribbon inside their edge (clip to the area, stroke twice the width)
@@ -867,8 +889,8 @@ export class FlatMap {
       }
       // lakes & rivers on top of polity colours
       const zoomed = this.view.k >= 4 && store.detail && !this.coarse;
-      ctx.fillStyle = S.lake; ctx.fill(this.P2(zoomed ? store.detail.lakes : this.base.lakes));
-      if (st.rivers) {
+      if (!schem) ctx.fillStyle = S.lake, ctx.fill(this.P2(zoomed ? store.detail.lakes : this.base.lakes));
+      if (st.rivers && !schem) {
         const rv = [this.P2(zoomed ? store.detail.rivers : this.base.rivers)];
         if (zoomed && store.detail.local) rv.push(this.P2(store.detail.local));
         if (zoomed) {                                   // light casing so rivers read over any polity colour
@@ -877,25 +899,27 @@ export class FlatMap {
         } else { ctx.strokeStyle = S.river; ctx.lineWidth = lw(0.8, a); }
         for (const p of rv) ctx.stroke(p);
       }
-      if (st.modern && store.modern && !REGIONS.includes(st.mode)) {
+      if (st.modern && store.modern && !REGIONS.includes(st.mode) && !schem) {
         ctx.setLineDash([4 / a, 2 / a]); ctx.lineWidth = lw(0.9, a);
         ctx.strokeStyle = S.modern || 'rgba(120,0,90,0.85)'; ctx.stroke(this.P2(store.modern));
         ctx.setLineDash([]);
       }
-      if (st.graticule) { ctx.strokeStyle = S.graticule; ctx.lineWidth = lw(0.6, a); ctx.stroke(this.P2(GRAT)); }
+      if (st.graticule && !schem) { ctx.strokeStyle = S.graticule; ctx.lineWidth = lw(0.6, a); ctx.stroke(this.P2(GRAT)); }
     });
-    if (S.paper) this.drawPaper();
+    if (S.paper && !schem) this.drawPaper();
     ctx.restore();
     this.lastFeatsDrawn = feats;
 
     // outline of the sphere
     if (!this.cyl) { ctx.beginPath(); live(this.outline); ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1; ctx.stroke(); }
 
-    if (st.distort && this.def.prop !== 'perspective' || st.distort && this.def.light === 'gnomonic') this.drawDistortion();
-    if (st.labels && !F.noLabels) this.drawLabels(feats, S, F);   // the language mode names languages, not states
-    if (this.app.pin) this.drawPinned(this.app.pin.feats);
-    this.drawEmph(feats, st.selected, F);
+    if (!schem && (st.distort && this.def.prop !== 'perspective' || st.distort && this.def.light === 'gnomonic')) this.drawDistortion();
+    if (st.labels && !F.noLabels && !isWaterMode(st.mode) && !schem) this.drawLabels(feats, S, F);   // the language mode names languages, not states
+    if (this.app.pin && !schem) this.drawPinned(this.app.pin.feats);
+    if (!schem) this.drawEmph(feats, st.selected, F);
     this.drawMarkers(F, S);
+    this.app.onFlatDrawn?.(this.econHits);             // the grid line under the pointer, on its own layer (main.js)
+    if (schem) return;                                 // the diagram: no comparison overlay, no event cards
     if (this.app.compare?.on) {
       const center = [this.view.lon, this.view.lat];
       this.app.drawCompare(ctx, ll => (this.azimuthal && geoDistance(ll, center) > this.clipRad - 0.02) ? null : this.proj(ll), xy => this.proj.invert(xy));
@@ -916,8 +940,9 @@ export class FlatMap {
 
   // government seats (★) and CCP base-area names in China mode
   drawMarkers(F, S) {
+    const schem = this.app.schematicOn?.();
     nextCardFrame();
-    const { ctx, proj } = this, st = this.app.state;
+    const { ctx, proj, W, H, dpr } = this, st = this.app.state;
     const col = st.langInfo.col, center = [this.view.lon, this.view.lat];
     const visible = ll => !(this.azimuthal && geoDistance(ll, center) > Math.min(this.clipRad, 1.5));
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -947,19 +972,50 @@ export class FlatMap {
       ctx.restore();
       if (labelsMoving()) this.request();          // names still sliding apart
     }
-    // power plants and special zones of a country mode (econ.js)
-    this.econHits = [];
-    // dams and the high-voltage grid (grid.js), under the power plants
-    const GL = this.app.gridLayer?.();
-    if (GL) drawGrid(ctx, ll => (visible(ll) ? proj(ll) : null), { ...GL, k: this.view.k, font: S.label.font }, this.econHits);
-    const EL = this.app.econLayer?.();
-    if (EL) drawEcon(ctx, ll => (visible(ll) ? proj(ll) : null), { ...EL, k: this.view.k, font: S.label.font }, this.econHits);
+    // power plants and special zones of a country mode (econ.js), dams and the grid, supply zones, divisions: drawn
+    // on a layer of their own. While the view only slides (no zoom), that layer is moved as a picture instead of
+    // redrawn — tens of thousands of grid lines and every plant's name made each frame of a pan slow — and drawn
+    // anew once the view settles.
+    const RL = this.app.resLayer?.(), WM = this.app.waterMode?.(), AL = this.app.admLayer?.(), GL = this.app.gridLayer?.(), EL = this.app.econLayer?.(), GO = this.app.geoLayer?.();
+    if (RL || AL || GL || EL || GO) {
+      const C = this.econCache, ref = C && proj(C.ll);
+      const r = C ? proj.scale() / C.scale : 1;          // zooming: the picture is stretched until the view settles
+      if (this.moving && C && ref && r > 0.3 && r < 3.5 && C.proj === this.projName && C.W === W && C.H === H && C.dpr === dpr) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.drawImage(C.canvas, (ref[0] - C.xy[0] * r) * dpr, (ref[1] - C.xy[1] * r) * dpr, C.canvas.width * r, C.canvas.height * r);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.econHits = []; this.econStale = true;
+      } else {
+        const lay = (this.econCache?.canvas) || document.createElement('canvas');
+        if (lay.width !== Math.round(W * dpr) || lay.height !== Math.round(H * dpr)) { lay.width = Math.round(W * dpr); lay.height = Math.round(H * dpr); }
+        if (!Object.hasOwn(lay, 'clientWidth')) { Object.defineProperty(lay, 'clientWidth', { get: () => this.W }); Object.defineProperty(lay, 'clientHeight', { get: () => this.H }); }
+        const g = lay.getContext('2d');
+        g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, lay.width, lay.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const ctx0 = ctx;
+        ((ctx) => {
+          this.econHits = [];
+          const pt = ll => (visible(ll) ? proj(ll) : null), k = this.view.k, font = S.label.font;
+          if (WM) calloutBegin();
+          if (AL) drawAdmin(ctx, pt, { ...AL, k, font });                      // the divisions as they are now (adminlayer.js), under everything
+          if (RL) drawSupply(ctx, pt, { k, font, ...RL }, this.econHits);
+          if (RL) drawReservoirs(ctx, pt, { k, font, ...RL }, this.econHits);
+          if (GL) drawGrid(ctx, pt, { ...GL, k, font }, this.econHits);        // dams and the high-voltage grid (grid.js), under the power plants
+          if (EL) drawEcon(ctx, pt, { ...EL, k, font }, this.econHits);
+          if (GO) drawGeo(ctx, pt, { ...GO, font }, this.econHits);
+          if (WM) calloutFlush(ctx, W, H);
+        })(g);
+        ctx0.setTransform(1, 0, 0, 1, 0, 0); ctx0.drawImage(lay, 0, 0); ctx0.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const ll = proj.invert?.([W / 2, H / 2]);
+        this.econCache = ll && isFinite(ll[0]) ? { canvas: lay, ll, xy: proj(ll) || [W / 2, H / 2], scale: proj.scale(), proj: this.projName, W, H, dpr } : null;
+        this.econStale = false;
+      }
+    } else { this.econHits = []; this.econCache = null; }
     const placed = [], hits = this.markerHits = [];
-    const marks = this.app.pin?.marks?.length ? [...this.app.pin.marks, ...F.markers] : F.markers;
+    const marks = schem ? [] : this.app.pin?.marks?.length ? [...this.app.pin.marks, ...F.markers] : F.markers;   // the diagram: nothing placed at real places
     // every marker's own symbol is reserved first, so no picture lands on another marker
     for (const m of marks) { if (!m.pic || !visible([m.lon, m.lat])) continue; const p = proj([m.lon, m.lat]); if (p) placed.push([p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9]); }
     const pproj = ll => (visible(ll) ? proj(ll) : null);
-    reservePulses(pproj, placed, S.label.font);
+    if (!schem) reservePulses(pproj, placed, S.label.font);
     for (const m of marks) {
       if (!visible([m.lon, m.lat])) continue;
       const p = proj([m.lon, m.lat]); if (!p) continue;
@@ -971,7 +1027,7 @@ export class FlatMap {
       if (m.alpha != null && m.alpha < 1) { ctx.save(); ctx.globalAlpha = m.alpha; drawMarker(ctx, p[0], p[1], m, col, S, placed, hits); ctx.restore(); }   // leaving: fading out
       else drawMarker(ctx, p[0], p[1], m, col, S, placed, hits);
     }
-    drawPulses(ctx, S.label.font);
+    if (!schem) drawPulses(ctx, S.label.font);
     if (takeSliding()) this.request();
   }
 
@@ -1039,6 +1095,28 @@ export class FlatMap {
     ctx.restore();
   }
   setAngle(deg) { this.angle = deg || 0; this.gKey = null; if (!this.proj) return; this.apply(); this.request(); this.app.onViewChange?.(); }
+  // height bands: the tint under everything, the break lines over the political colours; coarse while moving
+  drawHypso(part) {
+    const { ctx, W, H } = this;
+    const key = [this.projName, this.view.lon.toFixed(3), this.view.lat.toFixed(3), this.view.k.toFixed(3), this.view.roll || 0, W, H].join();
+    const c = this.hypsoCache;
+    if (part === 'tint' && (!c || c.key !== key || c.stale)) {
+      const fine = c?.settledKey === key;
+      const center = [this.view.lon, this.view.lat];
+      const clip = this.azimuthal ? ll => geoDistance(ll, center) <= this.clipRad : null;
+      const r = this.hypso.render(this.proj, W, H, fine ? 0.6 : 0.25, clip) || (c?.key === key ? c.r : null);
+      this.hypsoCache = { key, r, settledKey: fine ? key : null };
+      clearTimeout(this.hypsoTimer);
+      if (!fine) this.hypsoTimer = setTimeout(() => { this.hypsoCache.settledKey = key; this.hypsoCache.stale = true; this.request(); }, 220);
+    }
+    const r = this.hypsoCache?.r; if (!r) return;
+    ctx.save(); ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.imageSmoothingEnabled = true;
+    if (part === 'tint') { ctx.globalAlpha = 0.9; ctx.drawImage(r.tint, 0, 0, W, H); }
+    else { ctx.globalAlpha = 0.85; ctx.drawImage(r.edge, 0, 0, W, H); }
+    ctx.restore();
+  }
+  setHypso(h) { this.hypso = h; this.hypsoCache = null; if (this.proj) this.request(); }
+  hypsoChanged() { if (this.hypsoCache) this.hypsoCache.stale = true; if (this.proj) this.request(); }
   setRelief(relief) { this.relief = relief; this.reliefCache = null; if (this.proj) this.request(); }
   reliefChanged() { if (this.reliefCache) this.reliefCache.stale = true; if (this.proj) this.request(); }
 

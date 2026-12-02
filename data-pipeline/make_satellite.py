@@ -4,7 +4,7 @@ Builds the satellite base map from NASA Blue Marble: Next Generation images (pub
 credit "NASA Earth Observatory").
 
 Global layer (required):
-  python3 data-pipeline/make_satellite.py world.topo.bathy.200407.3x5400x2700.jpg
+  python3 data-pipeline/make_satellite.py data-pipeline/sources/bmng/world.topo.bathy.200407.3x5400x2700.jpg
     → public/basemap/bluemarble.jpg        4096×2048, flat projections (reprojected in the browser)
     → public/basemap/sat/{z}/{x}/{y}.jpg   Web-Mercator tiles z0–5 for the 3D globe
 

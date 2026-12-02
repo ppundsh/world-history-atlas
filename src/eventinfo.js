@@ -12,15 +12,17 @@ const WIKI = { 'zh-Hant': ['zh', 'zh-tw'], 'zh-Hans': ['zh', 'zh-cn'], en: ['en'
 
 export function eventKey(ev, lang) { return lang + '|' + (ev.n?.[0] || '') + '|' + (ev.y ?? ev.m ?? ''); }
 
-export function eventInfo(ev, lang, col) {
+// live: read Wikipedia even when the site runs from its bundle (things the bundle does not cover, such as the
+// introductions of reservoirs and power plants)
+export function eventInfo(ev, lang, col, live = false) {
   const key = eventKey(ev, lang);
-  if (!cache.has(key)) cache.set(key, load(ev, lang, col).catch(() => null));
+  if (!cache.has(key)) cache.set(key, load(ev, lang, col, live).catch(() => null));
   return cache.get(key);
 }
 
-async function load(ev, lang, col) {
+async function load(ev, lang, col, live) {
   // bundled: offline/ev/<lang>.json, keyed like eventKey → [title, url, extract, Commons file, [lon, lat]]
-  if (await isOffline()) {
+  if (!live && await isOffline()) {
     const e = await offlineLookup('ev-' + lang, eventKey(ev, lang)); if (!e) return null;
     const out = { title: e[0], url: e[1], extract: e[2] || '' };
     if (e[4]) out.ll = e[4];

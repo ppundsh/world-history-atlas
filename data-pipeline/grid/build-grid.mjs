@@ -23,6 +23,23 @@ export const KV = { TW: 161, JP: 154, KR: 154, KP: 220, CN: 220, VN: 220, TH: 23
 const args = process.argv.slice(2);
 const regions = args.length ? args : Object.keys(COUNTRIES);
 const read = f => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
+// a cable under the sea or under the ground (u 2 or 1): OpenStreetMap's location / submarine tags where they say so,
+// otherwise (and where "underground" is given to a cable that runs mostly at sea) by how much of its length lies
+// off the land (Natural Earth 1:50m, cables/geo.mjs)
+const { onLand } = await import('../cables/geo.mjs');
+function seaShare(p) {
+  let n = 0, sea = 0;
+  for (let i = 1; i < p.length; i++) {
+    const [x0, y0] = p[i - 1], [x1, y1] = p[i], k = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.01));
+    for (let j = 0; j < k; j++) { const t = j / k; n++; if (!onLand(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)) sea++; }
+  }
+  return n ? sea / n : 0;
+}
+function cableKind(t, p) {
+  if (t.location === 'underwater' || t.location === 'submarine' || t.submarine === 'yes') return 2;
+  const s = seaShare(p);
+  return s >= (t.location === 'underground' ? 0.8 : 0.5) ? 2 : 1;
+}
 const kvOf = v => Math.max(0, ...String(v || '').split(/[;,]/).map(s => parseFloat(s) / 1000).filter(isFinite));
 const yearOf = v => { const m = /^(\d{4})/.exec(v || ''); return m ? +m[1] : null; };
 const CJK = /[㐀-鿿]/;
@@ -57,7 +74,10 @@ for (const region of regions) {
   const subs = [], ways = [], dams = [];
   for (const iso of isos) {
     const g = read(path.join(DP, 'sources', 'osm-grid', iso + '.json'));
-    for (const e of g?.elements || []) {
+    // the underground and undersea cables of the same voltages (fetch-grid.mjs: <ISO>.cable.json): without them the
+    // overhead lines broke off where they go underground (around cities)
+    const cab = read(path.join(DP, 'sources', 'osm-grid', iso + '.cable.json'));
+    for (const e of [...(g?.elements || []), ...(cab?.elements || [])]) {
       const t = e.tags || {}, kv = kvOf(t.voltage); if (kv < KV[iso]) continue;
       if (t.power === 'substation') {
         // substations of power plants (generation) are the plants' own; distribution ones are below the threshold anyway
@@ -66,8 +86,9 @@ for (const region of regions) {
         const kind = { n: 'node', w: 'way', r: 'relation' }[e.type[0]];
         subs.push({ n: osmNames(t, iso), v: Math.round(kv), x: +lon.toFixed(4), y: +lat.toFixed(4), ...(t.substation === 'converter' ? { dc: 1 } : {}),
           ...(yearOf(t.start_date) ? { a: yearOf(t.start_date) } : {}), ...(t.operator ? { o: t.operator } : {}), u: `${kind}/${e.id}` });
-      } else if (t.power === 'line' && e.geometry?.length > 1) {
-        ways.push({ v: Math.round(kv), p: e.geometry.map(g => [g.lon, g.lat]), ...(t.line === 'busbar' ? { bus: 1 } : {}) });
+      } else if ((t.power === 'line' || t.power === 'cable') && e.geometry?.length > 1) {
+        const n = osmNames(t, iso);
+        ways.push({ v: Math.round(kv), p: e.geometry.map(g => [g.lon, g.lat]), ...(t.line === 'busbar' ? { bus: 1 } : {}), ...(t.power === 'cable' ? { u: cableKind(t, e.geometry.map(g => [g.lon, g.lat])) } : {}), ...(n.some(Boolean) ? { n } : {}) });
       }
     }
     const D = read(path.join(DP, 'sources', 'dams', iso + '.json'));
@@ -91,7 +112,9 @@ for (const region of regions) {
   let tol = 0.002, lines = [], txt = '';
   for (;;) {
     lines = [];
-    for (const w of lines0) { const p = simplify(w.p, tol).map(round); const q = p.filter((c, i) => !i || c[0] !== p[i - 1][0] || c[1] !== p[i - 1][1]); if (q.length > 1) lines.push({ v: w.v, p: q }); }
+    // names (for the hover and the card) where the lines are few enough to afford them
+    const named = lines0.length <= 15000;
+    for (const w of lines0) { const p = simplify(w.p, tol).map(round); const q = p.filter((c, i) => !i || c[0] !== p[i - 1][0] || c[1] !== p[i - 1][1]); if (q.length > 1) lines.push({ v: w.v, p: q, ...(w.u ? { u: w.u } : {}), ...(named && w.n ? { n: w.n } : {}) }); }
     lines.sort((a, b) => a.v - b.v);                        // higher voltages drawn last, on top
     txt = JSON.stringify({ lines });
     if (txt.length <= LINES_MAX || tol > 0.05) break;
@@ -101,5 +124,14 @@ for (const region of regions) {
   fs.writeFileSync(path.join(OUT, region + '.json'), JSON.stringify({ kv: Math.min(...kvs), dams, subs, lines: lines.length }));
   fs.writeFileSync(path.join(OUT, region + '.lines.json'), txt);
   report.push(`${region} ${dams.length} 座水壩、${subs.length} 座變電所、${lines.length} 段線路（${(txt.length / 1e6).toFixed(1)} MB）`);
+}
+// index.json: what each country mode has (the site leaves out a switch that would show nothing)
+{
+  const idx = {};
+  for (const f of fs.readdirSync(OUT).filter(f => /^[a-z]+\.json$/.test(f) && f !== 'index.json')) {
+    const d = JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8'));
+    idx[f.slice(0, -5)] = { d: d.dams?.length || 0, s: d.subs?.length || 0, l: d.lines || 0 };
+  }
+  fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(idx));
 }
 console.log('水利與電網：\n  ' + report.join('\n  '));

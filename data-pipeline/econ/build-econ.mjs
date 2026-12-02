@@ -29,7 +29,7 @@ for (const [c, name, id, mw, lat, lon, fuel, other, year, owner, source, url, yd
   const f = FUELS.indexOf(fuel); if (f < 0) throw new Error(`gppd.tsv ${id}: fuel ${fuel}`);
   const y = parseFloat(year);
   if (+mw < 1) continue;                               // under 1 MW: rooftop-size, left out
-  (byCountry[c] ||= []).push({ n: name, f, mw: +(+mw).toFixed(1), x: +(+lon).toFixed(4), y: +(+lat).toFixed(4),
+  (byCountry[c] ||= []).push({ n: name, ...(c === 'USA' ? { eia: +id.slice(3) } : {}), f, mw: +(+mw).toFixed(1), x: +(+lon).toFixed(4), y: +(+lat).toFixed(4),
     // commissioning year when the database has it, else the year of its capacity data (shown from then on)
     a: isFinite(y) ? Math.floor(y) : +(ydata || 2019), k: isFinite(y) ? 1 : 0,
     ...(other ? { of: other.split('/').map(o => FUELS.indexOf(o)).filter(i => i >= 0) } : {}),
@@ -43,6 +43,18 @@ const retired = new Map(fs.readFileSync(path.join(DP, 'econ', 'retired.tsv'), 'u
   .map(l => { const [iso, name, b, , mw, a, , fuel] = l.split('\t'); return [iso + '|' + name, { b, mw, a, fuel }]; }));
 // (its optional columns: the operator's own capacity in MW and first commercial month, where the WRI list's differ,
 // the source, and the fuel the remaining units burn where the old ones were replaced by units of another)
+// the United States: EIA-860M (us_eia860m.tsv: plants that retired 50 MW or more since 2019) by EIA plant code, the
+// WRI list's id: a plant with nothing left in operation closes at its last unit's retirement; the others take their
+// capacity and main fuel now
+{
+  const f = path.join(here, 'us_eia860m.tsv');
+  const E = fs.existsSync(f) ? new Map(rows(f).map(([id, now, fuel, , ym]) => [+id, { now: +now, fuel, ym }])) : new Map();
+  for (const p of byCountry.USA || []) {
+    const e = p.eia != null && E.get(p.eia); if (!e) continue;
+    if (!(e.now > 0)) { p.b = ym(e.ym); continue; }
+    p.mw = e.now; const g = FUELS.indexOf(e.fuel); if (g >= 0) { p.f = g; p.fx = 1; }
+  }
+}
 const biggest = new Map();
 for (const [iso, list] of Object.entries(byCountry)) for (const p of list) { const k = iso + '|' + p.n, q = biggest.get(k); if (!q || p.mw > q.mw) biggest.set(k, p); }
 for (const [iso, list] of Object.entries(byCountry)) for (const p of list) {
@@ -98,7 +110,7 @@ for (const [region, cs] of Object.entries(COUNTRIES)) {
   // plants without a known commissioning year are counted with the modern country (the PRC mode), not here
   const plants = cs.flatMap(c => byCountry[c] || []).filter(p => region !== 'china' || (p.k && p.a <= 1949)).sort((a, b) => b.mw - a.mw);
   const sources = {};
-  for (const p of plants) { delete p.om; delete p.fx; if (p.u && p.u === srcUrl[p.s]) delete p.u; sources[p.s] = srcUrl[p.s] || ''; }
+  for (const p of plants) { delete p.om; delete p.fx; delete p.eia; if (p.u && p.u === srcUrl[p.s]) delete p.u; sources[p.s] = srcUrl[p.s] || ''; }
   const zf = path.join(DP, region, 'zones.tsv');
   const zones = fs.existsSync(zf) ? rows(zf).map(([kind, id, a, b, lon, lat, hant, en, ja, dh = '', de = '', dj = '', wzh = '', wen = '', key = '']) => {
     if (!ZONE_KINDS.includes(kind)) throw new Error(`${region}/zones.tsv ${id}: kind ${kind}`);
