@@ -709,3 +709,4 @@ body[data-water="1"] #info:not([hidden]) { z-index: 7; }
 
 /* a switch that belongs to the one above it (行政區名稱 under 行政區界) */
 .switch.sub { padding-left: 22px; font-size: 0.94em; opacity: 0.92; }
+.respanel .floodtot .note { display: block; margin-top: 2px; }

@@ -4194,6 +4194,7 @@ JP	市原潤井戸太陽光発電所	w1134435807	11	35.5065	140.1666	Solar
 JP	潤井戸発電所	w1134665294	16.3	35.5022	140.1738	Solar		クリーンエネルギー研究所合同会社		
 JP	Toyomi 2 Hydro Power Plant	w1135958549	57.1	37.6977	139.5679	Hydro	1975	東北電力株式会社	Q84762483	第二豊実水力発電所
 JP	Toyomi 1 Hydro Power Plant	w1135958550	61.8	37.6979	139.5660	Hydro	1929	東北電力株式会社	Q84762483	豊実水力発電所
+JP	中津川第一発電所	w1135976066	126	36.9458	138.6594	Hydro	1924	東京電力		
 JP	内野発電所	w1136534570		35.3237	138.5753	Hydro				
 JP	Nagano hydro power station	w1136534571	220	35.8927	136.6874	Hydro	1968	電源開発株式会社	Q65196182	長野水力発電所
 JP	ソフトバンク那須塩原ソーラーパーク	w1138183062	13.9	36.9386	139.9414	Solar	2016	SBエナジー株式会社		
@@ -4268,6 +4269,7 @@ JP	島根県勝地発電所	w1293967029		34.9071	132.2627	Hydro
 JP	松尾川第一発電所	w1301464256		33.9786	133.8975	Hydro				
 JP	周布川第一発電所	w1302097689		34.8294	132.1043	Hydro		中国電力株式会社		
 JP	周布川第二発電所	w1302544748		34.8450	132.0667	Hydro		中国電力株式会社		
+JP	H.I.S. Kakuda Biomass Park	w1308983469	41.1	37.9823	140.7969	Gas		Nebio		角田バイオマスパーク
 JP	澄川発電所	w1311696815		34.5972	131.9424	Hydro				
 JP	樋の水太陽発電設備	w1312050398	2	34.3332	136.8594	Solar	2020	リニューアブル・ジャパン株式会社		
 JP	日原発電所	w1312652092		34.5327	131.8486	Hydro		中国電力株式会社		
@@ -4291,6 +4293,7 @@ JP	秋葉第二発電所	w1359743523		34.9721	137.8292	Hydro
 JP	波木井発電所	w1372619470		35.3745	138.4446	Hydro		日本軽金属株式会社		
 JP	田代川第二発電所	w1372632401		35.4876	138.2988	Hydro		東京電力パワーグリッド		
 JP	松留発電所	w1377123241		35.6172	139.1092	Hydro		東京電力		
+JP	松留発電所	w1377179009	1.4	35.6172	139.1091	Hydro		東京電力リニューアブルパワー株式会社		
 JP	富士川第一発電所	w1377190872	42	35.2381	138.5094	Hydro	1941	日本軽金属		
 JP	佐野川発電所	w1377211574	5.8	35.2620	138.4972	Hydro	1945	日本軽金属株式会社		
 JP	山崎発電所	w1379044516		35.2389	139.1187	Hydro		東京電力リニューアブルパワー株式会社		
@@ -8134,7 +8137,7 @@ PL	Rzeszow Power Plant	w197474976	141	50.0641	22.0313	Gas	1983	PGE Energia Ciep�
 PL	Elektrociepłownia Wrocław	w200617506	260	51.1234	17.0244	Coal	1901	Zespół Elektrociepłowni Wrocławskich KOGENERACJA S.A.	Q9252401	
 PL	ZC Julian-Ziętek	w203459051		50.3862	18.9557	Coal		Miejskie Przedsiębiorstwo Energetyki Cieplnej		
 PL	Elektrociepłownia Moszczenica	w206737167	38.3	49.9405	18.5717	Coal		PGNiG TERMIKA Energetyka Przemysłowa S.A.		
-PL	Elektrownia wodna Gałąźnia Mała	w220961698	4.2	54.2849	17.3131	Hydro	1914	Energa Wytwarzanie		
+PL	Elektrownia wodna Gałąźnia Mała	w220961698	4232	54.2849	17.3131	Hydro	1914	Energa Wytwarzanie		
 PL	Elektrociepłownia Zielona Góra S.A.	w221120858	221.4	51.9509	15.4878	Gas	1974	Elektrociepłownia Zielona Góra S.A.	Q9252403	
 PL	Elektrownia wodna Głębinów	w221657126	3	50.4630	17.3060	Hydro	1971	Tauron Ekoenergia		
 PL	Elektrownia wodna Otmuchów	w226607275	4.8	50.4588	17.1507	Hydro	1933	Tauron Ekoenergia		
@@ -8178,6 +8181,7 @@ PL	Farma fotowoltaiczna "Ostrzeszów II"	w378114282	2	51.4144	17.9359	Solar	2015
 PL	Elektrownia Kozienice	w386883572	4016	51.6649	21.4606	Coal	1972	Enea Wytwarzanie S.A.	Q1786153	
 PL	Enea Ciepło Oddział Elektrociepłownia Białystok	w392226308	530	53.1475	23.1674	Coal	1910	Enea Ciepło	Q4902924	
 PL	Elektrownia Wodna Rakowice	w393648537	1.9	51.1294	15.5766	Hydro	2005	PGE Energia Odnawialna	Q16543377	
+PL	Elektrownia wodna Luboszyce	w400977654	55	50.7329	17.9635	Hydro	2011			
 PL	Elektrownia wodna Turawa	w402610174	1.8	50.7368	18.0905	Hydro	1937	Tauron Ekoenergia		
 PL	Gminna Instalacja Fotowoltaiczna	w404089551	5	50.5282	16.8430	Solar		Gmina Kamieniec Ząbkowicki		
 PL	Elektrownia Wodna Dobrzeń	w404862897	1.6	50.7558	17.8331	Hydro	2008	PGE Energia Odnawialna S.A.	Q11696587	
@@ -8266,7 +8270,7 @@ PL	Farma fotowoltaiczna Czerwin 2	w932955877	1	52.9265	21.6552	Solar	2021
 PL	Farma fotowoltaiczna Czerwin 1	w932955878	1	52.9262	21.6565	Solar	2021			
 PL	Farma fotowoltaiczna Czerwin 3	w932955880	1	52.9096	21.7951	Solar	2021			
 PL	Elektrownia wodna Brąswałd	w936917313	2.2	53.8400	20.4042	Hydro		Energa		
-PL	Elektrociepłownia Gliwice	w942254864	1.6	50.3101	18.6567	Coal		SFW Energia		
+PL	Elektrociepłownia Gliwice	w942254864	1580	50.3101	18.6567	Coal		SFW Energia		
 PL	Synthos Dwory Power Plant	w943939364	79	50.0397	19.2732	Coal				Elektrociepłownia Synthos Dwory
 PL	Azoty Pulawy ZAP Works Power Plant	w946558887		51.4570	21.9745	Coal				Elektrownia Puławy
 PL	Farma fotowoltaiczna Jaworzno	w963722749	5	50.1947	19.2764	Solar	2020	Tauron		
@@ -8276,6 +8280,7 @@ PL	Elektrownia wodna Kozielno	w977582377	1.9	50.4725	16.9960	Hydro
 PL	Elektrownia Wodna Domaniów	w984415511		51.4229	20.8487	Hydro				
 PL	Veolia Energia S.A. - Ciepłownia Międzylesie	w991749759		52.2091	21.1707	Coal				
 PL	Port Czystej Energii Gdańsk	w993675457	16	54.3154	18.5455	Waste	2025	Port Czystej Energii Sp. z o.o.		
+PL	Farma fotowoltaiczna Golce I	w994915594	999	50.5313	22.3966	Solar	2020			
 PL	Węglokoks Energia - żródło Nowy Wirek	w996210863	8.8	50.2699	18.9088	Gas				
 PL	Elektrociepłownia Megatem EC-Lublin	w1006582961		51.2407	22.6013	Coal				
 PL	Elektrownia „Mewat” w Czersku Polskim	w1008797118	1	53.1106	18.1200	Hydro		MEWAT	Q9182627	
@@ -8291,7 +8296,7 @@ PL	Elektrownia Wodna Rakowiec	w1059470321		54.0396	19.0818	Hydro
 PL	Farma fotowoltaiczna El-Wind	w1062993161	1	50.9534	16.5265	Solar				
 PL	Elektrownia Wodna Wrocław II	w1064339144	1	51.1152	17.0311	Hydro	1926	Tauron Ekoenergia	Q11696588	
 PL	The Wrocław I Waterpower Plant	w1064339145	4.8	51.1134	17.0290	Hydro	1924	Tauron Ekoenergia	Q9252527	Elektrownia Wodna Wrocław I
-PL	Postomino Solar Park	w1067214311	30	54.4861	16.7266	Solar		Better Energy		
+PL	Postomino Solar Park	w1067214311	29961	54.4861	16.7266	Solar		Better Energy		
 PL	Farma fotowoltaiczna	w1069343181	1.8	52.2419	20.3082	Solar				
 PL	Centralna Ciepłownia Dęblin	w1076356126		51.5576	21.8556	Coal		PGNiG TERMIKA Energetyka Rozproszona sp. z o.o.	Q673670	
 PL	Elektrownia fotowoltaiczna	w1079311478	1	54.5224	17.6716	Solar	2020	T&T Proenergy		
@@ -8307,7 +8312,9 @@ PL	PV Gryf	w1138658915	20	52.0146	18.6525	Solar	2021	Energa OZE S.A.
 PL	Farma fotowoltaiczna Wtórpol	w1146515953	1.1	51.1193	20.8956	Solar	2023	Wtórpol sp. z o.o.		
 PL	PV Kolno V	w1175865522	5	53.4150	21.9041	Solar		Sawitri Sp. z o.o.		
 PL	Farma Fotowoltaiczna Krzywińskie	w1182411428	20	53.7237	22.2258	Solar	2024	Solarika Sp. z o.o.		
+PL	MEW Sromowce V	w1183908743	325	49.4062	20.3335	Hydro		Zespół Elektrowni Wodnych Niedzica S.A.		
 PL	Onyx Energy	w1190414699	1.4	51.6209	22.8846	Solar		Onyx Energy		
+PL	Dębnica Kaszubska II - Kotowo	w1193582271	999	54.3501	17.3576	Solar	2020	Energy Solar 4 Sp. z o.o.		
 PL	Elektrownia fotowoltaiczna PGE Energia Odnawialna S.A.	w1238129436	1	51.8310	22.6463	Solar	2022	PGE Energia Odnawialna S.A.		
 PL	Elektrownia fotowoltaiczna	w1238133043	1	51.8093	22.6455	Solar	2022			
 PL	Elektrownia fotowoltaiczna	w1238133044	1	51.8105	22.6462	Solar	2022			
@@ -8510,6 +8517,7 @@ PL	Farma wiatrowa Górzyca	r16029921	24	52.4654	14.7385	Wind	2022
 PL	Farma wiatrowa Werbkowice	r16030056	20	50.7696	23.6968	Wind	2023			
 PL	Farma wiatrowa Grajewo II	r16218972	41.4	53.6157	22.3983	Wind	2023			
 PL	Farma wiatrowa Huszlew	r16219040	45	52.1353	22.7543	Wind				
+PL	Biogazownia Darskowo	r16260613	999	53.5393	15.9538	Biomass				
 PL	Farma Wiatrowa Sępopol	r16285707	44	54.2112	21.0103	Wind	2022			
 PL	Elektrownia fotowoltaiczna Zwartowo	r16313330	204	54.6890	17.7957	Solar		GOLDBECK SOLAR		
 PL	Farma PV Brudzew	r16363617	70	52.0790	18.6534	Solar	2021	ZE PAK		
@@ -8723,7 +8731,7 @@ DE	Kraftwerk Ryburg-Schwörstadt	w42882650	120	47.5868	7.8338	Hydro		Kraftwerk R
 DE	Isarkraftwerk Bad Tölz	w43139616	1.9	47.7776	11.5398	Hydro		Stadtwerke Bad Tölz	Q1280037	
 DE	Blockheizkraftwerk	w43375384		52.1974	8.7981	Gas				
 DE	Wasserkraftwerk Kranzberg	w43658551	2.4	48.4155	11.5970	Hydro	1911	Wasserkraftwerk Kranzberg e.K.	Q41227339	
-DE	Solarpark Cossen	w44020783	3.2	50.9733	12.7782	Solar	2020	IBC Solar		
+DE	Solarpark Cossen	w44020783	3167	50.9733	12.7782	Solar	2020	IBC Solar		
 DE	Wasserkraftwerk Kirschhofen	w44651514		50.4672	8.2426	Hydro		Elikraft AG Borken-Dilich		
 DE	Heizkraftwerk Nord	w44829001	10	51.0865	13.7648	Gas	1918	SachsenEnergie		
 DE	Heizwerk Lübecker Straße	w44833841		50.1292	8.6721	Gas		Mainova AG		
@@ -8759,8 +8767,8 @@ DE	Solarpark Friesen	w55504650	8.5	49.8351	11.0166	Solar
 DE	Solarpark Ganzlin	w55701402	75	53.3820	12.2688	Solar	2020			
 DE	PVA Bad Lausick I	w56223637	1.4	51.1484	12.6179	Solar		Bürgersolarkraftwerke Bad Lausick GmbH	Q131326511	
 DE	Pumpspeicherkraftwerk Leitzach	w56322288	98.8	47.8740	11.8701	Hydro		Stadtwerke München GmbH	Q1816399	
-DE	BGA Prießnitz BHKW	w56681173	1.3	51.1095	12.6097	Biomass		Prießnitzer Agrar GmbH		
-DE	Biogasanlage Kleinprießigk	w56890307	1.1	51.1128	12.2436	Biomass		Landtechnisches Zentrum Auligk GmbH		
+DE	BGA Prießnitz BHKW	w56681173	1267	51.1095	12.6097	Biomass		Prießnitzer Agrar GmbH		
+DE	Biogasanlage Kleinprießigk	w56890307	1114	51.1128	12.2436	Biomass		Landtechnisches Zentrum Auligk GmbH		
 DE	Saalekraftwerk Jena - Burgau	w57908176	1.3	50.8964	11.5980	Hydro			Q111550171	
 DE	Kraftwerk Schwarze Pumpe	w58421134	1600	51.5354	14.3557	Coal		LEAG - Lausitz Energie Kraftwerke AG	Q464720	
 DE	Solarthermisches Versuchskraftwerk Jülich	w58428350	1.5	50.9154	6.3877	Solar		Deutsches Zentrum für Luft- und Raumfahrt		
@@ -8802,13 +8810,13 @@ DE	Solarpark	w84953940	3.2	51.6734	13.2208	Solar		Sybac On Power GmbH
 DE	Pumpspeicherkraftwerk Tanzmühle	w84976923	38	49.5522	12.2813	Hydro		EDF SUEZ	Q1305032	
 DE	Wasserkraftwerk Freudenberg	w85023712	4.3	49.7543	9.3200	Hydro		Uniper Kraftwerke		
 DE	Laufwasserkraftwerk Nußdorf	w85054742	48	47.7447	12.1348	Hydro		Österreichisch-Bayerische Kraftwerke AG	Q1807541	
-DE	BHKW 1 (alt) +Flex BHKW 2G +ORC-Anlage 2G	w85664791	1.2	51.2197	12.2622	Biomass		Agrargenossenschaft Großdalzig e.G.		
+DE	BHKW 1 (alt) +Flex BHKW 2G +ORC-Anlage 2G	w85664791	1187	51.2197	12.2622	Biomass		Agrargenossenschaft Großdalzig e.G.		
 DE	GuD-Kraftwerk Hamm-Uentrop	w86959302	850	51.6740	7.9280	Gas		Trianel Gaskraftwerk Hamm GmbH & Co. KG	Q1457084	
 DE	Iller-Kraftwerk Drahtzug	w87261687		47.7076	10.3225	Hydro			Q111538507	
 DE	Wasserkraftwerk Felsenwehr	w87261690	2.9	47.6982	10.3186	Hydro	1851	Allgäuer Überlandwerk	Q18029449	
 DE	Heizkraftwerk Schillerstraße	w87315870	13.2	52.6066	11.8355	Gas		Stadtwerke Stendal		
 DE	Industrieheizkraftwerk Eisenhüttenstadt	w87422984	32	52.1737	14.6400	Waste		ProPower GmbH		
-DE	Solarkraftwerk Lüptitz	w87531743	1.6	51.3820	12.7784	Solar	2010	SKW Solarkraftwerk Lüptitz GmbH	Q131722969	
+DE	Solarkraftwerk Lüptitz	w87531743	1553	51.3820	12.7784	Solar	2010	SKW Solarkraftwerk Lüptitz GmbH	Q131722969	
 DE	Solarpark Körlitz	w87744244	2	51.3624	12.7971	Solar		Jonas&Redmann Solarpark 1 GmbH ＆ Co.KG	Q131828559	
 DE	Heizkraftwerk Schwerin Süd	w87798839	54.2	53.5777	11.3966	Gas		Stadtwerke Schwerin	Q1360815	
 DE	BHKW Geithain	w87931151	2	51.0589	12.6849	Gas		Iqony Energies GmbH		
@@ -8858,7 +8866,7 @@ DE	Wasserkraftwerk Faulbach	w93624401	4.1	49.7802	9.4389	Hydro		Uniper Kraftwerk
 DE	Wasserkraftwerk Wallstadt	w93630803	3.4	49.8684	9.1615	Hydro	1930	Uniper Kraftwerke		
 DE	Wasserkraftwerk Mühlheim	w93644594	4.8	50.1266	8.8702	Hydro		Uniper Kraftwerke		
 DE	Heizkraftwerk	w93712127		50.5675	8.6781	Gas		Stadtwerke Gießen AG		
-DE	Grechwitzer Jungbullen Handels GmbH	w94001235	1.1	51.2248	12.7734	Biomass		Grechwitzer Jungbullen Handels GmbH		
+DE	Grechwitzer Jungbullen Handels GmbH	w94001235	1092	51.2248	12.7734	Biomass		Grechwitzer Jungbullen Handels GmbH		
 DE	Heizkraftwerk Kabel	w94524684	230	51.4111	7.4916	Gas	1980	Mark-E AG	Q11973651	
 DE	Wasserkraftwerk Cramberg	w94582822	3.6	50.3372	7.9502	Hydro	1927	Süwag Energie AG		
 DE	Solarpark Heretsried	w94811878	2.6	48.4653	10.7381	Solar	2010	Sonnenfeld Weiherberg GmbH & Co KG, Heretsried		
@@ -8873,7 +8881,7 @@ DE	Wasserkraftwerk Sägmühle	w95960711		48.9376	9.0821	Hydro		SW-BB Stadtwerke 
 DE	Geothermieheizwerk Neustadt-Glewe	w96055041		53.3715	11.5929	Geothermal			Q1509591	
 DE	Solarpark Fürstenwalde	w96467871	36.2	52.3896	14.0960	Solar		RCP Solarpark Fürstenwalde	Q5511765	
 DE	Solarpark Pritzwalk	w96550526	4.1	53.1701	12.1543	Solar	2012			
-DE	Solarkraftwerk Sermuth	w96742220	3.7	51.1516	12.7841	Solar			Q131684088	
+DE	Solarkraftwerk Sermuth	w96742220	3690	51.1516	12.7841	Solar			Q131684088	
 DE	Heizwerk Preuskerviertel	w96933417		51.2982	13.5309	Gas		Danpower-Gruppe		
 DE	PV-Park Oerzen	w96954777	1.1	53.1903	10.3335	Solar	2010	Photovoltaikpark Oerzen GmbH		
 DE	Wasserkraftanlage Böhmlesmühle	w97023890		48.7821	8.5752	Hydro		Keppler Wasserkraft		
@@ -8884,7 +8892,7 @@ DE	Solarpark Heidelberg-Grenzhof	w98015176	4	49.4246	8.5858	Solar	2012	Engelhorn
 DE	Wasserkraftwerk Warmatsgund	w98066682	4.8	47.3472	10.2634	Hydro	1992	Energieversorgung Oberstdorf GmbH		
 DE	Höllbachkraftwerk 3	w98326927	1.4	49.0546	12.4014	Hydro		Höllbachkraftwerke Rupert Heider KG		
 DE	BHKW Gartenvorstadt	w99241128	1.8	51.5294	7.6759	Gas		Stadtwerke Unna		
-DE	Bioenergie Elbisbach GmbH	w99459012	1.7	51.1060	12.6483	Biomass		Bioenergie Elbisbach GmbH		
+DE	Bioenergie Elbisbach GmbH	w99459012	1692	51.1060	12.6483	Biomass		Bioenergie Elbisbach GmbH		
 DE	Kraftwerk Laufenburg	w100687348	106	47.5562	8.0482	Hydro		naturenergie hochrhein AG	Q1786142	
 DE	Möllerkraftwerk Schwitten	w101075856	3	51.4689	7.7707	Hydro	1923	Stadtwerke Fröndenberg Wickede	Q29167277	
 DE	Wasserkraftwerk Spillenburger Mühle	w101840382		51.4391	7.0611	Hydro	1989	Ruhrverband		
@@ -9172,7 +9180,7 @@ DE	Solarpark Edertal-Lieschensruh	w204692375	1.2	51.1758	9.1139	Solar
 DE	Solarpark Auf dem Hagen	w204710844	8.6	51.3560	9.0244	Solar		Bürgersolarpark Mengeringhausen GmbH & Co. KG		
 DE	Wasserkraftwerk Merkenbach	w204844217	1.5	50.6607	8.3178	Hydro	1929	EAM Beteiligungen GmbH		
 DE	Wasserkraftwerk Firma Berger	w205021460		48.6127	9.4480	Hydro				
-DE	Energierhof Blankenmühle	w205363022	3.6	49.7959	11.8881	Biomass		Energiehof Blankenmühle GmbH & Co. KG		
+DE	Energierhof Blankenmühle	w205363022	3622	49.7959	11.8881	Biomass		Energiehof Blankenmühle GmbH & Co. KG		
 DE	Solarpark Göllingen	w205618393	5.4	51.3391	10.9918	Solar	2012	JUWI		
 DE	Solarpark "Der Talergalgen"	w206076695	12.7	52.9033	11.7373	Solar	2026	SUNCATCHER Seehausen GmbH & Co. KG		
 DE	Solarpark Zeithain 1,2	w206689097	12	51.3514	13.3267	Solar	2008	Solar Zeithain GmbH & Co. KG  (orig. registr.)		
@@ -9346,7 +9354,7 @@ DE	Batteriegroßspeicher Bollingstedt	w314124714	103.5	54.5774	9.4740	Storage		E
 DE	Icecreek Energy Alsdorf	w315772127	9.6	50.8797	6.1890	Storage	2025	Icecreek Energy I GmbH		
 DE	Enerparc PV-Anlage	w316553741	2.2	50.8602	11.9017	Solar				
 DE	Biogasanlage	w316688580	1.1	49.5018	6.4508	Biomass		Alwin Rock		
-DE	PV Dahlia - Leisenau	w318343101	1.9	51.1703	12.7625	Solar			Q131683843	
+DE	PV Dahlia - Leisenau	w318343101	1899	51.1703	12.7625	Solar			Q131683843	
 DE	Blockheizkraftwerk Goethestraße	w318732573		50.5804	10.4238	Gas		Stadtwerke Meiningen		
 DE	Blockheizkraftwerk Friedrichsgaber Weg	w319942937		53.6903	9.9768	Gas		Stadtwerke Norderstedt		
 DE	Müllverbrennungsanlage Flingern	w322657132	101	51.2252	6.8226	Waste	1965	AWISTA		
@@ -9477,7 +9485,7 @@ DE	Solarpark Westheim	w482481223	3	49.2284	8.3209	Solar	2013	Neue Energien Verba
 DE	Zweribachwerk	w482897692	1	48.0527	8.1038	Hydro	1923		Q244453	
 DE	Solarpark Großbeeren Aschedeponie	w483027612	1.6	52.3392	13.2816	Solar				
 DE	SKW Oldisleben II	w485127322	2.4	51.3157	11.1622	Solar	2021			
-DE	BM-BHKW Grimma 1+3	w492729255	2.4	51.2256	12.7187	Gas		Danpower-Gruppe		
+DE	BM-BHKW Grimma 1+3	w492729255	2379	51.2256	12.7187	Gas		Danpower-Gruppe		
 DE	Wasserkraftwerk Gars am Inn	w493232436	25	48.1536	12.3123	Hydro		Verbund Hydro Power AG	Q22692661	
 DE	Kraftwerk Lippendorf	w494870841	1867.2	51.1821	12.3761	Coal		Vattenfall Europe Generation AG	Q462730	
 DE	E. Werk Georg Kusser	w495249614		48.6362	13.6097	Hydro		Granitwerke Hauzenberg		
@@ -9489,7 +9497,7 @@ DE	PV-Freiflächenanlage THA 2012 + 2020	w508500835	1.6	51.1420	10.6425	Solar	20
 DE	Strukdorf 1	w524300162	11.7	53.9218	10.4909	Solar	2022	ENERPARC Solar Invest 139 GmbH		
 DE	PiG Solar Projekt D2	w525114254	2.5	51.2003	10.0669	Solar	2012	Planet in Green Solar Invest D4 GmbH & Co. KG (orig. registr.)		
 DE	Solarpark Langenhahn	w525810188	5.3	50.5889	7.9233	Solar				
-DE	PV Quesitz	w528834285	2	51.2906	12.2099	Solar			Q131746857	
+DE	PV Quesitz	w528834285	1951	51.2906	12.2099	Solar			Q131746857	
 DE	PVA Böhlen II	w531399859	1	51.1806	12.3663	Solar		Leipzig Solar-Invest GmbH&Co.KG	Q131451900	
 DE	BHKW	w534034989		49.2943	6.7804	Gas	2019	GWBS		
 DE	Solarkraftwerk Deesen	w535463197	4.1	50.5158	7.6999	Solar	2013			
@@ -9562,7 +9570,7 @@ DE	PVA Gehren	w679436482	2.5	50.6605	11.0001	Solar	2016
 DE	Wasserkraftwerk Dausenau	w680889685	1.4	50.3210	7.7442	Hydro	1986	Süwag Energie AG		
 DE	Wasserkraftwerk Nassau	w680897047	1.4	50.3166	7.7876	Hydro	1985	Süwag Energie AG		
 DE	Bio Energie Centrum	w682287960	2	48.6692	10.7980	Biomass		BENC · Bio Energie Centrum KG		
-DE	PVA Langenthal	w686726704	12.9	49.8237	7.5703	Solar	2025			
+DE	PVA Langenthal	w686726704	12870	49.8237	7.5703	Solar	2025			
 DE	Solarpark Ingoldingen-Hervetsweiler	w691007926	4.3	47.9956	9.6976	Solar	2018			
 DE	Holzheizkraftwerk Cuxhaven	w691418695	17	53.8550	8.7185	Biomass	2025	FORTE Energie GmbH & Co. KG		
 DE	PVA Roßwein FF II	w691835763	1.2	51.0606	13.1803	Solar		SolarKapital GmbH & Co. Lumen KG		
@@ -9646,6 +9654,7 @@ DE	Wasserkraftwerk	w837465537		48.5948	10.2606	Hydro	1908
 DE	Heizwerk Oberstadt	w846163654		53.4395	10.3974	Gas		Stadtwerke Geesthacht		
 DE	BHKW Freizeitbad	w846163656		53.4275	10.3725	Gas		Stadtwerke Geesthacht		
 DE	PV-Haus	w846633781	1.5	48.2010	11.8718	Solar	2021	EBERwerk GmbH & Co. KG		
+DE	Solarpark Großbothen	w852282333	748	51.1803	12.7640	Solar			Q131683141	
 DE	SA Oberweiling	w852577565	3	49.2179	11.6474	Solar	2015	Solaranlage Oberweiling GmbH & Co. KG (orig. registr.)		
 DE	Solarpark Parsberg	w852581199	1.4	49.1788	11.7149	Solar		Fronteris Solar Projekt GmbH ＆ Co. KG		
 DE	PV-Nettelkofen	w857153368	2.9	48.0497	11.9362	Solar	2025	EBERwerk GmbH & Co. KG		
@@ -9782,7 +9791,7 @@ DE	Heizwerk Külzgebiet	w1066718999		51.2984	13.5160	Gas		Danpower-Gruppe
 DE	Solarpark Bruhrain-Süd	w1066788536	6.2	49.2576	8.5221	Solar	2022	W Power GmbH		
 DE	Bioenergie Birkenfeld GmbH	w1068959350	1.5	49.8523	9.7033	Gas		Loick Bioenergie		
 DE	Bürger-Solarpark Beuren	w1069599819	10.3	47.8104	8.8677	Solar	2022	Bürgerverein Beuren e.V.		
-DE	BHKW 1 bis 4	w1077455035	1.6	51.0465	12.7034	Biomass		Barthel und Landwehr Energie GbR		
+DE	BHKW 1 bis 4	w1077455035	1576	51.0465	12.7034	Biomass		Barthel und Landwehr Energie GbR		
 DE	Photovoltaikanlage Roigheim	w1078216060	6.5	49.3568	9.3252	Solar	2022	Green Planet Energy		
 DE	Staustufe 18 Kaufering	w1079812866	16.7	48.1139	10.8625	Hydro	1975	Uniper Kraftwerke		
 DE	Solarpark Schkeitbar	w1081346583	3	51.2479	12.2185	Solar		Projekt Zwenkau UG (haftungsbeschränkt)	Q131747044	
@@ -9807,7 +9816,7 @@ DE	Heizwerk	w1103518792		49.2476	6.8740	Gas	2021
 DE	Heizwerk	w1103518793		49.2475	6.8740	Gas	2021			
 DE	Gaskraftwerk Leipheim	w1104699063		48.4350	10.2335	Gas				
 DE	Solarpark Döllen	w1106366383	154	53.0022	12.1947	Solar		Solarpark Döllen GmbH		
-DE	Solarpark Lüptitz	w1108789874	1.5	51.3824	12.7815	Solar	2011	Green Management 3000 GmbH	Q131723543	
+DE	Solarpark Lüptitz	w1108789874	1481	51.3824	12.7815	Solar	2011	Green Management 3000 GmbH	Q131723543	
 DE	Solarpark Henschleben	w1110472671	15.5	51.1329	10.9638	Solar				
 DE	Solarpark Kemnitz 1.1	w1118287437	10	54.0724	13.5430	Solar	2022	Solarpark KMN GmbH ＆ Co. KG		
 DE	Solarpark Tramm-Göthen	w1120133363	172	53.5258	11.6646	Solar	2021	Photovoltaikkraftwerk Tramm GmbH & Co. KG		
@@ -10074,7 +10083,7 @@ DE	B1 Batterien CR01	w1371899904	3.7	53.3644	13.9720	Storage		ENERTRAG Solarfeld
 DE	Heizwerk Wolfgang II	w1372453576		50.1202	8.9505	Gas	2013			
 DE	BHKW Häge & Ziegler	w1374725461		48.6276	10.0348	Gas				
 DE	Solarpark Hechthausen	w1375817421	10	53.6476	9.2090	Solar	2024			
-DE	Solarpark Badendorf A20	w1376503675	7.2	53.8585	10.5793	Solar		PIN Grünstrom 88 GmbH & Co. KG		
+DE	Solarpark Badendorf A20	w1376503675	7233	53.8585	10.5793	Solar		PIN Grünstrom 88 GmbH & Co. KG		
 DE	PV-Poing	w1377701583	1	48.1765	11.8268	Solar		EBERwerk GmbH & Co. KG		
 DE	Solarpark Bergzow	w1377834669	17	52.3756	12.0727	Solar	2025	Notus energy Plan		
 DE	Station kaltes Nahwärmenetz Kälberwaid	w1380354293		48.0954	8.4323	Geothermal		Eigenbetrieb Nahwärme Mönchweiler		
@@ -10176,7 +10185,7 @@ DE	Solarpark Waldlaubersheim	w1470401854	4.1	49.9224	7.8395	Solar	2025
 DE	Solarpark Wasserwerk Guntersblum	w1470808929	4.3	49.7924	8.3620	Solar	2024			
 DE	PVA Klosterlangheim	w1471242978	6.2	50.1111	11.1016	Solar	2022	Raiffeisenbank Küps-Mitwitz-Stockheim eG		
 DE	PV-Anlage Eulenau	w1473267786	1.5	47.8216	12.0092	Solar	2025	Stadtwerke Bad Aibling		
-DE	PV-Park 1 Tüschenbek	w1473332894	1.5	53.7924	10.7525	Solar	2023			
+DE	PV-Park 1 Tüschenbek	w1473332894	1499	53.7924	10.7525	Solar	2023			
 DE	Solarpark Otterzhofen West	w1474690896	8.9	49.0115	11.6771	Solar		Solarpark Otterzhofen West GmbH ＆ Co. KG		
 DE	Agri-PV Fürfeld	w1474731728	5	49.2126	9.0394	Solar				
 DE	Solarpark Dicke Sonderbuch	w1475143643	2	48.2536	9.4932	Solar		Solarpark Sonderbuch GmbH		
@@ -11468,7 +11477,7 @@ DE	Solarpark Luckau-Alteno	r18312326	21	51.8685	13.7908	Solar		Wirsol
 DE	Solarpark Poxstall	r18312332	20	49.7706	11.1255	Solar	2023	Stadtwerke Ebermannstadt		
 DE	Solarpark Kreuth	r18312344	15.9	49.1350	11.7841	Solar	2023	BayWa r.e.		
 DE	Solarpark Hintersteinau	r18313319	4.1	50.3983	9.4703	Solar		next energy projects 2050		
-DE	Solarpark Salmünster II	r18313393	6	50.2696	9.3500	Solar		next energy projects 2050 GmbH		
+DE	Solarpark Salmünster II	r18313393	5995	50.2696	9.3500	Solar		next energy projects 2050 GmbH		
 DE	Solarpark Salmünster I	r18313394	7.3	50.2836	9.3848	Solar	2022	next energy 2050 projects GmbH		
 DE	Bürgersolarpark Burgpreppach	r18316348	19.7	50.1320	10.6222	Solar	2023	BürgerEnergiegenossenschaft Haßberge		
 DE	Bürgersolarpark Sand am Main	r18316358	9.6	49.9784	10.5703	Solar	2023	BürgerEnergiegenossenschaft Haßberge		
@@ -12054,7 +12063,7 @@ FR	Microcentrale de Givet	n5279641739	1	50.1465	4.8334	Hydro	2015	SeMAO
 FR	Centrale thermique de la Mède	n6741276761	35.7	43.3956	5.1054	Oil	1971			
 FR	Centrale biomasse Double A	n6758479430	30	49.3094	1.1837	Biomass	2021			
 FR	Cogénération Placoplatre	n6789145122	5.9	45.5843	5.8861	Gas	2013			
-FR	Centrale électrique Héliopolis Saint-Cassien	n6794576223	1700000	43.3227	5.3572	Solar	2017			
+FR	Centrale électrique Héliopolis Saint-Cassien	n6794576223	1700	43.3227	5.3572	Solar	2017			
 FR	Solvay	n7037399320	34	48.6278	6.3406	Coal	1941			
 FR	Barrage de Saint-Joseph	n7065338116	1.1	49.9781	4.6818	Hydro	2017			
 FR	Tavaux Dalkia	n7068522275	96	47.0548	5.4084	Gas				
@@ -18967,6 +18976,7 @@ ES	Castillo 2	w1430172022	37.2	41.2603	-0.3919	Solar	2025	ISC Greenfield 8, SL
 ES	Castillo 1	w1430172023	37.2	41.2508	-0.3915	Solar	2025	ISC Greenfield 8, SL		
 ES	Híjar 2 Clavería 1	w1430176172	44	41.1483	-0.4066	Solar	2025	Alpha 3 Solar, SL		
 ES	Híjar 1 - Escorihuela	w1430176970	44	41.2128	-0.4983	Solar	2025	Alpha 2 Conexión Solar, S.L.		
+ES	Calamocha	w1430178057	875	40.8990	-1.2999	Solar	2025	ENERLAND GENERACIÓN SOLAR 18 S.L		
 ES	Rio Ebro II Hibridación	w1430213161	7.5	41.7531	-1.2578	Solar	2025	Grupo Desarrollo Energéticos Naturales, S.L.		
 ES	Río Ebro II Ampliación Hibridación	w1430213162	11.5	41.7590	-1.2468	Solar	2025	Desarrollo Eólico Las Majas XVI, S.L.		
 ES	Pedrola	w1430213163	9.9	41.7566	-1.2555	Solar	2025	Moncayo Forestal, S.L.		
@@ -19618,7 +19628,7 @@ ES	Alconera I	r15852196	7.2	38.3774	-6.4579	Solar
 ES	Parque Eólico Serra do Punago-A Vacariza	r15852982	40	42.9839	-7.2561	Wind	2019			
 ES	Planta Solar Beturia	r15854929	49.7	38.1917	-6.6013	Solar				
 ES	Parque Eólico de Monciro	r15858175	39.6	43.0834	-7.3623	Wind	2019			
-ES	Planta Fotovoltaica Ardila	r15858357	50	38.1821	-6.6314	Solar		Endesa		
+ES	Planta Fotovoltaica Ardila	r15858357	49982	38.1821	-6.6314	Solar		Endesa		
 ES	Parque Eólico El Mulatón	r15866048	38	38.9534	-1.0076	Wind		Acciona Energía		
 ES	Parque Eólico Muxía	r15876385	46	43.0487	-9.2332	Wind		EDP Renováveis		
 ES	Parque Eólico Casa del Aire I	r15877319	50	38.9867	-2.5860	Wind	2008			
@@ -20585,8 +20595,8 @@ IT	Impianto di Cogenerazione Marcegaglia	w1341011614	36	44.4641	12.2403	Gas		ENG
 IT	Centrale Termoelettrica	w1361435198		45.0983	8.8838	Gas				
 IT	Diga di Verduno	w1362067246		44.6704	7.8984	Hydro		Enel		
 IT	Parco Alival 2	w1367340629	1	43.8124	10.6184	Solar	2010	Alival Greenpower		
-IT	Area ex Serbatoi	w1367945400	15.5	44.4300	12.2385	Solar		Autorità di Sistema Portuale del Mare Adriatico centro settentrionale		
-IT	Area ex S.A.R.O.M.	w1367945410	21.6	44.4321	12.2356	Solar		Autorità di Sistema Portuale del Mare Adriatico centro settentrionale		
+IT	Area ex Serbatoi	w1367945400	15519	44.4300	12.2385	Solar		Autorità di Sistema Portuale del Mare Adriatico centro settentrionale		
+IT	Area ex S.A.R.O.M.	w1367945410	21636	44.4321	12.2356	Solar		Autorità di Sistema Portuale del Mare Adriatico centro settentrionale		
 IT	Stabilimento di Eni Power Taranto	w1372480985	240	40.4922	17.1935	Other		Eni Power	Q3725397	
 IT	La Spezia BESS	w1378395931	21	44.1131	9.8772	Storage		Enel Green Power		
 IT	Serre Tavazzano BESS	w1378405471	50	45.3333	9.4273	Storage		Enel Green Power		
@@ -20692,7 +20702,7 @@ IT	Centrale idroelettrica di Pianlivere	r19471799		46.0458	10.0228	Hydro
 IT	Castelmauro wind farm	r20063668	29.4	41.8041	14.6454	Wind	2022	Enel Green Power		
 IT	Centrale idroelettrica "Carlo Bobbio"	r20107757	82	45.0932	9.9044	Hydro	1962	Enel Green Power	Q21236623	
 IT	Wind Power Plant Fri-El Gorgoglione	r20378633	3.3	40.3842	16.1376	Wind		Fri-El Green Power		Parco Eolico Fri-El Gorgoglione
-IT	Ravenna	r20391537	10.9	44.4339	12.2198	Solar		FS Energy		
+IT	Ravenna	r20391537	10935	44.4339	12.2198	Solar		FS Energy		
 IT	Troia Solar Park	r20741576	103	41.3979	15.3672	Solar		Iren		
 IT	Porto Torres photovoltaic park	r21583023	31	40.8367	8.3412	Solar	2020	Eni New Energy		Parco fotovoltaico di Porto Torres
 IT	Centrale di Trigenerazione	r22216169		43.8084	11.2472	Gas				
@@ -32109,7 +32119,7 @@ BR	Usina hidroeletrica do Funil	w1010843669	180	-21.1437	-45.0365	Hydro		Alianç
 BR	Guaporé	w1011063538	120	-15.1373	-58.9794	Hydro			Q133842730	
 BR	Pequena Central Hidrelétrica Seis Lagoas	w1011063540		-13.5336	-57.7968	Hydro				
 BR	PCH Salto São Pedro	w1011063789		-25.6630	-51.9661	Hydro				
-BR	PCH Bela União	w1011063790	2.3	-27.7800	-54.3733	Hydro		Cooperluz		
+BR	PCH Bela União	w1011063790	2250	-27.7800	-54.3733	Hydro		Cooperluz		
 BR	Pequena Central Hidrelétrica Buricá	w1011063791		-27.8916	-54.1029	Hydro				
 BR	Pequena Central Hidrelétrica Fernando Picolli	w1011063792		-27.4279	-54.1198	Hydro				
 BR	Pequena Central Hidrelétrica Lambari	w1011063793		-26.7569	-52.9076	Hydro		Mauê S.A.		

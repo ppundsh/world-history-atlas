@@ -2,6 +2,7 @@
 //   台灣自來水公司供水轄區資訊 (data.gov.tw 36602, 政府資料開放授權條款－第1版): every treatment plant with its
 //     position (TWD97), the area it mainly supplies (free text) and its raw water source (free text);
 //   township outlines: 內政部 鄉鎮市區界線, through the npm package taiwan-atlas (towns-10t.json);
+//   flood.tsv beside this script: detention basins, flood diversions and desilting tunnels (the flood-control switch);
 //   links.tsv beside this script: the cross-region transfer mains with their sources; those whose roads the documents name are drawn on them (OpenStreetMap), the rest as sketches.
 // For each plant the raw water source is read for a reservoir's name (the reservoirs of reservoirs.json), else the
 // source's kind (river, groundwater, sea water …); the townships named in its supply area are found by name (a name
@@ -137,7 +138,14 @@ const links = fs.readFileSync(path.join(HERE, 'links.tsv'), 'utf8').split('\n').
   return { id, kind, status, y: year ? +year : null, p: route.trim().split(/\s+/).map(t => t.split(',').map(Number)), n: [en, zh, zh, ja], d: [den, dzh], src,
     ...(km ? { km: +km } : {}), acc: acc || 'sketch', ...(rzh ? { r: [ren, rzh] } : {}), ...(rsrc ? { rs: rsrc } : {}) };
 });
-const out = { made: new Date().toISOString().slice(0, 10), plants, towns: { type: 'Topology', transform: towns.transform, arcs: towns.arcs, objects: { towns: towns.objects.towns } }, links };
+// flood.tsv: flood-control works (detention basins, diversions, desilting tunnels), with their picture and sources
+const flood = fs.readFileSync(path.join(HERE, 'flood.tsv'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => {
+  const [id, kind, status, year, geom, zh, en, ja, cap, dzh, den, wzh, wen, wja, img, src, by = '', pg = ''] = l.split('\t');
+  // the picture column holds a Commons file, or the address of a government photo with its agency and page
+  const pic = !img ? {} : /^https?:/.test(img) ? { photo: { u: img, by: by.trim(), pg: pg.trim() } } : { img };
+  return { id, kind, status, y: year ? +year : null, p: geom.trim().split(/\s+/).map(t => t.split(',').map(Number)), n: [en, zh, zh, ja], ...(cap ? { cap: +cap } : {}), d: [den, dzh], w: [wzh, wen, wja], ...pic, src };
+});
+const out = { made: new Date().toISOString().slice(0, 10), plants, towns: { type: 'Topology', transform: towns.transform, arcs: towns.arcs, objects: { towns: towns.objects.towns } }, links, flood };
 fs.writeFileSync(OUT, JSON.stringify(out));
 const withRes = props.filter(p => p.m).length, withAny = props.filter(p => p.p.length).length;
 console.log(`供水分區：淨水場 ${plants.length} 座（略過座標不明 ${skipped.length} 筆），鄉鎮 ${props.length} 個，其中 ${withAny} 個找到淨水場、${withRes} 個對到水庫；調度管線 ${links.length} 條（${(JSON.stringify(out).length / 1e3).toFixed(0)} kB）`);

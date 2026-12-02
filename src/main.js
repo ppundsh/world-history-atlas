@@ -21,7 +21,7 @@ import { eventInfo, eventKey, wikidataPlace } from './eventinfo.js';
 import { addPulse, setPulseThumb, pulsesActive, clearPulses, removePulse, holdPulse, removePulses, setPulseSize, setPulsesPaused } from './eventdots.js';
 import { loadCapitals, capitalsReady, cityThumb, capitalOf, flagOf } from './capitals.js';
 import { countryPhoto, nativeName } from './photos.js';
-import { pageImage, pagePicture, figureHtml, setPageImageListener } from './pageimage.js';
+import { pageImage, pagePicture, figureHtml, setPageImageListener, commonsImage, govImage } from './pageimage.js';
 import { classIconSvg } from './classicon.js';
 import { loadEcon, econData, onEconMore, drawPlant, FUEL, ZONE, capacityByFuel, plantName } from './econ.js';
 import { loadGrid, gridData, drawDam, drawSub, KV_CLASS, GRID_FROM, chain as gridChain } from './grid.js';
@@ -29,9 +29,9 @@ import { loadRenew, renewData, fmtMW, SOLAR, WIND } from './renew.js';
 import { ASOF } from './asof.gen.js';
 import { loadOfficial, officialData, regionName } from './official.js';
 import { hidden, setHidden as hideKeys } from './filter.js';
-import { loadReservoirs, onReservoirs, reservoirTimer, resState, reading, waterColor, RES_SOURCES, loadSupply, supplyData, LINK } from './reservoir.js';
+import { loadReservoirs, onReservoirs, reservoirTimer, resState, reading, waterColor, RES_SOURCES, loadSupply, supplyData, LINK, FLOOD, loadFlood } from './reservoir.js';
 import { loadWorks, worksFor, workTitle, workWiki, setPictureListener } from './artworks.js';
-import { frame, loadRegion, prefetchRegion, onRegionGeo, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions, hasMinorEvents, latestAdmin, onLandings } from './modes.js';
+import { floodsOf, FLOOD_REGION, frame, loadRegion, prefetchRegion, onRegionGeo, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions, hasMinorEvents, latestAdmin, onLandings } from './modes.js';
 import { drawAdmin } from './adminlayer.js';
 
 const $ = s => document.querySelector(s);
@@ -164,7 +164,7 @@ const app = {
     mode: 'world', cm: 1, layer: 'control', layers: { control: true, admin: false }, overseas: false, cmBy: {},
     animate: safeGet('animate') !== '0', transition: 'grow', relLabels: safeGet('relLabels') || 'religion',
     cmpCross: safeGet('cmpCross') === '1', minFont: safeGet('minFont') === '1', relief: safeGet('relief') === '1', hypso: safeGet('hypso') === '1', geo: safeGet('geo') !== '0', worldEv: safeGet('worldEv') == null ? null : safeGet('worldEv') === '1' /* null: not chosen yet, see worldEvOn */, evTable: safeGet('evTable') === '1', feuds: safeGet('feuds') === '1', party: false, usForces: safeGet('usForces') === '1', works: safeGet('works') === '1', network: safeGet('network') === '1', backbone: safeGet('backbone') === '1', plants: safeGet('plants') === '1', dams: safeGet('dams') === '1', grid: safeGet('grid') === '1', subs: safeGet('subs') == null ? safeGet('grid') === '1' : safeGet('subs') === '1',   // lines and substations: two switches (subs follows the old one switch until set)
-  supply: safeGet('supply') !== '0', links: safeGet('links') !== '0', wplants: safeGet('wplants') === '1', admin: safeGet('admin') !== '0', adminNames: safeGet('adminNames') !== '0', retired: safeGet('retired') === '1',   // shut-down plants: off unless turned on
+  supply: safeGet('supply') !== '0', links: safeGet('links') !== '0', wplants: safeGet('wplants') === '1', flood: safeGet('flood') === '1', floodPics: safeGet('floodPics') !== '0', admin: safeGet('admin') !== '0', adminNames: safeGet('adminNames') !== '0', retired: safeGet('retired') === '1',   // shut-down plants: off unless turned on
   dwell: safeGet('dwell') !== '0', resOn: safeGet('resOn') !== '0', zones: safeGet('zones') === '1', evDots: safeGet('evDots') === '1', powers: safeGet('powers') === '1', distort: false /* mask disabled for now */,
     labelsIn: safeGet('labelsIn') !== '0', capitals: safeGet('capitals') === '1', thAreas: safeGet('thAreas') !== '0', warFlows: safeGet('warFlows') === '1', thFlows: safeGet('thFlows') !== '0', thPoints: safeGet('thPoints') !== '0', artPics: safeGet('artPics') !== '0', fgoCustom: safeGet('fgoCustom') !== '0', pics: safeGet('pics') !== '0', picSize: +(safeGet('picSize') || 54), cableW: +(safeGet('cableW') || 1), cableStyle: safeGet('cableStyle') || 'shade', cableBU: safeGet('cableBU') !== '0', modern: safeGet('modern') === '1', events: safeGet('events') !== '0', minorEv: safeGet('minorEv') === '1', bearing: 'n',
   },
@@ -243,6 +243,7 @@ if (st.mode === 'art') { await loadArt(); loadWorks().then(() => redraw()); }
 if (THEMES.includes(st.mode)) { await loadTheme(st.mode); if (themeOf(st.mode).pictures) loadWorks(st.mode).then(() => redraw()); applySeg(); st.year = Math.max(minYear(), st.year); st.pos = yearToPos(st.year); }
 document.body.dataset.mode = st.mode; document.body.dataset.water = isWater(st.mode) ? '1' : '';
 if (isWater(st.mode)) { st.year = maxYear(); st.pos = yearToPos(st.year); if (!app.initialView) { const v = waterView(st.mode); app.initialView = fitView({ ...v, ...(st.projection === 'globe' ? { k: v.k * 0.5 } : {}) }); } if (st.mode === 'reservoir') { loadReservoirs(); loadSupply(); reservoirTimer(true); } }
+queueMicrotask(() => ensureFlood());
 if (REGIONS.includes(st.mode) && !app.initialView) { const v = { ...REGION_VIEW[st.mode] }; if (st.projection === 'globe') v.k *= st.mode === 'taiwan' ? 0.5 : 0.7; app.initialView = fitView(v); }
 if (REGIONS.includes(st.mode)) { await loadRegion(st.mode); if (!app.hashT) st.cm = regionStart(); st.year = regionYearMonth(reg(), st.cm)[0]; const c0 = chunkFor(st.year); if (c0) loadChunk(c0).then(() => { const r = store.regions?.[st.mode]; if (r) r.ctxYear = null; if (app.flat) redraw(); }).catch(() => {}); st.pos = st.cm / (reg().months - 1); }
 
@@ -876,7 +877,7 @@ async function setMode(mode) {
     applySeg();
     st.year = Math.max(minYear(), Math.min(st.year, maxYear()));
     // the reservoir mode: today's Taiwan, with the readings fetched live
-    if (isWater(mode)) { st.year = maxYear(); let v = waterView(mode); if (st.projection === 'globe') v.k *= 0.5; v = fitView(v); if (st.projection === 'globe') app.globe?.setCenter(v); else app.flat.setCenter(v); if (mode === 'reservoir') { loadReservoirs(); loadSupply(); } ensureEcon(); ensureGrid(); }
+    if (isWater(mode)) { st.year = maxYear(); let v = waterView(mode); if (st.projection === 'globe') v.k *= 0.5; v = fitView(v); if (st.projection === 'globe') app.globe?.setCenter(v); else app.flat.setCenter(v); if (mode === 'reservoir') { loadReservoirs(); loadSupply(); } ensureEcon(); ensureGrid(); ensureFlood(); }
     buildTicks(); drawSpark();
     await setYear(st.year);
   }
@@ -1285,9 +1286,9 @@ function buildUI() {
   }
   $('#lc-geo').checked = !!st.geo;
   $('#lc-geo').onchange = e => { st.geo = e.target.checked; safeSet('geo', st.geo ? '1' : '0'); loadGeo().then(() => { app.globe?.update(true); redraw(); }); };
-  for (const [el, k] of [['#lc-admin', 'admin'], ['#lc-adminNames', 'adminNames'], ['#lc-res', 'resOn'], ['#lc-retired', 'retired'], ['#lc-supply', 'supply'], ['#lc-links', 'links'], ['#lc-wplants', 'wplants']]) {
+  for (const [el, k] of [['#lc-admin', 'admin'], ['#lc-adminNames', 'adminNames'], ['#lc-res', 'resOn'], ['#lc-retired', 'retired'], ['#lc-supply', 'supply'], ['#lc-links', 'links'], ['#lc-wplants', 'wplants'], ['#lc-flood', 'flood'], ['#lc-floodPics', 'floodPics']]) {
     $(el).checked = !!st[k];
-    $(el).onchange = e => { st[k] = e.target.checked; safeSet(k, st[k] ? '1' : '0'); if (st[k] && st.mode === 'reservoir') loadSupply(); if (k === 'admin') { ensureAdmin(); syncMarkMenu(); } if (k === 'resOn' && st.mode !== 'reservoir') { ensureGrid(); syncGridLegend(); } if (k !== 'admin') syncResPanel(); app.globe?.update(true); redraw(); };
+    $(el).onchange = e => { st[k] = e.target.checked; safeSet(k, st[k] ? '1' : '0'); if (st[k] && st.mode === 'reservoir') loadSupply(); if (k === 'flood' && st[k]) ensureFlood(); if (k === 'admin') { ensureAdmin(); syncMarkMenu(); } if (k === 'resOn' && st.mode !== 'reservoir') { ensureGrid(); syncGridLegend(); } if (k !== 'admin') syncResPanel(); app.globe?.update(true); redraw(); };
   }
   for (const [el, k] of [['#lc-dams', 'dams'], ['#lc-grid', 'grid'], ['#lc-subs', 'subs']]) {
     $(el).checked = !!st[k];
@@ -1397,7 +1398,7 @@ function buildUI() {
     if (e.key === 'Escape') { st.selected = null; setPick(null); setPickLine(null); hideInfo(); redraw(); }
   });
   app.onSelect = (hit, e, byDwell = false) => {
-    if (isWater(st.mode) && hit && !hit.econ && !hit.close) hit = null;   // the reservoir mode: countries are not clickable
+    if (isWater(st.mode) && hit && !hit.econ && !hit.close && hit.marker?.kind !== 'flood') hit = null;   // the reservoir mode: countries are not clickable
     if (!byDwell) { dwellPaused = !!(hit && !hit.close && (hit.econ || hit.marker || hit.pulse || hit.line)); clearTimeout(dwellTimer); dwellKey = null; }
     { // a tap on the comparison label shows or hides the actual figures (touch screens have no hover)
       const c = app.compare, lb = c.labelBox, r = $('#stage').getBoundingClientRect(), x = e?.clientX - r.left, y = e?.clientY - r.top;
@@ -1411,9 +1412,9 @@ function buildUI() {
       st.projection === 'globe' ? app.globe?.update() : app.flat.request();
     }
     if (hit?.pulse) { openPulse(hit.pulse); return; }
-    if (hit?.econ) { const ec = hit.econ; ec.geo ? showGeo(ec.geo) : ec.rcounty ? showRenew(ec.rcounty) : ec.oreg ? showOreg(ec.oreg) : ec.farm ? showFarm(ec.farm) : ec.plant ? showPlant(ec.plant) : ec.dam ? showDam(ec.dam) : ec.gline ? showGline(ec.gline) : ec.sub ? showSub(ec.sub) : ec.res ? showRes(ec.res) : ec.town || ec.link || ec.wplant ? showSupply(ec) : showZone(ec.zone); return; }
+    if (hit?.econ) { const ec = hit.econ; ec.geo ? showGeo(ec.geo) : ec.rcounty ? showRenew(ec.rcounty) : ec.oreg ? showOreg(ec.oreg) : ec.farm ? showFarm(ec.farm) : ec.plant ? showPlant(ec.plant) : ec.dam ? showDam(ec.dam) : ec.gline ? showGline(ec.gline) : ec.sub ? showSub(ec.sub) : ec.res ? showRes(ec.res) : ec.flood ? showFlood(ec.flood) : ec.town || ec.link || ec.wplant ? showSupply(ec) : showZone(ec.zone); return; }
     if (hit?.line) { if (hit.line.kind === 'station') return; if (hit.line.kind === 'work') showWork(hit.line.id); else if (hit.line.kind === 'cable') showCable(hit.line.id); else if (st.mode === 'disaster') showLang(hit.line.id); else showFlow(hit.line.id); return; }
-    if (hit?.marker) { hit.marker.kind === 'gov' ? showGov(hit.marker.id) : hit.marker.kind === 'art' ? showArt(hit.marker.id) : hit.marker.kind === 'lang' || hit.marker.kind === 'langArea' ? showLang(hit.marker.id) : hit.marker.kind === 'cap' ? showCapital(hit.marker) : hit.marker.kind === 'work' ? showWork(hit.marker.id) : showSeat(hit.marker.id, hit.marker.kind); return; }
+    if (hit?.marker) { hit.marker.kind === 'gov' ? showGov(hit.marker.id) : hit.marker.kind === 'art' ? showArt(hit.marker.id) : hit.marker.kind === 'lang' || hit.marker.kind === 'langArea' ? showLang(hit.marker.id) : hit.marker.kind === 'cap' ? showCapital(hit.marker) : hit.marker.kind === 'work' ? showWork(hit.marker.id) : hit.marker.kind === 'flood' ? showFlood(floodsOf(st.mode).find(f => f.id === hit.marker.id)) : showSeat(hit.marker.id, hit.marker.kind); return; }
     app.selectedProv = null;
     if (!hit) { st.selected = null; hideInfo(); redraw(); return; }
     if (hit.prov) { st.selected = hit.polity; app.selectedProv = hit.prov; showProvince(hit.prov); }
@@ -1438,7 +1439,7 @@ function buildUI() {
     dwellTimer = setTimeout(() => { if (dwellKey !== k) return; dwellShown = k; app.onSelect(hit, e, true); }, 700);
   }
   app.onHover = (hit, e) => {
-    if (isWater(st.mode) && hit && !hit.econ) hit = null;
+    if (isWater(st.mode) && hit && !hit.econ && hit.marker?.kind !== 'flood') hit = null;
     { // the comparison label: the actual figures while the pointer is on it
       const c = app.compare, lb = c.labelBox, r = $('#stage').getBoundingClientRect();
       const over = !!(c.on && lb && e && e.clientX - r.left >= lb[0] && e.clientX - r.left <= lb[2] && e.clientY - r.top >= lb[1] && e.clientY - r.top <= lb[3]);
@@ -1466,7 +1467,7 @@ function buildUI() {
     $('#stage').style.cursor = info || hit?.econ ? 'pointer' : '';
     if (hit?.marker || hit?.pulse || hit?.line || hit?.econ) {
       const ec = hit.econ, col = st.langInfo.col, gn = x => x.n[col] || x.n[0] || x.n[1] || x.n[3];
-      const ecName = ec && (ec.geo ? (ec.geo.n[col] || ec.geo.n[1]) + '（' + (GEO_KIND[ec.geo.k][3 + col] || GEO_KIND[ec.geo.k][2]) + '）' : ec.rcounty ? renewTip(ec.rcounty) : ec.oreg ? oregTip(ec.oreg) : ec.farm ? farmName(ec.farm) : ec.town ? ec.town.c + ec.town.t : ec.link ? ec.link.n[0] : ec.wplant ? ec.wplant.n : ec.res ? ec.res.n : ec.plant ? plantName(ec.plant.site ? ec.plant.site.parts.find(q => q.w) || ec.plant : ec.plant, col) : ec.dam ? gn(ec.dam) : ec.sub ? (gn(ec.sub) || t(st.lang).subKind) + `（${ec.sub.v} kV）` : ec.gline ? glineTip(ec.gline) : ec.zone.n[col] || ec.zone.n[0]);
+      const ecName = ec && (ec.geo ? (ec.geo.n[col] || ec.geo.n[1]) + '（' + (GEO_KIND[ec.geo.k][3 + col] || GEO_KIND[ec.geo.k][2]) + '）' : ec.rcounty ? renewTip(ec.rcounty) : ec.oreg ? oregTip(ec.oreg) : ec.flood ? floodName(ec.flood) : ec.farm ? farmName(ec.farm) : ec.town ? ec.town.c + ec.town.t : ec.link ? ec.link.n[0] : ec.wplant ? ec.wplant.n : ec.res ? ec.res.n : ec.plant ? plantName(ec.plant.site ? ec.plant.site.parts.find(q => q.w) || ec.plant : ec.plant, col) : ec.dam ? gn(ec.dam) : ec.sub ? (gn(ec.sub) || t(st.lang).subKind) + `（${ec.sub.v} kV）` : ec.gline ? glineTip(ec.gline) : ec.zone.n[col] || ec.zone.n[0]);
       if (ec?.town || ec?.link || ec?.wplant) { tip.innerHTML = supplyHtml(ec, true); tip.hidden = false; const r = $('#stage').getBoundingClientRect(); tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; return; }
       if (ec?.res) { tip.dataset.res = ec.res.n; tip.innerHTML = resTip(ec.res); tip.hidden = false; const r = $('#stage').getBoundingClientRect(); tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; return; }
       tip.textContent = (ec ? ecName : hit.pulse ? hit.pulse.name || hit.pulse.title || '' : hit.line ? hit.line.name || '' : hit.marker.text[st.langInfo.col] || hit.marker.text[0]);
@@ -2049,7 +2050,7 @@ function syncLocalLabels() {
     $('#lc-plants').closest('label').hidden ||= !(e?.p && e.pa <= end) || !isWater(st.mode);
     $('#lc-zones').closest('label').hidden ||= !(e?.z && e.za <= end);
   }
-  $('#l-lc-geo').textContent = s.geoL; $('#l-lc-admin').textContent = s.adminL; $('#l-lc-adminNames').textContent = s.adminNamesL; $('#l-lc-res').textContent = s.resL; $('#l-lc-retired').textContent = s.retiredL; $('#l-lc-supply').textContent = s.supplyL; $('#l-lc-links').textContent = s.linksL; $('#l-lc-wplants').textContent = s.wplantsL;
+  $('#l-lc-geo').textContent = s.geoL; $('#l-lc-admin').textContent = s.adminL; $('#l-lc-adminNames').textContent = s.adminNamesL; $('#l-lc-res').textContent = s.resL; $('#l-lc-floodPics').textContent = s.floodPicsL; $('#l-lc-retired').textContent = s.retiredL; $('#l-lc-supply').textContent = s.supplyL; $('#l-lc-links').textContent = s.linksL; $('#l-lc-flood').textContent = s.floodL; $('#l-secFlood').textContent = s.secFlood; $('#l-lc-wplants').textContent = s.wplantsL;
   $('#l-markWater').textContent = s.markWater; $('#l-lc-dams').textContent = s.damsL; $('#l-lc-grid').textContent = s.gridL; $('#l-lc-subs').textContent = s.subsL;
   syncFuelLegend(); syncGridLegend(); syncResPanel();
   $('#l-lc-fgoCustom').textContent = s.fgoCustomL; $('#lc-fgoCustom').closest('label').hidden = !themeOf('fgo')?.points?.some(p => p.custom);
@@ -2548,7 +2549,7 @@ function hoverGline(key) {
 app.onFlatDrawn = hits => { if (hoverKey || document.getElementById('hoverLay')) drawHoverGline(hits); };
 onLandings(() => redraw());
 app.schematicOn = () => st.mode === 'internet' && st.projection === 'schematic';   // the cables as a transit diagram: no base map
-app.resLayer = () => (st.mode === 'reservoir' ? { col: st.langInfo.col, zones: st.supply, links: st.links, plants: st.wplants, admin: st.admin, adminNames: st.adminNames, res: st.resOn } : null);
+app.resLayer = () => (st.mode === 'reservoir' ? { col: st.langInfo.col, zones: st.supply, links: st.links, plants: st.wplants, flood: st.flood, admin: st.admin, adminNames: st.adminNames, res: st.resOn } : null);
 onReservoirs(() => { syncResPanel(); app.globe?.update(true); redraw(); });
 function resRows(s) {
   const T = t(st.lang), r = reading(s), u = ' ' + T.resUnit;
@@ -2612,6 +2613,26 @@ function supplyHtml(ec, short) {
   const P = ec.wplant;
   return `<b>${esc(P.n)}</b><table class="restip"><tr><th>${esc(T.supSource)}</th><td>${esc(P.src)}</td></tr>${short ? '' : `<tr><th>${esc(T.supArea)}</th><td>${esc(P.area || '—')}</td></tr>`}</table>`;
 }
+// a flood-control work (flood.tsv): kind, year, detention volume, note, Wikipedia articles and picture, source
+const floodName = f => f.n[st.langInfo.col] || f.n[0];
+// the Japan and Korea modes load their works when the switch is on
+function ensureFlood() { const r = FLOOD_REGION[st.mode]; if (r && st.flood) loadFlood(r).then(() => { app.globe?.update(true); redraw(); syncResPanel(); }); }
+function showFlood(f) {
+  if (!f) return;
+  const T = t(st.lang), col = st.langInfo.col, K = FLOOD[f.kind] || FLOOD.detain;
+  const box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
+  const cap = f.cap ? (f.cap >= 10000 ? `${+(f.cap / 10000).toFixed(2)} ${T.resUnit}` : `${f.cap.toLocaleString()} m³`) : '';
+  box.innerHTML = `<button class="x" aria-label="close">×</button>
+    <h2><span class="star" style="color:${K[0]}">${K[1]}</span>${esc(floodName(f))}</h2>
+    <p class="kind">${esc(K[2 + col] || K[2])}</p>
+    <table class="facts">${f.y ? `<tr><th>${esc(T.floodYear)}</th><td>${f.y}</td></tr>` : ''}${cap ? `<tr><th>${esc(T.floodCap)}</th><td>${esc(cap)}</td></tr>` : ''}</table>
+    <p class="restipnote">${esc(f.d[col === 0 ? 0 : 1] || f.d[1])}</p>
+    ${f.page && !(f.img || f.photo) ? `<p class="links">${esc(T.floodPage)}：<a href="${esc(f.page)}" target="_blank" rel="noopener">${esc(new URL(f.page).hostname.replace(/^www\./, ''))}</a></p>` : ''}
+    <p class="src">${esc(T.supSrc)}：<a href="${esc(f.src)}" target="_blank" rel="noopener">${esc(new URL(f.src).hostname.replace(/^www\./, ''))}</a>${f.p.length > 1 ? '・' + esc(T.floodOsm) : ''}</p>`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+  if (f.w.some(Boolean)) wikiLinksAndPicture(box, f.w, T, !!(f.img || f.photo));
+  if (f.img || f.photo) (f.img ? commonsImage(f.img) : govImage(f.photo)).then(i => { if (!i || box.hidden || !box.querySelector('table.facts')) return; (box.querySelector('p.links') || box.querySelector('table.facts')).insertAdjacentHTML(box.querySelector('p.links') ? 'beforebegin' : 'afterend', figureHtml(i, T.imgSource || '圖片', esc)); });
+}
 function showSupply(ec) {
   const T = t(st.lang), box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
   box.innerHTML = `<button class="x" aria-label="close">×</button><div class="supcard">${supplyHtml(ec, false)}</div>
@@ -2624,7 +2645,7 @@ function syncResPanel() {
   box.hidden = !isWater(st.mode); if (box.hidden) return;
   if (st.mode !== 'reservoir') {                      // another country's: its title and its power plants
     const T = t(st.lang);
-    box.innerHTML = `<h3>${esc(T.modes[st.mode])}</h3>${powerHtml(T)}<p class="note">${esc(T.waterNote)}</p>`;
+    box.innerHTML = `<h3>${esc(T.modes[st.mode])}</h3>${floodTotalHtml(T)}${powerHtml(T)}<p class="note">${esc(T.waterNote)}</p>`;
     floatPanel(box, 'res'); placeKeys(); syncHidden(); return;
   }
   const T = t(st.lang), S = resState();
@@ -2634,10 +2655,23 @@ function syncResPanel() {
   box.innerHTML = `<h3>${esc(T.modes.reservoir)}</h3>
     ${!st.resOn ? '' : S.error && !S.live ? `<p class="err">${esc(T.resFail)}</p>` : !S.live ? `<p>${esc(T.resLoading)}</p>` : `<p>${esc(T.resTotal)}：<b>${cap ? (total / cap * 100).toFixed(1) + '%' : '—'}</b>（${fmtN(total, 0)} / ${fmtN(cap, 0)} ${esc(T.resUnit)}，${n} ${esc(T.resCount)}）<br>${esc(T.resLatest)}：${fmtT(latest)}${S.error ? ` <span class="err">${esc(T.resStale)}</span>` : ''}</p>`}
     ${st.resOn ? `<div class="resscale"><span>0%</span>${scale}<span>100%</span></div>` : ''}
+    ${floodTotalHtml(T)}
     ${st.links ? `<div class="reslinks">${Object.values(LINK).map(l => `<span><i style="background:${l[0]}"></i>${esc(l[1 + st.langInfo.col])}</span>`).join('')}<span><i class="dash"></i>${esc(T.supPlanned)}</span></div>` : ''}
     ${powerHtml(T)}
     ${st.resOn || st.supply ? `<p class="note">${st.resOn ? esc(T.resNote) : ''}${st.supply ? ' ' + esc(T.supNote) : ''}</p>` : ''}`;
   floatPanel(box, 'res'); placeKeys(); syncHidden();
+}
+// the flood-control works switch: the detention volume of the country's works in service, added up as an estimate (a group of
+// basins with only a joint official figure counts that figure once; works with no published volume are left out and counted)
+function floodTotalHtml(T) {
+  if (!st.flood) return '';
+  const fs = floodsOf(st.mode).filter(f => f.kind === 'detain');
+  if (!fs.length) return '';
+  const sum = list => { let v = 0; const g = new Map(); for (const f of list) { if (f.g) g.set(f.g.k, f.g.c); else v += f.cap || 0; } for (const c of g.values()) v += c; return v; };
+  const known = f => f.cap || f.g, done = fs.filter(f => f.status !== 'build'), build = fs.filter(f => f.status === 'build');
+  const tot = sum(done), bt = sum(build), miss = done.filter(f => !known(f)).length;
+  const u = v => `${fmtN(v / 10000, 0)} ${T.resUnit}`;
+  return `<p class="floodtot">${esc(T.floodTot)}：<b>${esc(T.floodAbout)} ${esc(u(tot))}</b>（${esc(T.floodTotN.replace('{n}', done.length).replace('{m}', done.length - miss))}）${bt ? `<br>${esc(T.floodTotBuild.replace('{n}', build.length).replace('{v}', u(bt)))}` : ''}<span class="note">${esc(T.floodTotNote)}</span></p>`;
 }
 // installed capacity by fuel, as one bar split by share and a list (the power plants switch)
 function powerHtml(T) {
@@ -2864,7 +2898,7 @@ function showPlant(p) {
   if (p.w) { wikiLinksAndPicture(box, p.w, s); wikiIntro(box, p.w, p.n); }
 }
 // links to an item's articles w = [zh, en, ja, 'xx:Title'] (in the reader's language first) and the picture of one
-function wikiLinksAndPicture(box, w, s) {
+function wikiLinksAndPicture(box, w, s, noPic = false) {
   const p = { w };
   {
     const order = { 'zh-Hant': [0, 1, 2], 'zh-Hans': [0, 1, 2], en: [1, 0, 2], ja: [2, 1, 0] }[st.lang] || [1, 0, 2];
@@ -2875,7 +2909,7 @@ function wikiLinksAndPicture(box, w, s) {
     links.innerHTML = `${esc(s.links)}：` + arts.map(a => `<a href="${url(a)}" target="_blank" rel="noopener">${esc(a[1])}</a>`).join(' · ');
     box.querySelector('table.facts').after(links);
     const pic = [[1, 'en'], [0, 'zh'], [2, 'ja']].find(([i]) => p.w[i]) || (p.w[3] ? [3, p.w[3].slice(0, p.w[3].indexOf(':'))] : null);
-    if (pic) {
+    if (pic && !noPic) {
       const title = pic[0] === 3 ? p.w[3].slice(p.w[3].indexOf(':') + 1) : p.w[pic[0]];
       pageImage(title, pic[1]).then(i => { if (!i || box.hidden || !box.contains(links)) return; links.insertAdjacentHTML('beforebegin', figureHtml(i, s.imgSource || '圖片', esc)); });
     }

@@ -110,10 +110,29 @@ for (const p of data('people.json')) { addPage('en', p.w); addPage('zh', p.n[1])
       else if (w[3]) { const i = w[3].indexOf(':'); addPage(w[3].slice(0, i), w[3].slice(i + 1)); }
     }
   } }
+// the Taiwan water and power mode's flood-control works (reservoir/flood.tsv): their Chinese article's picture, and
+// the Commons files named for works without an article
+const floodFiles = [];
+const govPhotos = new Map();                                    // government photo address → { by, pg } (flood items' photo)
+try { for (const f of data('supply_tw.json').flood || []) { if (f.w?.[0]) addPage('zh', f.w[0]); if (f.img) floodFiles.push(f.img); if (f.photo?.u) govPhotos.set(f.photo.u, f.photo); } } catch { /* no supply data */ }
+// Japan and Korea (flood_<region>.json): the same article src/modes.js floodPicture shows — Chinese, English,
+// Japanese, then the native one written "ko:Title"
+for (const r of ['japan', 'korea']) {
+  try {
+    for (const f of data(`flood_${r}.json`)) {
+      if (f.img) { floodFiles.push(f.img); continue; }
+      if (f.photo?.u) { govPhotos.set(f.photo.u, f.photo); continue; }
+      const [zh, en, ja, nat] = f.w;
+      if (zh) addPage('zh', zh); else if (en) addPage('en', en); else if (ja) addPage('ja', ja);
+      else if (nat) addPage(nat.slice(0, nat.indexOf(':')), nat.slice(nat.indexOf(':') + 1));
+    }
+  } catch { /* not built */ }
+}
 // the art-history works (ids only, read from the source so the browser module needn't be loaded here)
 const artSrc = readFileSync(new URL('src/artworks.js', ROOT), 'utf8');
 for (const m of artSrc.slice(artSrc.indexOf('ART_WORKS = {'), artSrc.indexOf('};', artSrc.indexOf('ART_WORKS = {'))).matchAll(/'(Q\d+)'/g)) workIds.add(m[1]);
 const capitalFiles = new Set(Object.values(data('capitals.json')).flat().map(c => c.img).filter(Boolean));
+for (const f of floodFiles) capitalFiles.add(f);
 
 const eventKey = (ev, lang) => lang + '|' + (ev.n?.[0] || '') + '|' + (ev.y ?? ev.m ?? '');
 console.log(`要涵蓋：${events.length} 個事件 × 4 種語言、${pageReq.size} 個人物與地點、${workIds.size} 件作品、${capitalFiles.size} 張首都圖片（已抓過的會略過）`);
@@ -435,9 +454,35 @@ for (let i = 0; i < todoFiles.length; i += 50) {
 }
 write('files.json', files);
 
+// ---------------------------------------------------------------- government photos
+// Photos from Taiwanese government websites (their 政府網站資料開放宣告 lets them be reused with the source named):
+// public/offline/gov.json  address → webp in offline/gov/ (kept in the repository: few and small, so the map can draw
+// them from this site). Fetched politely like the rest; a site that refuses is skipped and the panel links the original.
+const govMap = REFRESH ? {} : read('gov.json', {});
+mkdirSync(new URL('gov/', OUT), { recursive: true });
+const govHave = new Set(readdirSync(new URL('gov/', OUT)));
+let govNew = 0, govFail = 0;
+for (const [u] of govPhotos) {
+  if (govMap[u] && govHave.has(govMap[u])) continue;
+  const r = await get(u, { raw: true }, 3); if (!r) { govFail++; continue; }
+  const name = createHash('sha1').update(u).digest('hex').slice(0, 16) + '.webp';
+  try {
+    await sharp(Buffer.from(await r.arrayBuffer())).resize({ width: OUT_SMALL, height: OUT_SMALL, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: QUALITY, effort: 6 }).toFile(fileURLToPath(new URL('gov/' + name, OUT)));
+    govMap[u] = name; govNew++;
+  } catch { govFail++; }
+}
+for (const u of Object.keys(govMap)) if (!govPhotos.has(u)) delete govMap[u];      // no longer used
+write('gov.json', govMap);
+if (govPhotos.size) console.log(`\n政府網站照片：${Object.keys(govMap).length}/${govPhotos.size} 張（這次新增 ${govNew}${govFail ? `，${govFail} 張下載失敗，資訊卡改連原圖` : ''}）`);
+
 // ---------------------------------------------------------------- credits
 const lines = ['# Offline bundle: picture credits', '', 'Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this site (no other changes). Each file keeps its licence; click through to the file page for the full licence and attribution. Event and place descriptions are excerpts of Wikipedia article introductions (CC BY-SA 4.0), linked where they are shown. Artwork facts are from Wikidata (CC0).', '', '| File | Author | Licence |', '|---|---|---|'];
 for (const [f, [, a, l]] of Object.entries(files).sort()) lines.push(`| [${f.replace(/\|/g, '\\|')}](https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, '_'))}) | ${(a || '—').replace(/\|/g, '/')} | ${l} |`);
+if (govPhotos.size) {
+  lines.push('', '## Photos from government websites', '', 'Resized and re-encoded as WebP; used under each website\'s 政府網站資料開放宣告 (Open Government Data License, version 1.0), with the agency and page named.', '', '| Photo | Agency | Page |', '|---|---|---|');
+  for (const [u, p] of govPhotos) lines.push(`| [photo](${u.replace(/\|/g, '%7C').replace(/\)/g, '%29').replace(/\(/g, '%28')}) | ${(p.by || '—').replace(/\|/g, '/')} | ${p.pg || '—'} |`);
+}
 writeFileSync(new URL('CREDITS.md', OUT), lines.join('\n') + '\n');
 process.stdout.write('\n');
 console.log(`完成：共 ${Object.keys(files).length} 張縮圖，這次送出 ${requests} 次請求，用時 ${mmss(Date.now() - T0)}。`);

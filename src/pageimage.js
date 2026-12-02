@@ -1,7 +1,7 @@
 // The lead picture of a Wikipedia article, for places, buildings, banks and currencies mentioned in the modes.
 // Only pictures hosted on Wikimedia Commons are used (free licences), with their author and licence.
 
-import { isOffline, offlineFile, offlineLookup } from './offline.js';
+import { isOffline, offlineFile, offlineLookup, offlineJson } from './offline.js';
 import { MAPLIKE, altPhoto } from './photos.js';
 
 const info = new Map(), imgs = new Map();
@@ -45,9 +45,64 @@ export function pagePicture(title, wl = 'en') {
   return e.img;
 }
 
+// a named Commons file (for places without a Wikipedia article): its thumbnail, file page and credit
+const files = new Map();
+export function commonsImage(file) {
+  if (!file) return Promise.resolve(null);
+  if (!files.has(file)) files.set(file, (async () => {
+    if (await isOffline()) { const f = await offlineFile(file); return f && { thumb: f.thumb, page: f.page, credit: f.credit }; }
+    const j = await (await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=320'
+      + '&iiextmetadatafilter=LicenseShortName|Artist&titles=' + encodeURIComponent('File:' + file))).json();
+    const ii = Object.values(j.query?.pages || {})[0]?.imageinfo?.[0]; if (!ii?.thumburl) return null;
+    const m = ii.extmetadata || {};
+    return { thumb: ii.thumburl, page: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file.replace(/ /g, '_')),
+      credit: [(m.Artist?.value || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 50), m.LicenseShortName?.value].filter(Boolean).join(' · ') };
+  })().catch(() => null));
+  return files.get(file);
+}
+export function commonsPicture(file) {
+  if (!file) return null;
+  const key = 'file:' + file;
+  let e = imgs.get(key);
+  if (!e) {
+    e = { img: null }; imgs.set(key, e);
+    commonsImage(file).then(i => { if (!i) return; const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { e.img = im; listener?.(); }; im.src = i.thumb; });
+  }
+  return e.img;
+}
+
+// a photo published on a Taiwanese government website, whose open-data declaration (政府網站資料開放宣告, 政府資料開放
+//授權條款) lets it be reused with the source named: { u: picture URL, by: agency, pg: the page it is on }. The offline
+// bundle keeps a small copy (offline/gov.json → offline/gov/*.webp, data-pipeline/offline/fetch.mjs); only that
+// same-site copy is drawn on the map (a picture from another site without CORS headers would block the map's
+// screenshot and recording), while the info panel can show the original either way.
+const photos = new Map();
+export function govImage(p) {
+  if (!p?.u) return Promise.resolve(null);
+  if (!photos.has(p.u)) photos.set(p.u, (async () => {
+    const site = new URL(p.pg || p.u).hostname.replace(/^www\./, '');
+    if (await isOffline()) {
+      const name = (await offlineJson('gov.json'))?.[p.u];
+      if (name) return { thumb: import.meta.env.BASE_URL + 'offline/gov/' + name, page: p.pg || p.u, credit: p.by, site, local: true };
+    }
+    return { thumb: p.u, page: p.pg || p.u, credit: p.by, site };
+  })().catch(() => null));
+  return photos.get(p.u);
+}
+export function govPicture(p) {
+  if (!p?.u) return null;
+  const key = 'gov:' + p.u;
+  let e = imgs.get(key);
+  if (!e) {
+    e = { img: null }; imgs.set(key, e);
+    govImage(p).then(i => { if (!i?.local) return; const im = new Image(); im.onload = () => { e.img = im; listener?.(); }; im.src = i.thumb; });
+  }
+  return e.img;
+}
+
 // a figure for an info panel
 export function figureHtml(i, label, esc) {
   if (!i) return '';
   return `<figure class="evpic"><a href="${esc(i.page)}" target="_blank" rel="noopener"><img src="${esc(i.thumb)}" alt=""></a>
-    <figcaption>${label}：${esc(i.credit || '—')} · <a href="${esc(i.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`;
+    <figcaption>${label}：${esc(i.credit || '—')} · <a href="${esc(i.page)}" target="_blank" rel="noopener">${esc(i.site || 'Wikimedia Commons')}</a></figcaption></figure>`;
 }

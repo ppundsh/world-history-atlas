@@ -1,10 +1,77 @@
-# Wikipedia link check, 2026-11-25: {"ok":1672,"redirect":7,"disambig":1,"missing":0}
+# Wikipedia link check, 2026-12-02: {"ok":3222,"redirect":40,"disambig":3,"missing":32}
 # status	lang	title	use instead (redirect target, or the article linked from another language)	uses	where
+missing	en	Canary Islands Special Zone		2	public\data\econ\spain.big.json:加那利群島特別區 ｜ public\data\econ\spain.json:加那利群島特別區
+missing	en	Free Port of Hamburg		2	public\data\econ\germany.big.json:漢堡自由港 ｜ public\data\econ\germany.json:漢堡自由港
+missing	en	Free Port of Trieste		2	public\data\econ\italy.big.json:的里雅斯特自由港 ｜ public\data\econ\italy.json:的里雅斯特自由港
+missing	en	Free Port of Vladivostok		2	public\data\econ\russia.big.json:海參崴自由港 ｜ public\data\econ\russia.json:海參崴自由港
+missing	en	Istanbul Finance Center		2	public\data\econ\turkey.big.json:伊斯坦堡金融中心 ｜ public\data\econ\turkey.json:伊斯坦堡金融中心
+missing	en	Kandla Special Economic Zone		2	public\data\econ\india.big.json:坎德拉經濟特區 ｜ public\data\econ\india.json:坎德拉經濟特區
+missing	en	Kaohsiung Export Processing Zone		2	public\data\econ\taiwan.big.json:高雄加工出口區 ｜ public\data\econ\taiwan.json:高雄加工出口區
+missing	en	Mactan Export Processing Zone		2	public\data\econ\philippines.big.json:麥克坦出口加工區 ｜ public\data\econ\philippines.json:麥克坦出口加工區
+missing	en	Manaus Free Trade Zone		2	public\data\econ\brazil.big.json:瑪瑙斯自由區 ｜ public\data\econ\brazil.json:瑪瑙斯自由區
+missing	en	Pars Special Economic Energy Zone		2	public\data\econ\iran.big.json:帕爾斯經濟能源特區 ｜ public\data\econ\iran.json:帕爾斯經濟能源特區
+missing	en	Port of Suape		2	public\data\econ\brazil.big.json:蘇阿佩工業港區 ｜ public\data\econ\brazil.json:蘇阿佩工業港區
+missing	en	Thames Freeport		2	public\data\econ\uk.big.json:泰晤士自由港 ｜ public\data\econ\uk.json:泰晤士自由港
+missing	en	Zona Franca de Barcelona		2	public\data\econ\spain.big.json:巴塞隆納自由區 ｜ public\data\econ\spain.json:巴塞隆納自由區
+missing	zh	大德研究開發特區	大德科學園區	2	public\data\econ\korea.big.json:大德研究團地 ｜ public\data\econ\korea.json:大德研究團地
+missing	zh	仁川經濟自由區域	仁川自由经济区	2	public\data\econ\korea.big.json:仁川經濟自由區域 ｜ public\data\econ\korea.json:仁川經濟自由區域
+missing	zh	水島臨海工業地帶		2	public\data\econ\japan.big.json:水島臨海工業地帶 ｜ public\data\econ\japan.json:水島臨海工業地帶
+missing	zh	東部經濟走廊		2	public\data\econ\thailand.big.json:東部經濟走廊 ｜ public\data\econ\thailand.json:東部經濟走廊
+missing	zh	的里雅斯特自由港		2	public\data\econ\italy.big.json:的里雅斯特自由港 ｜ public\data\econ\italy.json:的里雅斯特自由港
+missing	zh	苏比克湾自由港		2	public\data\econ\philippines.big.json:蘇比克灣自由港區 ｜ public\data\econ\philippines.json:蘇比克灣自由港區
+missing	zh	客裝工業	加工出口工廠	2	public\data\econ\mexico.big.json:華雷斯城客裝工廠區 ｜ public\data\econ\mexico.json:華雷斯城客裝工廠區
+missing	zh	研究三角園區	三角研究园	2	public\data\econ\usa.big.json:研究三角園區 ｜ public\data\econ\usa.json:研究三角園區
+missing	zh	索菲亞科技園	法国索菲亚科技园	2	public\data\econ\france.big.json:索菲亞・安提波利斯科技園 ｜ public\data\econ\france.json:索菲亞・安提波利斯科技園
+missing	zh	馬山自由貿易地域		2	public\data\econ\korea.big.json:馬山自由出口區 ｜ public\data\econ\korea.json:馬山自由出口區
+missing	zh	馬德羅港		2	public\data\econ\argentina.big.json:馬德羅港 ｜ public\data\econ\argentina.json:馬德羅港
+missing	zh	鹿島臨海工業地帶		2	public\data\econ\japan.big.json:鹿島臨海工業地帶 ｜ public\data\econ\japan.json:鹿島臨海工業地帶
+missing	zh	斯科爾科沃創新中心		2	public\data\econ\russia.big.json:斯科爾科沃創新中心 ｜ public\data\econ\russia.json:斯科爾科沃創新中心
+missing	zh	新西伯利亞科學城		2	public\data\econ\russia.big.json:新西伯利亞學術城 ｜ public\data\econ\russia.json:新西伯利亞學術城
+missing	zh	電子城		2	public\data\econ\india.big.json:電子城 ｜ public\data\econ\india.json:電子城
+missing	zh	漢堡自由港		2	public\data\econ\germany.big.json:漢堡自由港 ｜ public\data\econ\germany.json:漢堡自由港
+missing	zh	瑪瑙斯自由貿易區		2	public\data\econ\brazil.big.json:瑪瑙斯自由區 ｜ public\data\econ\brazil.json:瑪瑙斯自由區
+missing	zh	關西文化學術研究都市		2	public\data\econ\japan.big.json:關西文化學術研究都市 ｜ public\data\econ\japan.json:關西文化學術研究都市
+missing	zh	EUR (羅馬)	EUR區	2	public\data\econ\italy.big.json:EUR 區 ｜ public\data\econ\italy.json:EUR 區
+disambig	en	Alabuga	Alabuga	2	public\data\econ\russia.big.json:阿拉布加經濟特區 ｜ public\data\econ\russia.json:阿拉布加經濟特區
 disambig	zh	義大利戰線 (法國大革命戰爭)	義大利戰線 (法國大革命戰爭)	1	public\data\italy.json:拿破崙義大利戰役
+disambig	zh	橫琴	橫琴	2	public\data\econ\prc.big.json:橫琴新區 ｜ public\data\econ\prc.json:橫琴新區
+redirect	en	10th of Ramadan City	10th of Ramadan	2	public\data\econ\egypt.big.json:齋月十日城 ｜ public\data\econ\egypt.json:齋月十日城
+redirect	en	Binhai	Binhai, Tianjin	2	public\data\econ\prc.big.json:天津濱海新區 ｜ public\data\econ\prc.json:天津濱海新區
+redirect	en	China (Shanghai) Pilot Free-Trade Zone	Shanghai Free-Trade Zone	2	public\data\econ\prc.big.json:中國（上海）自由貿易試驗區 ｜ public\data\econ\prc.json:中國（上海）自由貿易試驗區
+redirect	en	Indonesia Morowali Industrial Park	Morowali Industrial Park	2	public\data\econ\indonesia.big.json:莫羅瓦利工業園區 ｜ public\data\econ\indonesia.json:莫羅瓦利工業園區
+redirect	en	New Administrative Capital	The New Capital	2	public\data\econ\egypt.big.json:新行政首都 ｜ public\data\econ\egypt.json:新行政首都
+redirect	en	Qeshm	Qeshm Island	2	public\data\econ\iran.big.json:格什姆自由區 ｜ public\data\econ\iran.json:格什姆自由區
+redirect	en	Smart Village Egypt	Smart Village, Egypt	2	public\data\econ\egypt.big.json:智慧村 ｜ public\data\econ\egypt.json:智慧村
+redirect	en	Subic Bay Freeport Zone	Subic Special Economic and Freeport Zone	2	public\data\econ\philippines.big.json:蘇比克灣自由港區 ｜ public\data\econ\philippines.json:蘇比克灣自由港區
+redirect	en	Tangier Free Zone	Tangier Exportation Free Zone	2	public\data\econ\morocco.big.json:丹吉爾自由區 ｜ public\data\econ\morocco.json:丹吉爾自由區
+redirect	en	Tsukuba Science City	Tsukuba	2	public\data\econ\japan.big.json:筑波研究學園都市 ｜ public\data\econ\japan.json:筑波研究學園都市
+redirect	en	Xinyi Special District	Xinyi Planning District	2	public\data\econ\taiwan.big.json:信義計畫區 ｜ public\data\econ\taiwan.json:信義計畫區
 redirect	ja	金日成の死と国葬	金日成	1	public\data\korea.json:金日成逝世
 redirect	ja	アマルナ美術	アマルナ時代	1	public\data\art.json:阿瑪納藝術
 redirect	ja	ヒンドゥー教寺院	マンディル	1	public\data\art.json:印度教寺廟建築
+redirect	zh	中國（上海）自由貿易試驗區	中国（上海）自由贸易试验区	2	public\data\econ\prc.big.json:中國（上海）自由貿易試驗區 ｜ public\data\econ\prc.json:中國（上海）自由貿易試驗區
+redirect	zh	中關村	中关村	2	public\data\econ\prc.big.json:中關村科技園區 ｜ public\data\econ\prc.json:中關村科技園區
+redirect	zh	巴淡島	巴淡	2	public\data\econ\indonesia.big.json:巴淡島工業區 ｜ public\data\econ\indonesia.json:巴淡島工業區
+redirect	zh	汕頭經濟特區	汕头市	2	public\data\econ\prc.big.json:汕頭經濟特區 ｜ public\data\econ\prc.json:汕頭經濟特區
+redirect	zh	自由貿易港區	自由貿易園區	2	public\data\econ\taiwan.big.json:高雄港自由貿易港區 ｜ public\data\econ\taiwan.json:高雄港自由貿易港區
 redirect	zh	吳哥	吴哥古迹	1	public\data\art.json:吳哥藝術
-redirect	zh	威尼斯共和國	威尼斯共和国	1	public\data\finance.json:威尼斯、熱那亞的銀行與公債
+redirect	zh	浦東新區	浦东新区	2	public\data\econ\prc.big.json:浦東新區 ｜ public\data\econ\prc.json:浦東新區
+redirect	zh	海南經濟特區	海南省	2	public\data\econ\prc.big.json:海南經濟特區 ｜ public\data\econ\prc.json:海南經濟特區
+redirect	zh	珠海經濟特區	珠海市	2	public\data\econ\prc.big.json:珠海經濟特區 ｜ public\data\econ\prc.json:珠海經濟特區
+redirect	zh	高雄加工出口區	前鎮科技產業園區	2	public\data\econ\taiwan.big.json:高雄加工出口區 ｜ public\data\econ\taiwan.json:高雄加工出口區
+redirect	zh	莫斯科國際商務中心	莫斯科国际商业中心	2	public\data\econ\russia.big.json:莫斯科國際商業中心 ｜ public\data\econ\russia.json:莫斯科國際商業中心
+redirect	zh	陸家嘴金融貿易區	陆家嘴金融贸易区	2	public\data\econ\prc.big.json:陸家嘴金融貿易區 ｜ public\data\econ\prc.json:陸家嘴金融貿易區
+redirect	zh	筑波研究學園都市	筑波科學城	2	public\data\econ\japan.big.json:筑波研究學園都市 ｜ public\data\econ\japan.json:筑波研究學園都市
+redirect	zh	開城工業園區	開城工業地區	2	public\data\econ\korea.big.json:開城工業園區 ｜ public\data\econ\korea.json:開城工業園區
+redirect	zh	雄安新區	雄安新区	2	public\data\econ\prc.big.json:雄安新區 ｜ public\data\econ\prc.json:雄安新區
+redirect	zh	廈門經濟特區	厦门市	2	public\data\econ\prc.big.json:廈門經濟特區 ｜ public\data\econ\prc.json:廈門經濟特區
+redirect	zh	新宿副都心	西新宿	2	public\data\econ\japan.big.json:新宿副都心 ｜ public\data\econ\japan.json:新宿副都心
+redirect	zh	楠梓加工出口區	楠梓科技產業園區	2	public\data\econ\taiwan.big.json:楠梓加工出口區 ｜ public\data\econ\taiwan.json:楠梓加工出口區
+redirect	zh	锡兰红茶	锡兰高地红茶	1	public\data\popculture.json:錫蘭紅茶
 redirect	zh	電報	电报	1	public\data\internet.json:庫克與惠斯通電報機
+redirect	zh	彰濱工業區	彰化濱海產業園區	2	public\data\econ\taiwan.big.json:彰濱工業區 ｜ public\data\econ\taiwan.json:彰濱工業區
+redirect	zh	臺中加工出口區	潭子科技產業園區	2	public\data\econ\taiwan.big.json:臺中加工出口區（潭子） ｜ public\data\econ\taiwan.json:臺中加工出口區（潭子）
+redirect	zh	蔚山廣域市	蔚山广域市	2	public\data\econ\korea.big.json:蔚山工業中心 ｜ public\data\econ\korea.json:蔚山工業中心
+redirect	zh	澤列諾格勒	泽列诺格勒	2	public\data\econ\russia.big.json:澤列諾格勒 ｜ public\data\econ\russia.json:澤列諾格勒
 redirect	zh	薩法維王朝	薩非帝國	1	public\data\art.json:薩法維藝術
+redirect	zh	羅先特別市	羅先市	2	public\data\econ\korea.big.json:羅先經濟特區 ｜ public\data\econ\korea.json:羅先經濟特區

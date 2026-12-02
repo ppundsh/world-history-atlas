@@ -1,6 +1,7 @@
 import { pictureFor, ART_WORKS, registerWorks } from './artworks.js';
 import { capitalOf } from './capitals.js';
-import { pagePicture } from './pageimage.js';
+import { pagePicture, commonsPicture, govPicture } from './pageimage.js';
+import { supplyData, FLOOD, floodAt, floodData } from './reservoir.js';
 // What to draw for the current mode and time. Renderers (flat.js, globe.js) only ask for a frame():
 //   world    — polities of the year, coloured per polity
 //   religion — same polities, coloured by their official / dominant religion
@@ -280,7 +281,32 @@ export function frame(st) {
   if (st.mode === 'religion' && store.religions) {
     return { feats, color: id => religionColor(id, st.year), overlays: [], markers: worldCapitals(st, feats), disputed: true };
   }
-  return { feats, color: id => P.color(id), overlays: [], markers: worldCapitals(st, feats), disputed: true };
+  return { feats, color: id => P.color(id), overlays: [], markers: [...worldCapitals(st, feats), ...floodMarkers(st)], disputed: true };
+}
+// the water and power modes' flood-control works (Taiwan: flood.tsv in supply_tw.json; Japan, Korea: flood_<region>.json):
+// an icon each, with its picture when pictures are on: a Commons file named in the table, else the lead picture of
+// a government photo (photo: Taiwanese open-data websites), else the lead picture of
+// its Wikipedia article (Chinese, English, Japanese, then the native one; data-pipeline/offline/fetch.mjs takes the same)
+export const FLOOD_REGION = { reservoir: null, jpwater: 'japan', krwater: 'korea' };
+export const floodsOf = mode => (mode === 'reservoir' ? supplyData()?.flood : FLOOD_REGION[mode] ? floodData(FLOOD_REGION[mode]) : null) || [];
+export function floodPicture(f) {
+  if (f.img) return commonsPicture(f.img);
+  if (f.photo) return govPicture(f.photo);
+  const [zh, en, ja, nat] = f.w;
+  if (zh) return pagePicture(zh, 'zh');
+  if (en) return pagePicture(en, 'en');
+  if (ja) return pagePicture(ja, 'ja');
+  if (nat) { const i = nat.indexOf(':'); return pagePicture(nat.slice(i + 1), nat.slice(0, i)); }
+  return null;
+}
+function floodMarkers(st) {
+  if (!(st.mode in FLOOD_REGION) || !st.flood) return [];
+  const pics = st.pics !== false && st.floodPics !== false;
+  return floodsOf(st.mode).map(f => {
+    const [lon, lat] = floodAt(f), K = FLOOD[f.kind] || FLOOD.detain;
+    const pic = pics ? floodPicture(f) : null;
+    return { kind: 'flood', id: f.id, lon, lat, text: f.n, color: K[0], icon: K[1], ...(pic ? { pic, picSize: Math.min(st.picSize || 54, 60) } : {}) };
+  });
 }
 
 export function religionOf(id, year) {
