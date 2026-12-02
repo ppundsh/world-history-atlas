@@ -1,7 +1,7 @@
-# 已關閉的電廠（WRI 資料庫約為 2019 年的狀態，之後關閉的大型電廠在此補上停用年月；目前只涵蓋核電廠）。欄位：ISO3	電廠名稱（與 WRI 相同）	停用(年-月)	說明
-TWN	Chinshan	2019-07	核一廠 2 號機運轉執照到期（1 號機 2018-12）
-TWN	Kuosheng	2023-03	核二廠 2 號機運轉執照到期（1 號機 2021-07）
-TWN	Maanshan	2025-05	核三廠 2 號機運轉執照到期（1 號機 2024-07）
+# 已關閉的電廠（WRI 資料庫約為 2019 年的狀態，之後關閉的大型電廠在此補上停用年月；也用來改正部分機組已汰換的電廠現在的容量與燃料）。欄位：ISO3	電廠名稱（與 WRI 相同）	停用(年-月)	說明	（選填）經營者公布的裝置容量 MW	（選填）首部機商轉(年-月)	（選填）出處	（選填）現在的主燃料
+TWN	Chinshan	2019-07	核一廠 2 號機運轉執照到期（1 號機 2018-12）	1272	1978-12	https://www.taipower.com.tw/EN/page.aspx?mid=4494
+TWN	Kuosheng	2023-03	核二廠 2 號機運轉執照到期（1 號機 2021-07）	1970	1981-12	https://www.taipower.com.tw/EN/page.aspx?mid=4494
+TWN	Maanshan	2025-05	核三廠 2 號機運轉執照到期（1 號機 2024-07）	1902	1984-07	https://www.taipower.com.tw/EN/page.aspx?mid=4494
 JPN	Fukushima Daina	2011-03	福島第二核電廠：2011 年地震後停機，2019 年決定除役
 DEU	Kernkraft Gundremmingen	2021-12	貢德雷明根 C 機組停機
 DEU	BROKDORF	2021-12	
@@ -18,3 +18,66 @@ USA	Indian Point 2	2020-04
 USA	Indian Point 3	2021-04	
 USA	Duane Arnold Energy Center	2020-08	
 USA	Palisades	2022-05	
+# 日本：WRI 資料庫約為 2019 年的狀態，之後全廢或汰換機組的大型電廠（≥300 MW，依日文維基百科「日本の火力発電所一覧」「日本の原子力発電所」，2026-12 查核）。名稱後的 @燃料 用來區分 WRI 裡同名的兩座；第 8 欄為現在的主燃料
+JPN	Kainan	2019	海南發電所（關西電力）全廢			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Tanagawa Daini	2020	多奈川第二發電所全廢			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Ohi@Oil	2022	大井火力發電所（JERA）全廢			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Owase Mita	2018	尾鷲三田火力發電所全廢			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Sendai@Oil	2022	川內發電所（九州電力，燃油）全廢			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Akita	2024	秋田火力發電所全廢			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Atsumi	2026	渥美火力發電所全廢（1、2 號機先前已廢止）			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Ako	2025	赤穗發電所全廢			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Anan	2026	阿南發電所全廢			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Buzen	2026	豐前發電所全廢			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Aioi	2023-03	相生發電所廢止（2 號機轉為相生生質發電所）			https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	
+JPN	Kashima		鹿島火力 1～6 號機（燃油）廢止，只剩 7 號系列（燃氣複循環）	1260		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Anegasaki		姉崎火力 1～6 號機廢止，新 1～3 號機（燃氣複循環，2023）	1950		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Goi		五井火力 1～6 號機廢止，新 1～3 號機（2024–2025）	2340		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Yokosuka		橫須賀火力 1～8 號機（燃油）廢止，新 1、2 號機為燃煤（2023）	1300		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Coal
+JPN	Chita		知多火力 1～5 號機廢止，只剩 6 號機	850		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Yokohama		橫濱火力 1～6 號機廢止，只剩 7、8 號系列（燃氣複循環）	3016		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Hirono@Oil		廣野火力 1～4 號機（燃油）廢止，只剩 5、6 號機（燃煤）；IGCC 另列	1200		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Coal
+JPN	Nishi Nagoya		西名古屋火力 1～6 號機（燃油）廢止，7 號系列為燃氣複循環（2017）	2376		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Taketoyo		武豐火力 1～4 號機（燃油）廢止，5 號機為燃煤（2022）	1070		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Coal
+JPN	Yokkaichi		四日市火力 1～3 號機廢止，只剩 4 號機	585		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Sodegaura		袖浦火力 1 號機廢止	3000		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Chiba		千葉火力含 3 號系列（2014）	4380		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Kawasaki@Gas		川崎火力 1、2 號系列	3420		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Higashi Niigata		東新潟火力：港 1、2 號機、港 3 號系列、5 號機廢止	4160		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Shin Kokura		新小倉 1、2、4 號機廢止	1200		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Sakaide		坂出：舊 1、2 號機廢止，新 1、2 號機為燃氣複循環	1385		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Himeji Daini		姬路第二 1～6 號機更新為燃氣複循環	2919		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Gobo		御坊 1、2 號機廢止	600		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Oil
+JPN	Yanai		柳井發電所	1539		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Shin Oita		新大分發電所	2875		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Gas
+JPN	Toyama Shinko power station		富山新港火力（燃煤、燃油、LNG 合計）	1665		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Coal
+JPN	Matsushima power station		松島火力 1 號機廢止，2 號機停機中	500		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7	Coal
+JPN	Genkai		玄海 1 號機 2015、2 號機 2019 廢爐，只剩 3、4 號機	2360		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E5%8E%9F%E5%AD%90%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80	Nuclear
+JPN	Ikata		伊方 1 號機 2016、2 號機 2018 廢爐，只剩 3 號機	890		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E5%8E%9F%E5%AD%90%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80	Nuclear
+JPN	Ohi@Nuclear		大飯 1、2 號機 2017 停止後廢爐，只剩 3、4 號機	2360		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E5%8E%9F%E5%AD%90%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80	Nuclear
+JPN	Onagawa		女川 1 號機 2018 廢爐，只剩 2、3 號機	1650		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E5%8E%9F%E5%AD%90%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80	Nuclear
+# 台灣、韓國：WRI 之後汰換或除役的大型電廠（≥300 MW），依台電「各機組發電量」的裝置容量與韓國電力거래소 EPSIS 발전기 현황（2026-12 查核）
+TWN	Dah-Tarn		大潭：CC 1～9 號機（台電各機組裝置容量，2026-12）	7545		https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/genary.json	Gas
+TWN	Tunghsiao		通霄：新 CC 1～3 號機、CC 6、GT 9	3180		https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/genary.json	Gas
+TWN	Taizhong Taichung		台中：燃煤 1、2 號機已拆除，只剩 3～10 號機（新燃氣 CC 另計）	4400		https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/genary.json	Coal
+TWN	Hsinta (coal)		興達：燃煤機組中台電目前只計 4 號機（1～3 號機不再列入裝置容量）	550		https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/genary.json	Coal
+TWN	Hsinta (gas)		興達：CC 1～5 號機與新 CC 1 號機	3526		https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/genary.json	Gas
+TWN	Nanpu (NG)		南部：CC 1～4 號機	1118		https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/genary.json	Gas
+TWN	Hsiehho		協和：1、2 號機已除役，只剩 3、4 號機	1000		https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/genary.json	Oil
+TWN	Linkou		林口：舊機組改建為燃煤新 1～3 號機	2400		https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/genary.json	Coal
+KOR	Boryeong (poryang)		보령 1·2호기 2020-12 폐지, 3～8호기만	3050		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Coal
+KOR	Boryeong (CC)		보령복합（EPSIS 발전기 현황）	1350		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Gas
+KOR	Dangjin		당진 1～10호기	6040		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Coal
+KOR	Taean		태안 1호기 2025-12 폐지；2～10호기（IGCC 별도）	5600		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Coal
+KOR	Samcheonpo		삼천포 1·2호기 폐지, 3～6호기만	2120		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Coal
+KOR	Honam	2022-01	호남 1·2호기 2021-12-31 가동 종료			https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	
+KOR	Seocheon		서천 1·2호기 2017 폐지；같은 부지의 신서천 1호기（2021）	1018		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Coal
+KOR	Yeongdong		영동 1·2호기 석탄→바이오매스 전환（2017、2019）	325		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Biomass
+KOR	Yeongnam		영남：석탄에서 가스복합으로 전환（코스포영남파워）	443		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Gas
+KOR	Ulsan@Oil		울산：중유 기력 폐지, 가스복합 CC 1～4만	2072		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Gas
+KOR	Pyeongtaek@Oil	2025	평택 기력 1～4호기：2020 년 중유→LNG 전환 후 2025 년 폐지			https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	
+KOR	Pyeongtaek@Gas		평택복합 CC2	869		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Gas
+KOR	KOMIPO Incheon		인천복합 CC 1～3	1462		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Gas
+KOR	Kori		고리 1호기 2017 영구정지（2호기는 2023 년부터 정지 중이나 설비 목록에 남음）	2550		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Nuclear
+KOR	Shin-Kori		신고리 1·2호기와 새울 1·2호기（옛 신고리 3·4호기）	4800		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Nuclear
+KOR	Wolsong		월성 1호기 2019 영구정지, 2～4호기만	2100		https://epsis.kpx.or.kr/epsisnew/selectEkpoBcrGrid.do?menuId=020901	Nuclear

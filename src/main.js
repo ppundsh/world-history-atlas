@@ -7,6 +7,8 @@ import { PROJ_INFO } from './projinfo.gen.js';
 import { PROJ_METRICS } from './projmetrics.gen.js';
 import { EventLayer, eventsEnabled } from './eventlayer.js';
 import { Relief, availableRelief } from './relief.js';
+import { Hypso, BANDS } from './hypso.js';
+import { loadGeo, geoFor, GEO_KIND } from './geo.js';
 import { TaiwanCompare } from './compare.js';
 import { BASEMAPS } from './styles.js';
 import { LANGS, t, formatYear, detectLang, safeGet, safeSet, loadLang, onLangLoad } from './i18n.js';
@@ -21,10 +23,15 @@ import { loadCapitals, capitalsReady, cityThumb, capitalOf, flagOf } from './cap
 import { countryPhoto, nativeName } from './photos.js';
 import { pageImage, pagePicture, figureHtml, setPageImageListener } from './pageimage.js';
 import { classIconSvg } from './classicon.js';
-import { loadEcon, econData, onEconMore, drawPlant, FUEL, ZONE } from './econ.js';
-import { loadGrid, gridData, drawDam, drawSub, KV_CLASS, GRID_FROM } from './grid.js';
+import { loadEcon, econData, onEconMore, drawPlant, FUEL, ZONE, capacityByFuel, plantName } from './econ.js';
+import { loadGrid, gridData, drawDam, drawSub, KV_CLASS, GRID_FROM, chain as gridChain } from './grid.js';
+import { loadRenew, renewData, fmtMW, SOLAR, WIND } from './renew.js';
+import { loadOfficial, officialData, regionName } from './official.js';
+import { hidden, setHidden as hideKeys } from './filter.js';
+import { loadReservoirs, onReservoirs, reservoirTimer, resState, reading, waterColor, RES_SOURCES, loadSupply, supplyData, LINK } from './reservoir.js';
 import { loadWorks, worksFor, workTitle, workWiki, setPictureListener } from './artworks.js';
-import { frame, loadRegion, prefetchRegion, onRegionGeo, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions } from './modes.js';
+import { frame, loadRegion, prefetchRegion, onRegionGeo, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions, hasMinorEvents, latestAdmin, onLandings } from './modes.js';
+import { drawAdmin } from './adminlayer.js';
 
 const $ = s => document.querySelector(s);
 const PROJECTIONS = Object.keys(PROJ);
@@ -87,6 +94,10 @@ const REGION_TICKS = {
   indonesia: [671, 1293, 1527, 1619, 1800, 1942, 1949, 1965, 1998],
 };
 const REGION_RUN = { china: 300, qing: 900, taiwan: 420, japan: 900, russia: 900, korea: 900, vietnam: 900, germany: 600, india: 900, spain: 900, italy: 900, poland: 900, prc: 420, usa: 900, france: 900, egypt: 900, iran: 900, turkey: 900, uk: 900, mexico: 900, morocco: 900, brazil: 900, argentina: 900, thailand: 900, indonesia: 900, philippines: 900 };        // seconds for a full run at 1×
+const RES_VIEW = { lon: 120.85, lat: 23.65, k: 46 };
+// The opening views were set on a landscape screen; a tall, narrow one (a phone held upright) shows the same width,
+// so a country came out small in the middle: there the view is zoomed in by how much taller the screen is
+const fitView = v => { const W = innerWidth, H = innerHeight - 160; return W < H ? { ...v, k: v.k * Math.min(3, Math.max(1, (H / W) * 1.5)) } : v; };
 const REGION_VIEW = { qing: { lon: 100, lat: 40, k: 2.4 }, prc: { lon: 104, lat: 35.5, k: 3.2 }, usa: { lon: -97, lat: 39, k: 3.3 }, china: { lon: 106, lat: 36, k: 3.2 }, taiwan: { lon: 120.6, lat: 23.75, k: 36 }, japan: { lon: 137.5, lat: 37.5, k: 6.5 }, russia: { lon: 80, lat: 58, k: 1.9 }, korea: { lon: 127.6, lat: 39.5, k: 9 }, vietnam: { lon: 106.5, lat: 16, k: 7 }, germany: { lon: 13, lat: 51.5, k: 8 }, india: { lon: 79, lat: 22, k: 4 }, spain: { lon: -3.8, lat: 40.2, k: 6.5 }, italy: { lon: 12.5, lat: 42.3, k: 6.5 }, poland: { lon: 23, lat: 52, k: 6 }, france: { lon: 2.8, lat: 46.8, k: 7 }, egypt: { lon: 31.5, lat: 26.5, k: 5 }, iran: { lon: 55, lat: 33.5, k: 4.2 } , turkey: { lon: 34, lat: 39.5, k: 6.5 }, uk: { lon: -4, lat: 54.5, k: 9 }, mexico: { lon: -99, lat: 21.5, k: 4.2 }, morocco: { lon: -4, lat: 32, k: 4.5 }, brazil: { lon: -53, lat: -15, k: 2.7 }, argentina: { lon: -62, lat: -37, k: 2.6 }, thailand: { lon: 101, lat: 14, k: 5 }, indonesia: { lon: 118, lat: -2.5, k: 2.5 }, philippines: { lon: 122, lat: 12.3, k: 10 } };
 // regional modes grouped in the mode menu: East Asia, South-East Asia, South and West Asia, Europe, Africa, the Americas
 const CONTINENTS = [['qing', 'china', 'prc', 'taiwan', 'japan', 'korea'], ['vietnam', 'thailand', 'indonesia', 'philippines'], ['india', 'iran', 'turkey'],
@@ -94,8 +105,17 @@ const CONTINENTS = [['qing', 'china', 'prc', 'taiwan', 'japan', 'korea'], ['viet
 // a flag before each country (China 1911–1951: the Republic of China's flag); drawn with the Twemoji flag font
 const FLAG = { china: '🇹🇼', prc: '🇨🇳', taiwan: '🇹🇼', japan: '🇯🇵', korea: '🇰🇷', vietnam: '🇻🇳', thailand: '🇹🇭', philippines: '🇵🇭', indonesia: '🇮🇩', india: '🇮🇳', iran: '🇮🇷', turkey: '🇹🇷',
   russia: '🇷🇺', germany: '🇩🇪', poland: '🇵🇱', italy: '🇮🇹', spain: '🇪🇸', france: '🇫🇷', uk: '🇬🇧', egypt: '🇪🇬', morocco: '🇲🇦', usa: '🇺🇸', mexico: '🇲🇽', brazil: '🇧🇷', argentina: '🇦🇷' };
+// modes reached under another in the mode menu (a country's own topics): Taiwan → its water and power data
+const MODE_CHILDREN = { taiwan: ['reservoir'], japan: ['jpwater'], korea: ['krwater'], prc: ['cnwater'] };
+// the water and power modes: today's map of a country's reservoirs, power plants and grid (no timeline); Taiwan's
+// (reservoir) also has the live reservoir readings, the supply areas and the counties' solar
+const WATER = { reservoir: 'taiwan', jpwater: 'japan', krwater: 'korea', cnwater: 'prc' };
+const isWater = m => m in WATER;
+// where a water and power mode opens: Taiwan's own view, else the country mode's
+const waterView = m => ({ ...(m === 'reservoir' ? RES_VIEW : REGION_VIEW[WATER[m]]) });
+const CHILD_OF = Object.fromEntries(Object.entries(MODE_CHILDREN).flatMap(([p, cs]) => cs.map(c => [c, p])));
 const REGION_FIRST = { china: '1911-10', taiwan: '1600-01' };
-const MODES = ['world', 'religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'popculture', 'fgo', 'qing', 'china', 'prc', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'thailand', 'philippines', 'indonesia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'usa', 'mexico', 'brazil', 'argentina'];
+const MODES = ['world', 'religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'popculture', 'fgo', 'qing', 'china', 'prc', 'cnwater', 'taiwan', 'reservoir', 'japan', 'jpwater', 'russia', 'korea', 'krwater', 'vietnam', 'thailand', 'philippines', 'indonesia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'usa', 'mexico', 'brazil', 'argentina'];
 const BEARINGS = { n: 0, e: 90, s: 180, w: -90 };          // MapLibre bearing that puts that direction on top
 // the timeline's events: the mode's own list (thematic modes that have one), otherwise the world events
 // the events of the timeline, the event table and the event places: the world mode has the world's events; the
@@ -110,6 +130,7 @@ function ownEvents() {
 // (whose timeline would otherwise be empty)
 function worldEvOn() { return st.worldEv ?? !(themeOf(st.mode)?.events?.length || MODE_EV[st.mode]?.length); }
 function evList() {
+  if (isWater(st.mode)) return [];                      // today's map only: no timeline
   if (!GLOBAL_MODES.includes(st.mode)) return EVENTS;
   const world = worldEvOn(), own = ownEvents();
   if (!world) return own;
@@ -141,14 +162,16 @@ const app = {
     projBy: safeGet('projBy') || 'surface', density: +(safeGet('density') || 0.85),
     mode: 'world', cm: 1, layer: 'control', layers: { control: true, admin: false }, overseas: false, cmBy: {},
     animate: safeGet('animate') !== '0', transition: 'grow', relLabels: safeGet('relLabels') || 'religion',
-    cmpCross: safeGet('cmpCross') === '1', minFont: safeGet('minFont') === '1', relief: safeGet('relief') === '1', worldEv: safeGet('worldEv') == null ? null : safeGet('worldEv') === '1' /* null: not chosen yet, see worldEvOn */, evTable: safeGet('evTable') === '1', feuds: safeGet('feuds') === '1', party: false, usForces: safeGet('usForces') === '1', works: safeGet('works') === '1', network: safeGet('network') === '1', backbone: safeGet('backbone') === '1', plants: safeGet('plants') === '1', dams: safeGet('dams') === '1', grid: safeGet('grid') === '1', zones: safeGet('zones') === '1', evDots: safeGet('evDots') === '1', powers: safeGet('powers') === '1', distort: false /* mask disabled for now */,
-    labelsIn: safeGet('labelsIn') !== '0', capitals: safeGet('capitals') === '1', thAreas: safeGet('thAreas') !== '0', warFlows: safeGet('warFlows') === '1', thFlows: safeGet('thFlows') !== '0', thPoints: safeGet('thPoints') !== '0', artPics: safeGet('artPics') !== '0', fgoCustom: safeGet('fgoCustom') !== '0', pics: safeGet('pics') !== '0', picSize: +(safeGet('picSize') || 54), cableW: +(safeGet('cableW') || 1), cableStyle: safeGet('cableStyle') || 'shade', modern: safeGet('modern') === '1', events: safeGet('events') !== '0', minorEv: safeGet('minorEv') === '1', bearing: 'n',
+    cmpCross: safeGet('cmpCross') === '1', minFont: safeGet('minFont') === '1', relief: safeGet('relief') === '1', hypso: safeGet('hypso') === '1', geo: safeGet('geo') !== '0', worldEv: safeGet('worldEv') == null ? null : safeGet('worldEv') === '1' /* null: not chosen yet, see worldEvOn */, evTable: safeGet('evTable') === '1', feuds: safeGet('feuds') === '1', party: false, usForces: safeGet('usForces') === '1', works: safeGet('works') === '1', network: safeGet('network') === '1', backbone: safeGet('backbone') === '1', plants: safeGet('plants') === '1', dams: safeGet('dams') === '1', grid: safeGet('grid') === '1', subs: safeGet('subs') == null ? safeGet('grid') === '1' : safeGet('subs') === '1',   // lines and substations: two switches (subs follows the old one switch until set)
+  supply: safeGet('supply') !== '0', links: safeGet('links') !== '0', wplants: safeGet('wplants') === '1', admin: safeGet('admin') !== '0', adminNames: safeGet('adminNames') !== '0', retired: safeGet('retired') === '1',   // shut-down plants: off unless turned on
+  dwell: safeGet('dwell') !== '0', resOn: safeGet('resOn') !== '0', zones: safeGet('zones') === '1', evDots: safeGet('evDots') === '1', powers: safeGet('powers') === '1', distort: false /* mask disabled for now */,
+    labelsIn: safeGet('labelsIn') !== '0', capitals: safeGet('capitals') === '1', thAreas: safeGet('thAreas') !== '0', warFlows: safeGet('warFlows') === '1', thFlows: safeGet('thFlows') !== '0', thPoints: safeGet('thPoints') !== '0', artPics: safeGet('artPics') !== '0', fgoCustom: safeGet('fgoCustom') !== '0', pics: safeGet('pics') !== '0', picSize: +(safeGet('picSize') || 54), cableW: +(safeGet('cableW') || 1), cableStyle: safeGet('cableStyle') || 'shade', cableBU: safeGet('cableBU') !== '0', modern: safeGet('modern') === '1', events: safeGet('events') !== '0', minorEv: safeGet('minorEv') === '1', bearing: 'n',
   },
   flat: null, globe: null, satTiles: null, satImage: null,
   legendCollapsed: window.innerWidth < 700,          // keep the map visible on phones
 };
 const st = app.state;
-const TERRAIN_MODES = ['china', 'prc', 'qing', 'xinjiang'];   // modes that open on shaded relief
+const TERRAIN_MODES = ['china', 'prc', 'qing', 'xinjiang', 'reservoir', 'jpwater', 'krwater', 'cnwater'];   // modes that open on shaded relief
 minorEvents.on = st.minorEv;                       // minor events of the country modes: off unless switched on
 
 // ?tapdebug: a small panel at the foot of the page that names what each tap lands on (the element actually hit, and
@@ -217,7 +240,9 @@ if (st.mode === 'religion') await loadReligions();
 if (st.mode === 'regime') await loadRegimes();
 if (st.mode === 'art') { await loadArt(); loadWorks().then(() => redraw()); }
 if (THEMES.includes(st.mode)) { await loadTheme(st.mode); if (themeOf(st.mode).pictures) loadWorks(st.mode).then(() => redraw()); applySeg(); st.year = Math.max(minYear(), st.year); st.pos = yearToPos(st.year); }
-if (REGIONS.includes(st.mode) && !app.initialView) { const v = { ...REGION_VIEW[st.mode] }; if (st.projection === 'globe') v.k *= st.mode === 'taiwan' ? 0.5 : 0.7; app.initialView = v; }
+document.body.dataset.mode = st.mode; document.body.dataset.water = isWater(st.mode) ? '1' : '';
+if (isWater(st.mode)) { st.year = maxYear(); st.pos = yearToPos(st.year); if (!app.initialView) { const v = waterView(st.mode); app.initialView = fitView({ ...v, ...(st.projection === 'globe' ? { k: v.k * 0.5 } : {}) }); } if (st.mode === 'reservoir') { loadReservoirs(); loadSupply(); reservoirTimer(true); } }
+if (REGIONS.includes(st.mode) && !app.initialView) { const v = { ...REGION_VIEW[st.mode] }; if (st.projection === 'globe') v.k *= st.mode === 'taiwan' ? 0.5 : 0.7; app.initialView = fitView(v); }
 if (REGIONS.includes(st.mode)) { await loadRegion(st.mode); if (!app.hashT) st.cm = regionStart(); st.year = regionYearMonth(reg(), st.cm)[0]; const c0 = chunkFor(st.year); if (c0) loadChunk(c0).then(() => { const r = store.regions?.[st.mode]; if (r) r.ctxYear = null; if (app.flat) redraw(); }).catch(() => {}); st.pos = st.cm / (reg().months - 1); }
 
 boot(4, 0.8);
@@ -225,6 +250,7 @@ app.flat = new FlatMap($('#flat'), app);
 // regional terrain shading on the physical base map (Japan: GSI tiles; Taiwan: tiles from the MOI DTM, when built)
 app.reliefRegions = await reliefReady;
 app.flat.setRelief(new Relief(app.reliefRegions, () => app.flat.reliefChanged()));
+app.flat.setHypso(new Hypso(() => app.flat.hypsoChanged()));
 app.updateReliefCredit = ids => { app.reliefIds = ids; projTags(); };
 // distortion mask strength, kept per projection (each projection's mask measures something different)
 app.compare = new TaiwanCompare(app);
@@ -282,6 +308,40 @@ function compareLines(info) {
   return short.length ? { short: [...(base.length ? [base.slice(0, 2).join('　'), ...base.slice(2)] : []), ...rest], full: out } : { short: out, full: out };
 }
 app.distortStrength = name => { const v = +safeGet('distort:' + name); return v > 0 ? v : 0.55; };
+let growData = null;                            // declared before the first renderYear below, which reads it
+const LEAD = 3;                                 // seconds a country mode's start is held (startEvents, run at boot too)
+const GRID_REGIONS = new Set(['taiwan', 'china', 'prc', 'japan', 'korea', 'vietnam', 'thailand', 'indonesia', 'philippines', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'russia', 'poland', 'germany', 'france', 'uk', 'spain', 'italy', 'usa', 'mexico', 'brazil', 'argentina']);
+// the country whose plants and grid a mode shows: the Taiwan water and power mode shows Taiwan's (in the Taiwan
+// mode itself only the plants among its major works remain)
+const powerRegion = () => WATER[st.mode] || st.mode;
+// the dams: their own switch in the country modes; in a water and power mode the reservoirs switch (Taiwan's has its
+// own reservoirs with live readings instead)
+const damsOn = () => (isWater(st.mode) ? st.mode !== 'reservoir' && st.resOn : st.dams);
+// dams, substations and lines: only in the water and power modes. OpenStreetMap and Wikidata mostly lack the years
+// they were built and closed, so the country modes, which go through time, leave them out (their major works stay)
+const gridMode = () => isWater(st.mode);
+// numbers and times of the water and power panel (used by it from the first readings on, during the boot)
+const fmtN = (v, d = 2) => (v == null ? '—' : v.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }));
+const fmtT = ms => { const d = new Date(ms); return isFinite(d) ? d.toLocaleString(st.lang === 'en' ? 'en-GB' : st.lang, { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'; };
+const panels = {};                               // the map's movable panels (floatPanel): place and fold
+const KEYS = document.getElementById('mapKeys'), keyEl = id => KEYS?.querySelector(id);   // the map's keys (placeKeys): read at boot
+// the keys as filters (filter.js): a fuel or a voltage class clicked in the keys or the panel's list is hidden on the
+// map or shown again; 全選／清空 for each group. Kept between visits.
+hideKeys((safeGet('hide') || '').split(',').filter(Boolean), true);
+const HGROUP = { f: Array.from({ length: 16 }, (_, i) => 'f' + i), v: [0, 1, 2, 3].map(i => 'v' + i) };
+function syncHidden() { for (const el of document.querySelectorAll('[data-h]')) el.classList.toggle('off', hidden.has(el.dataset.h)); }
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-h], [data-hall]'); if (!el || !el.closest('#mapKeys, #resPanel, #legend')) return;
+  if (el.dataset.h) hideKeys([el.dataset.h], !hidden.has(el.dataset.h));
+  else hideKeys(HGROUP[el.dataset.hall], el.dataset.on === '0');
+  safeSet('hide', [...hidden].join(','));
+  syncHidden(); app.globe?.update(true); redraw();
+});
+const hBar = g => { const T = t(st.lang); return `<div class="hbar" title="${esc(T.fuelTip)}"><button type="button" data-hall="${g}" data-on="1">${esc(T.fuelAll)}</button><button type="button" data-hall="${g}" data-on="0">${esc(T.fuelNone)}</button></div>`; };
+let gridIndex = null;                           // grid/index.json: dams, substations and lines per country mode
+fetch(import.meta.env.BASE_URL + 'data/grid/index.json').then(r => (r.ok && (r.headers.get('content-type') || '').includes('json') ? r.json() : null)).then(d => { gridIndex = d || {}; syncMarkMenu(); }).catch(() => { gridIndex = {}; });
+let econIndex = null;                           // econ/index.json: which country modes have plants and zones, from when
+fetch(import.meta.env.BASE_URL + 'data/econ/index.json').then(r => (r.ok ? r.json() : null)).then(d => { econIndex = d; if (d) syncMarkMenu(); }).catch(() => {});
 await satReady;                                 // (long since in, as a rule) the base map list and the globe need it
 buildUI();
 applyLang();
@@ -293,7 +353,7 @@ if (isChina()) startEvents();                  // opened on a country at its sta
 boot(4, 1);
 // once the map is up: the capitals (only for their markers and cards), and the neighbouring periods' borders, so
 // that playing or dragging the timeline into them does not wait for the download
-afterFirstPaint(() => { loadWorldEv(); ensureCapitals(); prefetchChunks(); ensureEcon(); ensureGrid(); setTimeout(warmOffline, 3000); });
+afterFirstPaint(() => { loadWorldEv(); ensureCapitals(); prefetchChunks(); ensureEcon(); ensureGrid(); loadGeo().then(() => redraw()); setTimeout(warmOffline, 3000); });
 document.documentElement.classList.add('ready');
 $('#loading').classList.add('done');
 setTimeout(() => $('#loading')?.remove(), 500);
@@ -383,6 +443,7 @@ async function setProjection(name) {
   const turnable = isGlobe || !PROJ[st.projection]?.lat;
   $('#bearingBox').hidden = !turnable;
   if (!isGlobe) app.flat.setAngle(turnable ? BEARINGS[st.bearing] ?? 0 : 0);
+  syncCmpBtn(); syncShowOpts(); renderLegend(frame(st));
   if ($('#distortBox')) syncDistort();
   if (isGlobe) {
     const fresh = !app.globe;
@@ -467,7 +528,6 @@ function step(d) { pause(); st.transition = 'grow'; return isChina() ? setMonth(
 
 // world mode: power plants, airports, ports and submarine cables counted per year (growth.json), each shown once
 // its series has started
-let growData = null;
 function growth(s) {
   const box = $('#growBox');
   if (st.mode !== 'world') { setHidden(box, true); return; }
@@ -525,7 +585,7 @@ function renderYear() {
   const cur = currentEvent(F), ck = cur ? st.mode + cur.key : null;
   if (ck !== app.evNow) {
     const first = app.evNow === undefined; app.evNow = ck;
-    if (cur && !first) popEvent(cur);                  // playing, stepping or dragging the timeline onto or just past an event
+    if (cur && !first && st.projection !== 'schematic') popEvent(cur);   // (the cable diagram: no event pictures at their places)                  // playing, stepping or dragging the timeline onto or just past an event
     if (st.playing) { const nx = nextEvent(); if (nx) eventInfo(nx, st.lang, st.langInfo.col).then(i => { if (i?.thumb) new Image().src = i.thumb; }); }
   }
   { const v = String(Math.round(st.pos * 10000)); if ($('#slider').value !== v) $('#slider').value = v; }
@@ -592,6 +652,16 @@ function renderLegend(F) {
       setHidden(box, false);
       bindLegendToggle(box);
       box.querySelectorAll('li[data-lang]').forEach(li => li.onclick = () => showLang(li.dataset.lang));
+      return;
+    }
+    // the cable diagram: this year's cables (in their drawn colours) and their kinds only, nothing placed by area
+    if (st.projection === 'schematic') {
+      const cab = themeActive(st.mode, st.year, st).flows.filter(f => f.g != null && f.pipe).sort((a, b) => order.indexOf(a.f) - order.indexOf(b.f) || a.a - b.a);
+      const kinds = order.filter(f => cab.some(c => c.f === f));
+      put(box, `<h3>${esc(s.schemCables)} <small>${cab.length}</small></h3><ul class="govs">` + cab.map(c => `<li data-cable="${c.id}"><span style="color:${c.color}">━</span> ${esc(c.n[col] || c.n[0])}</li>`).join('') +
+        `</ul><h3>${L.families}</h3><ul>` + kinds.map(f => `<li><i style="background:${themeColor(st.mode, f)}"></i>${esc(T.fam[f].n[col] || T.fam[f].n[0])}</li>`).join('') + `</ul><p>${esc(s.schemNote)}</p>`);
+      setHidden(box, false); bindLegendToggle(box);
+      box.querySelectorAll('li[data-cable]').forEach(li => li.onclick = () => showCable(li.dataset.cable));
       return;
     }
     put(box, `<div class="lghead"><h3>${L.legend}</h3>${fx.length ? `<div class="focuspick"><button class="langfocus" type="button">${L.focus} ▾</button><ul class="focusmenu" hidden>${fx.map((f, i) =>
@@ -672,6 +742,44 @@ function bindLegendToggle(box) {
     box.querySelector('.lfold').onclick = e => { e.stopPropagation(); fold(); };
   }
 }
+// The map's other panels (the height bands' key, the water and power panel) get the legend's handles too: drag (⠿)
+// and fold (▾ / ▸; folded, only the heading stays). Called after each rebuild of a panel's content; the place and
+// the fold are kept for the visit (the fold also across visits).
+function floatPanel(box, key) {
+  // folded at first on a phone (the map comes first there), open elsewhere; then as the reader left it
+  const saved = safeGet('fold.' + key), phone = matchMedia('(max-width: 720px)').matches;
+  const P = panels[key] ||= { pos: null, folded: saved == null ? phone : saved === '1', bound: false };
+  const head = [...box.children].find(c => !c.classList.contains('lbar'));
+  if (head) head.classList.add('phead');
+  if (!box.querySelector(':scope > .lbar')) {
+    box.insertAdjacentHTML('afterbegin', `<div class="lbar"><span class="lgrip" title="${esc(t(st.lang).legendDrag)}">⠿</span><button class="lfold" type="button" title="${esc(t(st.lang).legendFold)}"></button></div>`);
+    box.querySelector('.lfold').onclick = e => { e.stopPropagation(); P.folded = !P.folded; safeSet('fold.' + key, P.folded ? '1' : '0'); floatPanel(box, key); };
+  }
+  box.classList.add('fpanel'); box.classList.toggle('folded', P.folded);
+  box.querySelector('.lfold').textContent = P.folded ? '▸' : '▾';
+  if (P.pos) Object.assign(box.style, { left: P.pos[0] + 'px', top: P.pos[1] + 'px', bottom: 'auto', right: 'auto' });
+  if (P.bound) return;
+  P.bound = true;
+  const stage = $('#stage'); let d = null;
+  box.addEventListener('pointerdown', e => {
+    if (!e.target.closest(e.pointerType === 'touch' ? '.lgrip' : '.lbar, .phead') || e.target.closest('.lfold') || e.button !== 0) return;
+    const r = box.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    d = { x: e.clientX, y: e.clientY, l: r.left - sr.left, t: r.top - sr.top, moved: false }; box.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener('pointermove', e => {
+    if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+    d.moved = true;
+    const sr = stage.getBoundingClientRect(), r = box.getBoundingClientRect();
+    P.pos = [Math.max(0, Math.min(sr.width - r.width, d.l + dx)), Math.max(0, Math.min(sr.height - 30, d.t + dy))];
+    Object.assign(box.style, { left: P.pos[0] + 'px', top: P.pos[1] + 'px', bottom: 'auto', right: 'auto' });
+  });
+  const up = () => { if (d?.moved) { P.dragged = true; setTimeout(() => { P.dragged = false; }, 0); } d = null; };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  // a short click on the heading folds it, as the legend's (not the click that ends a drag)
+  box.addEventListener('click', e => { if (e.target.closest('.phead') && !e.target.closest('a, button') && !P.dragged) box.querySelector('.lfold').click(); });
+}
 // The legend can be moved: drag it by its handle bar or its headings (a short click on a heading still folds it).
 // Its place is kept for the visit, within the map.
 function legendDrag() {
@@ -727,6 +835,9 @@ async function setMode(mode) {
   const prev = st.mode;
   if (isChina()) st.cmBy[prev] = st.cm;
   st.mode = mode;
+  if (st.projection === 'schematic' && mode !== 'internet') { setProjection('equirect').then(fillProjections); }   // the cable diagram belongs to the internet mode only
+  else if (THEMES.includes(mode) || mode === 'internet') fillProjections();
+  document.body.dataset.mode = mode; document.body.dataset.water = isWater(mode) ? '1' : ''; reservoirTimer(mode === 'reservoir');
   updateSeo();
   cardOffsets.clear(); closedCards.clear(); setPick(null); setPickLine(null);                                 // cards moved by hand go back to their own places
   st.transition = 'jump';
@@ -741,21 +852,21 @@ async function setMode(mode) {
   await autoTerrain(mode);
   if (THEMES.includes(mode)) { await loadTheme(mode); if (themeOf(mode).pictures) loadWorks(mode).then(() => redraw()); }
   ensureCapitals();
-  $('#layerBox').hidden = !LAYERED.includes(mode); $('#overseasBox').hidden = mode !== 'japan'; $('#toWorld').hidden = !REGIONS.includes(mode); syncMarkMenu();
+  $('#layerBox').hidden = !LAYERED.includes(mode); $('#overseasBox').hidden = mode !== 'japan'; $('#toWorld').hidden = !REGIONS.includes(mode); syncModeBtn(); syncCmpBtn(); syncMarkMenu();
   if (REGIONS.includes(mode)) {
     $('#busy').hidden = false; await loadRegion(mode); $('#busy').hidden = true; syncMarkMenu();
     st.cm = st.cmBy[mode] ?? (REGION_FIRST[mode] ? monthOf(reg(), ...REGION_FIRST[mode].split('-').map(Number)) : 0);
     if (prev !== mode) {
-      const v = { ...REGION_VIEW[mode] };
-      if (st.projection === 'globe') { v.k *= mode === 'taiwan' ? 0.5 : 0.7; app.globe?.setCenter(v); } else app.flat.setCenter(v);
+      let v = { ...REGION_VIEW[mode] };
+      if (st.projection === 'globe') v.k *= mode === 'taiwan' ? 0.5 : 0.7;
+      v = fitView(v);
+      if (st.projection === 'globe') app.globe?.setCenter(v); else app.flat.setCenter(v);
     }
-    $('#pov').closest('label').hidden = true;
     buildTicks(); drawSpark();
     await setMonth(st.cm);
     startEvents();
     ensureEcon(); ensureGrid();
   } else {
-    $('#pov').closest('label').hidden = false;
     if (REGIONS.includes(prev)) {
       st.year = Math.min(store.meta.to, regionYearMonth(store.regions[prev], st.cmBy[prev] ?? 0)[0]);
       const v = { lon: 60, lat: 25, k: 1 };
@@ -763,11 +874,13 @@ async function setMode(mode) {
     }
     applySeg();
     st.year = Math.max(minYear(), Math.min(st.year, maxYear()));
+    // the reservoir mode: today's Taiwan, with the readings fetched live
+    if (isWater(mode)) { st.year = maxYear(); let v = waterView(mode); if (st.projection === 'globe') v.k *= 0.5; v = fitView(v); if (st.projection === 'globe') app.globe?.setCenter(v); else app.flat.setCenter(v); if (mode === 'reservoir') { loadReservoirs(); loadSupply(); } ensureEcon(); ensureGrid(); }
     buildTicks(); drawSpark();
     await setYear(st.year);
   }
   if (st.relief) app.globe?.applyBasemap();
-  buildEvTable();
+  buildEvTable(); syncResPanel();
   app.globe?.update(true);
   writeHash();
   if (wasPlaying && !st.playing) { st.playing = true; lastT = performance.now(); rafId = requestAnimationFrame(tick); }
@@ -842,7 +955,6 @@ function hoverEvent(ev, when, e, above) {
 // a country's first events usually fall on the very month its timeline starts, and at a country's playing speed
 // (months per second) they were gone before they could be seen: at the start the timeline first stays a moment
 // on them (their places and pictures already on the map), then moves on
-const LEAD = 3;                                       // seconds the start is held
 function regionStart() { return REGION_FIRST[st.mode] ? monthOf(reg(), ...REGION_FIRST[st.mode].split('-').map(Number)) : 0; }
 function startEvents() {
   app.lead = 0;
@@ -858,6 +970,7 @@ function play() {
   else if (isChina() && st.cm === regionStart() && !app.lead) startEvents();
   st.playing = true; lastT = performance.now();
   setPulsesPaused(false);
+  if (pulsesActive()) dotLoop();                        // the pictures still on the map start ageing (and their rings spreading) again
   if (!$('#evPop').hidden && !$('#evPop').classList.contains('fade')) { clearTimeout(app.popT); app.popT = setTimeout(() => $('#evPop').classList.add('fade'), 4500); }
   $('#play').classList.add('on'); $('#play').title = t(st.lang).pause;
   music.play();
@@ -898,15 +1011,84 @@ function capitalPictures(F) {
     else eventInfo({ n: [name, name, name, name] }, st.lang, col).then(i => i?.thumb && st.pics && setPulseThumb(key, i.thumb, redraw, [i.author, i.lic].filter(Boolean).join(' · ')));
   }
 }
+// the display options that do nothing in this mode or projection are hidden (the setting itself is kept):
+// - country names, and the two options that adjust them: the reservoir mode draws none, nor do the themed modes
+//   (they name languages, cables, works … instead); the two follow the names switch;
+// - today's borders: the country modes and the reservoir mode are drawn with their own borders already;
+// - borders, the disputed-areas view and the transitions: the reservoir mode is today's plain base map, no years;
+// - the graticule and the height bands: drawn on the flat maps only
+function closeModeMenu() { $('#modeMenu').hidden = true; $('#modeBtn').setAttribute('aria-expanded', 'false'); }
+function modeLabel(m, s = t(st.lang)) { return (FLAG[m] ? FLAG[m] + ' ' : '') + s.modes[m]; }
+function syncModeBtn() {
+  const s = t(st.lang), p = CHILD_OF[st.mode];
+  $('#modeBtn').textContent = p ? `${modeLabel(p, s)} › ${s.modeChild?.[st.mode] || s.modes[st.mode]}` : modeLabel(st.mode, s);
+  $('#modeMenu').querySelectorAll('.cur').forEach(x => x.classList.remove('cur'));
+  $('#modeMenu').querySelectorAll(`[data-m="${st.mode}"]`).forEach(b => { for (let li = b.closest('li'); li; li = li.parentElement.closest('li')) li.classList.add('cur'); });
+}
+// the menu opens at the current mode's group (and, for a topic of a country, at the country)
+function openCurrentMode() {
+  const M = $('#modeMenu'); M.querySelectorAll('li.open').forEach(x => x.classList.remove('open'));
+  M.querySelectorAll('li.cur').forEach(li => { if (li.querySelector(':scope > ul')) li.classList.add('open'); });
+}
+function buildModeMenu(s, hidden) {
+  const esc2 = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const item = m => {
+    const kids = (MODE_CHILDREN[m] || []).filter(c => MODES.includes(c));
+    const btn = `<button type="button" role="menuitem" data-m="${m}">${esc2(modeLabel(m, s))}</button>`;
+    if (!kids.length) return `<li>${btn}</li>`;
+    return `<li class="has">${btn}<button type="button" class="arrow" data-open aria-label="${esc2(s.modes[m])}">▸</button><ul>${kids.map(c => `<li><button type="button" role="menuitem" data-m="${c}">${esc2(s.modeChild?.[c] || s.modes[c])}</button></li>`).join('')}</ul></li>`;
+  };
+  const group = (name, list) => `<li class="grp"><button type="button" data-open>${esc2(name)}<span>▸</span></button><ul>${list.map(item).join('')}</ul></li>`;
+  const world = MODES.filter(m => !REGIONS.includes(m) && !CHILD_OF[m] && !hidden(m));
+  $('#modeMenu').innerHTML = `<ul>${group(s.modeGroups[0], world)}<li class="head">${esc2(s.modeRegions || '')}</li>`
+    + CONTINENTS.map((list, i) => group(s.modeGroups[i + 1].replace(/^[^・·]*[・·]\s*/, ''), MODES.filter(m => REGIONS.includes(m) && list.includes(m) && !CHILD_OF[m]))).join('') + '</ul>';
+  syncModeBtn();
+}
+function syncShowOpts() {
+  const res = isWater(st.mode), names = !res && !THEMES.includes(st.mode), globe = st.projection === 'globe';
+  const hide = (id, h) => { const l = $(id)?.closest('label'); if (l) l.hidden = h; };
+  hide('#t-labels', !names); hide('#t-labelsIn', !names || !st.labels); hide('#t-minFont', !names || !st.labels);
+  hide('#t-modern', res || REGIONS.includes(st.mode));
+  hide('#t-borders', res); hide('#t-animate', res); hide('#pov', res || REGIONS.includes(st.mode) || isChina());
+  hide('#t-graticule', globe); hide('#t-hypso', globe);
+  // the cable diagram (schematic.js) has no map: everything about the map, its countries and its places goes
+  const sch = st.projection === 'schematic';
+  // (options other code shows or hides: only hidden here, in the diagram)
+  if (sch) for (const id of ['#pov', '#t-labels', '#t-labelsIn', '#t-minFont', '#t-borders', '#t-graticule', '#t-modern', '#t-distort', '#t-twCompare', '#t-hypso', '#t-animate']) hide(id, true);
+  if (sch) for (const id of ['#distortBox', '#bearingBox', '#cmpBtn', '#hypsoLegend']) { const el = $(id); if (el) el.hidden = true; }
+  // (options only this hides: back on outside the diagram)
+  for (const id of ['#t-rivers', '#t-relief', '#t-capitals', '#t-evDots', '#t-events', '#t-pics', '#base', '#density']) hide(id, sch);
+  hide('#picSize', sch || !st.pics);
+  for (const id of ['#t-worldEv', '#t-minorEv', '#t-thAreas', '#t-thPoints']) { const l = $(id)?.closest('label'); if (l) l.hidden = sch || !l.dataset.modes.split(' ').includes(st.mode); }
+  { const l = $('#t-cableBU')?.closest('label'); if (l) l.hidden = !sch || st.mode !== 'internet'; }   // the branching units: a switch of the diagram only
+  const steam = $('#cableStyle')?.querySelector('option[value="steam"]'); if (steam) steam.hidden = sch;
+  if (sch && st.cableStyle === 'steam') { st.cableStyle = 'shade'; $('#cableStyle').value = 'shade'; }
+  $('#projTags') && ($('#projTags').hidden = sch);
+  document.body.dataset.schem = sch ? '1' : '';
+}
 function syncMarkMenu() {
+  syncShowOpts();
   const s = t(st.lang); let any = false;
-  for (const el of $('#modeMarks').querySelectorAll('[data-modes]')) { const on = el.dataset.modes.split(' ').includes(st.mode); el.hidden = !on; any ||= on; }
+  // a water and power mode lists its switches as water, then power: the grid's two go under power there (and back
+  // under 水利與電網 in the country modes)
+  { const g = $('#lc-grid').closest('label'), sb = $('#lc-subs').closest('label'), after = isWater(st.mode) ? $('#lc-retired').closest('label') : $('#lc-dams').closest('label');
+    if (after.nextElementSibling !== g) { after.after(g); g.after(sb); } }
+  $('#l-secWater').textContent = s.secWater; $('#l-secPower').textContent = s.secPower;
+  const schOff = new Set(['t-worldEv', 't-minorEv', 't-thAreas', 't-thPoints']);
+  for (const el of $('#modeMarks').querySelectorAll('[data-modes]')) { const on = el.dataset.modes.split(' ').includes(st.mode); el.hidden = !on || (st.projection === 'schematic' && schOff.has(el.querySelector('input')?.id)) || (el.querySelector('input')?.id === 't-cableBU' && st.projection !== 'schematic') || (el.querySelector('input')?.id === 'lc-adminNames' && !st.admin); any ||= on; }
   $('#t-worldEv').checked = worldEvOn();
   $('#modeMarks').hidden = !any;
   $('#l-markMode').textContent = s.markMode(s.modes[st.mode] || '');
   const th = s.theme[st.mode];
   if (th) { $('#l-thAreas').textContent = th.areas; $('#l-thFlows').textContent = th.flows; $('#l-thPoints').textContent = th.points; }
   syncLocalLabels();
+}
+// the floating-country comparison is for the world modes: a country mode (and the water and power mode) leaves it
+// out, turning it off if it was on
+function syncCmpBtn() {
+  const off = REGIONS.includes(st.mode) || isWater(st.mode) || st.projection === 'schematic';   // (the cable diagram has no countries to compare)
+  $('#cmpBtn').hidden = off;
+  if (off && st.twCompare) { const el = $('#t-twCompare'); el.checked = false; el.onchange?.(); }
 }
 function syncLayers() { $('#ly-control').checked = st.layers.control; $('#ly-admin').checked = st.layers.admin; $('#ov-japan').checked = !!st.overseas; }
 function syncLock() {
@@ -997,14 +1179,15 @@ function buildUI() {
     projTags(); redraw(); writeHash();
   };
   $('#pov').onchange = e => { st.pov = e.target.value; redraw(); writeHash(); };
-  for (const k of ['labels', 'labelsIn', 'capitals', 'artPics', 'evDots', 'warFlows', 'thAreas', 'thFlows', 'thPoints', 'borders', 'rivers', 'graticule', 'modern', 'distort', 'relief', 'twCompare', 'evTable', 'minFont', 'animate', 'events', 'worldEv', 'minorEv']) {
+  for (const k of ['labels', 'labelsIn', 'capitals', 'artPics', 'evDots', 'warFlows', 'thAreas', 'thFlows', 'thPoints', 'borders', 'rivers', 'graticule', 'modern', 'distort', 'relief', 'hypso', 'twCompare', 'evTable', 'minFont', 'animate', 'events', 'worldEv', 'minorEv']) {
     const el = $('#t-' + k); el.checked = k === 'worldEv' ? worldEvOn() : !!st[k];
     el.onchange = async () => {
       st[k] = el.checked;
-      if (['modern', 'minFont', 'animate', 'events', 'relief', 'labelsIn', 'distort', 'evTable', 'capitals', 'artPics', 'evDots', 'warFlows', 'thAreas', 'thFlows', 'thPoints', 'worldEv', 'minorEv'].includes(k)) safeSet(k, el.checked ? '1' : '0');
+      if (['modern', 'minFont', 'animate', 'events', 'relief', 'hypso', 'labelsIn', 'distort', 'evTable', 'capitals', 'artPics', 'evDots', 'warFlows', 'thAreas', 'thFlows', 'thPoints', 'worldEv', 'minorEv'].includes(k)) safeSet(k, el.checked ? '1' : '0');
       // the world's events in a global mode: timeline marks, event table, caption and places all follow
       if (k === 'worldEv') { clearPulses(); holdPulse(null); $('#evPop').hidden = true; app.popKey = null; buildTicks(); buildEvTable(); renderYear(); }
       if (k === 'distort') syncDistort();
+      if (k === 'labels') syncShowOpts();
       if (k === 'capitals') ensureCapitals();
       // switching event places (or capitals) off removes the pictures already on the map at once
       if (k === 'evDots' && !el.checked) { clearPulses(); holdPulse(null); $('#evPop').hidden = true; $('#evPop').classList.remove('show'); app.popKey = null; }
@@ -1018,6 +1201,7 @@ function buildUI() {
       // the detailed terrain shading shows only on the physical base map: turning it on switches to that map
       if (k === 'relief' && st.relief && st.basemap !== 'physical') { const b = $('#base'); b.value = 'physical'; await b.onchange({ target: b }); }
       if (k === 'relief') { app.flat.reliefChanged(); await app.globe?.applyBasemap(); }
+      if (k === 'hypso') { app.flat.hypsoChanged(); syncHypsoLegend(); projTags(); }
       if (k === 'modern' && st.modern) await loadModern();
       if (k === 'rivers' && st.rivers && currentView().k >= 4) await loadDetail(currentView());
       if (k === 'events') { buildEventMarks(); renderYear(); }
@@ -1060,9 +1244,32 @@ function buildUI() {
     if (first) requestAnimationFrame(() => { const v = slideTo; slideTo = null; setPos(v); });
   };
   $('#yearInput').onchange = e => { pause(); st.transition = 'jump'; isChina() ? setMonth(monthOf(reg(), +e.target.value)) : setYear(+e.target.value); };
-  $('#mode').onchange = e => setMode(e.target.value);
+  $('#mode').onchange = e => { setMode(e.target.value); syncModeBtn(); };
+  // the mode menu: groups (world topics, then the regions by continent) opening into their modes, and a mode with
+  // topics of its own (Taiwan's water and power data) opening into those; hover or focus opens a submenu, a tap
+  // on a group or an arrow opens it in place (touch screens, the narrow layout)
+  $('#modeBtn').onclick = e => { e.stopPropagation(); const m = $('#modeMenu'); m.hidden = !m.hidden; $('#modeBtn').setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) openCurrentMode(); };
+  $('#modeMenu').onclick = e => {
+    e.stopPropagation();
+    const pick = e.target.closest('[data-m]'), open = e.target.closest('[data-open]');
+    if (open) { const li = open.closest('li'); const was = li.classList.contains('open'); li.parentElement.querySelectorAll(':scope > li.open').forEach(x => x.classList.remove('open')); li.classList.toggle('open', !was); return; }
+    if (pick) { closeModeMenu(); if (pick.dataset.m !== st.mode) { $('#mode').value = pick.dataset.m; setMode(pick.dataset.m); } syncModeBtn(); }
+  };
+  // moving onto another group closes the one opened for the current mode
+  $('#modeMenu').onmouseover = e => {
+    const li = e.target.closest('li'); if (!li) return;
+    li.parentElement.querySelectorAll(':scope > li.open').forEach(x => x !== li && x.classList.remove('open'));
+    // a submenu that would run past the window's right edge opens to the left instead
+    const sub = li.querySelector(':scope > ul'); if (!sub || sub.classList.contains('flip')) return;
+    requestAnimationFrame(() => { const r = sub.getBoundingClientRect(); if (r.width && r.right > document.documentElement.clientWidth - 4) sub.classList.add('flip'); });
+  };
+  $('#modeMenu').onkeydown = e => { if (e.key === 'Escape') { closeModeMenu(); $('#modeBtn').focus(); } };
+  document.addEventListener('click', e => { if (!e.target.closest('#modePick')) closeModeMenu(); }, true);
   // regional modes: one click back to world history at the same year
   $('#toWorld').onclick = () => { $('#mode').value = 'world'; setMode('world'); };
+  // hovering over a mark opens its card after a moment: a switch on the toolbar
+  $('#t-dwell').checked = st.dwell;
+  $('#t-dwell').onchange = e => { st.dwell = e.target.checked; safeSet('dwell', st.dwell ? '1' : '0'); };
   // floating-country comparison: a button in the top bar (the menu's checkbox stays as its state)
   $('#cmpBtn').onclick = () => { const el = $('#t-twCompare'); el.checked = !el.checked; el.onchange(); };
   $('#t-cmpCross').checked = st.cmpCross;
@@ -1071,9 +1278,15 @@ function buildUI() {
   $('#ov-japan').onchange = e => { st.overseas = e.target.checked; st.transition = 'jump'; st.selected = null; hideInfo(); app.globe?.update(true); renderYear(); writeHash(); };
   for (const [el, k] of [['#lc-plants', 'plants'], ['#lc-zones', 'zones']]) {
     $(el).checked = !!st[k];
-    $(el).onchange = e => { st[k] = e.target.checked; safeSet(k, st[k] ? '1' : '0'); ensureEcon(); syncFuelLegend(); app.globe?.update(true); redraw(); };
+    $(el).onchange = e => { st[k] = e.target.checked; safeSet(k, st[k] ? '1' : '0'); ensureEcon(); syncFuelLegend(); syncResPanel(); app.globe?.update(true); redraw(); };
   }
-  for (const [el, k] of [['#lc-dams', 'dams'], ['#lc-grid', 'grid']]) {
+  $('#lc-geo').checked = !!st.geo;
+  $('#lc-geo').onchange = e => { st.geo = e.target.checked; safeSet('geo', st.geo ? '1' : '0'); loadGeo().then(() => { app.globe?.update(true); redraw(); }); };
+  for (const [el, k] of [['#lc-admin', 'admin'], ['#lc-adminNames', 'adminNames'], ['#lc-res', 'resOn'], ['#lc-retired', 'retired'], ['#lc-supply', 'supply'], ['#lc-links', 'links'], ['#lc-wplants', 'wplants']]) {
+    $(el).checked = !!st[k];
+    $(el).onchange = e => { st[k] = e.target.checked; safeSet(k, st[k] ? '1' : '0'); if (st[k] && st.mode === 'reservoir') loadSupply(); if (k === 'admin') { ensureAdmin(); syncMarkMenu(); } if (k === 'resOn' && st.mode !== 'reservoir') { ensureGrid(); syncGridLegend(); } if (k !== 'admin') syncResPanel(); app.globe?.update(true); redraw(); };
+  }
+  for (const [el, k] of [['#lc-dams', 'dams'], ['#lc-grid', 'grid'], ['#lc-subs', 'subs']]) {
     $(el).checked = !!st[k];
     $(el).onchange = e => { st[k] = e.target.checked; safeSet(k, st[k] ? '1' : '0'); ensureGrid(); syncGridLegend(); app.globe?.update(true); redraw(); };
   }
@@ -1096,6 +1309,7 @@ function buildUI() {
   $('#lockBtn').onclick = () => { st.free = !st.free; app.flat.setFree(st.free); syncLock(); };
   $('#north').onclick = () => (st.projection === 'globe' ? app.globe?.northUp() : app.flat.northUp());
   $('#cableW').value = st.cableW; $('#cableStyle').value = st.cableStyle;
+  $('#t-cableBU').checked = st.cableBU; $('#t-cableBU').onchange = e => { st.cableBU = e.target.checked; safeSet('cableBU', st.cableBU ? '1' : '0'); redraw(); };
   $('#cableW').oninput = e => { st.cableW = +e.target.value; safeSet('cableW', e.target.value); redraw(); };
   $('#cableStyle').onchange = e => { st.cableStyle = e.target.value; safeSet('cableStyle', e.target.value); redraw(); };
   $('#picSize').value = st.picSize;
@@ -1179,18 +1393,23 @@ function buildUI() {
     if (e.key === '.' || e.key === '>') step(1);
     if (e.key === 'Escape') { st.selected = null; setPick(null); setPickLine(null); hideInfo(); redraw(); }
   });
-  app.onSelect = (hit, e) => {
+  app.onSelect = (hit, e, byDwell = false) => {
+    if (isWater(st.mode) && hit && !hit.econ && !hit.close) hit = null;   // the reservoir mode: countries are not clickable
+    if (!byDwell) { dwellPaused = !!(hit && !hit.close && (hit.econ || hit.marker || hit.pulse || hit.line)); clearTimeout(dwellTimer); dwellKey = null; }
     { // a tap on the comparison label shows or hides the actual figures (touch screens have no hover)
       const c = app.compare, lb = c.labelBox, r = $('#stage').getBoundingClientRect(), x = e?.clientX - r.left, y = e?.clientY - r.top;
       if (c.on && lb && x >= lb[0] && x <= lb[2] && y >= lb[1] && y <= lb[3]) { c.showFull = !c.showFull; redraw(); return; }
     }
     if (hit?.close) { closedCards.add(hit.close); st.projection === 'globe' ? app.globe?.map?.triggerRepaint() : app.flat.request(); return; }
-    // what was clicked keeps its thick outline until the next click (on empty map: nothing)
-    setPick(hitKey(hit)); setPickLine(hit?.line ? hit.line.kind + ':' + hit.line.id : null);
-    st.projection === 'globe' ? app.globe?.update() : app.flat.request();
+    // what was clicked keeps its thick outline until the next click (on empty map: nothing); a card opened by resting
+    // the pointer leaves the map as it is (no redraw)
+    if (!byDwell) {
+      setPick(hitKey(hit)); setPickLine(hit?.line ? hit.line.kind + ':' + hit.line.id : null);
+      st.projection === 'globe' ? app.globe?.update() : app.flat.request();
+    }
     if (hit?.pulse) { openPulse(hit.pulse); return; }
-    if (hit?.econ) { const ec = hit.econ; ec.plant ? showPlant(ec.plant) : ec.dam ? showDam(ec.dam) : ec.sub ? showSub(ec.sub) : showZone(ec.zone); return; }
-    if (hit?.line) { if (hit.line.kind === 'work') showWork(hit.line.id); else if (hit.line.kind === 'cable') showCable(hit.line.id); else if (st.mode === 'disaster') showLang(hit.line.id); else showFlow(hit.line.id); return; }
+    if (hit?.econ) { const ec = hit.econ; ec.geo ? showGeo(ec.geo) : ec.rcounty ? showRenew(ec.rcounty) : ec.oreg ? showOreg(ec.oreg) : ec.farm ? showFarm(ec.farm) : ec.plant ? showPlant(ec.plant) : ec.dam ? showDam(ec.dam) : ec.gline ? showGline(ec.gline) : ec.sub ? showSub(ec.sub) : ec.res ? showRes(ec.res) : ec.town || ec.link || ec.wplant ? showSupply(ec) : showZone(ec.zone); return; }
+    if (hit?.line) { if (hit.line.kind === 'station') return; if (hit.line.kind === 'work') showWork(hit.line.id); else if (hit.line.kind === 'cable') showCable(hit.line.id); else if (st.mode === 'disaster') showLang(hit.line.id); else showFlow(hit.line.id); return; }
     if (hit?.marker) { hit.marker.kind === 'gov' ? showGov(hit.marker.id) : hit.marker.kind === 'art' ? showArt(hit.marker.id) : hit.marker.kind === 'lang' || hit.marker.kind === 'langArea' ? showLang(hit.marker.id) : hit.marker.kind === 'cap' ? showCapital(hit.marker) : hit.marker.kind === 'work' ? showWork(hit.marker.id) : showSeat(hit.marker.id, hit.marker.kind); return; }
     app.selectedProv = null;
     if (!hit) { st.selected = null; hideInfo(); redraw(); return; }
@@ -1204,16 +1423,19 @@ function buildUI() {
   // resting the pointer on a marker, a plant, a line or an event picture for a moment opens its card, as a click does
   // (mouse only; areas of a country do not, or cards would open all the time while the pointer crosses the map)
   let dwellKey = null, dwellTimer = 0, dwellShown = null;
+  // after a click opens a card, resting on other things does not open theirs until the next click anywhere
+  let dwellPaused = false;
   const keyOf = h => hitKey(h) || (h?.line ? 'l:' + h.line.kind + ':' + h.line.id : null);
   function dwell(hit, e) {
-    const k = hit && e?.pointerType !== 'touch' ? keyOf(hit) : null;
+    const k = st.dwell && hit && e?.pointerType !== 'touch' && !dwellPaused ? keyOf(hit) : null;
     if (k === dwellKey) return;
     dwellKey = k; clearTimeout(dwellTimer);
     if (!k) { dwellShown = null; return; }
     if (k === dwellShown) return;
-    dwellTimer = setTimeout(() => { if (dwellKey !== k) return; dwellShown = k; app.onSelect(hit, e); }, 700);
+    dwellTimer = setTimeout(() => { if (dwellKey !== k) return; dwellShown = k; app.onSelect(hit, e, true); }, 700);
   }
   app.onHover = (hit, e) => {
+    if (isWater(st.mode) && hit && !hit.econ) hit = null;
     { // the comparison label: the actual figures while the pointer is on it
       const c = app.compare, lb = c.labelBox, r = $('#stage').getBoundingClientRect();
       const over = !!(c.on && lb && e && e.clientX - r.left >= lb[0] && e.clientX - r.left <= lb[2] && e.clientY - r.top >= lb[1] && e.clientY - r.top <= lb[3]);
@@ -1223,8 +1445,14 @@ function buildUI() {
     holdPulse(hit?.pulse || null);
     // the line under the mouse is drawn thicker
     if (setHoverLine(hit?.line ? hit.line.kind + ':' + hit.line.id : null)) st.projection === 'globe' ? app.globe?.map?.triggerRepaint() : app.flat.request();
-    if (setHover(hitKey(hit))) st.projection === 'globe' ? app.globe?.update() : app.flat.request();
-    const info = hit?.line ? hit.line.kind !== 'flow' || !!flowOf(hit.line.id) : hit?.marker || hit?.pulse;     // theme arrows have no panel
+    // the water and power mode: no hover outline (the whole map, with its terrain and every name, would be redrawn
+    // each time the pointer crossed something); a click still outlines what it picks. A grid line is the exception:
+    // like a cable, the one under the pointer is drawn thick at once, on a layer of its own over the map, so nothing
+    // else is redrawn (hoverGline)
+    const quiet = isWater(st.mode);
+    hoverGline(st.projection !== 'globe' && hit?.econ?.gline ? hit.econ.gline.key : null);
+    if (setHover(quiet ? null : hitKey(hit))) st.projection === 'globe' ? app.globe?.update() : app.flat.request();
+    const info = hit?.line ? hit.line.kind !== 'station' && (hit.line.kind !== 'flow' || !!flowOf(hit.line.id)) : hit?.marker || hit?.pulse;     // theme arrows have no panel
     dwell(info || hit?.econ ? hit : null, e);
     // at most one update every 60 ms, but the last position (where the pointer comes to rest) is never dropped
     const now = performance.now();
@@ -1235,7 +1463,9 @@ function buildUI() {
     $('#stage').style.cursor = info || hit?.econ ? 'pointer' : '';
     if (hit?.marker || hit?.pulse || hit?.line || hit?.econ) {
       const ec = hit.econ, col = st.langInfo.col, gn = x => x.n[col] || x.n[0] || x.n[1] || x.n[3];
-      const ecName = ec && (ec.plant ? ec.plant.n : ec.dam ? gn(ec.dam) : ec.sub ? (gn(ec.sub) || t(st.lang).subKind) + `（${ec.sub.v} kV）` : ec.zone.n[col] || ec.zone.n[0]);
+      const ecName = ec && (ec.geo ? (ec.geo.n[col] || ec.geo.n[1]) + '（' + (GEO_KIND[ec.geo.k][3 + col] || GEO_KIND[ec.geo.k][2]) + '）' : ec.rcounty ? renewTip(ec.rcounty) : ec.oreg ? oregTip(ec.oreg) : ec.farm ? farmName(ec.farm) : ec.town ? ec.town.c + ec.town.t : ec.link ? ec.link.n[0] : ec.wplant ? ec.wplant.n : ec.res ? ec.res.n : ec.plant ? plantName(ec.plant.site ? ec.plant.site.parts.find(q => q.w) || ec.plant : ec.plant, col) : ec.dam ? gn(ec.dam) : ec.sub ? (gn(ec.sub) || t(st.lang).subKind) + `（${ec.sub.v} kV）` : ec.gline ? glineTip(ec.gline) : ec.zone.n[col] || ec.zone.n[0]);
+      if (ec?.town || ec?.link || ec?.wplant) { tip.innerHTML = supplyHtml(ec, true); tip.hidden = false; const r = $('#stage').getBoundingClientRect(); tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; return; }
+      if (ec?.res) { tip.dataset.res = ec.res.n; tip.innerHTML = resTip(ec.res); tip.hidden = false; const r = $('#stage').getBoundingClientRect(); tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; return; }
       tip.textContent = (ec ? ecName : hit.pulse ? hit.pulse.name || hit.pulse.title || '' : hit.line ? hit.line.name || '' : hit.marker.text[st.langInfo.col] || hit.marker.text[0]);
       tip.hidden = false;
       const r = $('#stage').getBoundingClientRect();
@@ -1288,7 +1518,8 @@ function applyLang() {
   $('#title').textContent = s.title;
   $('#subtitle').textContent = s.subtitle;
   for (const [id, key] of [['#l-lang', 'language'], ['#l-proj', 'projection'], ['#l-base', 'basemap'], ['#l-pov', 'pov'], ['#l-labels', 'labels'], ['#l-borders', 'borders'], ['#l-rivers', 'rivers'], ['#l-graticule', 'graticule'], ['#l-speed', 'speed'],
-    ['#l-modern', 'modern'], ['#l-relief', 'reliefOpt'], ['#l-distort', 'distort'], ['#l-twCompare', 'twCompare'], ['#l-evTable', 'evTable'], ['#l-distortStr', 'distortStr'], ['#l-labelsIn', 'labelsIn'], ['#l-capitals', 'capitals'], ['#l-artPics', 'artPics'], ['#l-evDots', 'evDots'], ['#l-worldEv', 'worldEv'], ['#l-minorEv', 'minorEv'], ['#l-warFlows', 'warFlows'], ['#recStop', 'capStop'], ['#l-recMusic', 'capMusic'], ['#recGo', 'capGo'], ['#l-minFont', 'minFont'], ['#l-animate', 'animate'], ['#l-events', 'events'], ['#l-bearing', 'bearing'], ['#l-relLabels', 'relLabels'], ['#showBtn', 'show']]) $(id).textContent = s[key];
+    ['#l-modern', 'modern'], ['#l-relief', 'reliefOpt'], ['#l-hypso', 'hypsoL'], ['#l-distort', 'distort'], ['#l-twCompare', 'twCompare'], ['#l-evTable', 'evTable'], ['#l-distortStr', 'distortStr'], ['#l-labelsIn', 'labelsIn'], ['#l-capitals', 'capitals'], ['#l-artPics', 'artPics'], ['#l-evDots', 'evDots'], ['#l-worldEv', 'worldEv'], ['#l-minorEv', 'minorEv'], ['#l-warFlows', 'warFlows'], ['#recStop', 'capStop'], ['#l-recMusic', 'capMusic'], ['#recGo', 'capGo'], ['#l-minFont', 'minFont'], ['#l-animate', 'animate'], ['#l-events', 'events'], ['#l-bearing', 'bearing'], ['#l-relLabels', 'relLabels'], ['#showBtn', 'show']]) $(id).textContent = s[key];
+  syncHypsoLegend();
   $('#showBtn').textContent = s.show + ' ▾';
   $('#relLabels').innerHTML = ['religion', 'both', 'country'].map(k => `<option value="${k}">${s.relLabelOpts[k]}</option>`).join('');
   $('#relLabels').value = st.relLabels;
@@ -1305,10 +1536,12 @@ function applyLang() {
     + CONTINENTS.map((list, i) => `<optgroup label="${s.modeGroups[i + 1]}">${MODES.filter(m => REGIONS.includes(m) && list.includes(m)).map(opt).join('')}</optgroup>`).join('');
   $('#mode').value = st.mode;
   $('#l-mode').textContent = s.mode;
-  $('#pov').closest('label').hidden = isChina();
+  buildModeMenu(s, hidden);
+  syncShowOpts();
   $('#l-ly-control').textContent = s.layers.control; $('#l-ly-admin').textContent = s.layers.admin;
   $('#l-layer').textContent = s.layer;
-  $('#layerBox').hidden = !LAYERED.includes(st.mode); $('#overseasBox').hidden = st.mode !== 'japan'; syncMarkMenu(); $('#toWorld').hidden = !REGIONS.includes(st.mode); $('#toWorld').textContent = s.toWorld; $('#toWorld').title = s.toWorldTip;
+  $('#layerBox').hidden = !LAYERED.includes(st.mode); $('#overseasBox').hidden = st.mode !== 'japan'; syncMarkMenu(); syncCmpBtn(); $('#toWorld').hidden = !REGIONS.includes(st.mode); $('#toWorld').textContent = s.toWorld; $('#toWorld').title = s.toWorldTip;
+  $('#l-dwell').textContent = s.dwellL; $('#dwellBox').title = s.dwellTip;
   $('#l-overseas').textContent = s.overseas;
   syncLayers();
   $('#projBy').innerHTML = ['surface', 'prop', 'light'].map(k => `<option value="${k}">${s.cls[k]}</option>`).join('');
@@ -1327,7 +1560,7 @@ function applyLang() {
   $('#l-cmpCross').textContent = s.cmpCrossL; $('#cmpCrossBox').title = s.cmpCrossTip;
   $('#cmpBtn').textContent = '⇄ ' + s.cmpBtn; $('#cmpBtn').title = s.twShapeTip + '\n' + s.twInspired;
   $('#capSwitch').title = s.capitalsTip; $('#t-artPics').closest('label').title = s.artPicsTip;
-  $('#markBtn').textContent = s.marks + ' ▾'; $('#l-markGeneral').textContent = s.markGeneral; $('#l-picSize').textContent = s.picSize; $('#l-cableW').textContent = s.cableW; $('#l-cableStyle').textContent = s.cableStyle; [...$('#cableStyle').options].forEach(o => { o.textContent = s.cableStyles[o.value]; }); $('#l-pics').textContent = s.picsL;
+  $('#markBtn').textContent = s.marks + ' ▾'; $('#l-markGeneral').textContent = s.markGeneral; $('#l-picSize').textContent = s.picSize; $('#l-cableW').textContent = s.cableW; $('#l-cableStyle').textContent = s.cableStyle; $('#l-cableBU').textContent = s.cableBU; [...$('#cableStyle').options].forEach(o => { o.textContent = s.cableStyles[o.value]; }); $('#l-pics').textContent = s.picsL;
   syncMarkMenu();
   $('#dotSwitch').title = s.evDotsTip; $('#shotBtn').title = s.capShot; $('#recBtn').title = s.capRec;
   if (app.pin) renderPin();
@@ -1337,7 +1570,7 @@ function applyLang() {
     $('#credits').innerHTML = CREDITS.map(sec => `<h3>${esc(sec.t[c])}</h3><table class="credits">` + sec.items.map(i =>
       `<tr><td><a href="${i.url}" target="_blank" rel="noopener">${esc(i.n[c])}</a>${i.u[c] ? `<br><small>${esc(i.u[c])}</small>` : ''}</td>` +
       `<td>${i.licUrl ? `<a href="${i.licUrl}" target="_blank" rel="noopener">${esc(i.lic[c])}</a>` : esc(i.lic[c])}</td></tr>`).join('') + '</table>').join(''); });
-  $('#aboutText').textContent = s.aboutText;
+  $('#aboutText').textContent = s.aboutText; $('#aboutPrivacy').textContent = s.aboutPrivacy;
   $('#aboutWhy').textContent = s.aboutWhy;
   $('#aboutQuoteText').textContent = s.aboutQuote;
   $('#aboutQuoteBy').textContent = s.aboutQuoteBy;
@@ -1353,7 +1586,7 @@ function applyLang() {
 function fillProjections() {
   const s = t(st.lang);
   const star = id => (PROJ_INFO[id]?.star ? '★ ' : '');
-  const groups = [{ key: null, ids: ['globe'] }, ...grouped(st.projBy).map(g => ({ key: g.key, ids: g.ids.filter(i => i !== 'globe') }))];
+  const groups = [{ key: null, ids: ['globe', ...(st.mode === 'internet' ? ['schematic'] : [])] }, ...grouped(st.projBy).map(g => ({ key: g.key, ids: g.ids.filter(i => i !== 'globe') }))];
   $('#projMenu .plist').innerHTML = groups.map(g => (g.key ? `<h4>${s.cls[g.key]}</h4>` : '') +
     g.ids.map(i => `<button type="button" role="option" data-p="${i}" class="${i === st.projection ? 'cur' : ''}">${star(i)}${s.proj[i]}</button>`).join('')).join('');
   $('#projBtn').textContent = star(st.projection) + s.proj[st.projection];
@@ -1364,6 +1597,18 @@ function fillProjections() {
   projDetail(st.projection);
   projTags();
 }
+// A toolbar menu kept inside the window: shifted sideways where it would run past an edge (the toolbar wraps on
+// narrow windows, so a menu may open at the left), and no taller than the room under it (it scrolls)
+function fitMenu(m) {
+  m.style.transform = ''; m.style.maxHeight = '';
+  if (m.hidden) return;
+  const r = m.getBoundingClientRect(), W = document.documentElement.clientWidth, H = window.innerHeight;
+  const dx = r.left < 6 ? 6 - r.left : r.right > W - 6 ? Math.max(6 - r.left, W - 6 - r.right) : 0;
+  if (dx) m.style.transform = `translateX(${dx}px)`;
+  if (r.bottom > H - 6) { m.style.maxHeight = Math.max(160, H - 6 - r.top) + 'px'; m.style.overflowY = 'auto'; }
+}
+for (const id of ['#showMenu', '#markMenu', '#projMenu', '#modeMenu']) { const m = $(id); if (m) new MutationObserver(() => fitMenu(m)).observe(m, { attributes: true, attributeFilter: ['hidden'] }); }
+window.addEventListener('resize', () => { for (const id of ['#showMenu', '#markMenu', '#projMenu', '#modeMenu']) { const m = $(id); if (m && !m.hidden) fitMenu(m); } });
 function toggleProjMenu() {
   const m = $('#projMenu');
   m.hidden = !m.hidden; $('#showMenu').hidden = true;
@@ -1372,6 +1617,7 @@ function toggleProjMenu() {
 // strengths, weaknesses, purpose and construction of a projection (hover in the menu)
 function projDetail(id) {
   const s = t(st.lang), p = PROJ[id], info = PROJ_INFO[id], d = info?.[st.lang] || info?.en;
+  if (p.schematic) { $('#projMenu .pdetail').innerHTML = `<h3>${s.proj[id]}</h3><p>${esc(s.schemDesc)}</p>`; return; }
   const tags = [s.cls[p.prop], p.light ? s.cls[p.light] : null, s.cls[p.surface]].filter(Boolean).join(' · ');
   $('#projMenu .pdetail').innerHTML = `<h3>${s.proj[id]}</h3><div class="tags">${tags}${info?.star ? ' ｜ ' + s.pinfo.star : ''}</div>` + projThumb(id) +
     (d ? `<dl><dt>${s.pinfo.use}</dt><dd>${esc(d.use)}</dd><dt>${s.pinfo.pros}</dt><dd>${esc(d.pros)}</dd><dt>${s.pinfo.cons}</dt><dd>${esc(d.cons)}</dd><dt>${s.pinfo.design}</dt><dd>${esc(d.design)}</dd></dl>` : '') +
@@ -1427,7 +1673,18 @@ function projTags() {
 }
 function reliefCredit() {
   const on = st.basemap === 'physical' ? (app.reliefRegions || []).filter(r => (app.reliefIds || []).includes(r.id)) : [];
-  return [...new Set(on.map(r => r.credit[st.lang] || r.credit.en))].map(c => ' ｜ ' + c).join('');   // bands and shading share one credit
+  return [...new Set(on.map(r => r.credit[st.lang] || r.credit.en))].map(c => ' ｜ ' + c).join('')   // bands and shading share one credit
+    + (st.hypso ? ' ｜ ' + t(st.lang).hypsoCredit : '');
+}
+// the height bands' key, while they are on
+function syncHypsoLegend() {
+  const box = $('#hypsoLegend'); if (!box) return;
+  box.hidden = !st.hypso || st.projection === 'globe'; if (box.hidden) return;
+  const col = st.langInfo.col, key = st.lang;
+  if (box.dataset.lang === key) return;
+  box.dataset.lang = key;
+  box.innerHTML = `<b>${esc(t(st.lang).hypsoL)}</b>` + BANDS.slice(1).reverse().map(b => `<span><i style="background:${b[1]}"></i>${esc(b[2 + col] || b[2])}</span>`).join('') + `<small>${esc(t(st.lang).hypsoLine)}</small>`;
+  floatPanel(box, 'hypso');
 }
 
 // a mode with its own track (tracks.json "mode") switches to it; leaving it goes back to the earlier track
@@ -1496,9 +1753,15 @@ function renderWikiStats() {
   const rows = MODES.filter(k => wikiStats.modes[k]).map(k => { const m = wikiStats.modes[k];
     return `<tr${k === st.mode ? ' class="cur"' : ''}><td>${esc(modeName(k))}</td><td>${nf(m.entries)}</td><td>${nf(m.links)}</td><td>${Object.keys(m.langs).length}</td><td>${nf(m.local)}</td></tr>`; }).join('');
   box.innerHTML = `<h3>${esc(s.wsTitle)}</h3><p class="small">${esc(s.wsIntro)}</p>` +
-    `<h4>${esc(s.wsMode(modeName(st.mode)))}</h4>${block(wikiStats.modes[st.mode])}` +
+    `<h4>${esc(s.wsMode(modeName(st.mode)))}</h4>${block(wikiStats.modes[st.mode])}<div id="wsModeSrc"></div>` +
     `<h4>${esc(s.wsAll)}</h4>${block(wikiStats.all)}` +
     `<div class="wstable"><table><thead><tr>${s.wsCols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  // the mode's other sources (government open data and the like): the credits marked for it (data-pipeline/credits.mjs "m")
+  import('./credits.gen.js').then(({ CREDITS }) => {
+    const c = st.langInfo.col, list = CREDITS.flatMap(x => x.items).filter(i => i.m?.includes(st.mode)), el = $('#wsModeSrc');
+    if (!el || !list.length) return;
+    el.innerHTML = `<h5>${esc(s.wsModeSrc)}</h5><ul class="wsrc">` + list.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.n[c] || i.n[0])}</a>（${esc(i.lic[c] || i.lic[0])}）：${esc(i.u[c] || i.u[0])}</li>`).join('') + '</ul>';
+  });
 }
 function nativeLink(w) {
   const n = w?.[3], i = n ? n.indexOf(':') : -1; if (i < 1) return '';
@@ -1738,6 +2001,9 @@ function eventPlaces() {
 // mark one event's place (from its own coordinates, else Wikipedia / Wikidata), with its picture when there is one
 function pulseEvent(e) {
   if (!st.evDots || e.servant) return;              // a Servant is already on the map with its portrait
+  // a thematic mode's own event that is already on the map as a marker (a disaster's range with its name and
+  // picture): a second card for it would only repeat it
+  if (e.id != null && THEMES.includes(st.mode) && frame(st).markers?.some(m => m.id === e.id)) return;
   const col = st.langInfo.col, view = REGION_VIEW[st.mode];
   const t0 = e.t ?? e.m ?? e.y, key = st.mode + ':' + t0 + ':' + e.n[0], name = (e.k ? WORK_ICON[e.k] + ' ' : '') + (e.n[col] || e.n[0]).split(/[，,；;（(]/)[0];
   const near = ll => !view || geoDistance(ll, [view.lon, view.lat]) < Math.min(1.2, 2.2 / view.k);
@@ -1763,8 +2029,26 @@ function syncLocalLabels() {
   $('#l-lc-network').textContent = t(st.lang).networkL; $('#lc-network').closest('label').hidden = !(c?.works || []).some(w => (w.path || w.ln) && !BACKBONE.has(w.kind));
   $('#l-lc-backbone').textContent = t(st.lang).backboneL; $('#lc-backbone').closest('label').hidden = !(c?.works || []).some(w => (w.path || w.ln) && BACKBONE.has(w.kind));
   $('#l-lc-plants').textContent = s.plantsL; $('#l-lc-zones').textContent = s.zonesL;
-  $('#l-markWater').textContent = s.markWater; $('#l-lc-dams').textContent = s.damsL; $('#l-lc-grid').textContent = s.gridL;
-  syncFuelLegend(); syncGridLegend();
+  // dams and the grid (grid/index.json): left out where the mode has none (or before they are built)
+  {
+    const g = gridIndex?.[powerRegion()];
+    $('#lc-dams').closest('label').hidden ||= !(g?.d) || isWater(st.mode) || !gridMode();
+    if (isWater(st.mode) && st.mode !== 'reservoir') $('#lc-res').closest('label').hidden ||= !(g?.d);   // its reservoirs are the dams
+    $('#lc-grid').closest('label').hidden ||= !(g?.l) || !gridMode();
+    $('#lc-subs').closest('label').hidden ||= !(g?.s) || !gridMode();
+    $('#l-markWater').hidden = isWater(st.mode) || $('#lc-dams').closest('label').hidden && $('#lc-grid').closest('label').hidden && $('#lc-subs').closest('label').hidden;
+  }
+  // minor events: only where the mode has some
+  if (REGIONS.includes(st.mode) && store.regions?.[st.mode]) $('#t-minorEv').closest('label').hidden ||= !hasMinorEvents(st.mode);
+  // power plants and zones: left out where the mode has none, or ends before the first of them opens
+  if (econIndex && REGIONS.includes(st.mode)) {
+    const e = econIndex[st.mode], R = store.regions?.[st.mode], end = R ? regionYearMonth(R, R.months - 1)[0] : 9999;
+    $('#lc-plants').closest('label').hidden ||= !(e?.p && e.pa <= end) || !isWater(st.mode);
+    $('#lc-zones').closest('label').hidden ||= !(e?.z && e.za <= end);
+  }
+  $('#l-lc-geo').textContent = s.geoL; $('#l-lc-admin').textContent = s.adminL; $('#l-lc-adminNames').textContent = s.adminNamesL; $('#l-lc-res').textContent = s.resL; $('#l-lc-retired').textContent = s.retiredL; $('#l-lc-supply').textContent = s.supplyL; $('#l-lc-links').textContent = s.linksL; $('#l-lc-wplants').textContent = s.wplantsL;
+  $('#l-markWater').textContent = s.markWater; $('#l-lc-dams').textContent = s.damsL; $('#l-lc-grid').textContent = s.gridL; $('#l-lc-subs').textContent = s.subsL;
+  syncFuelLegend(); syncGridLegend(); syncResPanel();
   $('#l-lc-fgoCustom').textContent = s.fgoCustomL; $('#lc-fgoCustom').closest('label').hidden = !themeOf('fgo')?.points?.some(p => p.custom);
   $('#l-ly-party').textContent = s.partyBy?.[st.mode]?.layer || s.partyLayer;
   $('#partyBox').hidden = !c?.party;
@@ -1785,7 +2069,9 @@ function openPulse(p) {
 // redraw while dots are on the map, so they pulse and fade
 function dotLoop() {
   if (app.dotTimer) return;
-  app.dotTimer = setInterval(() => { redraw(); if (!pulsesActive()) { clearInterval(app.dotTimer); app.dotTimer = 0; redraw(); } }, 80);
+  // the dots' rings spread while the timeline plays; paused, the pictures stand still (they don't age) and the map
+  // is not redrawn ten times a second for nothing, which made names and pictures flicker
+  app.dotTimer = setInterval(() => { redraw(); if (!pulsesActive() || !st.playing) { clearInterval(app.dotTimer); app.dotTimer = 0; redraw(); } }, 80);
 }
 function currentEvent(F) {
   if (!st.events) return null;
@@ -2192,35 +2478,265 @@ function workSource(x, s, y0) {
 // power plants and special zones (econ.js): loaded for the country mode the first time a switch is on
 // the small power plants arrive when the map is zoomed in far enough to show them
 onEconMore(region => { if (st.mode === region) { app.globe?.update(true); redraw(); } });
+// The keys to the plants' symbols and the grid's lines (#mapKeys): inside the card at the map's lower left, the
+// water and power panel in its mode and the legend elsewhere, above the panel's notes; put back whenever the card
+// is rebuilt
+// (the cards rebuild their content, which takes the keys out of the page: they are kept by reference and put back)
+function keyHost() { return isWater(st.mode) ? $('#resPanel') : $('#legend'); }
+function placeKeys() {
+  const k = KEYS, h = keyHost(); if (!k || !h) return;
+  k.hidden = [...k.children].every(c => c.hidden);
+  const before = h.querySelector(':scope > .note');
+  if (k.parentElement !== h || (before && k.nextElementSibling !== before)) h.insertBefore(k, before || null);
+}
+for (const id of ['#resPanel', '#legend']) { const h = $(id); if (h) new MutationObserver(() => { if (keyHost() === h && KEYS.parentElement !== h) placeKeys(); }).observe(h, { childList: true }); }
 // the power plants' symbols, under their switch while it is on: the fuel's colour and pictogram with its name
 function syncFuelLegend() {
-  const box = $('#fuelLegend'); if (!box) return;
-  const on = st.plants && !$('#lc-plants').closest('label').hidden;
-  box.hidden = !on; if (!on) return;
+  const box = keyEl('#fuelLegend'); if (!box) return;
+  const on = isWater(st.mode) && st.plants && !$('#lc-plants').closest('label').hidden;
+  box.hidden = !on; placeKeys(); if (!on) return;
   const col = st.langInfo.col, key = st.lang;
   if (box.dataset.lang === key) return;
   box.dataset.lang = key;
-  box.innerHTML = FUEL.map((f, i) => `<span><canvas data-f="${i}" width="36" height="36"></canvas>${esc(f[1 + col] || f[1])}</span>`).join('');
+  box.innerHTML = hBar('f') + FUEL.slice(0, 15).map((f, i) => `<span data-h="f${i}" title="${esc(t(st.lang).fuelTip)}"><canvas data-f="${i}" width="36" height="36"></canvas>${esc(f[1 + col] || f[1])}</span>`).join('');
   for (const c of box.querySelectorAll('canvas')) { const x = c.getContext('2d'); x.scale(2, 2); drawPlant(x, 9, 9, 16, +c.dataset.f, 0.95); }
+  syncHidden();
+}
+// the reservoir mode (reservoir.js): drawn when its outlines and readings are in; the panel shows when they are from
+// the other countries' water and power modes: their divisions as they are now (adminlayer.js)
+const ADM = new Map(), ADM_OF = { jpwater: 'japan', krwater: 'korea', cnwater: 'prc' };
+function ensureAdmin() {
+  const r = ADM_OF[st.mode]; if (!r || !st.admin || ADM.has(r)) return;
+  ADM.set(r, null);
+  latestAdmin(r).then(a => { ADM.set(r, a); app.globe?.update(true); redraw(); })
+    .catch(e => { console.warn('divisions', r, e); if ((ADM_TRY[r] = (ADM_TRY[r] || 0) + 1) < 4) setTimeout(() => { ADM.delete(r); ensureAdmin(); }, 1500); });   // (at boot the world data may not be in yet)
+}
+const ADM_TRY = {};
+app.admLayer = () => (ADM_OF[st.mode] && st.admin && ADM.get(ADM_OF[st.mode]) ? { adm: ADM.get(ADM_OF[st.mode]), col: st.langInfo.col, names: st.adminNames } : null);
+app.waterMode = () => isWater(st.mode);
+// the grid line under the pointer, drawn thick on its own canvas over the flat map (the map itself is not redrawn;
+// after each redraw of the map the line is found again among its new hit boxes)
+let hoverKey = null;
+function hoverLay() {
+  let c = document.getElementById('hoverLay');
+  if (!c) { c = document.createElement('canvas'); c.id = 'hoverLay'; $('#flat').after(c); }
+  const W = $('#flat').clientWidth, H = $('#flat').clientHeight, dpr = window.devicePixelRatio || 1;
+  if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  return g;
+}
+// the line under the pointer, with the other pieces OpenStreetMap split it into (grid.js chain)
+let hoverSet = null;
+function drawHoverGline(hits) {
+  const hs = hoverSet ? (hits || []).filter(x => x.gline && hoverSet.has(x.gline.key) && x.pts) : [];
+  const g = hoverLay(); if (!hs.length) return;
+  const h = hs[0];
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  g.beginPath(); for (const x of hs) x.pts.forEach((q, j) => (j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])));
+  g.lineWidth = h.w * 2.4 + 4; g.strokeStyle = 'rgba(255,255,255,0.95)'; g.stroke();
+  g.setLineDash(h.u ? [7, 4] : []); g.lineWidth = h.w * 2.4; g.strokeStyle = h.color; g.stroke(); g.setLineDash([]);
+}
+function hoverGline(key) {
+  if (key === hoverKey) return;
+  hoverKey = key;
+  if (key) { const c = key.lastIndexOf(':'), region = key.slice(0, c); hoverSet = new Set(gridChain(region, +key.slice(c + 1)).map(j => region + ':' + j)); } else hoverSet = null;
+  drawHoverGline(app.flat?.econHits);
+}
+app.onFlatDrawn = hits => { if (hoverKey || document.getElementById('hoverLay')) drawHoverGline(hits); };
+onLandings(() => redraw());
+app.schematicOn = () => st.mode === 'internet' && st.projection === 'schematic';   // the cables as a transit diagram: no base map
+app.resLayer = () => (st.mode === 'reservoir' ? { col: st.langInfo.col, zones: st.supply, links: st.links, plants: st.wplants, admin: st.admin, adminNames: st.adminNames, res: st.resOn } : null);
+onReservoirs(() => { syncResPanel(); app.globe?.update(true); redraw(); });
+function resRows(s) {
+  const T = t(st.lang), r = reading(s), u = ' ' + T.resUnit;
+  if (!r) return (s.osm && s.cap ? `<tr><th>${esc(T.resCap)}</th><td>${fmtN(s.cap, 0)}${u}</td></tr>` : '') + `<tr><td colspan="2">${esc(s.id ? T.resNoReading : s.osm ? T.resNoLive : T.resNotReported)}</td></tr>`;
+  const d = r.d == null ? '—' : (r.d >= 0 ? '+' : '−') + fmtN(Math.abs(r.d)) + u + (r.dh && r.dh !== 24 ? `（${r.dh} h）` : '');
+  return `<tr><th>${esc(T.resPct)}</th><td>${r.pct == null ? '—' : r.pct.toFixed(1) + '%'}</td></tr>
+    <tr><th>${esc(T.resStore)}</th><td>${fmtN(r.v)}${u}</td></tr>
+    <tr><th>${esc(T.resCap)}</th><td>${fmtN(r.cap)}${u}</td></tr>
+    <tr><th>${esc(T.resDelta)}</th><td>${d}</td></tr>
+    <tr><th>${esc(T.resLevel)}</th><td>${r.lv == null ? '—' : fmtN(r.lv) + ' m'}</td></tr>
+    <tr><th>${esc(T.resTime)}</th><td>${fmtT(r.t)}</td></tr>`;
+}
+// a reservoir's Wikipedia article (introduction and lead picture), looked up like an event's
+const resWiki = s => (s.w ? eventInfo({ n: [s.n], w: s.w, y: 'res' }, st.lang, st.langInfo.col, true) : Promise.resolve(null));
+const resPics = new Map();                    // name → thumbnail, once fetched: the hover box shows it at once
+const resTip = s => {
+  const pic = st.pics !== false && resPics.get(s.n);
+  if (s.w && !resPics.has(s.n)) {
+    resPics.set(s.n, null);
+    resWiki(s).then(i => {
+      resPics.set(s.n, i?.thumb || null);
+      const tip = $('#tip'); if (i?.thumb && st.pics !== false && !tip.hidden && tip.dataset.res === s.n && !tip.querySelector('img')) tip.querySelector('table')?.insertAdjacentHTML('beforebegin', `<img class="restipimg" src="${esc(i.thumb)}" alt="">`);
+    });
+  }
+  return `<b>${esc(s.n)}</b>${pic ? `<img class="restipimg" src="${esc(pic)}" alt="">` : ''}<table class="restip">${resRows(s)}</table>`;
+};
+function showRes(s) {
+  const T = t(st.lang), box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
+  box.innerHTML = `<button class="x" aria-label="close">×</button><h2>${esc(s.n)}</h2><p class="kind">${esc(T.resKind)}</p>
+    <table class="facts">${resRows(s)}</table><div class="evinfo"></div>
+    <p class="src">${esc(T.resSrc)}：<a href="${RES_SOURCES.hourly}" target="_blank" rel="noopener">${esc(T.resSrcHourly)}</a> · <a href="${RES_SOURCES.daily}" target="_blank" rel="noopener">${esc(T.resSrcDaily)}</a> · <a href="${RES_SOURCES.shape}" target="_blank" rel="noopener">${esc(T.resSrcShape)}</a>（${esc(T.resLicence)}）</p>${s.osm ? `<p class="src">${esc(T.resOsm)}：<a href="https://www.openstreetmap.org/${esc(s.osm)}" target="_blank" rel="noopener">OpenStreetMap</a>（© OpenStreetMap contributors, ODbL）</p>` : ''}`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+  if (!s.w) return;
+  box.dataset.ev = 'res:' + s.n;
+  const order = { 'zh-Hant': [0, 1, 2], 'zh-Hans': [0, 1, 2], en: [1, 0, 2], ja: [2, 1, 0] }[st.lang] || [1, 0, 2];
+  const arts = order.filter(i => s.w[i]).map(i => [['zh', 'en', 'ja'][i], s.w[i]]);
+  const url = ([l, ti]) => `https://${l}.wikipedia.org/${l === 'zh' ? (st.lang === 'zh-Hans' ? 'zh-cn' : 'zh-tw') : 'wiki'}/${encodeURIComponent(ti.replace(/ /g, '_'))}`;
+  box.querySelector('.evinfo').insertAdjacentHTML('afterend', `<p class="links">${esc(T.links)}：${arts.map(a => `<a href="${url(a)}" target="_blank" rel="noopener">${esc(a[1])}</a>`).join(' · ')}</p>`);
+  resWiki(s).then(info => {
+    const slot = box.querySelector('.evinfo'); if (!info || !slot || box.dataset.ev !== 'res:' + s.n) return;
+    const a = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+    slot.innerHTML = (info.thumb && st.pics ? `<figure class="evpic"><a href="${esc(info.page)}" target="_blank" rel="noopener"><img src="${esc(info.thumb)}" alt=""></a>
+        <figcaption>${T.artPhoto}：${esc(info.author || '—')} · ${esc(info.lic || '')} · ${a(info.page, 'Wikimedia Commons')}</figcaption></figure>` : '')
+      + (info.extract ? `<p class="desc">${esc(info.extract)}</p><p class="src">${T.wikiExcerpt(a(info.url, info.title), wikiLangName(info.url))}</p>` : '');
+  });
+}
+// supply areas, transfer mains and treatment plants: the same text for the tooltip (short) and the card
+function supplyHtml(ec, short) {
+  const T = t(st.lang), col = st.langInfo.col, D = supplyData();
+  if (ec.town) {
+    const p = ec.town, plants = (p.p || []).map(i => D?.plants[i]).filter(Boolean);
+    const shown = short ? plants.slice(0, 6) : plants;
+    return `<b>${esc(p.c + p.t)}</b><table class="restip"><tr><th>${esc(T.supRes)}</th><td>${p.r?.length ? p.r.map(esc).join('、') : esc(T.supNoRes)}</td></tr>
+      <tr><th>${esc(T.supPlants)}</th><td>${shown.map(x => esc(x.n) + (short ? '' : `（${esc(x.src)}）`)).join(short ? '、' : '<br>')}${plants.length > shown.length ? ` …${plants.length}` : ''}</td></tr></table>`;
+  }
+  if (ec.link) {
+    const L = ec.link, st0 = T.supStatus[L.status] || '';
+    return `<b>${esc(L.n[col] || L.n[0])}</b><table class="restip"><tr><th>${esc(T.supKind)}</th><td>${esc(LINK[L.kind]?.[1 + col] || '')}</td></tr>
+      <tr><th>${esc(T.supState)}</th><td>${esc(st0)}${L.y ? ` ${L.y}` : ''}</td></tr></table><p class="restipnote">${esc(L.d[col === 0 ? 0 : 1] || '')}</p>${short ? '' : `<p class="src">${esc(T.supSketch)}<br><a href="${esc(L.src)}" target="_blank" rel="noopener">${esc(T.supSrc)}</a></p>`}`;
+  }
+  const P = ec.wplant;
+  return `<b>${esc(P.n)}</b><table class="restip"><tr><th>${esc(T.supSource)}</th><td>${esc(P.src)}</td></tr>${short ? '' : `<tr><th>${esc(T.supArea)}</th><td>${esc(P.area || '—')}</td></tr>`}</table>`;
+}
+function showSupply(ec) {
+  const T = t(st.lang), box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
+  box.innerHTML = `<button class="x" aria-label="close">×</button><div class="supcard">${supplyHtml(ec, false)}</div>
+    <p class="src">${esc(T.supData)}：<a href="https://data.gov.tw/dataset/36602" target="_blank" rel="noopener">${esc(T.supDataName)}</a>（${esc(T.resLicence)}）</p>`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+}
+// the panel of the reservoir mode: when the readings are from, the total, the scale (blues only), the sources
+function syncResPanel() {
+  const box = $('#resPanel'); if (!box) return;
+  box.hidden = !isWater(st.mode); if (box.hidden) return;
+  if (st.mode !== 'reservoir') {                      // another country's: its title and its power plants
+    const T = t(st.lang);
+    box.innerHTML = `<h3>${esc(T.modes[st.mode])}</h3>${powerHtml(T)}<p class="note">${esc(T.waterNote)}</p>`;
+    floatPanel(box, 'res'); placeKeys(); syncHidden(); return;
+  }
+  const T = t(st.lang), S = resState();
+  let total = 0, cap = 0, n = 0, latest = 0;
+  for (const s of S.shapes || []) { const r = reading(s); if (!r || r.cap == null) continue; total += r.v; cap += r.cap; n++; latest = Math.max(latest, r.t); }
+  const scale = [0, 25, 50, 75, 100].map(p => `<i style="background:${waterColor(p)}"></i>`).join('');
+  box.innerHTML = `<h3>${esc(T.modes.reservoir)}</h3>
+    ${!st.resOn ? '' : S.error && !S.live ? `<p class="err">${esc(T.resFail)}</p>` : !S.live ? `<p>${esc(T.resLoading)}</p>` : `<p>${esc(T.resTotal)}：<b>${cap ? (total / cap * 100).toFixed(1) + '%' : '—'}</b>（${fmtN(total, 0)} / ${fmtN(cap, 0)} ${esc(T.resUnit)}，${n} ${esc(T.resCount)}）<br>${esc(T.resLatest)}：${fmtT(latest)}${S.error ? ` <span class="err">${esc(T.resStale)}</span>` : ''}</p>`}
+    ${st.resOn ? `<div class="resscale"><span>0%</span>${scale}<span>100%</span></div>` : ''}
+    ${st.links ? `<div class="reslinks">${Object.values(LINK).map(l => `<span><i style="background:${l[0]}"></i>${esc(l[1 + st.langInfo.col])}</span>`).join('')}<span><i class="dash"></i>${esc(T.supPlanned)}</span></div>` : ''}
+    ${powerHtml(T)}
+    ${st.resOn || st.supply ? `<p class="note">${st.resOn ? esc(T.resNote) : ''}${st.supply ? ' ' + esc(T.supNote) : ''}</p>` : ''}`;
+  floatPanel(box, 'res'); placeKeys(); syncHidden();
+}
+// installed capacity by fuel, as one bar split by share and a list (the power plants switch)
+function powerHtml(T) {
+  if (!st.plants) return '';
+  const od = st.mode !== 'reservoir' ? officialData(powerRegion()) : null;
+  let by = od ? Object.entries(od.nat).map(([f, mw]) => [+f, mw]).sort((a, b) => b[1] - a[1]) : capacityByFuel(powerRegion(), new Date().getFullYear());
+  if (!by?.length) return '';
+  // solar and wind: the agency's national monthly figures (or the counties' sums) in place of the plant list's
+  const rn = st.mode === 'reservoir' ? renewData() : null, nat = rn?.nat, swap = (f, mw) => { if (!(mw > 0)) return; by = by.filter(([g]) => g !== f); by.push([f, mw]); };
+  if (rn) {
+    const sum = kind => Object.values(rn.county?.[kind]?.v || {}).reduce((t, v) => t + (kind === 'wind' ? (v.on || 0) + (v.off || 0) : v.mw || 0), 0);
+    swap(SOLAR, nat?.solar ?? sum('solar')); swap(WIND, nat?.wind ?? sum('wind'));
+    by.sort((a, b) => b[1] - a[1]);
+  }
+  const total = by.reduce((t, [, mw]) => t + mw, 0), col = st.langInfo.col, name = f => FUEL[f][1 + col] || FUEL[f][1];
+  const gw = mw => (mw >= 1000 ? (mw / 1000).toFixed(2) + ' GW' : Math.round(mw) + ' MW');
+  return `<h4>${esc(T.powCap)}：${gw(total)}</h4>
+    <div class="powbar">${by.map(([f, mw]) => `<i data-h="f${f}" style="background:${FUEL[f][0]};width:${(mw / total * 100).toFixed(2)}%" title="${esc(name(f))} ${gw(mw)}"></i>`).join('')}</div>
+    <div class="powlist">${by.map(([f, mw]) => `<span data-h="f${f}" title="${esc(T.fuelTip)}"><i style="background:${FUEL[f][0]}"></i>${esc(name(f))} ${gw(mw)}（${(mw / total * 100).toFixed(1)}%）</span>`).join('')}</div>
+    <p class="note">${rn ? esc(T.powNoteRn) + ' ' + esc(nat ? T.rnPanelNat.replace('{ym}', nat.ym) : T.rnPanelCounty) : od ? offNote(od, T) : esc(T.powNote)}</p>`;
+}
+// the agencies' figures (official.js): where they are from, and a region's card
+const offLink = x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>（${esc(x.d)}）`;
+function offNote(od, T) {
+  const kinds = od.regKinds.map(f => FUEL[f][1 + st.langInfo.col] || FUEL[f][1]).join(T.cmpSep);
+  return `${esc(T.offNat)}：${offLink(od.src)}${od.regSrc ? `<br>${esc(T.offReg.replace('{k}', kinds))}：${offLink(od.regSrc)}` : '<br>' + esc(T.offRegSame.replace('{k}', kinds))}
+    <br>${esc(T.offMap.replace('{k}', kinds))}${st.mode === 'krwater' ? '<br>' + esc(T.offKorea) : ''}${st.mode === 'jpwater' ? '<br>' + esc(T.offJapan) : ''}`;
+}
+function oregTip(o) { const d = officialData(o.region), r = d.reg[o.key]; return `${regionName(r, st.langInfo.col)} ${FUEL[o.f][1 + st.langInfo.col] || FUEL[o.f][1]} ${fmtMW(r.v[o.f])}`; }
+function showOreg(o) {
+  const T = t(st.lang), col = st.langInfo.col, d = officialData(o.region), r = d.reg[o.key], f = o.f, mw = r.v[f], name = g => FUEL[g][1 + col] || FUEL[g][1];
+  const all = Object.values(d.reg).map(x => x.v[f] || 0), rank = all.filter(x => x > mw).length + 1, sum = all.reduce((a, b) => a + b, 0);
+  const by = Object.entries(r.v).map(([g, x]) => [+g, x]).sort((a, b) => b[1] - a[1]), tot = by.reduce((a, [, x]) => a + x, 0);
+  const box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
+  box.innerHTML = `<button class="x" aria-label="close">×</button>
+    <h2><i class="fueldot" style="background:${FUEL[f][0]}"></i>${esc(regionName(r, col))}</h2>
+    <p class="kind">${esc(name(f))}・${esc(T.offKind)}</p>
+    <table class="facts"><tr><th>${esc(T.plantCap)}</th><td>${fmtMW(mw)}（${esc(T.offRank(rank, all.length, (mw / sum * 100).toFixed(1)))}）</td></tr>
+    ${r.parts ? `<tr><th>${esc(T.offCentral)}</th><td>${fmtMW(r.parts.c)}</td></tr><tr><th>${esc(T.offDistrib)}</th><td>${fmtMW(r.parts.d)}</td></tr>` : ''}</table>
+    ${by.length > 1 ? `<h4>${esc(T.offAll)}：${fmtMW(tot)}</h4><div class="powbar">${by.map(([g, x]) => `<i style="background:${FUEL[g][0]};width:${(x / tot * 100).toFixed(2)}%" title="${esc(name(g))} ${fmtMW(x)}"></i>`).join('')}</div>
+      <div class="powlist">${by.map(([g, x]) => `<span><i style="background:${FUEL[g][0]}"></i>${esc(name(g))} ${fmtMW(x)}</span>`).join('')}</div>` : ''}
+    <p class="src">${esc(T.rnSrc.split(/[：:]/)[0])}：${offLink(d.regSrc || d.src)}<br>${esc(T.offShape)}</p>`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+}
+// solar and wind by county (renew.js): the hover text, and the card with the figures, the year before and the trend
+const rnKind = (kind, T) => (kind === 'solar' ? T.rnSolar : T.rnWind);
+const rnTotal = (kind, v) => (kind === 'wind' ? (v.on || 0) + (v.off || 0) : v.mw || 0);
+const rnCounty = n => (st.lang === 'zh-Hans' ? n : n.replace(/^台/, '臺'));
+function renewTip(c) { const T = t(st.lang); return `${rnCounty(c.n)} ${rnKind(c.kind, T)} ${fmtMW(rnTotal(c.kind, c.v))}`; }
+function showRenew(c) {
+  const T = t(st.lang), rn = renewData(), meta = rn.county[c.kind], v = c.v, mw = rnTotal(c.kind, v), f = FUEL[c.kind === 'solar' ? SOLAR : WIND];
+  const box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
+  const prev = v.hist?.length > 1 ? v.hist[v.hist.length - 2] : null, d = prev ? mw - prev[1] : null;
+  const max = Math.max(...(v.hist || []).map(h => h[1]), 1);
+  const rank = Object.entries(meta.v).map(([n, x]) => [n, rnTotal(c.kind, x)]).sort((a, b) => b[1] - a[1]).findIndex(([n]) => n.replace(/臺/g, '台') === c.n) + 1;
+  const all = Object.values(meta.v).reduce((t, x) => t + rnTotal(c.kind, x), 0);
+  box.innerHTML = `<button class="x" aria-label="close">×</button>
+    <h2><i class="fueldot" style="background:${f[0]}"></i>${esc(rnCounty(c.n))}</h2>
+    <p class="kind">${esc(rnKind(c.kind, T))}・${esc(T.rnUpTo.replace('{from}', meta.from).replace('{y}', meta.y))}</p>
+    <table class="facts"><tr><th>${esc(T.rnCap[c.kind])}</th><td>${fmtMW(mw)}（${esc(T.rnRank(rank, (mw / all * 100).toFixed(1)))}）</td></tr>
+    ${c.kind === 'wind' ? `<tr><th>${esc(T.rnOn)}</th><td>${fmtMW(v.on || 0)}</td></tr><tr><th>${esc(T.rnOff)}</th><td>${fmtMW(v.off || 0)}</td></tr>` : ''}
+    ${v.n != null ? `<tr><th>${esc(T.rnCases)}</th><td>${v.n.toLocaleString()}</td></tr>` : ''}
+    ${d != null ? `<tr><th>${esc(T.rnChange.replace('{y}', meta.y))}</th><td>${fmtMW(Math.max(0, d))}</td></tr>` : ''}</table>
+    ${v.hist?.length > 2 ? `<div class="rnhist">${v.hist.map(([y, x]) => `<span title="${y}：${fmtMW(x)}"><i style="height:${(x / max * 100).toFixed(1)}%;background:${f[0]}"></i><b>${String(y).slice(2)}</b></span>`).join('')}</div>` : ''}
+    ${c.kind === 'solar' && rn.nat ? `<p class="note">${esc(T.rnApproved.replace('{ym}', rn.nat.ym).replace('{mw}', fmtMW(rn.nat.solar)))}</p>` : ''}
+    <p class="src">${esc(T.rnSrc)}：<a href="${esc(meta.u)}" target="_blank" rel="noopener">${esc(meta.t)}</a>（${esc(T.resLicence)}）<br>${esc(T.rnShape)}</p>`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+}
+// a solar farm mapped as an area in OpenStreetMap
+const farmName = fm => fm.n || t(st.lang).farmKind;
+function showFarm(fm) {
+  const T = t(st.lang), box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
+  box.innerHTML = `<button class="x" aria-label="close">×</button>
+    <h2><i class="fueldot" style="background:${FUEL[SOLAR][0]}"></i>${esc(farmName(fm))}</h2>
+    <p class="kind">${esc(T.farmKind)}${fm.c2 ? '・' + esc(rnCounty(fm.c2)) : ''}</p>
+    <table class="facts">${fm.mw ? `<tr><th>${esc(T.plantCap)}</th><td>${fmtMW(fm.mw)}</td></tr>` : ''}
+    <tr><th>${esc(T.farmArea)}</th><td>${fm.ha.toLocaleString()} ha</td></tr>
+    ${fm.o ? `<tr><th>${esc(T.plantOwner)}</th><td>${esc(fm.o)}</td></tr>` : ''}
+    ${fm.a ? `<tr><th>${esc(T.plantYear)}</th><td>${esc(fm.a)}</td></tr>` : ''}</table>
+    <p class="src">${esc(T.farmSrc)}：<a href="https://www.openstreetmap.org/${esc(fm.u)}" target="_blank" rel="noopener">OpenStreetMap</a></p>`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+  if (fm.w) { wikiLinksAndPicture(box, fm.w, T); wikiIntro(box, fm.w, fm.u); }
 }
 // dams and the high-voltage grid (grid.js): loaded for the country mode the first time a switch is on
-function ensureGrid() { if (GRID_REGIONS.has(st.mode) && (st.dams || st.grid)) loadGrid(st.mode, st.grid).then(() => { syncGridLegend(); app.globe?.update(true); redraw(); }); }
-const GRID_REGIONS = new Set(['taiwan', 'china', 'prc', 'japan', 'korea', 'vietnam', 'thailand', 'indonesia', 'philippines', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'russia', 'poland', 'germany', 'france', 'uk', 'spain', 'italy', 'usa', 'mexico', 'brazil', 'argentina']);
-app.gridLayer = () => (GRID_REGIONS.has(st.mode) && (st.dams || st.grid) && gridData(st.mode)
-  ? { region: st.mode, dams: st.dams, grid: st.grid, year: isChina() ? regionYearMonth(reg(), st.cm)[0] + (regionYearMonth(reg(), st.cm)[1] - 1) / 12 : st.year, col: st.langInfo.col } : null);
+function ensureGrid() { if (gridMode() && (damsOn() || st.grid || st.subs)) loadGrid(powerRegion(), st.grid).then(() => { syncGridLegend(); app.globe?.update(true); redraw(); }); }
+app.gridLayer = () => (gridMode() && (damsOn() || st.grid || st.subs) && gridData(powerRegion())
+  ? { region: powerRegion(), dams: damsOn(), grid: st.grid, subs: st.subs, year: isChina() ? regionYearMonth(reg(), st.cm)[0] + (regionYearMonth(reg(), st.cm)[1] - 1) / 12 : st.year, col: st.langInfo.col } : null);
 // the voltage classes of the lines, under the grid switch while it is on
 function syncGridLegend() {
-  const box = $('#gridLegend'); if (!box) return;
-  const on = (st.grid || st.dams) && !$('#lc-grid').closest('label').hidden;
-  box.hidden = !on; if (!on) return;
-  const s = t(st.lang), key = st.lang + (st.grid ? 'g' : '') + (st.dams ? 'd' : '') + (gridData(st.mode)?.kv || '');
+  const box = keyEl('#gridLegend'); if (!box) return;
+  const on = gridMode() && ((st.grid && !$('#lc-grid').closest('label').hidden) || (st.subs && !$('#lc-subs').closest('label').hidden) || damsOn());
+  box.hidden = !on; placeKeys(); if (!on) return;
+  const s = t(st.lang), key = st.lang + (st.grid ? 'g' : '') + (st.subs ? 's' : '') + (damsOn() ? 'd' : '') + (gridData(powerRegion())?.kv || '');
   if (box.dataset.key === key) return;
   box.dataset.key = key;
-  const kv = gridData(st.mode)?.kv;
-  const cls = KV_CLASS.map((c, i) => `<span><i style="background:${c[1]};height:${Math.max(2, c[2])}px"></i>${i === KV_CLASS.length - 1 && kv ? `${kv}–299 kV` : c[3]}</span>`).join('');
-  box.innerHTML = (st.dams ? `<span><canvas data-k="dam" width="36" height="36"></canvas>${esc(s.damKind)}</span>` : '')
-    + (st.grid ? `<span><canvas data-k="sub" width="36" height="36"></canvas>${esc(s.subKind)}</span>${cls}<small>${esc(s.gridNote.replace('{y}', GRID_FROM))}</small>` : '');
+  const kv = gridData(powerRegion())?.kv;
+  const cls = hBar('v') + KV_CLASS.map((c, i) => `<span data-h="v${i}" title="${esc(s.fuelTip)}"><i style="background:${c[1]};height:${Math.max(2, c[2])}px"></i>${i === KV_CLASS.length - 1 && kv ? `${kv}–299 kV` : c[3]}</span>`).join('');
+  box.innerHTML = (damsOn() ? `<span><canvas data-k="dam" width="36" height="36"></canvas>${esc(s.damKind)}</span>` : '')
+    + (st.subs ? `<span><canvas data-k="sub" width="36" height="36"></canvas>${esc(s.subKind)}</span>` : '') + (st.grid ? cls : '')
+    + (st.grid || st.subs ? `<small>${esc(s.gridNote.replace('{y}', GRID_FROM))}</small>` : '');
   for (const c of box.querySelectorAll('canvas')) { const x = c.getContext('2d'); x.scale(2, 2); c.dataset.k === 'dam' ? drawDam(x, 9, 9, 14) : drawSub(x, 9, 9, 11, 345); }
+  syncHidden();
 }
 function showDam(m) {
   const s = t(st.lang), col = st.langInfo.col, name = m.n[col] || m.n[0] || m.n[1] || m.n[3];
@@ -2247,16 +2763,89 @@ function showSub(x) {
     <p class="src">${esc(s.gridSrc)}：<a href="https://www.openstreetmap.org/${esc(x.u)}" target="_blank" rel="noopener">OpenStreetMap</a></p>`;
   box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
 }
-function ensureEcon() { if (REGIONS.includes(st.mode) && (st.plants || st.zones)) loadEcon(st.mode).then(() => { app.globe?.update(true); redraw(); }); }
-app.econLayer = () => (REGIONS.includes(st.mode) && (st.plants || st.zones) && econData(st.mode)
-  ? { region: st.mode, plants: st.plants, zones: st.zones, year: isChina() ? regionYearMonth(reg(), st.cm)[0] + (regionYearMonth(reg(), st.cm)[1] - 1) / 12 : st.year, col: st.langInfo.col } : null);
+// a transmission line (grid.js): its name where OpenStreetMap has one, its voltage, overhead or a cable
+// u: 2 undersea, 1 underground (older data: 1 for either, hence the joint name when the kind is not known)
+const glineCab = (s, l) => (l.u === 2 ? s.glineSea : l.u === 1 ? s.glineUnder : s.glineCable);
+function glineTip(l) { const s = t(st.lang), col = st.langInfo.col, n = l.n && (l.n[col] || l.n[1] || l.n[0]); return `${n || s.glineKind}（${l.v} kV${l.u ? '・' + glineCab(s, l) : ''}）`; }
+function showGline(l) {
+  const s = t(st.lang), col = st.langInfo.col, n = l.n && (l.n[col] || l.n[1] || l.n[0]);
+  const box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
+  box.innerHTML = `<button class="x" aria-label="close">×</button>
+    <h2>${esc(n || s.glineKind)}</h2>
+    <p class="kind">${esc(l.u ? glineCab(s, l) : s.glineKind)}</p>
+    <table class="facts"><tr><th>${esc(s.subVolt)}</th><td>${l.v} kV</td></tr></table>
+    <p class="src">${esc(s.gridSrc)}：<a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a></p>`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+}
+function ensureEcon() {
+  if ((REGIONS.includes(st.mode) || isWater(st.mode)) && (st.plants || st.zones)) loadEcon(powerRegion()).then(() => { app.globe?.update(true); redraw(); if (isWater(st.mode)) syncResPanel(); });
+  if (st.mode === 'reservoir' && st.plants) loadRenew().then(d => { if (!d) return; app.globe?.update(true); redraw(); syncResPanel(); });
+  ensureAdmin();
+  if (isWater(st.mode) && st.mode !== 'reservoir' && st.plants) loadOfficial(powerRegion()).then(d => { if (!d) return; app.globe?.update(true); redraw(); syncResPanel(); });
+}
+// key terrain (geo.js): the country modes that have it, under its own switch
+app.geoLayer = () => (st.geo && geoFor(st.mode).length ? { mode: st.mode, col: st.langInfo.col } : null);
+function showGeo(p) {
+  const s = t(st.lang), col = st.langInfo.col, K = GEO_KIND[p.k], box = $('#info');
+  delete box.dataset.disputed; box.dataset.sticky = '1';
+  const order = { 'zh-Hant': [0, 1, 2], 'zh-Hans': [0, 1, 2], en: [1, 0, 2], ja: [2, 1, 0] }[st.lang] || [1, 0, 2];
+  const url = (l, ti) => `https://${l}.wikipedia.org/${l === 'zh' ? (st.lang === 'zh-Hans' ? 'zh-cn' : 'zh-tw') : 'wiki'}/${encodeURIComponent(ti.replace(/ /g, '_'))}`;
+  const links = order.filter(i => p.w[i]).map(i => `<a href="${url(['zh', 'en', 'ja'][i], p.w[i])}" target="_blank" rel="noopener">${esc(p.w[i])}</a>`).join(' · ');
+  // the events of this mode it bears on (in the table's order)
+  const R = store.regions?.[st.mode], evs = R ? (R.allEvents || R.events || []).filter(e => p.ev.includes(e.n[1])) : [];
+  box.innerHTML = `<button class="x" aria-label="close">×</button>
+    <h2><span class="star" style="color:${K[0]}">${K[1]}</span>${esc(p.n[col] || p.n[1])}</h2>
+    <p class="kind">${esc(K[2 + col] || K[2])}</p>
+    <p class="desc">${esc(p.d[col] || p.d[1])}</p>
+    ${evs.length ? `<p class="kind">${esc(s.geoEvents)}</p><ul class="geoev">${evs.map((e, i) => { const [y, mo] = regionYearMonth(R, e.m); return `<li><button type="button" data-i="${i}">${esc(s.ym(y, mo))}　${esc(e.n[col] || e.n[1])}</button></li>`; }).join('')}</ul>` : ''}
+    ${links ? `<p class="links">${esc(s.links)}：${links}</p>` : ''}
+    <p class="src">${esc(s.geoSrc)}</p>`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+  for (const b of box.querySelectorAll('.geoev button')) b.onclick = () => {
+    const e = evs[+b.dataset.i], [y, mo] = regionYearMonth(R, e.m);
+    st.transition = 'jump'; setMonth(e.m, false); showEvent({ ...e, when: s.ym(y, mo), regional: true }); pulseEvent({ ...e, regional: true });
+  };
+}
+app.econLayer = () => (isWater(st.mode)
+  ? (st.plants && econData(powerRegion()) ? { region: powerRegion(), plants: true, zones: false, prop: true, retired: st.retired, year: new Date().getFullYear(), col: st.langInfo.col } : null)
+  // the country modes: the special zones only (the plants, without the years most of them opened and closed, are
+  // the water and power modes')
+  : REGIONS.includes(st.mode) && st.zones && econData(st.mode)
+  ? { region: st.mode, plants: false, zones: st.zones, year: isChina() ? regionYearMonth(reg(), st.cm)[0] + (regionYearMonth(reg(), st.cm)[1] - 1) / 12 : st.year, col: st.langInfo.col } : null);
+// several plants on one site (the water and power mode draws them as one circle): their total, each fuel's share and
+// each plant
+function showSite(p) {
+  const s = t(st.lang), col = st.langInfo.col, g = p.site, fuelName = f => FUEL[f][1 + col] || FUEL[f][1];
+  const mw = v => (v >= 1000 ? (v / 1000).toFixed(2) + ' GW' : Math.round(v).toLocaleString() + ' MW');
+  const box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
+  box.innerHTML = `<button class="x" aria-label="close">×</button>
+    <h2>${esc(plantName(g.parts.find(q => q.w) || g.main, col))}</h2>
+    <p class="kind">${esc(s.plantKind)}・${g.fuels.map(([f]) => esc(fuelName(f))).join('、')}</p>
+    <table class="facts"><tr><th>${s.plantCap}</th><td>${mw(g.mw)}</td></tr>
+    ${g.fuels.map(([f, v]) => `<tr><th><i class="fueldot" style="background:${FUEL[f][0]}"></i>${esc(fuelName(f))}</th><td>${mw(v)}（${(v / g.mw * 100).toFixed(1)}%）</td></tr>`).join('')}</table>
+    <p class="kind">${esc(s.siteParts)}</p>
+    <ul class="siteparts">${g.parts.map(q => `<li><i class="fueldot" style="background:${FUEL[q.f][0]}"></i>${esc(plantName(q, col))}：${esc(fuelName(q.f))} ${mw(q.mw)}，${esc(s.plantYear)} ${q.k ? q.a : '—'}</li>`).join('')}</ul>
+    <p class="src">${esc(g.parts.some(q => q.s === 'OpenStreetMap') ? s.plantSrcOsm : s.plantSrc)}</p>`;
+  box.hidden = false; box.querySelector('.x').onclick = () => hideInfo();
+  const w = g.parts.find(q => q.w)?.w; if (w) { wikiLinksAndPicture(box, w, s); wikiIntro(box, w, g.main.n); }
+}
+// the introduction of an item's Wikipedia article (in the reader's language where there is one), under its facts
+function wikiIntro(box, w, key) {
+  const tag = 'intro:' + key; box.dataset.ev = tag;
+  eventInfo({ n: [key], w, y: 'wiki' }, st.lang, st.langInfo.col, true).then(info => {
+    if (!info?.extract || box.dataset.ev !== tag || box.hidden) return;
+    const a = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`, T = t(st.lang);
+    box.querySelector('table.facts').insertAdjacentHTML('afterend', `<p class="desc">${esc(info.extract)}</p><p class="src">${T.wikiExcerpt(a(info.url, info.title), wikiLangName(info.url))}</p>`);
+  });
+}
 function showPlant(p) {
-  const s = t(st.lang), col = st.langInfo.col, d = econData(st.mode), fuel = FUEL[p.f];
+  if (p.site) return showSite(p);
+  const s = t(st.lang), col = st.langInfo.col, d = econData(powerRegion()), fuel = FUEL[p.f];
   const fuelName = f => FUEL[f][1 + col] || FUEL[f][1];
   const src = d?.sources?.[p.s];
   const box = $('#info'); delete box.dataset.disputed; box.dataset.sticky = '1';
   box.innerHTML = `<button class="x" aria-label="close">×</button>
-    <h2><span class="plantbadge" data-f="${p.f}"></span>${esc(p.n)}</h2>
+    <h2><span class="plantbadge" data-f="${p.f}"></span>${esc(plantName(p, col))}</h2>${plantName(p, col) !== p.n ? `<p class="alt">${esc(p.n)}</p>` : ''}
     <p class="kind">${esc(s.plantKind)}・${esc(fuelName(p.f))}${p.of?.length ? '（' + p.of.map(fuelName).map(esc).join('、') + '）' : ''}</p>
     <table class="facts"><tr><th>${s.plantCap}</th><td>${p.mu ? esc(s.plantCapUnknown) : p.mw.toLocaleString() + ' MW'}</td></tr>
     <tr><th>${s.plantYear}</th><td>${p.k ? p.a : esc(s.plantYearUnknown.replace('{y}', p.a))}</td></tr>
@@ -2267,7 +2856,7 @@ function showPlant(p) {
   // the symbol as on the map
   { const b = box.querySelector('.plantbadge'); const c = document.createElement('canvas'); c.width = c.height = 40; b.append(c); const x = c.getContext('2d'); x.scale(2, 2); drawPlant(x, 10, 10, 17, p.f, 1); }
   // its Wikipedia articles (plant-wiki.mjs) and the picture of one of them
-  if (p.w) wikiLinksAndPicture(box, p.w, s);
+  if (p.w) { wikiLinksAndPicture(box, p.w, s); wikiIntro(box, p.w, p.n); }
 }
 // links to an item's articles w = [zh, en, ja, 'xx:Title'] (in the reader's language first) and the picture of one
 function wikiLinksAndPicture(box, w, s) {
@@ -2390,6 +2979,7 @@ function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.has('y')) st.year = +h.get('y');
   if (PROJECTIONS.includes(h.get('p'))) st.projection = h.get('p');
+  if (st.projection === 'schematic' && (h.get('m') || st.mode) !== 'internet') st.projection = 'equirect';
   if (BASES.includes(h.get('b'))) { st.basemap = h.get('b'); app.baseChosen = true; }
   if (h.has('v')) st.pov = h.get('v');
   if (MODES.includes(h.get('m'))) st.mode = h.get('m');
