@@ -2,7 +2,7 @@
 //   台灣自來水公司供水轄區資訊 (data.gov.tw 36602, 政府資料開放授權條款－第1版): every treatment plant with its
 //     position (TWD97), the area it mainly supplies (free text) and its raw water source (free text);
 //   township outlines: 內政部 鄉鎮市區界線, through the npm package taiwan-atlas (towns-10t.json);
-//   links.tsv beside this script: the cross-region transfer mains, drawn as sketches with their sources.
+//   links.tsv beside this script: the cross-region transfer mains with their sources; those whose roads the documents name are drawn on them (OpenStreetMap), the rest as sketches.
 // For each plant the raw water source is read for a reservoir's name (the reservoirs of reservoirs.json), else the
 // source's kind (river, groundwater, sea water …); the townships named in its supply area are found by name (a name
 // that several counties share, such as 東區, counts only within the county the text or the plant is in). A township
@@ -132,8 +132,10 @@ const props = TG.map((g, i) => {
 TG.forEach((g, i) => { g.properties = props[i]; });
 // links.tsv
 const links = fs.readFileSync(path.join(HERE, 'links.tsv'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => {
-  const [id, kind, status, year, route, zh, en, ja, dzh, den, src] = l.split('\t');
-  return { id, kind, status, y: year ? +year : null, p: route.trim().split(/\s+/).map(t => t.split(',').map(Number)), n: [en, zh, zh, ja], d: [den, dzh], src };
+  const [id, kind, status, year, route, zh, en, ja, dzh, den, src, km, acc, rzh, ren, rsrc] = l.split('\t');
+  // acc: road (drawn on the roads or canals the documents name), part, or sketch (straight lines between the works)
+  return { id, kind, status, y: year ? +year : null, p: route.trim().split(/\s+/).map(t => t.split(',').map(Number)), n: [en, zh, zh, ja], d: [den, dzh], src,
+    ...(km ? { km: +km } : {}), acc: acc || 'sketch', ...(rzh ? { r: [ren, rzh] } : {}), ...(rsrc ? { rs: rsrc } : {}) };
 });
 const out = { made: new Date().toISOString().slice(0, 10), plants, towns: { type: 'Topology', transform: towns.transform, arcs: towns.arcs, objects: { towns: towns.objects.towns } }, links };
 fs.writeFileSync(OUT, JSON.stringify(out));

@@ -2607,7 +2607,7 @@ function supplyHtml(ec, short) {
   if (ec.link) {
     const L = ec.link, st0 = T.supStatus[L.status] || '';
     return `<b>${esc(L.n[col] || L.n[0])}</b><table class="restip"><tr><th>${esc(T.supKind)}</th><td>${esc(LINK[L.kind]?.[1 + col] || '')}</td></tr>
-      <tr><th>${esc(T.supState)}</th><td>${esc(st0)}${L.y ? ` ${L.y}` : ''}</td></tr></table><p class="restipnote">${esc(L.d[col === 0 ? 0 : 1] || '')}</p>${short ? '' : `<p class="src">${esc(T.supSketch)}<br><a href="${esc(L.src)}" target="_blank" rel="noopener">${esc(T.supSrc)}</a></p>`}`;
+      <tr><th>${esc(T.supState)}</th><td>${esc(st0)}${L.y ? ` ${L.y}` : ''}</td></tr>${L.km ? `<tr><th>${esc(T.supLen)}</th><td>${L.km} km</td></tr>` : ''}</table><p class="restipnote">${esc(L.d[col === 0 ? 0 : 1] || '')}</p>${short || !L.r ? '' : `<p class="restipnote">${esc(L.r[col === 0 ? 0 : 1])}</p>`}${short ? '' : `<p class="src">${esc(L.acc === 'road' ? T.supRoad : L.acc === 'part' ? T.supPart : T.supSketch)}<br><a href="${esc(L.src)}" target="_blank" rel="noopener">${esc(T.supSrc)}</a>${L.rs ? `・<a href="${esc(L.rs)}" target="_blank" rel="noopener">${esc(T.supRouteSrc)}</a>` : ''}</p>`}`;
   }
   const P = ec.wplant;
   return `<b>${esc(P.n)}</b><table class="restip"><tr><th>${esc(T.supSource)}</th><td>${esc(P.src)}</td></tr>${short ? '' : `<tr><th>${esc(T.supArea)}</th><td>${esc(P.area || '—')}</td></tr>`}</table>`;
