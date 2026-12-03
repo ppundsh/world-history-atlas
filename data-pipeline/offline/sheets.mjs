@@ -34,7 +34,7 @@ const monthYear = (start, m) => start[0] + Math.floor((m + start[1] - 1) / 12);
 const cut = s => (s || '').split(/[（(、,]/)[0].trim();
 const LANGS = { 'zh-Hant': { wl: 'zh', col: 1 }, 'zh-Hans': { wl: 'zh', col: 2 }, en: { wl: 'en', col: 0 }, ja: { wl: 'ja', col: 3 } };
 const REGIONS = ['china', 'qing', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'germany', 'poland', 'italy', 'spain', 'india', 'prc', 'usa', 'france', 'egypt', 'iran', 'turkey', 'uk', 'mexico', 'morocco', 'brazil', 'argentina', 'thailand', 'indonesia', 'philippines'];
-const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster', 'popculture'];
+const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster', 'popculture', 'color'];
 
 // events (keyed like fetch.mjs / eventinfo.js)
 const { WORLD_EVENTS, MODE_EVENTS = {} } = await import(new URL('src/worldEvents.gen.js', ROOT));
@@ -57,6 +57,7 @@ for (const t of THEMES) {
   for (const x of [...(T.points || []), ...(T.areas || [])]) {
     if (x.q && x.a != null) qYear.set(x.q, Math.min(qYear.get(x.q) ?? Infinity, x.a));
     if (x.w?.[1] || x.w?.[0]) page(x.w[1] ? 'en' : 'zh', x.w[1] || x.w[0], x.a);
+    if (typeof x.img === 'string') at(x.img, x.a);          // the colour mode's own Commons pictures
   }
 }
 const eventKey = (ev, lang) => lang + '|' + (ev.n?.[0] || '') + '|' + (ev.y ?? ev.m ?? '');

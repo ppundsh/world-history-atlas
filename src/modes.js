@@ -410,7 +410,7 @@ export function regimeShares(feats, year) {
 
 // ---- art-history mode (data-pipeline/art/movements.tsv): the political map in pale tones, with the art
 // movements, schools and centres active in the year as clickable ✦ markers coloured by tradition
-export const ART_SYM = { arch: '⌂', person: '❖' };
+export const ART_SYM = { arch: '⌂', person: '❖', sculpt: '◆' };
 export const ART_COLORS = { west: '#3f51b5', eastasia: '#c62828', southasia: '#ef6c00', islam: '#00897b', americas: '#558b2f', africa: '#b8860b', oceania: '#8e24aa', ancient: '#6d4c41' };
 export async function loadArt() {
   if (store.art) return store.art;
@@ -448,10 +448,10 @@ function artFrame(st) {
 export const WORK_ICON = { dam: '🌊', hydro: '💧', power: '🏭', nuclear: '☢️', wind: '🌬️', solar: '☀️', bridge: '🌉', port: '⚓', airport: '✈️', tunnel: '⛰️', space: '🚀', industry: '🏗️', metro: '🚇', water: '🚰', stadium: '🏟️', rail: '🚂', hsr: '🚄', highway: '🛣️', road: '🚌', canal: '🛳️', pipeline: '🛢️', fiber: '🌐', cable: '🔌', datacenter: '🖥️', ixp: '🔀', grid: '⚡' };
 // themed modes whose areas and points show the lead picture of their Wikipedia article beside the marker (as the
 // finance mode's banks and exchanges do): disasters and the Internet's sites. English article first, then Chinese.
-const MARKER_PICS = new Set(['disaster', 'internet', 'popculture']);
+const MARKER_PICS = new Set(['disaster', 'internet', 'popculture', 'color']);
 // modes whose areas last to the present (the popular culture mode: a tea region stays a tea region): only the
 // newest few carry their picture at a time, so pictures come in as things begin and give way to newer ones
-const PIC_CAP = { popculture: 12 };
+const PIC_CAP = { popculture: 12, color: 18 };
 const wikiPicture = w => (w?.[1] ? pagePicture(w[1], 'en') : w?.[0] ? pagePicture(w[0], 'zh') : null);
 export const WORK_COLOR = { dam: '#0277bd', hydro: '#0288d1', power: '#6d4c41', nuclear: '#e6a100', wind: '#26a69a', solar: '#f9a825', bridge: '#546e7a', port: '#1565c0', airport: '#5e35b1', tunnel: '#795548', space: '#283593', industry: '#455a64', metro: '#00897b', water: '#039be5', stadium: '#8e24aa', rail: '#37474f', hsr: '#d32f2f', highway: '#ef6c00', road: '#8d6e63', canal: '#1976d2', pipeline: '#616161', fiber: '#7b1fa2', cable: '#00838f', datacenter: '#3949ab', ixp: '#7b1fa2', grid: '#f9a825' };
 export const BACKBONE = new Set(['fiber', 'cable']);
@@ -582,7 +582,7 @@ export function worldCapitals(st, feats) {
 // ---------------------------------------------------------------- thematic world modes (languages, finance)
 // Areas (ellipses), points (shown once zoomed in) and flows (arrows that grow from source to destination during
 // their years, then stay a while and fade). Each mode may bring its own timeline of events.
-export const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster', 'popculture'];
+export const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster', 'popculture', 'color'];
 export async function loadTheme(mode) {
   store.theme ||= {};
   if (store.theme[mode]) return store.theme[mode];
@@ -642,6 +642,231 @@ export const themeColor = (mode, f) => themeOf(mode)?.fam[f]?.color || '#888';
 // the exact (fractional) year while the timeline plays through `year`, otherwise the end of that year: things
 // that spread within a year (a cable being laid, an oil slick) grow smoothly instead of appearing whole
 const exactYear = (year, st) => (st?.playing && st.yearF != null && Math.floor(st.yearF) === year ? st.yearF : year + 1);
+// the colour mode, drawn like watercolour (after Tyler Hobbs's generative watercolour: many nearly transparent
+// layers of a recursively deformed polygon). Each colour's layers are stacked at several sizes, so the middle
+// gets the most layers and is deepest and the outer parts are pale; the colours never overlap: every place
+// belongs to the one colour it is nearest to (relative to that colour's reach), and each colour is painted only
+// inside its own part.
+const WC = new Map();
+const DYE_FAMS = new Set(['purple', 'red', 'indigo', 'yellowdye', 'food']);   // natural dyes: drawn like ink soaking in, not as a wash
+export const isDyeFamily = f => DYE_FAMS.has(f);
+const seeded = id => {
+  let h = 2166136261; for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+};
+const gauss = rnd => (rnd() + rnd() + rnd() + rnd() - 2) / 0.577;
+// one round per call: each edge A→C gets a new point near its midpoint, pushed by a Gaussian scaled to the edge
+// length and to that edge's own variance (inherited by its two halves), as in Hobbs's polygon deformation
+function deform(ring, rnd, amt) {
+  const out = [];
+  for (let i = 0; i < ring.length; i++) {
+    const [x0, y0, v] = ring[i], [x1, y1] = ring[(i + 1) % ring.length], len = Math.hypot(x1 - x0, y1 - y0);
+    const sd = len * v * amt;
+    out.push(ring[i], [(x0 + x1) / 2 + gauss(rnd) * sd, (y0 + y1) / 2 + gauss(rnd) * sd, v * (0.75 + 0.4 * rnd())]);
+  }
+  return out;
+}
+const clockwise = r => { let s = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; s += p[0] * q[1] - q[0] * p[1]; } return s > 0 ? r.reverse() : r; };
+// hue shifted a little and saturated for the deep middle, a paler tint for the outer wash (artistic, not exact)
+function tints(hex, rnd) {
+  const n = parseInt(hex.slice(1), 16); let r = (n >> 16) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let h = 0, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+  if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h *= 60;
+  const hsl = (h, s, l) => `hsl(${((h % 360) + 360) % 360},${Math.round(Math.min(1, s) * 100)}%,${Math.round(Math.max(0, Math.min(1, l)) * 100)}%)`;
+  const sh = (rnd() < 0.5 ? -1 : 1) * (14 + 16 * rnd());
+  return { deep: hsl(h + sh, s * 1.15 + 0.1, l * 0.9), mid: hsl(h, s, l), pale: hsl(h - sh * 0.6, s * 0.9, l + (1 - l) * 0.35) };
+}
+function wcShape(a) {
+  let w = WC.get(a.id); if (w) return w;
+  const rnd = seeded(a.id);
+  // the reach: a lobed outline, so a colour's part is irregular rather than an ellipse
+  const ph = [0, 1, 2, 3].map(() => rnd() * 2 * Math.PI), am = [0.1, 0.08, 0.06, 0.04].map(v => v * (0.6 + 0.8 * rnd()));
+  const reach = t => 1 + am[0] * Math.sin(2 * t + ph[0]) + am[1] * Math.sin(3 * t + ph[1]) + am[2] * Math.sin(5 * t + ph[2]) + am[3] * Math.sin(7 * t + ph[3]);
+  let base = Array.from({ length: 10 }, (_, i) => { const t = -i / 10 * 2 * Math.PI; return [Math.cos(t), Math.sin(t), 0.4 + rnd() * 1.1]; });
+  base = deform(deform(base, rnd, 0.3), rnd, 0.3);
+  const tone = tints(a.pc, rnd), layers = [];
+  // natural dyes soak into fibre like ink into xuan paper (Chinese ink-wash simulations: ink creeps along the
+  // fibres, giving a fluffy, feathered edge, and the water runs ahead of it as a pale fringe): a soft deep core,
+  // a few smooth bands, and a pale fringe whose rim is feathered; drawn a little smaller than the colour's part so
+  // the feathering stays inside it
+  if (a.dye) {
+    for (const [sc, col, lag, al] of [[0.74, tone.mid, 0.25, 0.6], [0.65, tone.mid, 0.2, 0.6], [0.56, tone.mid, 0.14, 0.6], [0.47, tone.mid, 0.1, 0.6], [0.39, tone.deep, 0.06, 0.6], [0.31, tone.deep, 0.03, 0.7], [0.23, tone.deep, 0, 0.8], [0.15, tone.deep, 0, 0.8]]) {
+      const r = deform(base.map(p => [p[0], p[1], p[2] * 0.5]), rnd, 0.15);
+      layers.push({ ring: clockwise(r.map(([x, y]) => [x * sc, y * sc])), col, lag, al });
+    }
+    // the feathered edge: pale rings whose rim is pulled out into many fine, soft spikes, as ink creeps a little
+    // way along single fibres; several of them at low opacity overlap into a fuzzy fringe (no drawn lines)
+    for (const [sc, col, lag] of [[0.8, tone.mid, 0.3], [0.9, tone.pale, 0.38], [1.0, tone.pale, 0.45]]) {
+      const sp = Array.from({ length: 150 }, () => [rnd() * 2 * Math.PI - Math.PI, (0.02 + rnd() * rnd() * 0.16) / sc, 0.004 + rnd() * 0.01]);
+      const ring = Array.from({ length: 540 }, (_, i) => {
+        const t = Math.PI - i / 540 * 2 * Math.PI;
+        let r = reach(t);
+        for (const [c, L, wd] of sp) { const d = Math.abs(((t - c) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); if (d < wd) r += L * (1 - d / wd); }
+        return [Math.cos(t) * r * sc, Math.sin(t) * r * sc];
+      });
+      layers.unshift({ ring: clockwise(ring), col, lag, al: 0.45 });
+    }
+    const RT = Float32Array.from({ length: 257 }, (_, k) => 1 / reach(k / 256 * 2 * Math.PI - Math.PI));
+    w = { reach, rinv: t => RT[Math.round((t + Math.PI) / (2 * Math.PI) * 256)], layers, drops: [], tone, off: Math.floor(rnd() * 1000) };
+    WC.set(a.id, w); return w;
+  }
+  // four sizes, four layers each; the layer's `lag` makes the outer wash creep out after the middle (a wet edge
+  // still spreading while the timeline plays)
+  for (const [sc, col, lag] of [[1.2, tone.pale, 0.35], [0.88, tone.mid, 0.2], [0.6, tone.mid, 0.1], [0.36, tone.deep, 0]]) {
+    for (let k = 0; k < 4; k++) {
+      const r = deform(deform(base.map(p => [...p]), rnd, 0.25), rnd, 0.25);
+      const dx = gauss(rnd) * 0.05, dy = gauss(rnd) * 0.05;
+      layers.push({ ring: clockwise(r.map(([x, y]) => [dx + x * sc, dy + y * sc])), col, lag });
+    }
+  }
+  // a few drops flung out around the wash
+  const drops = [];
+  for (let k = 0; k < 10; k++) {
+    const t = rnd() * 2 * Math.PI, d = 0.75 + rnd() * 0.45, r = 0.015 + rnd() * rnd() * 0.05;
+    drops.push(Array.from({ length: 11 }, (_, i) => { const u = -i / 10 * 2 * Math.PI; return [Math.cos(t) * d + Math.cos(u) * r, Math.sin(t) * d + Math.sin(u) * r * 1.3]; }));
+  }
+  const RT = Float32Array.from({ length: 257 }, (_, k) => 1 / reach(k / 256 * 2 * Math.PI - Math.PI));
+  w = { reach, rinv: t => RT[Math.round((t + Math.PI) / (2 * Math.PI) * 256)], layers, drops, tone, off: Math.floor(rnd() * 1000) };
+  WC.set(a.id, w); return w;
+}
+// marching squares: the closed rings where a grid of values crosses 0 (grid x → lon, y → lat), holes included
+function zeroRings(v, W, H, toLL) {
+  const segs = [], at = (i, j) => v[j * W + i];
+  const ept = (i0, j0, i1, j1) => { const a = at(i0, j0), b = at(i1, j1), t = a / (a - b); return toLL(i0 + (i1 - i0) * t, j0 + (j1 - j0) * t); };
+  for (let j = 0; j < H - 1; j++) for (let i = 0; i < W - 1; i++) {
+    const tl = at(i, j) > 0, tr = at(i + 1, j) > 0, br = at(i + 1, j + 1) > 0, bl = at(i, j + 1) > 0;
+    const c = tl | tr << 1 | br << 2 | bl << 3; if (c === 0 || c === 15) continue;
+    const E = { t: [(j * W + i) * 2, () => ept(i, j, i + 1, j)], r: [(j * W + i + 1) * 2 + 1, () => ept(i + 1, j, i + 1, j + 1)],
+      b: [((j + 1) * W + i) * 2, () => ept(i, j + 1, i + 1, j + 1)], l: [(j * W + i) * 2 + 1, () => ept(i, j, i, j + 1)] };
+    const cut = [];
+    if (tl !== tr) cut.push('t'); if (tr !== br) cut.push('r'); if (br !== bl) cut.push('b'); if (bl !== tl) cut.push('l');
+    if (cut.length === 2) segs.push([E[cut[0]], E[cut[1]]]);
+    else {
+      const mid = (at(i, j) + at(i + 1, j) + at(i + 1, j + 1) + at(i, j + 1)) / 4 > 0;
+      if (tl === mid) { segs.push([E.t, E.r], [E.b, E.l]); } else { segs.push([E.t, E.l], [E.r, E.b]); }
+    }
+  }
+  const byKey = new Map();
+  segs.forEach((s, n) => { for (const [k] of s) (byKey.get(k) || byKey.set(k, []).get(k)).push(n); });
+  const used = new Uint8Array(segs.length), rings = [];
+  for (let n0 = 0; n0 < segs.length; n0++) {
+    if (used[n0]) continue;
+    const ring = []; let n = n0, from = segs[n0][0][0];
+    while (n != null && !used[n]) {
+      used[n] = 1; const s = segs[n], [a, b] = s[0][0] === from ? s : [s[1], s[0]];
+      ring.push(a[1]()); from = b[0];
+      n = (byKey.get(from) || []).find(m => !used[m]);
+    }
+    if (ring.length > 3) rings.push(ring);
+  }
+  return rings;
+}
+const ringArea = r => { let s = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; s += p[0] * q[1] - q[0] * p[1]; } return s / 2; };
+const inRing = ([x, y], r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+// rings → a MultiPolygon d3 draws the right way round: outer rings clockwise, holes anticlockwise, each hole
+// with the outer ring around it
+function ringsToMulti(rings) {
+  const info = rings.map(r => ({ r, A: Math.abs(ringArea(r)) })).sort((x, y) => y.A - x.A);
+  for (const x of info) { x.depth = 0; for (const y of info) if (y !== x && y.A > x.A && inRing(x.r[0], y.r)) { x.depth++; if (x.depth === 1 || y.A < x.parent?.A) x.parent = y; } }
+  const polys = [];
+  for (const x of info) if (x.depth % 2 === 0) { if (ringArea(x.r) > 0) x.r.reverse(); x.poly = [x.r]; polys.push(x.poly); }
+  for (const x of info) if (x.depth % 2 === 1) {
+    let p = x.parent; for (const y of info) if (y.depth === x.depth - 1 && y.A > x.A && inRing(x.r[0], y.r) && (!p || y.A < p.A || p.depth !== y.depth)) p = y;
+    if (ringArea(x.r) < 0) x.r.reverse(); p?.poly?.push(x.r);
+  }
+  return { type: 'MultiPolygon', coordinates: polys };
+}
+// split the world between the colours on show: a place goes to the colour with the smallest distance from its
+// middle measured in that colour's reach (a fading colour's reach shrinks); a colour holds nothing beyond its reach
+const RES = 0.75, GW = 480, GH = 240;
+// value noise on the grid, so the borders wander like paint soaking into paper rather than running in arcs
+const hash2 = (i, j, n) => { let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(n, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const vnoise = (x, y, n) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  const a = hash2(i, j, n), b = hash2(i + 1, j, n), c = hash2(i, j + 1, n), d = hash2(i + 1, j + 1, n); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+// (two fields worked out once for the whole grid; each colour reads them shifted by its own offset)
+let NOISE = null;
+const wobble = (i, j, o) => {
+  if (!NOISE) { NOISE = new Float32Array(GW * GH); for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) NOISE[y * GW + x] = 0.16 * (vnoise(x * RES / 3.5, y * RES / 3.5, 1) - 0.5) + 0.08 * (vnoise(x * RES / 1.25, y * RES / 1.25, 2) - 0.5); }
+  return NOISE[(((j + o) % GH + GH) % GH) * GW + (((i + o * 7) % GW) + GW) % GW];
+};
+let PART = null;
+const SCORES = new Map(), RINGS = new Map();
+function partition(list0) {
+  // worked out on slightly rounded places and sizes: while one colour spreads, the parts change every few frames
+  // rather than on every one (the layers inside still grow smoothly)
+  const q = (v, s) => Math.round(v / s) * s;
+  const list = list0.map(a => ({ ...a, lon: q(a.lon, 0.25), lat: q(a.lat, 0.25), p: Math.max(0.12, q(a.p, 0.03)), washA: q(a.washA, 0.05) }));
+  const key = list.map(a => a.id + ':' + a.lon.toFixed(2) + ':' + a.lat.toFixed(2) + ':' + a.p.toFixed(2) + ':' + a.washA.toFixed(2)).join('|');
+  if (PART?.key === key) return PART.out;
+  const best = new Float32Array(GW * GH).fill(1), second = new Float32Array(GW * GH).fill(1), who = new Int16Array(GW * GH).fill(-1);
+  // each colour's scores depend only on its own place, size and strength: kept while those stay the same
+  const scoreOf = list.map((a, n) => {
+    const sk = a.lon + ':' + a.lat + ':' + a.p + ':' + a.washA, had = SCORES.get(a.id);
+    if (had?.sk === sk) return had.s;
+    const s = scoreOne(a); SCORES.set(a.id, { sk, s }); return s;
+  });
+  function scoreOne(a) {
+    const S = wcShape(a), rx = a.rx * a.p * 1.25, ry = a.ry * a.p * 1.25, k = Math.pow(Math.max(0.05, a.washA), 0.35);
+    const i0 = Math.floor((a.lon - rx * 1.4 + 180) / RES) - 1, i1 = Math.ceil((a.lon + rx * 1.4 + 180) / RES) + 1;
+    const j0 = Math.max(0, Math.floor((90 - (a.lat + ry * 1.4)) / RES) - 1), j1 = Math.min(GH - 1, Math.ceil((90 - (a.lat - ry * 1.4)) / RES) + 1);
+    const f = (i, j) => { const x = (-180 + (i + 0.5) * RES - a.lon) / rx, y = (90 - (j + 0.5) * RES - a.lat) / ry;
+      return Math.sqrt(x * x + y * y) * S.rinv(Math.atan2(y, x)) / k + wobble(i, j, S.off); };
+    // the scores over the colour's box, kept for the second pass
+    const bw = i1 - i0 + 1, sc = new Float32Array(bw * (j1 - j0 + 1));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) sc[(j - j0) * bw + i - i0] = f(i, j);
+    return { i0, i1, j0, j1, bw, sc };
+  }
+  scoreOf.forEach((s, n) => {
+    for (let j = s.j0; j <= s.j1; j++) for (let i = s.i0; i <= s.i1; i++) {
+      const c = j * GW + (((i % GW) + GW) % GW), v = s.sc[(j - s.j0) * s.bw + i - s.i0];
+      if (v >= 1.2) continue;
+      if (v < best[c]) { second[c] = best[c]; best[c] = v; who[c] = n; } else if (v < second[c]) second[c] = v;
+    }
+  });
+  // a colour's part is traced again only when the field it is traced from changed (it or a neighbour moved);
+  // otherwise it keeps the same object, and so the shape the map has already drawn for it
+  const out = scoreOf.map((s, n) => {
+    const W = s.i1 - s.i0 + 3, H = s.j1 - s.j0 + 3, v = new Float32Array(W * H).fill(-1);
+    let h = s.i0 * 7919 + s.j0;
+    for (let j = s.j0; j <= s.j1; j++) for (let i = s.i0; i <= s.i1; i++) {
+      const c = j * GW + (((i % GW) + GW) % GW), me = s.sc[(j - s.j0) * s.bw + i - s.i0], other = who[c] === n ? second[c] : best[c];
+      const x = Math.min(1 - me, other - me);
+      v[(j - s.j0 + 1) * W + (i - s.i0 + 1)] = x;
+      h = Math.imul(h, 31) + (x > 0 ? Math.round(x * 4096) : -1) | 0;
+    }
+    const id = list[n].id, had = RINGS.get(id);
+    if (had?.h === h && had.W === W) return had.g;
+    const g = ringsToMulti(zeroRings(v, W, H, (x, y) => [-180 + (s.i0 - 1 + x + 0.5) * RES, 90 - (s.j0 - 1 + y + 0.5) * RES]));
+    RINGS.set(id, { h, W, g }); return g;
+  });
+  PART = { key, out, who, ids: list.map(a => a.id) }; return out;
+}
+// the colour whose part of the world (lon, lat) lies in, as last drawn: a click on a wash opens its card, even
+// where its marker is hidden under another one
+export function paintAt(lon, lat) {
+  if (!PART?.who) return null;
+  const i = Math.floor((((lon + 180) % 360 + 360) % 360) / RES), j = Math.floor((90 - lat) / RES);
+  if (j < 0 || j >= GH) return null;
+  const n = PART.who[j * GW + i]; return n >= 0 ? PART.ids[n] : null;
+}
+// one colour's layers placed on the map: the unit shapes scaled to its reach around its middle
+// (kept per colour while it stands still, so that the map can keep its drawn shapes from frame to frame)
+const WCL = new Map();
+function wcLayers(a) {
+  const key = a.lon.toFixed(3) + ':' + a.lat.toFixed(3) + ':' + a.p.toFixed(4) + ':' + a.grow.toFixed(4), had = WCL.get(a.id);
+  if (had?.key === key) return had.v;
+  const v = wcLayersOf(a); WCL.set(a.id, { key, v }); return v;
+}
+function wcLayersOf(a) {
+  const S = wcShape(a), at = (sc = 1) => ([x, y]) => [a.lon + a.rx * sc * x, a.lat + a.ry * sc * y];
+  return {
+    layers: S.layers.map(L => { const sc = a.p * Math.max(0.15, Math.min(1, (a.grow - L.lag) / (1 - L.lag))) * 1.15;
+      return { col: L.col, al: L.al ?? 1, g: { type: 'Polygon', coordinates: [L.ring.map(at(sc))] } }; }),
+    drops: S.drops.length ? { type: 'MultiPolygon', coordinates: S.drops.map(r => [r.map(at(a.p * 1.15))]) } : null, deep: S.tone.deep,
+  };
+}
 // shrink a ring toward (lon, lat) by p (0–1): a range spreading out from where the disaster happened
 const toward = (ring, lon, lat, p) => ring.map(([x, y]) => [lon + (x - lon) * p, lat + (y - lat) * p]);
 export function themeActive(mode, year, st = null) {
@@ -662,6 +887,18 @@ export function themeActive(mode, year, st = null) {
   for (const a of T.areas) {
     const a0 = Math.floor(a.a);
     if (year < a0) continue;
+    // the colour mode: a pigment or dye spreads from where it began to its full range over `sp` years, is in use
+    // until its end year, then fades away over `fo` years (one still in use stays)
+    if (T.paint && a.pc) {
+      const fo = a.fo ?? 30, yf = exactYear(year, st);
+      if (a.b < 2026 && yf > a.b + fo) continue;
+      const alpha = yf <= a.b ? 1 : Math.max(0, 1 - (yf - a.b) / fo);
+      if (alpha <= 0.02) continue;
+      const grow = Math.max(0, Math.min(1, (yf - a.a) / (a.sp || 1))), p = Math.max(0.12, grow), o = a.o || [a.lon, a.lat];
+      const lon = o[0] + (a.lon - o[0]) * p, lat = o[1] + (a.lat - o[1]) * p;
+      areas.push({ ...a, lon, lat, p, grow: Math.max(0.12, grow), color: a.pc, wash: true, dye: DYE_FAMS.has(a.f), washA: alpha, fresh: 0, fading: 1 - alpha, faded: alpha < 0.3 });
+      continue;
+    }
     if (T.fade != null) {
       // disasters: the range spreads from the site (grow), stays strong through its acute phase (to b), then
       // fades over `fade` years; a range kept longer (keep: an exclusion zone) stays faint until then
@@ -686,23 +923,29 @@ export function themeActive(mode, year, st = null) {
 function themeFrame(st) {
   const T = themeOf(st.mode);
   const feats = featuresFor(st.year) || [], act = themeActive(st.mode, st.year, st);
-  if (st.thAreas === false || st.projection === 'schematic') act.areas = [];   // the diagram keeps only relative places: no ranges, no points
+  // the colour mode has two switches: the colours used in food and the others
+  if (T.paint) act.areas = act.areas.filter(a => a.food ? st.thFood !== false : st.thAreas !== false);
+  else if (st.thAreas === false) act.areas = [];
+  if (st.projection === 'schematic') act.areas = [];   // the diagram keeps only relative places: no ranges, no points
   if (st.projection === 'schematic') act.points = [];
   if (st.thFlows === false) act.flows = [];
   if (st.thPoints === false) act.points = [];
   // small areas first, so their labels win over the large ones around them
-  const areas = act.areas.slice().sort((a, b) => b.rx * b.ry - a.rx * a.ry);
+  let areas = act.areas.slice().sort((a, b) => b.rx * b.ry - a.rx * a.ry);
+  // the colour mode: each colour's own part of the world and its watercolour layers
+  if (T.paint) { const ws = areas.filter(a => a.wash), parts = partition(ws); ws.forEach((a, n) => { a.terr = parts[n]; Object.assign(a, wcLayers(a)); }); }
   const cap = PIC_CAP[st.mode], newest = cap ? new Set([...areas, ...act.points].filter(x => x.w).sort((a, b) => b.a - a.a).slice(0, cap).map(x => x.id)) : null;
   const picOk = x => !newest || newest.has(x.id);
   return { feats, color: () => '#ece8df', overlays: [], disputed: false, noLabels: true,
-    lang: { areas, flows: act.flows.map(f => ({ ...f, name: f.n[st.langInfo.col] || f.n[0], label: f.grow != null || f.g != null && st.year - f.a > 2 ? '' : f.n[st.langInfo.col] || f.n[0] })), cableW: st.cableW ?? 1, cableStyle: st.cableStyle || 'shade',
+    lang: { areas, ...(T.paint ? { land: store.coarse?.land, density: st.density } : {}), flows: act.flows.map(f => ({ ...f, name: f.n[st.langInfo.col] || f.n[0], label: f.grow != null || f.g != null && st.year - f.a > 2 ? '' : f.n[st.langInfo.col] || f.n[0] })), cableW: st.cableW ?? 1, cableStyle: st.cableStyle || 'shade',
       schematic: st.projection === 'schematic' && st.mode === 'internet' ? (T.cableList ||= T.flows.filter(f => f.g != null && PIPED.has(f.f))) : null,
       lands: st.projection === 'schematic' ? landings(T) : null, countryOf: st.projection === 'schematic' ? countryResolver(feats, st) : null, col: st.langInfo.col, showBU: st.cableBU !== false },
     markers: [
-      ...areas.slice().reverse().filter(a => !a.nolabel && !a.faded).map(a => ({ kind: 'langArea', id: a.id, lon: a.lon, lat: a.lat, text: a.n, color: a.color, sym: T.fam[a.f]?.sym || '●',
+      // (the colour mode can hide its names and dots and keep only the washes)
+      ...areas.slice().reverse().filter(a => !a.nolabel && !a.faded && !(T.paint && st.thMarks === false)).map(a => ({ kind: 'langArea', id: a.id, lon: a.lon, lat: a.lat, text: a.food ? a.n.map(t => t + ' 🍴') : a.n, color: a.color, sym: T.fam[a.f]?.sym || '●',
         ...(a.sz ? { scale: [0, 0.9, 1.15, 1.45][a.sz] } : {}), ...(a.fading ? { alpha: 1 - 0.6 * a.fading } : {}),
         // finance: a picture of the bank, exchange or coin (Wikipedia's lead picture, Commons only)
-        ...((T.areaPictures || MARKER_PICS.has(st.mode)) && picOk(a) && st.artPics !== false && st.pics !== false ? { pic: wikiPicture(a.w), picSize: Math.min(st.picSize || 54, 60) } : {}) })),
+        ...((T.areaPictures || MARKER_PICS.has(st.mode)) && picOk(a) && st.artPics !== false && st.pics !== false ? { pic: a.img ? commonsPicture(a.img) : wikiPicture(a.w), picSize: Math.min(st.picSize || 54, 60) } : {}) })),
       ...act.points.map(p => ({ kind: T.pointsAlways || p.always ? 'langArea' : 'lang', alpha: p.alpha, id: p.id, lon: p.lon, lat: p.lat, text: p.n, color: themeColor(st.mode, p.f), sym: T.fam[p.f]?.sym || '●',
         ...(p.sz ? { scale: [0, 0.9, 1.15, 1.45][p.sz] } : {}),
         ...(T.pictures && st.artPics !== false && st.pics !== false ? themePicture(p, st) : {}),

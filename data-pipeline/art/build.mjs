@@ -12,7 +12,8 @@ const read = (file, cols) => fs.readFileSync(path.join(here, file), 'utf8').spli
   const [id, a, b, lon, lat, tr, hant, en, ja, wzh, wen, wja, dh, de, k, q] = c;
   if (!T.includes(tr)) throw new Error(`${id}: unknown tradition ${tr}`);
   const x = { id, a: +a, b: +b, lon: +lon, lat: +lat, t: tr, n: [en, hant, toHans(hant), ja], w: [wzh, wen, wja], d: [de, dh, toHans(dh), de] };
-  if (k) { x.k = k; x.q = q.split('|'); }          // architecture (arch) or person, with Wikidata ids of the works
+  if (k) { x.k = k; if (q) x.q = q.split('|'); }   // architecture (arch), sculpture (sculpt) or person; culture.tsv also gives the Wikidata ids of the works
+  // (a movement in movements.tsv may be marked as sculpture in a 15th column; its works stay in artworks.js)
   return x;
 });
 // art movements (✦), then architecture styles (⌂) and cultural figures (❖) from culture.tsv

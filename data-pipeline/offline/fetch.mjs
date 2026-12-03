@@ -63,7 +63,7 @@ const { WORLD_EVENTS, MODE_EVENTS = {} } = await import(new URL('src/worldEvents
 const EVENTS = WORLD_EVENTS.map(e => ({ ...e, n: [e.n[2], e.n[0], e.n[1], e.n[3]] }));        // [en, zh-Hant, zh-Hans, ja]
 const MODE_EVS = Object.entries(MODE_EVENTS).flatMap(([m, l]) => l.map(e => ({ ...e, n: [e.n[2], e.n[0], e.n[1], e.n[3]], ctx: m, t: e.y })));
 const REGIONS = ['china', 'qing', 'taiwan', 'japan', 'russia', 'korea', 'vietnam', 'germany', 'poland', 'italy', 'spain', 'india', 'prc', 'usa', 'france', 'egypt', 'iran', 'turkey', 'uk', 'mexico', 'morocco', 'brazil', 'argentina', 'thailand', 'indonesia', 'philippines'];
-const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster', 'popculture'];
+const THEMES = ['language', 'finance', 'fgo', 'internet', 'disaster', 'popculture', 'color'];
 const events = EVENTS.map(e => ({ ...e, ctx: 'world', t: e.y })).concat(MODE_EVS);
 const pageReq = new Map();                                     // "wl:title" → [wl, title]
 const addPage = (wl, title) => { title = (title || '').trim(); if (title) pageReq.set(wl + ':' + title, [wl, title]); };
@@ -79,6 +79,7 @@ for (const r of REGIONS) {
   }
 }
 const workIds = new Set();
+const themeFiles = [];
 for (const t of THEMES) {
   let T; try { T = data(t + '.json'); } catch { continue; }
   events.push(...(T.events || []).map(e => ({ ...e, ctx: t, t: e.y })));
@@ -87,6 +88,8 @@ for (const t of THEMES) {
     if (!T.pictures && (x.w?.[1] || x.w?.[0])) addPage(x.w[1] ? 'en' : 'zh', x.w[1] || x.w[0]);
   }
   if (T.areaPictures) for (const a of T.areas) if (a.w?.[1]) addPage('en', a.w[1]);
+  // the colour mode's own pictures of each pigment (Commons files)
+  for (const a of T.areas) if (typeof a.img === 'string') themeFiles.push(a.img);
 }
 for (const p of data('people.json')) { addPage('en', p.w); addPage('zh', p.n[1]); }
 // power plants with Wikipedia articles (econ/plant-wiki.mjs): the picture of the English article, else the Chinese,
@@ -133,6 +136,7 @@ const artSrc = readFileSync(new URL('src/artworks.js', ROOT), 'utf8');
 for (const m of artSrc.slice(artSrc.indexOf('ART_WORKS = {'), artSrc.indexOf('};', artSrc.indexOf('ART_WORKS = {'))).matchAll(/'(Q\d+)'/g)) workIds.add(m[1]);
 const capitalFiles = new Set(Object.values(data('capitals.json')).flat().map(c => c.img).filter(Boolean));
 for (const f of floodFiles) capitalFiles.add(f);
+for (const f of themeFiles) capitalFiles.add(f);
 
 const eventKey = (ev, lang) => lang + '|' + (ev.n?.[0] || '') + '|' + (ev.y ?? ev.m ?? '');
 console.log(`要涵蓋：${events.length} 個事件 × 4 種語言、${pageReq.size} 個人物與地點、${workIds.size} 件作品、${capitalFiles.size} 張首都圖片（已抓過的會略過）`);

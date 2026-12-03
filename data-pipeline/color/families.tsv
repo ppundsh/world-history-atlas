@@ -1,0 +1,19 @@
+# 色彩史：類別與顏色。欄位：id	顏色	繁中	English	日本語
+ochre	#b45f2a	赭石與土色顏料	Ochre and earth pigments	オーカーと土性顔料
+egyblue	#2f7fc1	埃及藍與漢紫	Egyptian blue and Han purple	エジプシャンブルーと漢紫
+purple	#7e1f6b	骨螺紫（泰爾紫）	Tyrian purple	貝紫（ティリアンパープル）
+ultra	#1f3fa8	青金石與群青	Lapis lazuli and ultramarine	ラピスラズリとウルトラマリン
+cinnabar	#e2412b	朱砂與朱紅	Cinnabar and vermilion	辰砂と朱
+red	#a3122a	紅色染料（胭脂蟲、茜草、蘇木）	Red dyes (cochineal, madder, brazilwood)	赤の染料（コチニール・茜・蘇芳）
+indigo	#263a7a	靛藍	Indigo	藍（インディゴ）
+cobalt	#3b6fd8	鈷藍與青花	Cobalt and blue-and-white	コバルトと染付
+synth	#9b30d9	合成顏料與染料	Synthetic pigments and dyes	合成顔料と合成染料
+science	#0e9fb5	色彩科學與影像技術	Colour science and imaging	色彩科学と映像技術
+rank	#d49a12	顏色與身分	Colour and rank	色と身分
+
+black	#2a2a2a	碳黑與黑色的墨	Carbon black and black inks	炭素の黒と黒インク
+copper	#2f8f6f	銅系顏料（石青、石綠、銅綠）	Copper pigments (azurite, malachite, verdigris)	銅系顔料（藍銅鉱・孔雀石・緑青）
+yellowpig	#e0b000	黃色顏料（雌黃、鉛錫黃、那不勒斯黃）	Yellow pigments (orpiment, lead-tin, Naples)	黄色顔料（雄黄・鉛錫黄・ネープルスイエロー）
+yellowdye	#d9a400	黃色染料（木犀草、薑黃、藤黃）	Yellow dyes (weld, turmeric, gamboge)	黄色染料（ウォード・ウコン・ガンボージ）
+white	#cfc6b0	白色顏料（鉛白、骨白、蛤粉、鋅白、鈦白）	White pigments (lead, bone, shell, zinc, titanium)	白色顔料（鉛白・骨白・胡粉・亜鉛華・チタン白）
+food	#8c5a3c	食物著色（焦糖、甜菜、辣椒、抹茶、蝶豆花等）	Food colourings (caramel, beetroot, paprika, matcha, butterfly pea…)	食品の着色（カラメル・ビート・パプリカ・抹茶・バタフライピーなど）

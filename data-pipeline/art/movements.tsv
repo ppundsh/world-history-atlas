@@ -1,14 +1,14 @@
-# 藝術史模式：藝術運動、流派與藝術中心（✦，點選可看說明與維基百科）。
+# 藝術史模式：藝術運動、流派與藝術中心（✦，點選可看說明與維基百科）。（第 15 欄可省略：sculpt 表示以雕塑為主的流派，地圖上以 ◆ 標示）
 # 欄位：id	起年	迄年	經度	緯度	傳統(west|eastasia|southasia|islam|americas|africa|oceania|ancient)	繁中	English	日本語	維基中文	English Wikipedia	日本語版	說明（繁中）	說明（English）
 # 年代與地點取各條目所載的主要時期與代表性中心；許多流派跨越多地，此處只標一處。日文說明暫缺時顯示英文。
 egypt_ok	-2686	-2181	31.25	29.85	ancient	古王國時期藝術	Old Kingdom art	古王国時代の美術	埃及古王國	Art of ancient Egypt	古代エジプト美術	金字塔與宮廷雕刻確立了埃及藝術的正面律與比例規範。	The pyramids and court sculpture fixed the frontal poses and proportions of Egyptian art.
 sumer	-2900	-2000	46.1	30.96	ancient	蘇美與阿卡德藝術	Sumerian and Akkadian art	シュメール・アッカド美術	美索不達米亞藝術	Art of Mesopotamia	メソポタミア美術	烏爾王陵、滾筒印章與勝利石碑。	The royal tombs of Ur, cylinder seals and victory steles.
 minoan	-2000	-1450	25.16	35.3	ancient	米諾斯藝術	Minoan art	ミノア美術	米諾斯文明	Minoan art	ミノア文明	克諾索斯宮殿的濕壁畫與陶器，色彩明快、題材自然。	The frescoes and pottery of Knossos, bright and drawn from nature.
 shang	-1600	-1046	114.35	36.1	eastasia	商代青銅器	Shang bronzes	殷の青銅器	商朝	Shang dynasty#Bronze working	殷	以饕餮紋為代表的禮器鑄造達到高峰。	Ritual vessels cast with taotie masks, at the height of Bronze Age casting.
-olmec	-1200	-400	-94.76	17.75	americas	奧爾梅克藝術	Olmec art	オルメカ美術	奧爾梅克文明	Olmec art	オルメカ文明	巨石頭像與玉雕，被視為中美洲藝術之源。	Colossal stone heads and jade carving, the root of Mesoamerican art.
+olmec	-1200	-400	-94.76	17.75	americas	奧爾梅克藝術	Olmec art	オルメカ美術	奧爾梅克文明	Olmec art	オルメカ文明	巨石頭像與玉雕，被視為中美洲藝術之源。	Colossal stone heads and jade carving, the root of Mesoamerican art.	sculpt
 nok	-1000	300	8.0	9.5	africa	諾克陶塑	Nok terracottas	ノク文化のテラコッタ	諾克文化	Nok culture	ノク文化	西非最早的大型人像陶塑。	The earliest large figurative terracottas of West Africa.
 amarna	-1353	-1336	30.9	27.65	ancient	阿瑪納藝術	Amarna art	アマルナ美術	阿瑪納時期	Amarna art	アマルナ美術	埃赫那頓時期打破程式、較寫實的宮廷藝術。	The less formal, more naturalistic court art of Akhenaten's reign.
-assyria	-900	-612	43.15	36.36	ancient	亞述浮雕	Assyrian reliefs	アッシリアのレリーフ	亞述	Assyrian sculpture	アッシリア	尼尼微宮殿的獵獅與戰爭浮雕。	The lion hunts and war scenes carved for the palaces of Nineveh.
+assyria	-900	-612	43.15	36.36	ancient	亞述浮雕	Assyrian reliefs	アッシリアのレリーフ	亞述	Assyrian sculpture	アッシリア	尼尼微宮殿的獵獅與戰爭浮雕。	The lion hunts and war scenes carved for the palaces of Nineveh.	sculpt
 greek_arch	-800	-480	23.73	37.98	west	古風時期希臘藝術	Archaic Greek art	アルカイク期のギリシア美術	古希臘藝術	Archaic Greek art	古代ギリシア美術	庫羅斯雕像與黑繪陶。	Kouros statues and black-figure pottery.
 etruscan	-700	-100	11.9	42.4	west	伊特拉斯坎藝術	Etruscan art	エトルリア美術	伊特拉斯坎文明	Etruscan art	エトルリア	墓室壁畫與陶塑，影響早期羅馬。	Tomb paintings and terracottas that shaped early Rome.
 greek_cl	-480	-323	23.73	37.98	west	古典時期希臘藝術	Classical Greek art	古典期のギリシア美術	古希臘藝術	Classical Greece#Art	古代ギリシア美術	帕德嫩神廟雕刻，追求理想化的人體比例。	The Parthenon sculptures and the idealised human body.
@@ -27,15 +27,15 @@ tang	618	907	108.94	34.34	eastasia	唐代藝術	Tang art	唐代の美術	唐朝	
 insular	600	900	-1.8	55.68	west	海島藝術	Insular art	インシュラー美術	海島藝術	Insular art	インシュラー美術	不列顛與愛爾蘭的泥金手抄本，如凱爾經。	Illuminated manuscripts of Britain and Ireland, such as the Book of Kells.
 nara	710	794	135.8	34.68	eastasia	天平文化	Tenpyō culture	天平文化	天平文化	Tenpyō	天平文化	東大寺大佛與正倉院寶物。	The Great Buddha of Tōdai-ji and the Shōsōin treasures.
 angkor	802	1431	103.87	13.41	southasia	吳哥藝術	Khmer art (Angkor)	アンコール美術	吳哥	Khmer sculpture	アンコール	吳哥窟的建築與浮雕。	The architecture and reliefs of Angkor Wat.
-chola	850	1279	79.14	10.79	southasia	朱羅銅像	Chola bronzes	チョーラ朝のブロンズ像	朱羅王朝	Chola art	チョーラ朝	舞王濕婆等失蠟法銅像。	Lost-wax bronzes such as Shiva Nataraja.
+chola	850	1279	79.14	10.79	southasia	朱羅銅像	Chola bronzes	チョーラ朝のブロンズ像	朱羅王朝	Chola art	チョーラ朝	舞王濕婆等失蠟法銅像。	Lost-wax bronzes such as Shiva Nataraja.	sculpt
 goryeo	918	1392	126.55	37.97	eastasia	高麗青瓷	Goryeo celadon	高麗青磁	高麗青瓷	Goryeo ware	高麗青磁	翡色青瓷與鑲嵌技法。	Jade-green celadon and inlay technique.
 song	960	1279	120.16	30.25	eastasia	宋代山水畫	Song landscape painting	宋代の山水画	宋朝繪畫	Song dynasty painting	宋代の絵画	范寬、郭熙的山水與院體畫，影響東亞千年。	The landscapes of Fan Kuan and Guo Xi and the academy style, influential across East Asia.
 romanesque	1000	1200	4.66	46.43	west	仿羅馬式藝術	Romanesque art	ロマネスク美術	羅馬式藝術	Romanesque art	ロマネスク美術	修道院教堂的雕刻柱頭與壁畫。	Carved capitals and wall paintings of monastic churches.
-ife	1100	1500	4.56	7.47	africa	伊費藝術	Ife art	イフェ美術	伊費	Ife	イフェ	寫實的銅與陶製頭像。	Naturalistic heads in brass and terracotta.
+ife	1100	1500	4.56	7.47	africa	伊費藝術	Ife art	イフェ美術	伊費	Ife	イフェ	寫實的銅與陶製頭像。	Naturalistic heads in brass and terracotta.	sculpt
 zimbabwe	1100	1450	30.93	-20.27	africa	大辛巴威	Great Zimbabwe	グレート・ジンバブエ	大辛巴威	Great Zimbabwe	グレート・ジンバブエ	石砌城牆與皂石鳥雕。	Dry-stone walls and soapstone bird carvings.
 gothic	1140	1500	2.36	48.94	west	哥德藝術	Gothic art	ゴシック美術	哥德藝術	Gothic art	ゴシック美術	大教堂、彩繪玻璃與國際哥德風格。	Cathedrals, stained glass and the International Gothic.
 persian_min	1300	1700	62.2	34.35	islam	波斯細密畫	Persian miniature	ペルシア細密画	波斯細密畫	Persian miniature	ペルシア細密画	赫拉特、大不里士的手抄本插畫。	Manuscript painting in Herat and Tabriz.
-benin	1300	1897	5.62	6.34	africa	貝南青銅	Benin Bronzes	ベニン・ブロンズ	貝南青銅器	Benin Bronzes	ベニン・ブロンズ	貝南王國宮廷的銅牌與頭像，1897 年遭英軍掠走。	Court plaques and heads of the Kingdom of Benin, looted by British troops in 1897.
+benin	1300	1897	5.62	6.34	africa	貝南青銅	Benin Bronzes	ベニン・ブロンズ	貝南青銅器	Benin Bronzes	ベニン・ブロンズ	貝南王國宮廷的銅牌與頭像，1897 年遭英軍掠走。	Court plaques and heads of the Kingdom of Benin, looted by British troops in 1897.	sculpt
 aztec	1325	1521	-99.13	19.43	americas	阿茲特克藝術	Aztec art	アステカ美術	阿茲特克	Aztec art	アステカ	太陽石與神廟雕刻。	The Sun Stone and temple sculpture.
 ren_it	1400	1600	11.25	43.77	west	義大利文藝復興	Italian Renaissance	イタリア・ルネサンス	文藝復興	Italian Renaissance painting	イタリア・ルネサンス	透視法與古典復興：達文西、米開朗基羅、拉斐爾。	Perspective and the classical revival: Leonardo, Michelangelo, Raphael.
 ren_north	1430	1580	3.22	51.21	west	北方文藝復興	Northern Renaissance	北方ルネサンス	北方文藝復興	Northern Renaissance	北方ルネサンス	范艾克的油畫、杜勒的版畫。	The oil painting of van Eyck and the prints of Dürer.

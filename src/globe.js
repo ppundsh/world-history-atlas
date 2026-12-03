@@ -476,6 +476,7 @@ export class GlobeMap {
       const hitF = (this.feats || []).find(x => x.properties.prov?.id === k || x.properties.units?.includes(k));
       return hitF ? { polity: hitF.properties.p, sec: hitF.properties.s ?? null, prov: hitF.properties.prov, unit: unitKey(hitF) } : null;
     }
+    if (f.length && this.app.paintAt) { const l = this.map.unproject(point), pa = this.app.paintAt([l.lng, l.lat]); if (pa) return { marker: { kind: 'langArea', id: pa } }; }   // the colour mode: the wash under the cursor
     const pid = f.length ? f[0].properties.p : null;
     if (d) return { disputed: store.disputed.find(x => x.properties.name === d.properties.name), polity: pid };
     return pid == null ? null : { polity: pid };

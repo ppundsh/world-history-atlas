@@ -1,0 +1,162 @@
+# 2026-12-02 漏收事件候選逐筆查證（gaps_taiwan.tsv、gaps_japan.tsv 中「事件條目」為是、且 12-01 沒有決定過的 158 筆；已略過的 118 筆見 gaps_skipped_*.tsv）
+# 年代：以 Wikidata 的時間（P585、P580、P571）核對年表年代，差 1 年以內視為相符；不符的已在備註說明。
+# 判定：建議收＝轉折性事件、年代與條目相符、網站沒有同一事件；候選＝查證無誤但較次要；已收＝網站已有同一事件（連到不同條目）；不適用＝連到一般條目、列表、人物或政黨
+# 判定	模式	年	條目	年表內容	備註	連結
+建議收	japan	718	養老律令	718年（養老2年） 養老律令の成立（実施は757年（天平宝字元年）から）。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E9%A4%8A%E8%80%81%E5%BE%8B%E4%BB%A4
+建議收	japan	723	三世一身法	723年（養老7年） 三世一身法を定める。		https://ja.wikipedia.org/wiki/%E4%B8%89%E4%B8%96%E4%B8%80%E8%BA%AB%E6%B3%95
+建議收	japan	740	藤原広嗣の乱	740年（天平12年） 藤原広嗣の乱		https://ja.wikipedia.org/wiki/%E8%97%A4%E5%8E%9F%E5%BA%83%E5%97%A3%E3%81%AE%E4%B9%B1
+建議收	japan	866	応天門の変	866年（貞観8年） 応天門の変		https://ja.wikipedia.org/wiki/%E5%BF%9C%E5%A4%A9%E9%96%80%E3%81%AE%E5%A4%89
+建議收	japan	901	昌泰の変	901年（昌泰4年） 昌泰の変（菅原道真、大宰権帥に左遷される。）		https://ja.wikipedia.org/wiki/%E6%98%8C%E6%B3%B0%E3%81%AE%E5%A4%89
+建議收	japan	969	安和の変	969年（安和2年） 安和の変		https://ja.wikipedia.org/wiki/%E5%AE%89%E5%92%8C%E3%81%AE%E5%A4%89
+建議收	japan	1028	平忠常の乱	1028年（長元元年） 平忠常の乱。東国に河内源氏が進出。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E5%B9%B3%E5%BF%A0%E5%B8%B8%E3%81%AE%E4%B9%B1
+建議收	japan	1200	梶原景時の変	1200年（正治2年） 梶原景時の変		https://ja.wikipedia.org/wiki/%E6%A2%B6%E5%8E%9F%E6%99%AF%E6%99%82%E3%81%AE%E5%A4%89
+建議收	japan	1247	宝治合戦	1247年（宝治元年） 宝治合戦		https://ja.wikipedia.org/wiki/%E5%AE%9D%E6%B2%BB%E5%90%88%E6%88%A6
+建議收	japan	1285	霜月騒動	1285年（弘安8年） 霜月騒動（岩戸合戦）		https://ja.wikipedia.org/wiki/%E9%9C%9C%E6%9C%88%E9%A8%92%E5%8B%95
+建議收	japan	1438	永享の乱	1438年（永享10年） - 1439年（永享11年） 永享の乱		https://ja.wikipedia.org/wiki/%E6%B0%B8%E4%BA%AB%E3%81%AE%E4%B9%B1
+建議收	japan	1570	姉川の戦い	1570年（元亀元年） 姉川の戦い		https://ja.wikipedia.org/wiki/%E5%A7%89%E5%B7%9D%E3%81%AE%E6%88%A6%E3%81%84
+建議收	japan	1629	紫衣事件	1629年（寛永6年） 紫衣事件、後水尾天皇退位	1627–1629，年表 1629 是後水尾天皇退位	https://ja.wikipedia.org/wiki/%E7%B4%AB%E8%A1%A3%E4%BA%8B%E4%BB%B6
+建議收	japan	1651	慶安の変	1651年（慶安4年） 由井正雪の乱（慶安の変）		https://ja.wikipedia.org/wiki/%E6%85%B6%E5%AE%89%E3%81%AE%E5%A4%89
+建議收	japan	1808	フェートン号事件	イギリスの軍艦フェートン号が長崎に来航して補給を強要、オランダ人を人質に捕り、長崎奉行松平康英が切腹（フェートン号事件）。		https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A7%E3%83%BC%E3%83%88%E3%83%B3%E5%8F%B7%E4%BA%8B%E4%BB%B6
+建議收	japan	1825	異国船打払令	1825年（文政8年） 異国船打払令（外国船打払令、異国船無二念打払令）。		https://ja.wikipedia.org/wiki/%E7%95%B0%E5%9B%BD%E8%88%B9%E6%89%93%E6%89%95%E4%BB%A4
+建議收	japan	1833	天保の大飢饉	1833年（天保4年） - 1839年（天保10年） 天保の大飢饉		https://ja.wikipedia.org/wiki/%E5%A4%A9%E4%BF%9D%E3%81%AE%E5%A4%A7%E9%A3%A2%E9%A5%89
+建議收	japan	1837	モリソン号事件	アメリカ船モリソン号、漂民を伴い相模国浦賀に入港するも、打払令により撃退される（モリソン号事件）。		https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%AA%E3%82%BD%E3%83%B3%E5%8F%B7%E4%BA%8B%E4%BB%B6
+建議收	japan	1862	寺田屋事件	寺田屋事件（寺田屋騒動）		https://ja.wikipedia.org/wiki/%E5%AF%BA%E7%94%B0%E5%B1%8B%E4%BA%8B%E4%BB%B6
+建議收	japan	1862	坂下門外の変	坂下門外の変		https://ja.wikipedia.org/wiki/%E5%9D%82%E4%B8%8B%E9%96%80%E5%A4%96%E3%81%AE%E5%A4%89
+建議收	japan	1864	禁門の変	禁門の変		https://ja.wikipedia.org/wiki/%E7%A6%81%E9%96%80%E3%81%AE%E5%A4%89
+建議收	japan	1876	廃刀令	帯刀禁止令公布		https://ja.wikipedia.org/wiki/%E5%BB%83%E5%88%80%E4%BB%A4
+建議收	japan	1905	日比谷焼打事件	日比谷焼打事件		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%AF%94%E8%B0%B7%E7%84%BC%E6%89%93%E4%BA%8B%E4%BB%B6
+建議收	japan	1921	原敬暗殺事件	1921年（大正10年）原敬暗殺事件。		https://ja.wikipedia.org/wiki/%E5%8E%9F%E6%95%AC%E6%9A%97%E6%AE%BA%E4%BA%8B%E4%BB%B6
+建議收	japan	1923	虎ノ門事件	虎ノ門事件		https://ja.wikipedia.org/wiki/%E8%99%8E%E3%83%8E%E9%96%80%E4%BA%8B%E4%BB%B6
+建議收	japan	1925	五・三〇事件	五・三〇事件		https://ja.wikipedia.org/wiki/%E4%BA%94%E3%83%BB%E4%B8%89%E3%80%87%E4%BA%8B%E4%BB%B6
+建議收	japan	1928	三・一五事件	三・一五事件		https://ja.wikipedia.org/wiki/%E4%B8%89%E3%83%BB%E4%B8%80%E4%BA%94%E4%BA%8B%E4%BB%B6
+建議收	japan	1943	大東亜会議	11月 大東亜会議開催。		https://ja.wikipedia.org/wiki/%E5%A4%A7%E6%9D%B1%E4%BA%9C%E4%BC%9A%E8%AD%B0
+建議收	japan	1978	日本国と中華人民共和国との間の平和友好条約	日中平和友好条約締結		https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E5%9B%BD%E3%81%A8%E4%B8%AD%E8%8F%AF%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E3%81%A8%E3%81%AE%E9%96%93%E3%81%AE%E5%B9%B3%E5%92%8C%E5%8F%8B%E5%A5%BD%E6%9D%A1%E7%B4%84
+建議收	taiwan	1990	907事件	1990：907事件	Wikidata 沒有日期，年代未經第二來源核對	https://zh.wikipedia.org/wiki/907%E4%BA%8B%E4%BB%B6
+建議收	taiwan	2005	反分裂國家法	2005：中华人民共和国通過反分裂國家法，民進黨政府舉行三二六護台灣大遊行抗議		https://zh.wikipedia.org/wiki/%E5%8F%8D%E5%88%86%E8%A3%82%E5%9C%8B%E5%AE%B6%E6%B3%95
+候選	japan	757	橘奈良麻呂の乱	757年（天平宝字元年） 橘奈良麻呂の乱		https://ja.wikipedia.org/wiki/%E6%A9%98%E5%A5%88%E8%89%AF%E9%BA%BB%E5%91%82%E3%81%AE%E4%B9%B1
+候選	japan	782	氷上川継の乱	782年（延暦元年） 氷上川継の乱		https://ja.wikipedia.org/wiki/%E6%B0%B7%E4%B8%8A%E5%B7%9D%E7%B6%99%E3%81%AE%E4%B9%B1
+候選	japan	878	元慶の乱	878年（元慶2年） 元慶の乱	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E5%85%83%E6%85%B6%E3%81%AE%E4%B9%B1
+候選	japan	888	阿衡事件	888年（仁和4年） 阿衡事件	Wikidata 880；年表 888（仁和 4 年）與條目相符	https://ja.wikipedia.org/wiki/%E9%98%BF%E8%A1%A1%E4%BA%8B%E4%BB%B6
+候選	japan	1069	延久の荘園整理令	1069年（延久元年） 延久の荘園整理令。初めて記録荘園券契所を置く。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E5%BB%B6%E4%B9%85%E3%81%AE%E8%8D%98%E5%9C%92%E6%95%B4%E7%90%86%E4%BB%A4
+候選	japan	1096	永長地震	1096年（嘉保3年） 永長地震		https://ja.wikipedia.org/wiki/%E6%B0%B8%E9%95%B7%E5%9C%B0%E9%9C%87
+候選	japan	1108	源義親の乱	1108年（天仁元年） 平正盛が源義親を誅する（源義親の乱）。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E6%BA%90%E7%BE%A9%E8%A6%AA%E3%81%AE%E4%B9%B1
+候選	japan	1183	水島の戦い	1183年（寿永2年）11月 水島の戦い		https://ja.wikipedia.org/wiki/%E6%B0%B4%E5%B3%B6%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1184	宇治川の戦い	1184年（寿永3年）1月 宇治川の戦い		https://ja.wikipedia.org/wiki/%E5%AE%87%E6%B2%BB%E5%B7%9D%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1189	阿津賀志山の戦い	1189年（文治5年）8月 阿津賀志山の戦い		https://ja.wikipedia.org/wiki/%E9%98%BF%E6%B4%A5%E8%B3%80%E5%BF%97%E5%B1%B1%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1205	牧氏事件	1205年（元久2年） 牧氏事件		https://ja.wikipedia.org/wiki/%E7%89%A7%E6%B0%8F%E4%BA%8B%E4%BB%B6
+候選	japan	1224	伊賀氏事件	1224年（元仁元年） 伊賀氏事件		https://ja.wikipedia.org/wiki/%E4%BC%8A%E8%B3%80%E6%B0%8F%E4%BA%8B%E4%BB%B6
+候選	japan	1272	二月騒動	1272年（文永9年） 二月騒動	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E4%BA%8C%E6%9C%88%E9%A8%92%E5%8B%95
+候選	japan	1290	浅原事件	1290年（正応元年） 浅原事件		https://ja.wikipedia.org/wiki/%E6%B5%85%E5%8E%9F%E4%BA%8B%E4%BB%B6
+候選	japan	1293	鎌倉大地震	1293年（永仁元年） 平禅門の乱。鎌倉大地震。		https://ja.wikipedia.org/wiki/%E9%8E%8C%E5%80%89%E5%A4%A7%E5%9C%B0%E9%9C%87
+候選	japan	1305	嘉元の乱	1305年（嘉元3年） 嘉元の乱		https://ja.wikipedia.org/wiki/%E5%98%89%E5%85%83%E3%81%AE%E4%B9%B1
+候選	japan	1325	安藤氏の乱	1325年（正中2年） 安藤氏の乱	亂事 1320–1328，年表 1325 在期間內	https://ja.wikipedia.org/wiki/%E5%AE%89%E8%97%A4%E6%B0%8F%E3%81%AE%E4%B9%B1
+候選	japan	1333	分倍河原の戦い (鎌倉時代)	1333年（元弘3年）5月15日 分倍河原の戦い		https://ja.wikipedia.org/wiki/%E5%88%86%E5%80%8D%E6%B2%B3%E5%8E%9F%E3%81%AE%E6%88%A6%E3%81%84_(%E9%8E%8C%E5%80%89%E6%99%82%E4%BB%A3)
+候選	japan	1333	小手指原の戦い	1333年（元弘3年）5月11日 小手指原の戦い		https://ja.wikipedia.org/wiki/%E5%B0%8F%E6%89%8B%E6%8C%87%E5%8E%9F%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1333	久米川の戦い	1333年（元弘3年）5月12日 久米川の戦い		https://ja.wikipedia.org/wiki/%E4%B9%85%E7%B1%B3%E5%B7%9D%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1333	関戸の戦い	1333年（元弘3年）5月16日 関戸の戦い		https://ja.wikipedia.org/wiki/%E9%96%A2%E6%88%B8%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1336	建武の乱	1336年（延元元年（北朝 建武3年）） 建武の乱	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E5%BB%BA%E6%AD%A6%E3%81%AE%E4%B9%B1
+候選	japan	1336	多々良浜の戦い	1336年（延元元年（北朝 建武3年）） 多々良浜の戦い		https://ja.wikipedia.org/wiki/%E5%A4%9A%E3%80%85%E8%89%AF%E6%B5%9C%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1368	武蔵平一揆	1368年（北朝 応安元年） 武蔵平一揆の乱。応安の半済令を施行する。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E6%AD%A6%E8%94%B5%E5%B9%B3%E4%B8%80%E6%8F%86
+候選	japan	1379	康暦の政変	1379年（北朝 康暦元年） 康暦の政変		https://ja.wikipedia.org/wiki/%E5%BA%B7%E6%9A%A6%E3%81%AE%E6%94%BF%E5%A4%89
+候選	japan	1389	土岐康行の乱	1389年（北朝 康応元年） - 1390年（北朝 明徳元年） 土岐康行の乱	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E5%9C%9F%E5%B2%90%E5%BA%B7%E8%A1%8C%E3%81%AE%E4%B9%B1
+候選	japan	1399	応永の乱	1399年（応永6年） 応永の乱	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E5%BF%9C%E6%B0%B8%E3%81%AE%E4%B9%B1
+候選	japan	1400	大塔合戦	1400年（応永7年） 大塔合戦		https://ja.wikipedia.org/wiki/%E5%A4%A7%E5%A1%94%E5%90%88%E6%88%A6
+候選	japan	1416	上杉禅秀の乱	1416年（応永23年） 上杉禅秀の乱	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E4%B8%8A%E6%9D%89%E7%A6%85%E7%A7%80%E3%81%AE%E4%B9%B1
+候選	japan	1429	大和永享の乱	大和永享の乱		https://ja.wikipedia.org/wiki/%E5%A4%A7%E5%92%8C%E6%B0%B8%E4%BA%AB%E3%81%AE%E4%B9%B1
+候選	japan	1429	播磨の国一揆	播磨の国一揆		https://ja.wikipedia.org/wiki/%E6%92%AD%E7%A3%A8%E3%81%AE%E5%9B%BD%E4%B8%80%E6%8F%86
+候選	japan	1440	結城合戦	1440年（永享12年） 結城合戦		https://ja.wikipedia.org/wiki/%E7%B5%90%E5%9F%8E%E5%90%88%E6%88%A6
+候選	japan	1441	嘉吉の徳政一揆	嘉吉の徳政一揆		https://ja.wikipedia.org/wiki/%E5%98%89%E5%90%89%E3%81%AE%E5%BE%B3%E6%94%BF%E4%B8%80%E6%8F%86
+候選	japan	1443	嘉吉条約	1443年（嘉吉3年） 嘉吉条約		https://ja.wikipedia.org/wiki/%E5%98%89%E5%90%89%E6%9D%A1%E7%B4%84
+候選	japan	1457	コシャマインの戦い	1457年（長禄元年） コシャマインの戦い。太田道灌が江戸城築城。		https://ja.wikipedia.org/wiki/%E3%82%B3%E3%82%B7%E3%83%A3%E3%83%9E%E3%82%A4%E3%83%B3%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1466	文正の政変	1466年（文正元年） 文正の政変		https://ja.wikipedia.org/wiki/%E6%96%87%E6%AD%A3%E3%81%AE%E6%94%BF%E5%A4%89
+候選	japan	1487	長享の乱	1487年（長享元年） - 1505年（永正2年） 長享の乱	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E9%95%B7%E4%BA%AB%E3%81%AE%E4%B9%B1
+候選	japan	1536	法華一揆	1536年（天文5年） 天文法華の乱	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E6%B3%95%E8%8F%AF%E4%B8%80%E6%8F%86
+候選	japan	1549	江口の戦い	1549年（天文18年） 江口の戦い。三好政権確立。		https://ja.wikipedia.org/wiki/%E6%B1%9F%E5%8F%A3%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1564	稲葉山城の戦い	1564年（永禄7年） 稲葉山城の戦い	1564 竹中半兵衛奪城；Wikidata 1567 是信長攻下	https://ja.wikipedia.org/wiki/%E7%A8%B2%E8%91%89%E5%B1%B1%E5%9F%8E%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1573	一乗谷城の戦い	1573年（天正元年） 一乗谷城の戦い		https://ja.wikipedia.org/wiki/%E4%B8%80%E4%B9%97%E8%B0%B7%E5%9F%8E%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1573	小谷城の戦い	1573年（天正元年） 小谷城の戦い		https://ja.wikipedia.org/wiki/%E5%B0%8F%E8%B0%B7%E5%9F%8E%E3%81%AE%E6%88%A6%E3%81%84
+候選	japan	1591	身分統制令	1591年（天正19年） 豊臣秀吉、身分統制令を定め、士農工商の身分体系を確定する。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E8%BA%AB%E5%88%86%E7%B5%B1%E5%88%B6%E4%BB%A4
+候選	japan	1592	人掃令	1592年（文禄元年） 人掃令を定め、全国の戸口調査を行う。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E4%BA%BA%E6%8E%83%E4%BB%A4
+候選	japan	1609	猪熊事件	猪熊事件		https://ja.wikipedia.org/wiki/%E7%8C%AA%E7%86%8A%E4%BA%8B%E4%BB%B6
+候選	japan	1642	寛永の大飢饉	1642年（寛永19年）頃 寛永の大飢饉	1640–1643，年表 1642 在期間內	https://ja.wikipedia.org/wiki/%E5%AF%9B%E6%B0%B8%E3%81%AE%E5%A4%A7%E9%A3%A2%E9%A5%89
+候選	japan	1643	田畑永代売買禁止令	1643年（寛永20年） 田畑永代売買禁止令を定める。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E7%94%B0%E7%95%91%E6%B0%B8%E4%BB%A3%E5%A3%B2%E8%B2%B7%E7%A6%81%E6%AD%A2%E4%BB%A4
+候選	japan	1767	明和事件	1767年（明和4年） 明和事件		https://ja.wikipedia.org/wiki/%E6%98%8E%E5%92%8C%E4%BA%8B%E4%BB%B6
+候選	japan	1788	天明の大火	1788年（天明8年） 京都天明の大火、皇居炎上する。		https://ja.wikipedia.org/wiki/%E5%A4%A9%E6%98%8E%E3%81%AE%E5%A4%A7%E7%81%AB
+候選	japan	1789	棄捐令	1789年（寛政元年） 棄捐令を定める。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E6%A3%84%E6%8D%90%E4%BB%A4
+候選	japan	1824	大津浜事件	1824年（文政7年） イギリス人船員が常陸国大津浜に上陸し、水戸藩の尋問を受ける（大津浜事件）。		https://ja.wikipedia.org/wiki/%E5%A4%A7%E6%B4%A5%E6%B5%9C%E4%BA%8B%E4%BB%B6
+候選	japan	1835	竹島事件	1835年（天保6年） 竹島事件。	1836 年揭發；Wikidata 1830 是走私開始	https://ja.wikipedia.org/wiki/%E7%AB%B9%E5%B3%B6%E4%BA%8B%E4%BB%B6
+候選	japan	1837	生田万の乱	生田万の乱		https://ja.wikipedia.org/wiki/%E7%94%9F%E7%94%B0%E4%B8%87%E3%81%AE%E4%B9%B1
+候選	japan	1842	薪水給与令	1842年（天保13年） 天保薪水給与令		https://ja.wikipedia.org/wiki/%E8%96%AA%E6%B0%B4%E7%B5%A6%E4%B8%8E%E4%BB%A4
+候選	japan	1858	廷臣八十八卿列参事件	3月12日（1858年4月25日） 岩倉具視等攘夷派公家88人、条約勅許への反対を表明し座り込み（廷臣八十八卿列参事件）		https://ja.wikipedia.org/wiki/%E5%BB%B7%E8%87%A3%E5%85%AB%E5%8D%81%E5%85%AB%E5%8D%BF%E5%88%97%E5%8F%82%E4%BA%8B%E4%BB%B6
+候選	japan	1860	五品江戸廻送令	閏3月19日（1860年5月9日） 幕府、五品江戸廻送令を発布し物価高騰抑制を試みる（開港初年度で国内産生糸の20%以上が輸出に回されたため、価格が高騰していた	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E4%BA%94%E5%93%81%E6%B1%9F%E6%88%B8%E5%BB%BB%E9%80%81%E4%BB%A4
+候選	japan	1861	ロシア軍艦対馬占領事件	ロシア軍艦対馬占領事件		https://ja.wikipedia.org/wiki/%E3%83%AD%E3%82%B7%E3%82%A2%E8%BB%8D%E8%89%A6%E5%AF%BE%E9%A6%AC%E5%8D%A0%E9%A0%98%E4%BA%8B%E4%BB%B6
+候選	japan	1861	ポサドニック号事件	2月3日（1861年3月13日） ロシア軍艦ポサドニック号、対馬芋崎を一時占拠（ポサドニック号事件）。芋崎の永久租借を要求したが、約半年後の8月28日に英国海軍		https://ja.wikipedia.org/wiki/%E3%83%9D%E3%82%B5%E3%83%89%E3%83%8B%E3%83%83%E3%82%AF%E5%8F%B7%E4%BA%8B%E4%BB%B6
+候選	japan	1861	東禅寺事件	東禅寺事件		https://ja.wikipedia.org/wiki/%E6%9D%B1%E7%A6%85%E5%AF%BA%E4%BA%8B%E4%BB%B6
+候選	japan	1862	文久の改革	文久の改革		https://ja.wikipedia.org/wiki/%E6%96%87%E4%B9%85%E3%81%AE%E6%94%B9%E9%9D%A9
+候選	japan	1862	英国公使館焼き討ち事件	12月12日（1863年1月31日） 高杉晋作ら長州藩士10名、英国公使館焼き討ち		https://ja.wikipedia.org/wiki/%E8%8B%B1%E5%9B%BD%E5%85%AC%E4%BD%BF%E9%A4%A8%E7%84%BC%E3%81%8D%E8%A8%8E%E3%81%A1%E4%BA%8B%E4%BB%B6
+候選	japan	1863	参預会議	12月30日（1864年2月7日） 一橋慶喜・雄藩諸侯（松平慶永、山内豊信、伊達宗城、松平容保、島津久光）ら朝議参預に任じられる（参預会議）		https://ja.wikipedia.org/wiki/%E5%8F%82%E9%A0%90%E4%BC%9A%E8%AD%B0
+候選	japan	1863	生野の変	生野の変		https://ja.wikipedia.org/wiki/%E7%94%9F%E9%87%8E%E3%81%AE%E5%A4%89
+候選	japan	1863	井土ヶ谷事件	井土ヶ谷事件。		https://ja.wikipedia.org/wiki/%E4%BA%95%E5%9C%9F%E3%83%B6%E8%B0%B7%E4%BA%8B%E4%BB%B6
+候選	japan	1866	慶応の改革	12月～ 慶応の改革。ロッシュの意見を入れ老中の総裁制度（職務明文化）を採用		https://ja.wikipedia.org/wiki/%E6%85%B6%E5%BF%9C%E3%81%AE%E6%94%B9%E9%9D%A9
+候選	japan	1867	四侯会議	5月4日（1867年6月6日） 四侯会議（島津久光、松平慶永、山内豊信、伊達宗城）		https://ja.wikipedia.org/wiki/%E5%9B%9B%E4%BE%AF%E4%BC%9A%E8%AD%B0
+候選	japan	1867	油小路事件	11月18日（1867年12月13日）御陵衛士伊東甲子太郎ら、新選組隊士の大石鍬次郎らにより暗殺（油小路事件）		https://ja.wikipedia.org/wiki/%E6%B2%B9%E5%B0%8F%E8%B7%AF%E4%BA%8B%E4%BB%B6
+候選	japan	1867	天満屋事件	12月7日（1868年1月1日） 海援隊士・陸援隊士らが京都油小路の旅籠・天満屋を襲撃して、紀州藩士三浦休太郎を襲い、新選組と戦う（天満屋事件）		https://ja.wikipedia.org/wiki/%E5%A4%A9%E6%BA%80%E5%B1%8B%E4%BA%8B%E4%BB%B6
+候選	japan	1868	北越戦争	1868年（慶応4年5月） 北越戦争		https://ja.wikipedia.org/wiki/%E5%8C%97%E8%B6%8A%E6%88%A6%E4%BA%89
+候選	japan	1868	青松葉事件	1月20日（1868年2月13日） 青松葉事件発端。この日、尾張藩内佐幕派の領袖と目されていた尾張徳川家家老渡辺新左衛門在綱を始め三重臣が名古屋城二丸御殿向屋敷		https://ja.wikipedia.org/wiki/%E9%9D%92%E6%9D%BE%E8%91%89%E4%BA%8B%E4%BB%B6
+候選	japan	1868	松山戦争	10月6日（1868年11月19日）松山戦争。水戸から転戦した旧幕府軍残党が全滅。本州における地上戦は終結		https://ja.wikipedia.org/wiki/%E6%9D%BE%E5%B1%B1%E6%88%A6%E4%BA%89
+候選	japan	1868	弘道館戦争	10月1日（1868年11月14日）弘道館戦争。旧幕府軍残党が水戸に侵攻するが敗退。		https://ja.wikipedia.org/wiki/%E5%BC%98%E9%81%93%E9%A4%A8%E6%88%A6%E4%BA%89
+候選	japan	1869	日墺修好通商航海条約	9月14日（1869年10月8日）日墺修好通商航海条約締結。安政条約以来欧米各国が江戸幕府及び明治政府と締結した全ての不平等条約の規定の中で最も有利な条件が反映	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E6%97%A5%E5%A2%BA%E4%BF%AE%E5%A5%BD%E9%80%9A%E5%95%86%E8%88%AA%E6%B5%B7%E6%9D%A1%E7%B4%84
+候選	japan	1875	平民苗字必称義務令	平民苗字必称義務令公布	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E5%B9%B3%E6%B0%91%E8%8B%97%E5%AD%97%E5%BF%85%E7%A7%B0%E7%BE%A9%E5%8B%99%E4%BB%A4
+候選	japan	1875	地方官会議	立憲政体の詔により、元老院・大審院・地方官会議を設置。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E5%9C%B0%E6%96%B9%E5%AE%98%E4%BC%9A%E8%AD%B0
+候選	japan	1876	秋月の乱	秋月の乱		https://ja.wikipedia.org/wiki/%E7%A7%8B%E6%9C%88%E3%81%AE%E4%B9%B1
+候選	japan	1878	紀尾井坂の変	1878年（明治11年）紀尾井坂の変		https://ja.wikipedia.org/wiki/%E7%B4%80%E5%B0%BE%E4%BA%95%E5%9D%82%E3%81%AE%E5%A4%89
+候選	japan	1881	開拓使官有物払下げ事件	開拓使官有物払下げ事件		https://ja.wikipedia.org/wiki/%E9%96%8B%E6%8B%93%E4%BD%BF%E5%AE%98%E6%9C%89%E7%89%A9%E6%89%95%E4%B8%8B%E3%81%92%E4%BA%8B%E4%BB%B6
+候選	japan	1881	秋田事件	1881年（明治14年）秋田事件		https://ja.wikipedia.org/wiki/%E7%A7%8B%E7%94%B0%E4%BA%8B%E4%BB%B6
+候選	japan	1882	福島事件	1882年（明治15年）福島事件		https://ja.wikipedia.org/wiki/%E7%A6%8F%E5%B3%B6%E4%BA%8B%E4%BB%B6
+候選	japan	1883	高田事件	1883年（明治16年）高田事件		https://ja.wikipedia.org/wiki/%E9%AB%98%E7%94%B0%E4%BA%8B%E4%BB%B6
+候選	japan	1885	天津条約 (1885年4月)	1885年（明治18年）天津条約締結。内閣制度が発足し、太政官制廃止。山手線が開業。		https://ja.wikipedia.org/wiki/%E5%A4%A9%E6%B4%A5%E6%9D%A1%E7%B4%84_(1885%E5%B9%B44%E6%9C%88)
+候選	japan	1885	大阪事件	1885年（明治18年）大阪事件		https://ja.wikipedia.org/wiki/%E5%A4%A7%E9%98%AA%E4%BA%8B%E4%BB%B6
+候選	japan	1886	静岡事件	1886年（明治19年）静岡事件		https://ja.wikipedia.org/wiki/%E9%9D%99%E5%B2%A1%E4%BA%8B%E4%BB%B6
+候選	japan	1907	ハーグ密使事件	ハーグ密使事件	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%BC%E3%82%B0%E5%AF%86%E4%BD%BF%E4%BA%8B%E4%BB%B6
+候選	japan	1908	赤旗事件	1908年（明治41年）赤旗事件。高平・ルート協定締結。		https://ja.wikipedia.org/wiki/%E8%B5%A4%E6%97%97%E4%BA%8B%E4%BB%B6
+候選	japan	1911	日米通商航海条約	日米通商航海条約改正（関税自主権回復）。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E6%97%A5%E7%B1%B3%E9%80%9A%E5%95%86%E8%88%AA%E6%B5%B7%E6%9D%A1%E7%B4%84
+候選	japan	1925	日ソ基本条約	日ソ基本条約締結		https://ja.wikipedia.org/wiki/%E6%97%A5%E3%82%BD%E5%9F%BA%E6%9C%AC%E6%9D%A1%E7%B4%84
+候選	japan	1927	東方会議 (1927年)	東方会議に基づき第1次山東出兵。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E6%9D%B1%E6%96%B9%E4%BC%9A%E8%AD%B0_(1927%E5%B9%B4)
+候選	japan	1930	ロンドン海軍軍縮会議	ロンドン海軍軍縮会議に参加。	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E3%83%AD%E3%83%B3%E3%83%89%E3%83%B3%E6%B5%B7%E8%BB%8D%E8%BB%8D%E7%B8%AE%E4%BC%9A%E8%AD%B0
+候選	japan	1931	中村大尉事件	中村大尉事件		https://ja.wikipedia.org/wiki/%E4%B8%AD%E6%9D%91%E5%A4%A7%E5%B0%89%E4%BA%8B%E4%BB%B6
+候選	japan	1932	桜田門事件	桜田門事件		https://ja.wikipedia.org/wiki/%E6%A1%9C%E7%94%B0%E9%96%80%E4%BA%8B%E4%BB%B6
+候選	japan	1936	阿部定事件	阿部定事件	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E9%98%BF%E9%83%A8%E5%AE%9A%E4%BA%8B%E4%BB%B6
+候選	japan	1939	価格等統制令	価格等統制令公布。		https://ja.wikipedia.org/wiki/%E4%BE%A1%E6%A0%BC%E7%AD%89%E7%B5%B1%E5%88%B6%E4%BB%A4
+候選	japan	1940	日華基本条約	汪兆銘政権との間で日華基本条約締結。		https://ja.wikipedia.org/wiki/%E6%97%A5%E8%8F%AF%E5%9F%BA%E6%9C%AC%E6%9D%A1%E7%B4%84
+候選	japan	1946	金融緊急措置令	金融緊急措置令	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/%E9%87%91%E8%9E%8D%E7%B7%8A%E6%80%A5%E6%8E%AA%E7%BD%AE%E4%BB%A4
+候選	japan	1947	過度経済力集中排除法	過度経済力集中排除法の制定		https://ja.wikipedia.org/wiki/%E9%81%8E%E5%BA%A6%E7%B5%8C%E6%B8%88%E5%8A%9B%E9%9B%86%E4%B8%AD%E6%8E%92%E9%99%A4%E6%B3%95
+候選	japan	1948	昭和電工事件	昭和電工事件		https://ja.wikipedia.org/wiki/%E6%98%AD%E5%92%8C%E9%9B%BB%E5%B7%A5%E4%BA%8B%E4%BB%B6
+候選	japan	1949	国鉄三大ミステリー事件	国鉄三大ミステリー事件		https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E4%B8%89%E5%A4%A7%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%E3%83%BC%E4%BA%8B%E4%BB%B6
+候選	japan	1951	NHK紅白歌合戦	第一回NHK紅白歌合戦が開催		https://ja.wikipedia.org/wiki/NHK%E7%B4%85%E7%99%BD%E6%AD%8C%E5%90%88%E6%88%A6
+候選	japan	1957	売春防止法	売春防止法制定		https://ja.wikipedia.org/wiki/%E5%A3%B2%E6%98%A5%E9%98%B2%E6%AD%A2%E6%B3%95
+候選	japan	1961	農業基本法	（旧）農業基本法制定		https://ja.wikipedia.org/wiki/%E8%BE%B2%E6%A5%AD%E5%9F%BA%E6%9C%AC%E6%B3%95
+候選	japan	1967	公害対策基本法	公害対策基本法制定		https://ja.wikipedia.org/wiki/%E5%85%AC%E5%AE%B3%E5%AF%BE%E7%AD%96%E5%9F%BA%E6%9C%AC%E6%B3%95
+候選	japan	1979	第5回先進国首脳会議	第5回先進国首脳会議が開催（東京サミット）		https://ja.wikipedia.org/wiki/%E7%AC%AC5%E5%9B%9E%E5%85%88%E9%80%B2%E5%9B%BD%E9%A6%96%E8%84%B3%E4%BC%9A%E8%AD%B0
+候選	japan	1992	PKO協力法	PKO協力法成立（自衛隊海外派遣本格化）		https://ja.wikipedia.org/wiki/PKO%E5%8D%94%E5%8A%9B%E6%B3%95
+候選	japan	1993	環境基本法	環境基本法制定		https://ja.wikipedia.org/wiki/%E7%92%B0%E5%A2%83%E5%9F%BA%E6%9C%AC%E6%B3%95
+候選	japan	2013	いじめ防止対策推進法	いじめ防止対策推進法成立・施行		https://ja.wikipedia.org/wiki/%E3%81%84%E3%81%98%E3%82%81%E9%98%B2%E6%AD%A2%E5%AF%BE%E7%AD%96%E6%8E%A8%E9%80%B2%E6%B3%95
+候選	japan	2016	18歳選挙権	18歳選挙権施行	Wikidata 沒有日期，年代未經第二來源核對	https://ja.wikipedia.org/wiki/18%E6%AD%B3%E9%81%B8%E6%8C%99%E6%A8%A9
+已收	japan	1333	東勝寺合戦	1333年（元弘3年）5月22日 東勝寺合戦。北条高時ら、自害して鎌倉幕府が滅亡。	已收：1333 鎌倉幕府滅亡	https://ja.wikipedia.org/wiki/%E6%9D%B1%E5%8B%9D%E5%AF%BA%E5%90%88%E6%88%A6
+已收	japan	1573	槇島城の戦い	1573年（天正元年） 槇島城の戦い。信長、足利義昭を追放して、室町幕府が実質的に滅亡。	已收：1573 室町幕府滅亡	https://ja.wikipedia.org/wiki/%E6%A7%87%E5%B3%B6%E5%9F%8E%E3%81%AE%E6%88%A6%E3%81%84
+已收	japan	1881	自由民権運動	激化事件（自由民権運動）	已收：1874 自由民權運動興起、1881 明治十四年政變	https://ja.wikipedia.org/wiki/%E8%87%AA%E7%94%B1%E6%B0%91%E6%A8%A9%E9%81%8B%E5%8B%95
+已收	japan	1910	日韓併合条約	日韓併合条約締結。	已收：1910 日韓合併	https://ja.wikipedia.org/wiki/%E6%97%A5%E9%9F%93%E4%BD%B5%E5%90%88%E6%9D%A1%E7%B4%84
+已收	japan	1924	護憲運動	1924年（大正13年）第二次護憲運動（護憲三派形成）。	部分已收（1913 大正政變已略過）；第二次護憲運動未收	https://ja.wikipedia.org/wiki/%E8%AD%B7%E6%86%B2%E9%81%8B%E5%8B%95
+已收	japan	1960	日本国とアメリカ合衆国との間の相互協力及び安全保障条約	（新）日米安全保障条約 発効	已收：1960 安保鬥爭	https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E5%9B%BD%E3%81%A8%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E5%90%88%E8%A1%86%E5%9B%BD%E3%81%A8%E3%81%AE%E9%96%93%E3%81%AE%E7%9B%B8%E4%BA%92%E5%8D%94%E5%8A%9B%E5%8F%8A%E3%81%B3%E5%AE%89%E5%85%A8%E4%BF%9D%E9%9A%9C%E6%9D%A1%E7%B4%84
+已收	taiwan	1694	康熙大地震	1694年（清康熙33年）：高拱乾完成《臺灣府志》。同年四月台北發生康熙大地震，台北陷落淹水成為台北湖，該湖持續了幾年。	已收：1694 康熙臺北大地震	https://zh.wikipedia.org/wiki/%E5%BA%B7%E7%86%99%E5%A4%A7%E5%9C%B0%E9%9C%87
+已收	taiwan	1955	孫立人事件	孫立人事件，孫立人被迫下台，並被軟禁（8月20日）。	已收：1955 孫立人案	https://zh.wikipedia.org/wiki/%E5%AD%AB%E7%AB%8B%E4%BA%BA%E4%BA%8B%E4%BB%B6
+已收	taiwan	2019	司法院釋字第七四八號解釋施行法	2019：司法院釋字第七四八號解釋施行法生效，台灣成為亞洲同性婚姻合法化首例	已收：2019 同性婚姻合法化	https://zh.wikipedia.org/wiki/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%87%8B%E5%AD%97%E7%AC%AC%E4%B8%83%E5%9B%9B%E5%85%AB%E8%99%9F%E8%A7%A3%E9%87%8B%E6%96%BD%E8%A1%8C%E6%B3%95
+不適用	japan	1787	倹約令	1787年（天明7年） 松平定信、老中筆頭となり、倹約令を発する。	連到一般條目「奢侈禁止令」；寬政改革已收	https://ja.wikipedia.org/wiki/%E5%80%B9%E7%B4%84%E4%BB%A4
+不適用	japan	1860	幕末の外国人襲撃・殺害事件	2月5日（1860年2月26日） オランダ人船長殺害事件。日本の外国に対する賠償金支払いの初例となった。	列表條目	https://ja.wikipedia.org/wiki/%E5%B9%95%E6%9C%AB%E3%81%AE%E5%A4%96%E5%9B%BD%E4%BA%BA%E8%A5%B2%E6%92%83%E3%83%BB%E6%AE%BA%E5%AE%B3%E4%BA%8B%E4%BB%B6
+不適用	japan	1864	甲子革令	2月20日（1864年3月27日） 讖緯説に基づく甲子革令の年に当たるため元治に改元	連到「甲子」，內容是 1864 改元元治	https://ja.wikipedia.org/wiki/%E7%94%B2%E5%AD%90%E9%9D%A9%E4%BB%A4
+不適用	japan	1945	選挙法	12月 選挙法改正により女性参政権が確立。日本共産党の合法化。	連到 1950 年公職選舉法；內容是 1945 女性參政權（年表年代正確）	https://ja.wikipedia.org/wiki/%E9%81%B8%E6%8C%99%E6%B3%95
+不適用	japan	2016	維新の党	民主党と維新の党の統合で民進党が誕生	政黨條目；內容是 2016 民進黨成立	https://ja.wikipedia.org/wiki/%E7%B6%AD%E6%96%B0%E3%81%AE%E5%85%9A
+不適用	japan	2026	日本の合戦一覧	日本の合戦一覧	列表條目	https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E5%90%88%E6%88%A6%E4%B8%80%E8%A6%A7
+不適用	japan	2026	日本が関与した戦争一覧	日本が関与した戦争一覧	列表條目	https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%8C%E9%96%A2%E4%B8%8E%E3%81%97%E3%81%9F%E6%88%A6%E4%BA%89%E4%B8%80%E8%A6%A7
+不適用	taiwan	1616	風災	1616年：日本元和二年，德川家康任命長崎代官村山等安征服台灣，村山次子村山秋安率兩、三千人征台，遭遇風災無功而返。	連到「風」一般條目；內容是 1616 村山等安出兵（已略過）	https://zh.wikipedia.org/wiki/%E9%A2%A8%E7%81%BD
+不適用	taiwan	1916	地震	1916年（日大正5年）：嘉義、南投、台中大地震。	連到「地震」一般條目；1916 年嘉義南投地震沒有專條	https://zh.wikipedia.org/wiki/%E5%9C%B0%E9%9C%87
+不適用	taiwan	1986	颱風	8月22日：怪颱韋恩三度侵襲台灣，釀成87死422傷，是台灣氣象史上首個自中部地區登陸的颱風。	連到「颱風」一般條目，不是韋恩颱風本身	https://zh.wikipedia.org/wiki/%E9%A2%B1%E9%A2%A8

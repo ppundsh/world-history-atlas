@@ -143,6 +143,7 @@ $MS -i data-pipeline/build/usa_units.geojson snap snap-interval=0.001 -clean gap
 node data-pipeline/build_region.mjs usa
 node data-pipeline/build_theme.mjs internet
 node data-pipeline/build_theme.mjs popculture
+node data-pipeline/build_theme.mjs color
 python3 data-pipeline/disaster/make_json.py
 node data-pipeline/disaster/build_disaster.mjs
 node data-pipeline/econ/build-econ.mjs

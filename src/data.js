@@ -105,7 +105,10 @@ export function chunkFor(year) {
 export function loadChunk(c) {
   if (store.chunks.has(c.id)) return Promise.resolve(store.chunks.get(c.id));
   if (store.pending.has(c.id)) return store.pending.get(c.id);
-  const p = json('chunks/' + c.id + '.json').then(t => {
+  // a failed download (a request cut off while the timeline is dragged fast) is tried again, and if it still fails
+  // it is forgotten, so that the next request for this period starts afresh instead of failing for ever
+  const get = (n = 2) => json('chunks/' + c.id + '.json').catch(e => { if (n > 0) return new Promise(r => setTimeout(r, 400)).then(() => get(n - 1)); throw e; });
+  const p = get().then(t => {
     const fc = feature(t, t.objects[c.id]).features;
     for (const f of fc) {
       f.properties.area = flatArea(f);
@@ -116,7 +119,7 @@ export function loadChunk(c) {
     store.chunks.set(c.id, fc);
     store.pending.delete(c.id);
     return fc;
-  });
+  }, e => { store.pending.delete(c.id); throw e; });
   store.pending.set(c.id, p);
   return p;
 }

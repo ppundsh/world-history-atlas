@@ -102,6 +102,18 @@ function screenLine(project, coords) {
   return out;
 }
 
+// a tile of paper grain: soft pale specks, for the watercolour washes
+let GRAIN = null;
+function grain(ctx) {
+  if (GRAIN) return GRAIN;
+  const c = document.createElement('canvas'); c.width = c.height = 160;
+  const g = c.getContext('2d'), im = g.createImageData(160, 160);
+  let h = 12345; const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+  for (let k = 0; k < im.data.length; k += 4) { const v = rnd(); im.data[k] = im.data[k + 1] = im.data[k + 2] = 255; im.data[k + 3] = v > 0.86 ? 40 + 60 * rnd() : v > 0.6 ? 14 : 0; }
+  g.putImageData(im, 0, 0);
+  return (GRAIN = ctx.createPattern(c, 'repeat'));
+}
+
 // the line under the mouse ('kind:id'), drawn thicker so it is clear which one the tooltip and a click mean
 let HOVER = null;
 let PICK = null;
@@ -111,12 +123,44 @@ const hot = (kind, id) => (HOVER != null && HOVER === kind + ':' + id) || (PICK 
 
 // path(geometry) adds the geometry to the context's current path; project([lon, lat]) → [x, y] or null.
 // Returns the drawn cables and works as screen polylines, for hit-testing.
-export function drawLang(ctx, L, path, project, font, zoom = 1) {
+// fast (flat maps): { p2(geometry) → Path2D in the map's reference frame (cached per geometry object), xf: [a, x, y]
+// from that frame to the screen }: the watercolour washes, a hundred colours of a dozen layers each, are then not
+// projected again on every frame of playback
+export function drawLang(ctx, L, path, project, font, zoom = 1, fast = null) {
   const hits = [], labels = [];
   if (!L) return hits;
   ctx.save();
   if (L.schematic) drawSchematicLand(ctx, project, L.schematic, L.flows.filter(f => f.g != null && f.pipe !== false), L.lands, L.countryOf, font, L.showBU !== false);
+  // the colour mode: each pigment or dye as a watercolour wash, many nearly transparent layers so the middle is
+  // deep and the edge pale, each colour only inside its own part (no two overlap) and only on land, the sea blank
+  const washes = L.areas.filter(a => a.terr);
+  if (washes.length) {
+    ctx.save();
+    // with a fast path every shape is a cached Path2D drawn through one affine transform; otherwise projected
+    const F = fast, clip = g => { if (F) ctx.clip(F.p2(g)); else { ctx.beginPath(); path(g); ctx.clip(); } };
+    const fill = g => { if (F) ctx.fill(F.p2(g)); else { ctx.beginPath(); path(g); ctx.fill(); } };
+    let pat = null;
+    if (F) {
+      const [k, x, y] = F.xf; ctx.transform(k, 0, 0, k, x, y);
+      // the paper grain keeps its size on screen whatever the zoom
+      pat = grain(ctx); pat.setTransform?.(new DOMMatrix().scaleSelf(1 / k, 1 / k));
+    } else { pat = grain(ctx); pat.setTransform?.(new DOMMatrix()); }
+    if (L.land) clip(L.land);
+    // the colour-strength slider (0.1–1, 0.85 by default) makes every wash paler or deeper
+    const dk = Math.max(0.15, Math.min(1.25, (L.density ?? 0.85) / 0.85));
+    for (const a of washes) {
+      if (!a.terr.coordinates.length) continue;
+      ctx.save(); clip(a.terr);
+      for (const y of a.layers) { ctx.fillStyle = y.col; ctx.globalAlpha = Math.min(1, (a.dye ? 0.22 : 0.13) * y.al * a.washA * dk); fill(y.g); }
+      if (a.drops) { ctx.fillStyle = a.deep; ctx.globalAlpha = Math.min(1, 0.55 * a.washA * dk); fill(a.drops); }
+      // paper grain (pale specks lifted out of the paint) for pigments; dyes stay smooth, like ink soaked in
+      if (!a.dye) { ctx.fillStyle = pat; ctx.globalAlpha = 0.5 * a.washA; ctx.fillRect(-1e6, -1e6, 2e6, 2e6); }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
   for (const a of L.areas) {
+    if (a.wash) continue;
     ctx.beginPath(); path(a.geometry);
     const fade = 1 - 0.75 * (a.fading || 0);
     ctx.globalAlpha = (0.26 + 0.25 * a.fresh) * fade; ctx.fillStyle = a.color; ctx.fill();
@@ -287,10 +331,17 @@ export function pathFromProject(ctx, project) {
       put(c); prev = c;
     }
   };
-  return g => {
+  const draw = g => {
+    if (!g) return;
     if (g.type === 'LineString') line(g.coordinates);
     else if (g.type === 'Polygon') for (const r of g.coordinates) { line(r); ctx.closePath(); }
+    else if (g.type === 'MultiLineString') for (const r of g.coordinates) line(r);
+    else if (g.type === 'MultiPolygon') for (const p of g.coordinates) for (const r of p) { line(r); ctx.closePath(); }
+    else if (g.type === 'Feature') draw(g.geometry);
+    else if (g.type === 'FeatureCollection') for (const f of g.features) draw(f.geometry);
+    else if (g.type === 'GeometryCollection') for (const x of g.geometries) draw(x);
   };
+  return draw;
 }
 
 // major works (railways, motorways, canals …): the network built so far, faint, and each new section drawn

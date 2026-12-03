@@ -578,6 +578,7 @@ export class FlatMap {
       }
     }
     const f = this.featureAt(ll);
+    { const pa = f && this.app.paintAt?.(ll); if (pa) return { marker: { kind: 'langArea', id: pa } }; }   // the colour mode: the wash under the cursor
     return f ? { polity: f.properties.p, sec: typeof f.properties.s === 'number' ? f.properties.s : null, prov: f.properties.prov, unit: unitKey(f) } : null;
   }
 
@@ -967,8 +968,16 @@ export class FlatMap {
       // every copy, as the land does; the hits are the middle copy's, the others found by shifting the pointer
       const e = this.cyl ? proj([0, 0])[0] : 0;
       this.langOffs = this.cyl ? this.transforms(1).map(([, x]) => x - e).filter(o => Math.abs(o) > 1) : [];
-      for (const o of this.langOffs) { ctx.save(); ctx.translate(o, 0); drawLang(ctx, F.lang, g => gp(g), pt, S.label.font, this.view.k); ctx.restore(); }
-      this.lineHits = drawLang(ctx, F.lang, g => gp(g), pt, S.label.font, this.view.k);
+      // the washes of the colour mode go through the reference frame's cached shapes (the middle copy's transform;
+      // the other copies are shifted by the translate around them)
+      let fast = null;
+      if (F.lang.areas?.some(a => a.terr)) {
+        this.geoState();
+        const s = this.proj.scale() / this.refScale, [tx, ty] = this.cyl ? [e, this.proj([0, 0])[1]] : this.proj.translate();
+        fast = { p2: g => this.P2(g), xf: [s, tx, ty] };
+      }
+      for (const o of this.langOffs) { ctx.save(); ctx.translate(o, 0); drawLang(ctx, F.lang, g => gp(g), pt, S.label.font, this.view.k, fast); ctx.restore(); }
+      this.lineHits = drawLang(ctx, F.lang, g => gp(g), pt, S.label.font, this.view.k, fast);
       ctx.restore();
       if (labelsMoving()) this.request();          // names still sliding apart
     }

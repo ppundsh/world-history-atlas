@@ -15,8 +15,11 @@ const rows = (f, n, m = n) => fs.readFileSync(path.join(here, f), 'utf8').split(
 const fam = rows('families.tsv', 5).map(([id, color, hant, en, ja]) => ({ id, color, n: [en, hant, toHans(hant), ja] }));
 const ids = new Set(fam.map(f => f.id));
 const check = (f, where) => { if (!ids.has(f)) throw new Error(`${where}: unknown family ${f}`); return f; };
-const areas = rows('areas.tsv', 15).map(([id, f, a, b, lon, lat, rx, ry, hant, en, ja, dh, de, wzh, wen]) => ({
-  id, f: check(f, id), a: +a, b: +b, lon: +lon, lat: +lat, rx: +rx, ry: +ry, n: [en, hant, toHans(hant), ja], d: [de, dh, toHans(dh), de], w: [wzh, wen, ''] }));
+// columns 16–21 (optional; the colour mode): the area's own colour, the years it takes to spread from its origin
+// (lon, lat) to its full range, the years it takes to fade after its end, and a Commons picture for its marker
+const areas = rows('areas.tsv', 15, 23).map(([id, f, a, b, lon, lat, rx, ry, hant, en, ja, dh, de, wzh, wen, hex = '', grow = '', fade = '', olon = '', olat = '', img = '', food = '', unk = '']) => ({
+  id, f: check(f, id), a: +a, b: +b, lon: +lon, lat: +lat, rx: +rx, ry: +ry, n: [en, hant, toHans(hant), ja], d: [de, dh, toHans(dh), de], w: [wzh, wen, ''],
+  ...(hex ? { pc: hex } : {}), ...(grow ? { sp: +grow } : {}), ...(fade ? { fo: +fade } : {}), ...(olon !== '' ? { o: [+olon, +olat] } : {}), ...(img ? { img } : {}), ...(food ? { food: (([zh, en, ja]) => [en, zh, toHans(zh), ja])(food.split('|')) } : {}), ...(unk ? { unk } : {}) }));
 const points = rows('points.tsv', 13).map(([id, f, a, b, lon, lat, hant, en, ja, dh, de, wzh, wen]) => ({
   id, f: check(f, id), a: +a, b: +b, lon: +lon, lat: +lat, n: [en, hant, toHans(hant), ja], d: [de, dh, toHans(dh), de], w: [wzh, wen, ''] }));
 // an optional 13th column gives a route (lon,lat lon,lat …); in the Internet mode a flow is a cable: drawn over
@@ -34,6 +37,8 @@ const flows = rows('flows.tsv', 12, 16).map(([id, f, a, b, x0, y0, x1, y1, wt, h
 });
 // pop culture: an arrow marks something arriving, so it is drawn over a few years and fades soon after; a spread
 // that never "ends" (b = 2026: a brand still there) is shown for 15 years from its arrival, not until today
+// colour: a trade route is drawn over its first 20 years, stays in use until its end year and fades over 20 years
+if (mode === 'color') for (const f of flows) { f.span = Math.max(1, Math.min(20, f.b - f.a)); f.linger = 20; }
 if (mode === 'popculture') for (const f of flows) { if (f.b >= 2026) f.b = Math.min(2026, f.a + 15); f.span = Math.max(1, Math.min(5, f.b - f.a)); f.linger = 12; }
 // the mode's own timeline (otherwise the world events are used): year, place, names, note, Wikipedia
 const events = fs.existsSync(path.join(here, 'events.tsv')) ? rows('events.tsv', 10).map(([y, lon, lat, hant, en, ja, dh, de, wzh, wen]) => ({
@@ -42,5 +47,5 @@ const events = fs.existsSync(path.join(here, 'events.tsv')) ? rows('events.tsv',
 const focus = fs.existsSync(path.join(here, 'focus.tsv')) ? rows('focus.tsv', 8).map(([id, lon, lat, k, y, hant, en, ja]) => ({ id, lon: +lon, lat: +lat, k: +k, y: +y, n: [en, hant, toHans(hant), ja] })) : null;
 // the mode's own timeline (optional): year and position (0–1) on the slider
 const seg = fs.existsSync(path.join(here, 'timeline.tsv')) ? rows('timeline.tsv', 2).map(([y, p]) => [+y, +p]) : null;
-fs.writeFileSync(path.join(here, '..', '..', 'public', 'data', mode + '.json'), JSON.stringify({ families: fam, areas, points, flows, ...(seg ? { seg } : {}), ...(events ? { events } : {}), ...(focus ? { focus } : {}), ...(mode === 'finance' ? { areaPictures: true } : {}) }));
+fs.writeFileSync(path.join(here, '..', '..', 'public', 'data', mode + '.json'), JSON.stringify({ families: fam, areas, points, flows, ...(seg ? { seg } : {}), ...(events ? { events } : {}), ...(focus ? { focus } : {}), ...(mode === 'finance' ? { areaPictures: true } : {}), ...(mode === 'color' ? { paint: true } : {}) }));
 console.log(mode + '.json:', fam.length, 'families,', areas.length, 'areas,', points.length, 'points,', flows.length, 'flows', events ? ', ' + events.length + ' events' : '');

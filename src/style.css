@@ -56,6 +56,7 @@ select { background: #1d2a3b; border: 1px solid var(--line); border-radius: 6px;
 #yearBig { font: 600 clamp(28px, 5vw, 56px)/1 var(--serif); color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 2px #000; letter-spacing: 0.02em; }
 #countBox { margin-top: 6px; font-size: 15px; color: #fff; text-shadow: 0 1px 4px #000; pointer-events: auto; }
 #countBox b { font-size: 22px; color: var(--accent); }
+#count2 { margin-left: 10px; }
 body[data-base="antique"] #yearBig { color: #4a2c10; text-shadow: 0 1px 0 rgba(255, 240, 210, 0.8); }
 body[data-base="antique"] #countBox { color: #4a2c10; text-shadow: none; }
 body[data-base="antique"] #countBox b { color: #8a3b12; }
@@ -279,6 +280,8 @@ body[data-base="antique"] #growBox b { color: #8a3b12; }
   transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1), background-color 0.15s; -webkit-tap-highlight-color: transparent; }
 .buttons.ios .icon svg { width: 22px; height: 22px; fill: currentColor; display: block; }
 .buttons.ios .tbtn:hover { background: rgba(255, 255, 255, 0.12); }
+/* playing backwards: the reverse button stays lit */
+.buttons.ios .tbtn.on { background: rgba(242, 209, 107, 0.22); color: #f2d16b; box-shadow: inset 0 0 0 1px rgba(242, 209, 107, 0.5); }
 .buttons.ios .icon:active { transform: scale(0.86); }
 .buttons.ios .play { width: 46px; height: 46px; background: #fff !important; color: #000; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
 .buttons.ios .play svg { width: 24px; height: 24px; }
@@ -414,6 +417,11 @@ body[data-base="antique"] #growBox b { color: #8a3b12; }
 #markMenu .picsize { justify-content: space-between; }
 #legend .lghead { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 #legend .focuspick { position: relative; }
+#legend .lgsearch { margin: 2px 0 6px; }
+#legend .lgsearch input { width: 100%; box-sizing: border-box; padding: 5px 8px; border: 1px solid rgba(0,0,0,.18); border-radius: 6px; font: 12px system-ui, sans-serif; background: rgba(255,255,255,.85); }
+#legend .lghits li { cursor: pointer; }
+#legend .lghits small { color: #8a94a6; margin-left: 4px; }
+#legend .lgnohit { color: #8a94a6; font-size: 12px; margin: 4px 0 8px; }
 #legend .focusmenu { position: absolute; left: 0; top: 100%; z-index: 9; margin: 4px 0 0; padding: 4px 0; list-style: none; background: #fff; border-radius: 8px;
   box-shadow: 0 6px 20px rgba(0,0,0,.25); width: 230px; max-height: 300px; overflow: auto; }
 #legend .focusmenu[hidden] { display: none; }
@@ -549,7 +557,7 @@ button, select, input, label, a { touch-action: manipulation; }
   #legend.collapsed { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; padding: 0 2px 0 14px; border-radius: 20px; max-width: 60%; }
   #legend.collapsed h3 { margin: 0; padding: 9px 0; white-space: nowrap; }
   #legend.collapsed .lbar { margin: 0; }
-  #legend.collapsed .lgrip, #legend.collapsed :is(h4, .kinds, .focuspick) { display: none; }
+  #legend.collapsed .lgrip, #legend.collapsed :is(h4, .kinds, .focuspick, .lgsearch) { display: none; }
   #legend h3 { touch-action: manipulation; font-size: 14px; padding: 6px 0; margin: 2px 0; }
   #legend li { padding: 4px 0; }
   #legend .govs li { padding: 6px 0; }

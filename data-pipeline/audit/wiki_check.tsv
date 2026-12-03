@@ -1,4 +1,4 @@
-# Wikipedia link check, 2026-12-02: {"ok":3222,"redirect":40,"disambig":3,"missing":32}
+# Wikipedia link check, 2026-12-03: {"ok":3562,"redirect":46,"disambig":3,"missing":32}
 # status	lang	title	use instead (redirect target, or the article linked from another language)	uses	where
 missing	en	Canary Islands Special Zone		2	public\data\econ\spain.big.json:加那利群島特別區 ｜ public\data\econ\spain.json:加那利群島特別區
 missing	en	Free Port of Hamburg		2	public\data\econ\germany.big.json:漢堡自由港 ｜ public\data\econ\germany.json:漢堡自由港
@@ -36,6 +36,7 @@ disambig	en	Alabuga	Alabuga	2	public\data\econ\russia.big.json:阿拉布加經�
 disambig	zh	義大利戰線 (法國大革命戰爭)	義大利戰線 (法國大革命戰爭)	1	public\data\italy.json:拿破崙義大利戰役
 disambig	zh	橫琴	橫琴	2	public\data\econ\prc.big.json:橫琴新區 ｜ public\data\econ\prc.json:橫琴新區
 redirect	en	10th of Ramadan City	10th of Ramadan	2	public\data\econ\egypt.big.json:齋月十日城 ｜ public\data\econ\egypt.json:齋月十日城
+redirect	en	Aniline black	Polyaniline	1	public\data\color.json:苯胺黑
 redirect	en	Binhai	Binhai, Tianjin	2	public\data\econ\prc.big.json:天津濱海新區 ｜ public\data\econ\prc.json:天津濱海新區
 redirect	en	China (Shanghai) Pilot Free-Trade Zone	Shanghai Free-Trade Zone	2	public\data\econ\prc.big.json:中國（上海）自由貿易試驗區 ｜ public\data\econ\prc.json:中國（上海）自由貿易試驗區
 redirect	en	Indonesia Morowali Industrial Park	Morowali Industrial Park	2	public\data\econ\indonesia.big.json:莫羅瓦利工業園區 ｜ public\data\econ\indonesia.json:莫羅瓦利工業園區
@@ -47,8 +48,10 @@ redirect	en	Tangier Free Zone	Tangier Exportation Free Zone	2	public\data\econ\m
 redirect	en	Tsukuba Science City	Tsukuba	2	public\data\econ\japan.big.json:筑波研究學園都市 ｜ public\data\econ\japan.json:筑波研究學園都市
 redirect	en	Xinyi Special District	Xinyi Planning District	2	public\data\econ\taiwan.big.json:信義計畫區 ｜ public\data\econ\taiwan.json:信義計畫區
 redirect	ja	金日成の死と国葬	金日成	1	public\data\korea.json:金日成逝世
+redirect	ja	番紅花	サフラン	1	public\data\color.json:番紅花
 redirect	ja	アマルナ美術	アマルナ時代	1	public\data\art.json:阿瑪納藝術
 redirect	ja	ヒンドゥー教寺院	マンディル	1	public\data\art.json:印度教寺廟建築
+redirect	zh	二氧化钛	二氧化鈦	2	public\data\color.json:鈦白 ｜ public\data\color.json:鈦白開始量產
 redirect	zh	中國（上海）自由貿易試驗區	中国（上海）自由贸易试验区	2	public\data\econ\prc.big.json:中國（上海）自由貿易試驗區 ｜ public\data\econ\prc.json:中國（上海）自由貿易試驗區
 redirect	zh	中關村	中关村	2	public\data\econ\prc.big.json:中關村科技園區 ｜ public\data\econ\prc.json:中關村科技園區
 redirect	zh	巴淡島	巴淡	2	public\data\econ\indonesia.big.json:巴淡島工業區 ｜ public\data\econ\indonesia.json:巴淡島工業區
@@ -58,8 +61,11 @@ redirect	zh	吳哥	吴哥古迹	1	public\data\art.json:吳哥藝術
 redirect	zh	浦東新區	浦东新区	2	public\data\econ\prc.big.json:浦東新區 ｜ public\data\econ\prc.json:浦東新區
 redirect	zh	海南經濟特區	海南省	2	public\data\econ\prc.big.json:海南經濟特區 ｜ public\data\econ\prc.json:海南經濟特區
 redirect	zh	珠海經濟特區	珠海市	2	public\data\econ\prc.big.json:珠海經濟特區 ｜ public\data\econ\prc.json:珠海經濟特區
+redirect	zh	粉彩瓷	釉上彩	1	public\data\color.json:卡西烏斯紫（粉彩瓷）
+redirect	zh	铅白	鉛白	2	public\data\color.json:鉛白（地中海與歐洲） ｜ public\data\color.json:鉛白（中國、朝鮮與日本）
 redirect	zh	高雄加工出口區	前鎮科技產業園區	2	public\data\econ\taiwan.big.json:高雄加工出口區 ｜ public\data\econ\taiwan.json:高雄加工出口區
 redirect	zh	莫斯科國際商務中心	莫斯科国际商业中心	2	public\data\econ\russia.big.json:莫斯科國際商業中心 ｜ public\data\econ\russia.json:莫斯科國際商業中心
+redirect	zh	铬黄	鉻酸鉛	2	public\data\color.json:鉻黃 ｜ public\data\color.json:梵谷〈向日葵〉
 redirect	zh	陸家嘴金融貿易區	陆家嘴金融贸易区	2	public\data\econ\prc.big.json:陸家嘴金融貿易區 ｜ public\data\econ\prc.json:陸家嘴金融貿易區
 redirect	zh	筑波研究學園都市	筑波科學城	2	public\data\econ\japan.big.json:筑波研究學園都市 ｜ public\data\econ\japan.json:筑波研究學園都市
 redirect	zh	開城工業園區	開城工業地區	2	public\data\econ\korea.big.json:開城工業園區 ｜ public\data\econ\korea.json:開城工業園區

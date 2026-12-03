@@ -31,7 +31,7 @@ import { loadOfficial, officialData, regionName } from './official.js';
 import { hidden, setHidden as hideKeys } from './filter.js';
 import { loadReservoirs, onReservoirs, reservoirTimer, resState, reading, waterColor, RES_SOURCES, loadSupply, supplyData, LINK, FLOOD, loadFlood } from './reservoir.js';
 import { loadWorks, worksFor, workTitle, workWiki, setPictureListener } from './artworks.js';
-import { floodsOf, FLOOD_REGION, frame, loadRegion, prefetchRegion, onRegionGeo, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions, hasMinorEvents, latestAdmin, onLandings } from './modes.js';
+import { floodsOf, FLOOD_REGION, frame, loadRegion, prefetchRegion, onRegionGeo, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, isDyeFamily, paintAt, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions, hasMinorEvents, latestAdmin, onLandings } from './modes.js';
 import { drawAdmin } from './adminlayer.js';
 
 const $ = s => document.querySelector(s);
@@ -116,12 +116,12 @@ const isWater = m => m in WATER;
 const waterView = m => ({ ...(m === 'reservoir' ? RES_VIEW : REGION_VIEW[WATER[m]]) });
 const CHILD_OF = Object.fromEntries(Object.entries(MODE_CHILDREN).flatMap(([p, cs]) => cs.map(c => [c, p])));
 const REGION_FIRST = { china: '1911-10', taiwan: '1600-01' };
-const MODES = ['world', 'religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'popculture', 'fgo', 'qing', 'china', 'prc', 'cnwater', 'taiwan', 'reservoir', 'japan', 'jpwater', 'russia', 'korea', 'krwater', 'vietnam', 'thailand', 'philippines', 'indonesia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'usa', 'uswater', 'mexico', 'mxwater', 'brazil', 'brwater', 'argentina', 'arwater'];
+const MODES = ['world', 'religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'popculture', 'color', 'fgo', 'qing', 'china', 'prc', 'cnwater', 'taiwan', 'reservoir', 'japan', 'jpwater', 'russia', 'korea', 'krwater', 'vietnam', 'thailand', 'philippines', 'indonesia', 'germany', 'poland', 'italy', 'spain', 'france', 'uk', 'india', 'iran', 'turkey', 'egypt', 'morocco', 'usa', 'uswater', 'mexico', 'mxwater', 'brazil', 'brwater', 'argentina', 'arwater'];
 const BEARINGS = { n: 0, e: 90, s: 180, w: -90 };          // MapLibre bearing that puts that direction on top
 // the timeline's events: the mode's own list (thematic modes that have one), otherwise the world events
 // the events of the timeline, the event table and the event places: the world mode has the world's events; the
 // other global modes have their own (if any) and, with the "world events" switch on, the world's too
-const GLOBAL_MODES = ['religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'popculture', 'fgo'];
+const GLOBAL_MODES = ['religion', 'regime', 'art', 'language', 'finance', 'internet', 'disaster', 'popculture', 'color', 'fgo'];
 function ownEvents() {
   const T = themeOf(st.mode);
   return T?.events ? T.events.map(e => T.pointsAlways ? { ...e, servant: true } : e)     // fgo: each Servant's original
@@ -157,7 +157,7 @@ const WIKI = { 'zh-Hant': ['zhwiki', 'zh', '&variant=zh-tw'], 'zh-Hans': ['zhwik
 const R2 = 6371.0088 ** 2;                       // steradians → km²
 const app = {
   state: {
-    year: -3400, pos: 0, playing: false, speed: 1,
+    year: -3400, pos: 0, playing: false, speed: 1, dir: 1,
     lang: detectLang(), projection: 'equirect', basemap: 'plain', pov: 'defacto',
     labels: true, borders: true, rivers: false, graticule: false, selected: null,
     projBy: safeGet('projBy') || 'surface', density: +(safeGet('density') || 0.85),
@@ -166,7 +166,7 @@ const app = {
     cmpCross: safeGet('cmpCross') === '1', minFont: safeGet('minFont') === '1', relief: safeGet('relief') === '1', hypso: safeGet('hypso') === '1', geo: safeGet('geo') !== '0', worldEv: safeGet('worldEv') == null ? null : safeGet('worldEv') === '1' /* null: not chosen yet, see worldEvOn */, evTable: safeGet('evTable') === '1', feuds: safeGet('feuds') === '1', party: false, usForces: safeGet('usForces') === '1', works: safeGet('works') === '1', network: safeGet('network') === '1', backbone: safeGet('backbone') === '1', plants: safeGet('plants') === '1', dams: safeGet('dams') === '1', grid: safeGet('grid') === '1', subs: safeGet('subs') == null ? safeGet('grid') === '1' : safeGet('subs') === '1',   // lines and substations: two switches (subs follows the old one switch until set)
   supply: safeGet('supply') !== '0', links: safeGet('links') !== '0', wplants: safeGet('wplants') === '1', flood: safeGet('flood') === '1', floodPics: safeGet('floodPics') !== '0', admin: safeGet('admin') !== '0', adminNames: safeGet('adminNames') !== '0', retired: safeGet('retired') === '1',   // shut-down plants: off unless turned on
   dwell: safeGet('dwell') !== '0', resOn: safeGet('resOn') !== '0', zones: safeGet('zones') === '1', evDots: safeGet('evDots') === '1', powers: safeGet('powers') === '1', distort: false /* mask disabled for now */,
-    labelsIn: safeGet('labelsIn') !== '0', capitals: safeGet('capitals') === '1', thAreas: safeGet('thAreas') !== '0', warFlows: safeGet('warFlows') === '1', thFlows: safeGet('thFlows') !== '0', thPoints: safeGet('thPoints') !== '0', artPics: safeGet('artPics') !== '0', fgoCustom: safeGet('fgoCustom') !== '0', pics: safeGet('pics') !== '0', picSize: +(safeGet('picSize') || 54), cableW: +(safeGet('cableW') || 1), cableStyle: safeGet('cableStyle') || 'shade', cableBU: safeGet('cableBU') !== '0', modern: safeGet('modern') === '1', events: safeGet('events') !== '0', minorEv: safeGet('minorEv') === '1', bearing: 'n',
+    labelsIn: safeGet('labelsIn') !== '0', capitals: safeGet('capitals') === '1', thAreas: safeGet('thAreas') !== '0', thFood: safeGet('thFood') !== '0', thMarks: safeGet('thMarks') !== '0', warFlows: safeGet('warFlows') === '1', thFlows: safeGet('thFlows') !== '0', thPoints: safeGet('thPoints') !== '0', artPics: safeGet('artPics') !== '0', fgoCustom: safeGet('fgoCustom') !== '0', pics: safeGet('pics') !== '0', picSize: +(safeGet('picSize') || 54), cableW: +(safeGet('cableW') || 1), cableStyle: safeGet('cableStyle') || 'shade', cableBU: safeGet('cableBU') !== '0', modern: safeGet('modern') === '1', events: safeGet('events') !== '0', minorEv: safeGet('minorEv') === '1', bearing: 'n',
   },
   flat: null, globe: null, satTiles: null, satImage: null,
   legendCollapsed: window.innerWidth < 700,          // keep the map visible on phones
@@ -196,7 +196,7 @@ if (/[?&]tapdebug\b/.test(location.search)) {
 if (new URLSearchParams(location.search).has('debug')) { window.__app = app; window.__store = store; }     // for automated tests
 st.langInfo = LANGS.find(l => l.id === st.lang);
 const music = new Music();
-let hashT = 0, lastT = 0, rafId = 0, busy = false;   // declared before the top-level awaits below
+let hashT = 0, lastT = 0, rafId = 0, busy = false, busySince = 0;   // declared before the top-level awaits below
 
 // ---------------------------------------------------------------- bootstrap
 // the loading screen (styled inline in index.html): a progress bar and what is being loaded
@@ -497,11 +497,19 @@ app.onViewChange = () => {
 };
 
 // ---------------------------------------------------------------- time
+// a period's borders not downloaded yet: the spinner shows while they come; if the download fails the year stays
+// where it was (playback carries on and asks again), rather than leaving the timeline waiting for ever
+async function ensureChunk(c, ticket) {
+  $('#busy').hidden = false;
+  try { await loadChunk(c); afterFirstPaint(prefetchChunks); return true; }
+  catch (e) { console.warn('period borders not loaded', c.id, e); return false; }
+  finally { if (ticket === app.yearTicket || store.pending.size === 0) $('#busy').hidden = true; }
+}
 async function setYear(y, fromSlider = false) {
   y = Math.max(minYear(), Math.min(maxYear(), Math.round(y)));
   const c = chunkFor(y), ticket = ++app.yearTicket;
   if (!fromSlider) st.pos = yearToPos(y);           // set first, so playback carries on from the new place
-  if (!store.chunks.has(c.id)) { $('#busy').hidden = false; await loadChunk(c); $('#busy').hidden = true; afterFirstPaint(prefetchChunks); }
+  if (!store.chunks.has(c.id) && !(await ensureChunk(c, ticket))) return;
   if (ticket !== app.yearTicket) return;            // a later position (fast dragging) has already been asked for
   st.year = y;
   // prefetch the next era
@@ -515,7 +523,7 @@ async function setMonth(m, fromSlider = false) {
   const [y] = regionYearMonth(reg(), m);
   const ch = chunkFor(y), ticket = ++app.yearTicket;
   if (!fromSlider) st.pos = m / (c.months - 1);
-  if (!store.chunks.has(ch.id)) { $('#busy').hidden = false; await loadChunk(ch); $('#busy').hidden = true; afterFirstPaint(prefetchChunks); }
+  if (!store.chunks.has(ch.id) && !(await ensureChunk(ch, ticket))) return;
   if (ticket !== app.yearTicket) return;
   st.cm = m; st.year = y;
   renderYear();
@@ -576,6 +584,9 @@ function renderYear() {
     setText($('#yearBig'), formatYear(st.lang, st.year));
     setText($('#countLabel'), s.countries);
     setText($('#countNum'), countFor(st.year));
+    // the world-wide thematic modes: a figure for the mode's own subject beside the number of countries
+    { const n = modeStat(F); setHidden($('#count2'), n == null);
+      if (n != null) { setText($('#count2Label'), s.modeStat?.[st.mode] || ''); setText($('#count2Num'), n); } }
     growth(s);
     const ev = st.events ? evList().filter(e => e.y <= st.year && st.year <= Math.max(e.e ?? e.y, e.y + (st.year > 1800 ? 1 : 5))).at(-1) : null;
     setText($('#ticker'), ev ? (ev.n[st.langInfo.col] || ev.n[0]) : '');
@@ -595,8 +606,11 @@ function renderYear() {
   if (document.activeElement !== $('#yearInput') && $('#yearInput').value !== String(st.year)) $('#yearInput').value = st.year;
   renderLegend(F);
   if (st.selected != null && !F.feats.some(f => f.properties.p === st.selected)) st.selected = null;
-  if (st.selected != null && app.selectedProv) showProvince(app.selectedProv);
-  else if (st.selected != null) showPolity(st.selected); else if (!$('#info').dataset.disputed && !$('#info').dataset.sticky) hideInfo();
+  // the selected country's card follows the year, but only while it is the card on show: a card opened since
+  // (a colour, an event, a marker, a line …) stays, and the country's card does not come back over it
+  const polityCard = !$('#info').hidden && $('#info').querySelector('.x[data-polity]');
+  if (st.selected != null) { if (polityCard) app.selectedProv ? showProvince(app.selectedProv) : showPolity(st.selected); }
+  else if (!$('#info').dataset.disputed && !$('#info').dataset.sticky) hideInfo();
   redraw();
   writeHashSoon();
 }
@@ -613,8 +627,48 @@ function regimeRows(id) {
     <tr><th>${s.headRow}</th><td>${g.R === 'M' ? s.monarch[2] : g.H ? s.monarch[g.H] : s.monarch[0]}</td></tr>
     <tr><th>${s.regimeSrc}</th><td><small>${src}</small></td></tr>`;
 }
-function renderLegend(F) {
+// the legend's search in the thematic modes: items whose names (any language), Wikipedia titles or kind contain q,
+// in the order they began
+function themeSearch(T, q, foodLabel = '') {
+  const has = v => Array.isArray(v) ? v.some(has) : typeof v === 'string' && v.toLowerCase().includes(q);
+  const famHit = new Set(T.families.filter(f => has(f.n)).map(f => f.id));
+  return (T.pointsAlways ? T.points : [...T.areas, ...T.points]).filter(x => has(x.n) || has(x.w) || famHit.has(x.f) || x.food && (has(x.food) || foodLabel.toLowerCase().includes(q))).sort((a, b) => a.a - b.a);
+}
+// go to an item: the year it is fully shown (a colour once it has spread, before it ends), the map moved onto it
+// and zoomed to its size, its card opened
+function jumpToThemeItem(T, id) {
+  const x = T.areas.find(a => a.id === id) || T.points.find(p => p.id === id); if (!x) return;
+  const y = Math.floor(Math.min(x.b, x.a + (T.paint && x.sp ? x.sp : 0)));
+  const k = x.rx ? Math.max(1.3, Math.min(6, 40 / Math.max(x.rx, 2 * x.ry, 3))) : 5;
+  app.legendHold = null;
+  const v = { lon: x.lon, lat: x.lat, k };
+  st.projection === 'globe' ? app.globe.setCenter(v) : app.flat.setCenter(v);
+  st.transition = 'jump'; setYear(y);
+  showLang(id);
+}
+// what the second figure in the corner counts in each world-wide mode (null: none)
+function modeStat(F) {
+  const m = st.mode, y = st.year;
+  if (m === 'religion') return store.religions ? religionShares(F.feats, y).filter(r => r.share >= 0.001).length : null;
+  if (m === 'regime') {   // countries whose regime this year is an electoral or liberal democracy
+    if (!store.regimes) return null;
+    const seen = new Set(); let n = 0;
+    for (const f of F.feats) { const p = f.properties.p; if (seen.has(p)) continue; seen.add(p); if (+regimeOf(p, y, F.feats).R >= 2) n++; }
+    return n;
+  }
+  if (m === 'art') return store.art ? artActive(y).length : null;
+  if (!THEMES.includes(m) || !themeOf(m)) return null;
+  const act = themeActive(m, y);
+  if (m === 'internet') return act.flows.filter(f => ['telegraph', 'coax', 'fibre'].includes(f.f) && f.a <= y && y <= f.b).length;   // submarine cables in service (not signal towers, couriers or land lines)
+  if (m === 'fgo') return act.points.length;
+  if (m === 'disaster') return act.areas.filter(a => !a.faded).length;
+  if (m === 'popculture') return act.areas.length + act.points.length;
+  return act.areas.filter(a => !a.faded).length;                                                          // language, finance, colour
+}
+function renderLegend(F, typed = false) {
   const s = t(st.lang), box = $('#legend'), col = st.langInfo.col;
+  // while someone is typing in the legend's search box, only their typing redraws it
+  if (!typed && document.activeElement?.closest?.('#legend .lgsearch')) return;
   // while the pointer is over the legend (or one of its menus is open) it is left alone, so its buttons and
   // menus can be clicked during playback; it catches up as soon as the pointer leaves
   if (!box.dataset.hoverBound) {
@@ -622,7 +676,7 @@ function renderLegend(F) {
     box.addEventListener('pointerenter', () => { app.legendHold = st.mode; });
     box.addEventListener('pointerleave', () => { app.legendHold = null; if (!box.querySelector('.focusmenu:not([hidden])')) renderLegend(frame(st)); });
   }
-  if (app.legendHold === st.mode && !box.hidden) return;
+  if (!typed && app.legendHold === st.mode && !box.hidden) return;
   if (st.mode === 'religion' && store.religions) {
     const shares = religionShares(F.feats, st.year).slice(0, 14);
     put(box, `<h3>${s.religionLegend}</h3><ul>` + shares.map(({ code, share }) => {
@@ -636,7 +690,7 @@ function renderLegend(F) {
     const act = artActive(st.year).sort((a, b) => a.t.localeCompare(b.t) || a.a - b.a);
     put(box, `<h3>${s.artLegend}</h3><ul class="govs">` + (act.length ? act.map(x =>
       `<li data-art="${x.id}"><span style="color:${ART_COLORS[x.t]}">${ART_SYM[x.k] || '✦'}</span> ${esc(x.n[col] || x.n[0])}</li>`).join('') : `<li>${s.artNone}</li>`) +
-      `</ul><p class="kinds">✦ ${s.artKinds.art}　⌂ ${s.artKinds.arch}　❖ ${s.artKinds.person}</p><ul>` + Object.entries(ART_COLORS).map(([k, c]) => `<li><i style="background:${c}"></i>${s.artTrad[k]}</li>`).join('') + `</ul><p>${s.artNote}</p>`);
+      `</ul><p class="kinds">✦ ${s.artKinds.art}　◆ ${s.artKinds.sculpt}　⌂ ${s.artKinds.arch}　❖ ${s.artKinds.person}</p><ul>` + Object.entries(ART_COLORS).map(([k, c]) => `<li><i style="background:${c}"></i>${s.artTrad[k]}</li>`).join('') + `</ul><p>${s.artNote}</p>`);
     setHidden(box, false);
     bindLegendToggle(box);
     box.querySelectorAll('li[data-art]').forEach(li => li.onclick = () => showArt(li.dataset.art));
@@ -666,16 +720,49 @@ function renderLegend(F) {
       box.querySelectorAll('li[data-cable]').forEach(li => li.onclick = () => showCable(li.dataset.cable));
       return;
     }
-    put(box, `<div class="lghead"><h3>${L.legend}</h3>${fx.length ? `<div class="focuspick"><button class="langfocus" type="button">${L.focus} ▾</button><ul class="focusmenu" hidden>${fx.map((f, i) =>
-      `<li data-f="${i}">${esc(f.n[col] || f.n[0])}</li>`).join('')}</ul></div>` : ''}</div><ul class="govs">` + rows.map(a =>
-      `<li data-lang="${a.id}"><span style="color:${a.color || themeColor(st.mode, a.f)}">●</span> ${esc(a.n[col] || a.n[0])}</li>`).join('') +
+    // search: every item of the mode, whatever the year (names in all languages, Wikipedia titles, its kind)
+    const qRaw = (app.lgQ ||= {})[st.mode] || '', q = qRaw.trim().toLowerCase();
+    const hits = q ? themeSearch(T, q, L.food || '') : null;
+    const sym = x => T.paint && isDyeFamily(x.f) ? '■' : '●';
+    const yrs = x => `${formatYear(st.lang, Math.floor(x.a))}–${x.b >= 2026 ? '' : formatYear(st.lang, x.b)}`;
+    const listHtml = hits ? (hits.length ? `<ul class="govs lghits">` + hits.slice(0, 40).map(x =>
+      `<li data-jump="${x.id}"><span style="color:${x.pc || themeColor(st.mode, x.f)}">${sym(x)}</span> ${esc(x.n[col] || x.n[0])}${x.food ? ' 🍴' : ''} <small>${yrs(x)}</small></li>`).join('') + `</ul>`
+      : `<p class="lgnohit">${s.lgNoHit}</p>`) : null;
+    const listPart = (listHtml ?? `<ul class="govs">` + rows.map(a =>
+      `<li data-lang="${a.id}"${a.wash && a.fading > 0.05 ? ' style="opacity:0.5"' : ''}><span style="color:${a.color || themeColor(st.mode, a.f)}">${a.dye ? '■' : '●'}</span> ${esc(a.n[col] || a.n[0])}${a.food ? ` <span title="${esc(L.food || "")}">🍴</span>` : ''}</li>`).join('') +
       `</ul>` + (T.points.some(p => p.series) ? `<h3>${L.series}</h3><ul class="govs series">` + T.points.filter(p => p.series).map(p =>
-        `<li data-lang="${p.id}"><span style="color:#f5b301">◎</span> ${esc(p.n[col] || p.n[0])} <small>${p.series.map(w => L.works[w]).join(' · ')}</small></li>`).join('') + '</ul>' : '') +
+        `<li data-lang="${p.id}"><span style="color:#f5b301">◎</span> ${esc(p.n[col] || p.n[0])} <small>${p.series.map(w => L.works[w]).join(' · ')}</small></li>`).join('') + '</ul>' : ''));
+    const bindItems = () => {
+      box.querySelectorAll('li[data-lang]').forEach(li => li.onclick = () => showLang(li.dataset.lang));
+      box.querySelectorAll('li[data-jump]').forEach(li => li.onclick = () => jumpToThemeItem(T, li.dataset.jump));
+    };
+    app.lgHits = hits;
+    // typing: only the list changes, the box itself is left alone (replacing it would break an input method
+    // halfway through composing a Chinese or Japanese word)
+    if (typed && box.querySelector('.lgsearch input') && box.querySelector('.lglist')) {
+      box.querySelector('.lglist').innerHTML = listPart; box._html = null; bindItems(); return;
+    }
+    put(box, `<div class="lghead"><h3>${L.legend}</h3>${fx.length ? `<div class="focuspick"><button class="langfocus" type="button">${L.focus} ▾</button><ul class="focusmenu" hidden>${fx.map((f, i) =>
+      `<li data-f="${i}">${esc(f.n[col] || f.n[0])}</li>`).join('')}</ul></div>` : ''}</div>` +
+      `<div class="lgsearch"><input type="search" placeholder="${esc(s.lgSearch)}" value="${esc(qRaw)}" aria-label="${esc(s.lgSearch)}"></div>` +
+      `<div class="lglist">${listPart}</div>` +
       `<h3>${L.families}</h3><ul>` + order.filter(f => fams.includes(f)).map(f => `<li><i style="background:${themeColor(st.mode, f)}"></i>${esc(T.fam[f].n[col] || T.fam[f].n[0])}</li>`).join('') +
       `</ul><p>${L.note}</p>`);
     setHidden(box, false);
     bindLegendToggle(box);
-    box.querySelectorAll('li[data-lang]').forEach(li => li.onclick = () => showLang(li.dataset.lang));
+    bindItems();
+    { const inp = box.querySelector('.lgsearch input');
+      const update = () => { app.lgQ[st.mode] = inp.value; renderLegend(F, true); };
+      inp.oninput = e => { if (!e.isComposing) update(); };
+      inp.addEventListener('compositionend', update);
+      inp.onkeydown = e => {
+        if (e.isComposing || e.keyCode === 229) { e.stopPropagation(); return; }   // keys that belong to the input method
+        if (e.key === 'Enter' && app.lgHits?.length) { e.preventDefault(); jumpToThemeItem(T, app.lgHits[0].id); }
+        else if (e.key === 'Escape') { inp.value = ''; update(); inp.blur(); }
+        e.stopPropagation();   // typing here does not drive the map's keyboard shortcuts
+      };
+      inp.onblur = () => setTimeout(() => { if (!box.contains(document.activeElement)) renderLegend(frame(st)); }, 0);
+    }
     // quick views: move the map there and go to the year that shows it best
     const fb = box.querySelector('.langfocus'), fm = box.querySelector('.focusmenu');
     if (fb) {
@@ -966,11 +1053,17 @@ function startEvents() {
   app.lead = LEAD;
   return true;
 }
+function setDir(d) {
+  st.dir = d; app.lead = 0;
+  $('#start').classList.toggle('on', d < 0);
+  $('#start').title = d < 0 ? t(st.lang).playFwd : t(st.lang).playRev;
+}
 function play() {
   if (st.playing) return;
-  if (st.pos >= 1) { setPos(0); if (isChina()) { st.cm = 0; startEvents(); } }
+  if (st.dir < 0) { if (st.pos <= 0) setPos(1); }
+  else if (st.pos >= 1) { setPos(0); if (isChina()) { st.cm = 0; startEvents(); } }
   else if (isChina() && st.cm === regionStart() && !app.lead) startEvents();
-  st.playing = true; lastT = performance.now();
+  st.playing = true; busy = false; lastT = performance.now();
   setPulsesPaused(false);
   if (pulsesActive()) dotLoop();                        // the pictures still on the map start ageing (and their rings spreading) again
   if (!$('#evPop').hidden && !$('#evPop').classList.contains('fade')) { clearTimeout(app.popT); app.popT = setTimeout(() => $('#evPop').classList.add('fade'), 4500); }
@@ -1063,7 +1156,7 @@ function syncShowOpts() {
   // (options only this hides: back on outside the diagram)
   for (const id of ['#t-rivers', '#t-relief', '#t-capitals', '#t-evDots', '#t-events', '#t-pics', '#base', '#density']) hide(id, sch);
   hide('#picSize', sch || !st.pics);
-  for (const id of ['#t-worldEv', '#t-minorEv', '#t-thAreas', '#t-thPoints']) { const l = $(id)?.closest('label'); if (l) l.hidden = sch || !l.dataset.modes.split(' ').includes(st.mode); }
+  for (const id of ['#t-worldEv', '#t-minorEv', '#t-thAreas', '#t-thFood', '#t-thMarks', '#t-thPoints']) { const l = $(id)?.closest('label'); if (l) l.hidden = sch || !l.dataset.modes.split(' ').includes(st.mode); }
   { const l = $('#t-cableBU')?.closest('label'); if (l) l.hidden = !sch || st.mode !== 'internet'; }   // the branching units: a switch of the diagram only
   const steam = $('#cableStyle')?.querySelector('option[value="steam"]'); if (steam) steam.hidden = sch;
   if (sch && st.cableStyle === 'steam') { st.cableStyle = 'shade'; $('#cableStyle').value = 'shade'; }
@@ -1078,20 +1171,26 @@ function syncMarkMenu() {
   { const g = $('#lc-grid').closest('label'), sb = $('#lc-subs').closest('label'), after = isWater(st.mode) ? $('#lc-retired').closest('label') : $('#lc-dams').closest('label');
     if (after.nextElementSibling !== g) { after.after(g); g.after(sb); } }
   $('#l-secWater').textContent = s.secWater; $('#l-secPower').textContent = s.secPower;
-  const schOff = new Set(['t-worldEv', 't-minorEv', 't-thAreas', 't-thPoints']);
+  const schOff = new Set(['t-worldEv', 't-minorEv', 't-thAreas', 't-thFood', 't-thMarks', 't-thPoints']);
   for (const el of $('#modeMarks').querySelectorAll('[data-modes]')) { const on = el.dataset.modes.split(' ').includes(st.mode); el.hidden = !on || (st.projection === 'schematic' && schOff.has(el.querySelector('input')?.id)) || (el.querySelector('input')?.id === 't-cableBU' && st.projection !== 'schematic') || (el.querySelector('input')?.id === 'lc-adminNames' && !st.admin); any ||= on; }
   $('#t-worldEv').checked = worldEvOn();
   $('#modeMarks').hidden = !any;
   $('#l-markMode').textContent = s.markMode(s.modes[st.mode] || '');
   const th = s.theme[st.mode];
-  if (th) { $('#l-thAreas').textContent = th.areas; $('#l-thFlows').textContent = th.flows; $('#l-thPoints').textContent = th.points; }
+  if (th) { $('#l-thAreas').textContent = th.areas; $('#l-thFood').textContent = th.areasFood || ''; $('#l-thMarks').textContent = th.areaMarks || ''; $('#l-thFlows').textContent = th.flows; $('#l-thPoints').textContent = th.points; }
   syncLocalLabels();
 }
 // the floating-country comparison is for the world modes: a country mode (and the water and power mode) leaves it
 // out, turning it off if it was on
+// modes that come as a pair: instead of comparing countries, a button switches to the other one at the same
+// year and place (colour history ⇄ art history)
+function pairOf(m) { return { color: 'art', art: 'color' }[m]; }   // (a function: it is needed before this line runs)
 function syncCmpBtn() {
-  const off = REGIONS.includes(st.mode) || isWater(st.mode) || st.projection === 'schematic';   // (the cable diagram has no countries to compare)
+  const off = REGIONS.includes(st.mode) || isWater(st.mode) || st.projection === 'schematic' || !!pairOf(st.mode);   // (the cable diagram has no countries to compare)
   $('#cmpBtn').hidden = off;
+  const other = pairOf(st.mode), pb = $('#pairBtn');
+  pb.hidden = !other;
+  if (other) { const s = t(st.lang); pb.textContent = '⇄ ' + (s.modes[other] || other); pb.title = s.pairTip?.(s.modes[other] || other) || ''; }
   if (off && st.twCompare) { const el = $('#t-twCompare'); el.checked = false; el.onchange?.(); }
 }
 function syncLayers() { $('#ly-control').checked = st.layers.control; $('#ly-admin').checked = st.layers.admin; $('#ov-japan').checked = !!st.overseas; }
@@ -1125,20 +1224,27 @@ async function tick(now) {
   const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
   if (app.lead > 0 && !(isChina() && st.cm === regionStart())) app.lead = 0;   // moved away (dragged, another mode)
   if (app.lead > 0) app.lead -= dt;                    // held at a country's start, on its first events
+  else if (busy && now - busySince > 3000) busy = false;   // a year that never finished loading does not stop playback
   else if (!busy) {
     st.transition = 'grow';
-    st.pos = Math.min(1, st.pos + dt / (isChina() ? REGION_RUN[st.mode] : FULL_RUN) * st.speed);
+    st.pos = Math.max(0, Math.min(1, st.pos + st.dir * dt / (isChina() ? REGION_RUN[st.mode] : FULL_RUN) * st.speed));
+    // the year is changed without holding up the next frames for long: whatever happens to it (a download cut off,
+    // an error while drawing), playback goes on
+    const run = async f => { busy = true; busySince = now; try { await f(); } catch (e) { console.warn(e); } finally { busy = false; } };
     if (isChina()) {
       const m = Math.round(st.pos * (reg().months - 1));
-      if (m !== st.cm) { busy = true; await setMonth(m, true); busy = false; }
+      if (m !== st.cm) await run(() => setMonth(m, true));
     } else {
       const y = posToYear(st.pos);
       st.yearF = posToYearF(st.pos) + 0.5;          // exact year (posToYear rounds), for cables laid during the year
-      if (y !== st.year) { busy = true; await setYear(y, true); busy = false; }
+      if (y !== st.year) await run(() => setYear(y, true));
       else if (THEMES.includes(st.mode) && growingNow()) redraw();   // a cable being laid, a disaster's range spreading
     }
+    if (!st.playing) return;
+    // played backwards to the start: it stops there
+    if (st.dir < 0 && st.pos <= 0) { pause(); return; }
     // at the end the player stays playing (button and music) while the event pictures and the card fade away
-    if (st.pos >= 1) {
+    if (st.dir > 0 && st.pos >= 1) {
       if (!app.atEnd) { app.atEnd = true; dotLoop(); clearTimeout(app.popT); if (!$('#evPop').hidden) app.popT = setTimeout(() => $('#evPop').classList.add('fade'), 4500); }
     } else app.atEnd = false;
   }
@@ -1183,16 +1289,18 @@ function buildUI() {
     projTags(); redraw(); writeHash();
   };
   $('#pov').onchange = e => { st.pov = e.target.value; redraw(); writeHash(); };
-  for (const k of ['labels', 'labelsIn', 'capitals', 'artPics', 'evDots', 'warFlows', 'thAreas', 'thFlows', 'thPoints', 'borders', 'rivers', 'graticule', 'modern', 'distort', 'relief', 'hypso', 'twCompare', 'evTable', 'minFont', 'animate', 'events', 'worldEv', 'minorEv']) {
+  for (const k of ['labels', 'labelsIn', 'capitals', 'artPics', 'evDots', 'warFlows', 'thAreas', 'thFood', 'thMarks', 'thFlows', 'thPoints', 'borders', 'rivers', 'graticule', 'modern', 'distort', 'relief', 'hypso', 'twCompare', 'evTable', 'minFont', 'animate', 'events', 'worldEv', 'minorEv']) {
     const el = $('#t-' + k); el.checked = k === 'worldEv' ? worldEvOn() : !!st[k];
     el.onchange = async () => {
       st[k] = el.checked;
-      if (['modern', 'minFont', 'animate', 'events', 'relief', 'hypso', 'labelsIn', 'distort', 'evTable', 'capitals', 'artPics', 'evDots', 'warFlows', 'thAreas', 'thFlows', 'thPoints', 'worldEv', 'minorEv'].includes(k)) safeSet(k, el.checked ? '1' : '0');
+      if (['modern', 'minFont', 'animate', 'events', 'relief', 'hypso', 'labelsIn', 'distort', 'evTable', 'capitals', 'artPics', 'evDots', 'warFlows', 'thAreas', 'thFood', 'thMarks', 'thFlows', 'thPoints', 'worldEv', 'minorEv'].includes(k)) safeSet(k, el.checked ? '1' : '0');
       // the world's events in a global mode: timeline marks, event table, caption and places all follow
       if (k === 'worldEv') { clearPulses(); holdPulse(null); $('#evPop').hidden = true; app.popKey = null; buildTicks(); buildEvTable(); renderYear(); }
       if (k === 'distort') syncDistort();
       if (k === 'labels') syncShowOpts();
       if (k === 'capitals') ensureCapitals();
+      // the mode's map pictures need the general picture switch: turning them on turns it on too
+      if (k === 'artPics' && el.checked && !st.pics) { $('#t-pics').checked = true; $('#t-pics').onchange({ target: $('#t-pics') }); }
       // switching event places (or capitals) off removes the pictures already on the map at once
       if (k === 'evDots' && !el.checked) { clearPulses(); holdPulse(null); $('#evPop').hidden = true; $('#evPop').classList.remove('show'); app.popKey = null; }
       if (k === 'capitals' && !el.checked) removeCapitalPulses();
@@ -1236,7 +1344,9 @@ function buildUI() {
   $('#play').onclick = () => (st.playing ? pause() : play());
   $('#back').onclick = () => step(-1);
   $('#fwd').onclick = () => step(1);
-  $('#start').onclick = () => { pause(); st.transition = 'jump'; setPos(0); };
+  // the button left of the step buttons plays the timeline backwards (pressed again: forwards); a paused timeline
+  // starts playing in the chosen direction
+  $('#start').onclick = () => { setDir(st.dir > 0 ? -1 : 1); if (!st.playing) play(); };
   // dragging fires many input events per frame: show only the latest position, once per frame
   let slideTo = null;
   $('#slider').addEventListener('pointerdown', () => { st.dragging = true; });
@@ -1276,6 +1386,8 @@ function buildUI() {
   $('#t-dwell').onchange = e => { st.dwell = e.target.checked; safeSet('dwell', st.dwell ? '1' : '0'); };
   // floating-country comparison: a button in the top bar (the menu's checkbox stays as its state)
   $('#cmpBtn').onclick = () => { const el = $('#t-twCompare'); el.checked = !el.checked; el.onchange(); };
+  app.paintAt = ll => themeOf(st.mode)?.paint ? paintAt(ll[0], ll[1]) : null;   // (only the colours on show are in the parts)
+  $('#pairBtn').onclick = () => { const m = pairOf(st.mode); if (!m) return; $('#mode').value = m; setMode(m); };
   $('#t-cmpCross').checked = st.cmpCross;
   $('#t-cmpCross').onchange = e => { st.cmpCross = e.target.checked; safeSet('cmpCross', st.cmpCross ? '1' : '0'); app.compare.infoKey = null; redraw(); };
   // Japan: overseas territories on / off
@@ -1324,12 +1436,14 @@ function buildUI() {
   document.documentElement.classList.toggle('nopics', !st.pics);
   $('#t-pics').onchange = e => {
     st.pics = e.target.checked; safeSet('pics', st.pics ? '1' : '0');
+    $('#t-artPics').checked = st.artPics && st.pics;      // (the mode's map pictures show as off while every picture is)
     document.documentElement.classList.toggle('nopics', !st.pics);
     $('#picSize').closest('label').hidden = !st.pics;
     if (!st.pics) { clearPulses(); holdPulse(null); $('#evPop').hidden = true; $('#evPop').classList.remove('show'); app.popKey = null; hoverEvent(null); }
     app.globe?.update(true); redraw();
   };
   $('#picSize').closest('label').hidden = !st.pics;
+  $('#t-artPics').checked = st.artPics && st.pics;
   // screenshot and recording (with the music)
   app.capture = new Capture({ stage: $('#stage'), music, info: () => {
     const s = t(st.lang);
@@ -1558,7 +1672,7 @@ function applyLang() {
   $('#pov').innerHTML = ['defacto', ...store.meta.povs].map(p => `<option value="${p}">${s.povs[p]}</option>`).join('');
   $('#pov').value = st.pov;
   $('#play').title = st.playing ? s.pause : s.play;
-  $('#back').title = s.stepBack; $('#fwd').title = s.stepFwd; $('#start').title = s.toStart;
+  $('#back').title = s.stepBack; $('#fwd').title = s.stepFwd; $('#start').title = st.dir < 0 ? s.playFwd : s.playRev;
   $('#zin').title = s.zoomIn; $('#zout').title = s.zoomOut; $('#reset').title = s.reset; $('#north').title = s.north; if (st.projection !== 'globe') syncLock(); $('#full').title = s.fullscreen;
   $('#t-twCompare').closest('label').title = s.twShapeTip + '\n' + s.twInspired;
   $('#l-cmpCross').textContent = s.cmpCrossL; $('#cmpCrossBox').title = s.cmpCrossTip;
@@ -2008,6 +2122,15 @@ function pulseEvent(e) {
   // a thematic mode's own event that is already on the map as a marker (a disaster's range with its name and
   // picture): a second card for it would only repeat it
   if (e.id != null && THEMES.includes(st.mode) && frame(st).markers?.some(m => m.id === e.id)) return;
+  // …or the same thing under another id (the colour mode's 2014 event "Vantablack" and its Vantablack range):
+  // same name or same Wikipedia article as an item whose marker is on the map now
+  if (THEMES.includes(st.mode) && themeOf(st.mode)) {
+    const T = themeOf(st.mode), names = new Set((e.n || []).filter(Boolean)), wikis = new Set((e.w || []).filter(Boolean));
+    // (a shared article counts only near the marker: an event at a colour's birthplace far from its range stays)
+    const near = m => e.lon == null || Math.abs(m.lon - e.lon) < 3 && Math.abs(m.lat - e.lat) < 3;
+    const same = (x, m) => x && (x.n.some(n => n && names.has(n)) || near(m) && (x.w || []).some(w => w && wikis.has(w)));
+    if (frame(st).markers?.some(m => same(T.areas.find(a => a.id === m.id) || T.points.find(p => p.id === m.id), m))) return;
+  }
   const col = st.langInfo.col, view = REGION_VIEW[st.mode];
   const t0 = e.t ?? e.m ?? e.y, key = st.mode + ':' + t0 + ':' + e.n[0], name = (e.k ? WORK_ICON[e.k] + ' ' : '') + (e.n[col] || e.n[0]).split(/[，,；;（(]/)[0];
   const near = ll => !view || geoDistance(ll, [view.lon, view.lat]) < Math.min(1.2, 2.2 / view.k);
@@ -2220,7 +2343,7 @@ const wikiLang = () => ({ 'zh-Hant': 'zh', 'zh-Hans': 'zh', en: 'en', ja: 'ja' }
 function showPolity(id) {
   const box = $('#info');
   delete box.dataset.disputed; delete box.dataset.sticky;
-  box.innerHTML = `<button class="x" aria-label="close">×</button>` + polityHtml(id);
+  box.innerHTML = `<button class="x" aria-label="close" data-polity>×</button>` + polityHtml(id);
   bindChips(box);
   box.hidden = false;
   // a photograph of the country (not its capital, whose photo is on the capital's card; not a map of its
@@ -2283,7 +2406,7 @@ function showDisputed(d, under) {
   const povOwner = st.pov !== 'defacto' ? q.pov?.[st.pov] : null;
   const box = $('#info');
   box.dataset.disputed = '1';
-  box.innerHTML = `<button class="x" aria-label="close">×</button>
+  box.innerHTML = `<button class="x" aria-label="close" data-polity>×</button>
     <h2><i class="hatch"></i>${esc(nm)}</h2>
     <p class="note">${s.disputed}</p>
     ${under != null ? `<p>${s.administeredBy}：${esc(P.name(under, st.langInfo.col))}</p>` : ''}
@@ -2341,7 +2464,7 @@ function showArt(id) {
       <tr><th>${s.artTradRow}</th><td><i class="sw" style="background:${ART_COLORS[x.t]}"></i> ${s.artTrad[x.t]}</td></tr></table>
     <p class="desc">${esc(x.d[col] || x.d[0])}</p>
     <p class="links">${s.links}：${links}</p>
-    <h3 class="worksH">${x.k === 'person' ? s.artPersonWorks : x.k === 'arch' ? s.artBuildings : s.artWorks}</h3><div class="works">${worksHtml(id)}</div>
+    <h3 class="worksH">${x.k === 'person' ? s.artPersonWorks : x.k === 'arch' ? s.artBuildings : x.k === 'sculpt' ? s.artSculptures : s.artWorks}</h3><div class="works">${worksHtml(id)}</div>
     <p class="src">${s.artSrc}<br>${s.artWorksSrc}</p>`;
   box.hidden = false;
   box.querySelector('.x').onclick = () => hideInfo();
@@ -2393,19 +2516,23 @@ function showLang(id) {
   const box = $('#info');
   delete box.dataset.disputed; box.dataset.sticky = '1';
   box.innerHTML = `<button class="x" aria-label="close">×</button>
-    <h2><span class="star" style="color:${fam.color}">${fam.sym || '●'}</span>${esc(x.n[col] || x.n[0])}</h2>${origName(x.w, x.n[col] || x.n[0])}
+    <h2><span class="star" style="color:${x.pc || fam.color}">${fam.sym || '●'}</span>${esc(x.n[col] || x.n[0])}</h2>${origName(x.w, x.n[col] || x.n[0])}
     <table class="facts">${x.k ? disasterRows(x, s, col) : `<tr><th>${s.span}</th><td>${formatYear(st.lang, x.a)} – ${x.b >= 2026 ? '' : formatYear(st.lang, x.b)}</td></tr>`}
-      <tr><th>${s.theme[st.mode].families}</th><td>${L.pointsAlways ? classIconSvg(x.f, fam.color, 18) : `<i class="sw" style="background:${fam.color}"></i>`} ${esc(fam.n[col] || fam.n[0])}</td></tr></table>
+      <tr><th>${s.theme[st.mode].families}</th><td>${L.pointsAlways ? classIconSvg(x.f, fam.color, 18) : `<i class="sw" style="background:${fam.color}"></i>`} ${esc(fam.n[col] || fam.n[0])}</td></tr>${x.unk ? `<tr><th>${s.theme[st.mode].unkL || ''}</th><td><small>${esc(s.theme[st.mode].unk?.[x.unk] || '')}</small></td></tr>` : ''}${x.food ? `<tr><th>🍴 ${s.theme[st.mode].food}</th><td>${esc(x.food[col] || x.food[0])}</td></tr>` : ''}</table>
     <p class="desc">${esc(x.d[col] || x.d[0])}</p>
     ${x.series ? `<p class="series">◎ ${x.series.map(w => s.theme[st.mode].works[w]).join(' · ')}</p>` : ''}
     ${customPair(x, s)}
-    ${x.img && !(x.custom && st.fgoCustom !== false) ? `<figure class="evpic"><img src="${esc(x.img.url.startsWith('http') ? x.img.url : import.meta.env.BASE_URL + x.img.url)}" alt=""><figcaption>${s.imgSource}：${esc(x.img.credit)}</figcaption></figure>` : ''}
+    ${x.img && typeof x.img === 'object' && !(x.custom && st.fgoCustom !== false) ? `<figure class="evpic"><img src="${esc(x.img.url.startsWith('http') ? x.img.url : import.meta.env.BASE_URL + x.img.url)}" alt=""><figcaption>${s.imgSource}：${esc(x.img.credit)}</figcaption></figure>` : ''}
     ${L.pictures ? `<div class="works">${worksHtml(id)}</div><p class="src">${s.imgSource}：${x.img ? esc(x.img.credit) + '；' : ''}${s.theme[st.mode].imgNote}</p>` : ''}
     <p class="links">${s.links}：${links}</p>
     <p class="src">${s.theme[st.mode].src}</p>`;
   box.hidden = false;
   box.querySelector('.x').onclick = () => hideInfo();
-  if (!L.pictures && (x.w[1] || x.w[0])) addPlacePic(box, x.w[1] || x.w[0], x.w[1] ? 'en' : 'zh');
+  // the colour mode: the chosen Commons picture of the pigment (a sample, a plant, a work painted with it)
+  if (typeof x.img === 'string') {
+    const tag = box.dataset.pic = Math.random().toString(36).slice(2);
+    if (st.pics) commonsImage(x.img).then(i => { if (!i || box.dataset.pic !== tag || box.hidden) return; const d = document.createElement('div'); d.className = 'placepic'; d.innerHTML = figureHtml(i, s.artPhoto, esc); box.querySelector('table.facts').after(d); });
+  } else if (!L.pictures && (x.w[1] || x.w[0])) addPlacePic(box, x.w[1] || x.w[0], x.w[1] ? 'en' : 'zh');
 }
 // a cable of the Internet mode: years, length, operators and landing points (TeleGeography), or a terrestrial line
 // a route of a regional mode (flows.tsv: marches, fronts, migrations, trade routes)
@@ -2962,7 +3089,7 @@ function showProvince(prov) {
   const govs = frame(st).govs.filter(g => c.offset + g.f === ctl);
   const box = $('#info');
   delete box.dataset.disputed; delete box.dataset.sticky;
-  box.innerHTML = `<button class="x" aria-label="close">×</button>
+  box.innerHTML = `<button class="x" aria-label="close" data-polity>×</button>
     <h2><i style="background:${P.color(p)}"></i>${esc(prov[st.lang] || prov.en || P.name(admin ? p : ctl, col))}</h2>
     ${admin ? `<h3>${s.division}：${esc(P.name(p, col))}</h3>${factionHtml(p)}` : ''}
     <h3><i class="sw" style="background:${P.color(ctl)}"></i>${s.controller}：${esc(P.name(ctl, col))}</h3>
