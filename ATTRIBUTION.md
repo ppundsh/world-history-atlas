@@ -59,7 +59,7 @@
 
 | 名稱 | 用途 | 授權 |
 |---|---|---|
-| [〈編年 Chronicle〉〈絲路 Silk Road〉〈帝國行進 March of Empires〉〈吟遊 Troubadour〉〈沙漠商隊 Caravan〉〈大航海 Voyage〉〈黎明 Dawn〉〈英靈之詩 Ode to the Heroic Spirits〉](https://github.com/ppundsh/world-history-atlas/tree/main/music) | 本專案原創曲（樂譜程式在 music/scores） | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [〈編年 Chronicle〉〈絲路 Silk Road〉〈帝國行進 March of Empires〉〈吟遊 Troubadour〉〈沙漠商隊 Caravan〉〈大航海 Voyage〉〈黎明 Dawn〉〈回文卡農 Crab Canon〉〈英靈之詩 Ode to the Heroic Spirits〉](https://github.com/ppundsh/world-history-atlas/tree/main/music) | 本專案原創曲（樂譜程式在 music/scores） | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [FluidR3_GM SoundFont（Frank Wen）](https://github.com/gleitz/midi-js-soundfonts) | 音色 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
 ## 軟體 / Software

@@ -185,7 +185,7 @@ Natural Earth 的精度約 1–2 公里；更精確的路線由 OpenStreetMap �
 2. 全球圖層：
 
 ```bash
-python3 data-pipeline/make_satellite.py data-pipeline/sources/bmng/world.topo.bathy.200407.3x5400x2700.jpg
+python3 data-pipeline/make_satellite.py world.topo.bathy.200407.3x5400x2700.jpg
 ```
 
 3. 區域圖層：先從 D1 裁出範圍（D1 涵蓋 90–180°E、0–90°N，每度 240 像素），再執行：
@@ -195,7 +195,7 @@ python3 data-pipeline/make_satellite.py --region ea ea.jpg 95 145 10 50 6 7
 python3 data-pipeline/make_satellite.py --region tw tw.jpg 117.5 123.5 21 27 8 9
 ```
 
-下載的原始 JPG 放在 `data-pipeline/sources/bmng/`，不進版控（`.gitignore` 已排除 `data-pipeline/sources/` 與 `world.topo.bathy.*`）。
+下載的原始 JPG 不需要放進 repo（`.gitignore` 已排除 `world.topo.bathy.*`）。
 
 **各地區模式的地形**（自然地理底圖）：執行
 
@@ -217,7 +217,7 @@ powershell -ExecutionPolicy Bypass -File .\fetch-offline.ps1 -Satellite
 
 ## 音樂
 
-`music/` 裡是曲譜（Python）和合成程式。7 首曲子都是原創的，以 CC0 釋出；樂器音色取自 FluidR3_GM（CC BY 3.0）。
+`music/` 裡是曲譜（Python）和合成程式。8 首曲子都是原創的，以 CC0 釋出；樂器音色取自 FluidR3_GM（CC BY 3.0）。
 
 | 曲目 | 風格 |
 |---|---|
@@ -228,6 +228,7 @@ powershell -ExecutionPolicy Bypass -File .\fetch-offline.ps1 -Satellite
 | 沙漠商隊 Caravan | E 希賈茲音階，雙簧管、揚琴、鼓 |
 | 大航海 Voyage | G 小調帕薩卡利亞，大鍵琴、弦樂 |
 | 黎明 Dawn | C 大調慢板，合唱、弦樂、豎琴 |
+| 回文卡農 Crab Canon | D 大調蟹形卡農，第二聲部把旋律倒著吹，整首正放倒放相同，配合時間軸倒敘；長笛、撥奏弦樂、豎琴 |
 
 重新合成：下載 gleitz/midi-js-soundfonts 的 FluidR3_GM 音色後執行 `python3 music/render.py <FluidR3_GM 資料夾> music/scores/march.py public/audio/march`。
 

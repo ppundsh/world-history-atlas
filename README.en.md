@@ -117,7 +117,7 @@ Flat maps switch to the regional images when zoomed in beyond about 2.5×; the g
 2. World layer:
 
 ```bash
-python3 data-pipeline/make_satellite.py data-pipeline/sources/bmng/world.topo.bathy.200407.3x5400x2700.jpg
+python3 data-pipeline/make_satellite.py world.topo.bathy.200407.3x5400x2700.jpg
 ```
 
 3. Regional layers: crop the area from D1 first (D1 covers 90–180°E, 0–90°N at 240 pixels per degree), then run:
@@ -127,11 +127,11 @@ python3 data-pipeline/make_satellite.py --region ea ea.jpg 95 145 10 50 6 7
 python3 data-pipeline/make_satellite.py --region tw tw.jpg 117.5 123.5 21 27 8 9
 ```
 
-Keep the downloaded source JPGs in `data-pipeline/sources/bmng/`; they are not committed (`.gitignore` excludes `data-pipeline/sources/` and `world.topo.bathy.*`).
+The downloaded source JPGs do not need to be committed (`.gitignore` excludes `world.topo.bathy.*`).
 
 ## Music
 
-`music/` contains the scores (Python) and a renderer. All seven pieces are original compositions, released under CC0; instrument sounds come from FluidR3_GM (CC BY 3.0).
+`music/` contains the scores (Python) and a renderer. All eight pieces are original compositions, released under CC0; instrument sounds come from FluidR3_GM (CC BY 3.0).
 
 | Track | Style |
 |---|---|
@@ -142,6 +142,7 @@ Keep the downloaded source JPGs in `data-pipeline/sources/bmng/`; they are not c
 | Caravan | E Hijaz scale, oboe, dulcimer, drum |
 | Voyage | G minor passacaglia, harpsichord and strings |
 | Dawn | slow C major, choir, strings, harp |
+| Crab Canon | D major crab canon: the second voice plays the melody backwards and the whole piece reads the same both ways, to suit the timeline played in reverse; flute, pizzicato strings, harp |
 
 To re-render, get the FluidR3_GM samples from gleitz/midi-js-soundfonts and run `python3 music/render.py <FluidR3_GM folder> music/scores/march.py public/audio/march`.
 
