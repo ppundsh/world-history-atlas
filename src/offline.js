@@ -42,7 +42,7 @@ const swReady = () => (swP ||= (async () => {
   if (!sw || !(await hasSheets()) || !/^https?:$/.test(location.protocol)) return false;
   try {
     await sw.register(import.meta.env.BASE_URL + 'sw.js');
-    if (sw.controller) return true;
+    if (sw.controller) { sw.controller.postMessage('reload-sheets'); return true; }   // sheets rebuilt since it started
     return await new Promise(res => { sw.addEventListener('controllerchange', () => res(true), { once: true }); setTimeout(() => res(!!sw.controller), 4000); });
   } catch { return false; }
 })());

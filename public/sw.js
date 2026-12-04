@@ -4,7 +4,10 @@
 // Without sheets.json, or for a picture not in any sheet, the request goes to the network as usual.
 const SCOPE = self.registration.scope;
 const INDEX = SCOPE + 'offline/sheets.json', PIECES = SCOPE + 'offline/s/';
-let index = null;                                    // Promise<{ v, sheets, at?, n? } | null>
+let index = null, indexAt = 0, indexV;               // Promise<{ v, sheets, at?, n? } | null>, when it was read, its version
+// the cut-out pictures of one version of the sheets; ".2": the caches of the versions before this fix were dropped, as
+// they could hold pictures cut with the positions of newer sheets (a mix of old and new, shown as wrong pictures)
+const cacheName = v => 'pics-' + v + '.2';
 // the sheet positions come in small pieces (offline/s/sheets-at/<hh>.json, data-pipeline/offline/shard.mjs): only
 // the piece of the picture asked for is read; a bundle without pieces still has the whole sheets.json
 const shardOf = (s, n) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return (h % n).toString(16).padStart(2, '0'); };
@@ -13,7 +16,9 @@ const bitmaps = new Map();                           // sheet file → Promise<I
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-self.addEventListener('message', e => { if (e.data === 'reload-sheets') { index = null; pieces.clear(); } });
+// the page asks for this when it loads, so sheets rebuilt since the worker started are seen (the positions and the
+// list of sheets must come from the same build, or pictures are cut from the wrong sheet)
+self.addEventListener('message', e => { if (e.data === 'reload-sheets') index = null; });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url;
@@ -24,8 +29,11 @@ self.addEventListener('fetch', e => {
 
 const json = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
 function loadIndex() {
-  return index ||= json(PIECES + 'meta.json').then(m => (m?.n && m.sheets?.length ? m : json(INDEX))).then(async I => {
-    if (I) for (const k of await caches.keys()) if (k.startsWith('pics-') && k !== 'pics-' + I.v) caches.delete(k);   // older sheets
+  if (index && Date.now() - indexAt < 60000) return index;   // read again after a minute too
+  indexAt = Date.now();
+  return index = json(PIECES + 'meta.json').then(m => (m?.n && m.sheets?.length ? m : json(INDEX))).then(async I => {
+    if (I?.v !== indexV) { indexV = I?.v; pieces.clear(); }    // new sheets: their positions too
+    if (I) for (const k of await caches.keys()) if (k.startsWith('pics-') && k !== cacheName(I.v)) caches.delete(k);   // older sheets
     return I;
   });
 }
@@ -46,7 +54,7 @@ async function serve(name, req) {
     a = (await pieces.get(p))?.[name];
   }
   if (!a) return fetch(req);
-  const cache = await caches.open('pics-' + I.v), key = SCOPE + 'offline/img/' + name + '.webp';
+  const cache = await caches.open(cacheName(I.v)), key = SCOPE + 'offline/img/' + name + '.webp';
   const hit = await cache.match(key); if (hit) return hit;
   const [s, x, y, w, h] = a, bmp = await sheetBitmap(I.sheets[s].f);
   const c = new OffscreenCanvas(w, h); c.getContext('2d').drawImage(bmp, x, y, w, h, 0, 0, w, h);
