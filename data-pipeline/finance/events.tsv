@@ -4,7 +4,7 @@
 -221	108.7	34.35	秦始皇統一貨幣	Qin Shi Huang unifies the currency	秦の始皇帝が貨幣を統一	以半兩錢取代六國貨幣。	The banliang coin replaces the coins of the six states.	半兩錢	Ban Liang
 -118	108.9	34.3	漢武帝鑄五銖錢	Emperor Wu of Han casts the wuzhu coin	漢の武帝が五銖銭を鋳造	五銖錢流通七百多年。	The wuzhu circulated for more than seven centuries.	五銖錢	Wu Zhu
 274	12.48	41.89	奧勒良貨幣改革	Aurelian's currency reform	アウレリアヌスの貨幣改革	三世紀危機的通貨膨脹後試圖恢復幣值。	An attempt to restore the coinage after the inflation of the third-century crisis.	奧勒良	Aurelian
-696	36.3	33.5	伍麥亞哈里發鑄造伊斯蘭金幣	The Umayyads strike the first Islamic dinar	ウマイヤ朝がディナール金貨を鋳造	阿卜杜勒·馬利克改革幣制，金幣只刻文字。	Abd al-Malik's reform: gold coins bearing only text.	第納爾	Gold dinar
+696	36.3	33.5	伍麥亞哈里發鑄造伊斯蘭金幣	The Umayyads strike the first Islamic dinar	ウマイヤ朝がディナール金貨を鋳造	阿卜杜勒·馬利克改革幣制，金幣只刻文字。	Abd al-Malik's reform: gold coins bearing only text.	金第納爾	Gold dinar
 1024	104.07	30.67	宋朝官方發行交子	The Song state issues jiaozi	宋が交子を官発行	世界最早的官方紙幣。	The world's first government-issued paper money.	交子	Jiaozi (currency)
 1260	116.4	39.9	元朝發行中統鈔	The Yuan issue the Zhongtong notes	元が中統鈔を発行	紙鈔成為全國主要貨幣。	Paper money becomes the main currency of the realm.	元朝交鈔	Chao (currency)
 1397	11.26	43.77	麥第奇銀行成立	The Medici Bank is founded	メディチ銀行設立	佛羅倫斯的銀行家族崛起。	The rise of Florence's banking family.	美第奇銀行	Medici Bank
@@ -19,7 +19,7 @@
 1792	-74.01	40.71	梧桐樹協議，紐約證交所起源	The Buttonwood Agreement: origin of the NYSE	すずかけ協定、NY証券取引所の起源	二十四位經紀人在華爾街簽約。	Twenty-four brokers signed on Wall Street.	梧桐樹協議	Buttonwood Agreement
 1816	-0.09	51.51	英國實施金本位	Britain adopts the gold standard	イギリスが金本位制を採用	十九世紀後期各國相繼採用，形成國際金本位。	Other countries followed in the late 19th century: the international gold standard.	金本位	Gold standard
 1823	112.18	37.2	山西日昇昌票號成立	Rishengchang, the first Shanxi bank, opens	山西の日昇昌票号が開業	票號經營全國匯兌。	Piaohao handled remittances across the country.	日昇昌	Rishengchang
-1865	114.16	22.28	滙豐銀行在香港成立	HSBC is founded in Hong Kong	香港上海銀行の設立	同年在上海開業。	It opened in Shanghai the same year.	滙豐銀行	HSBC
+1865	114.16	22.28	滙豐銀行在香港成立	HSBC is founded in Hong Kong	香港上海銀行の設立	同年在上海開業。	It opened in Shanghai the same year.	香港上海滙豐銀行	HSBC Hong Kong
 1873	16.37	48.21	1873 年恐慌	The Panic of 1873	1873 年恐慌	維也納股市崩盤，引發長期蕭條。	The Vienna crash began the Long Depression.	1873年經濟危機	Panic of 1873
 1899	121.51	25.04	台灣銀行成立	The Bank of Taiwan is founded	台湾銀行設立	日本政府設立，發行台灣銀行券。	Set up by the Japanese government; it issued Bank of Taiwan notes.	臺灣銀行	Bank of Taiwan
 1907	-74.01	40.71	1907 年恐慌	The Panic of 1907	1907 年恐慌	摩根出面救市，促成聯準會成立。	J. P. Morgan organised the rescue, leading to the Federal Reserve.	1907年恐慌	Panic of 1907
@@ -32,7 +32,7 @@
 1949	121.51	25.04	台灣發行新台幣	Taiwan introduces the New Taiwan dollar	台湾で新台湾ドル発行	四萬元舊台幣換一元新台幣，以黃金準備穩定幣值。	40,000 old dollars for one new, stabilised by gold reserves.	新臺幣	New Taiwan dollar
 1962	121.56	25.03	台灣證券交易所開業	The Taiwan Stock Exchange opens	台湾証券取引所開業	台灣資本市場的起點。	The start of Taiwan's capital market.	臺灣證券交易所	Taiwan Stock Exchange
 1971	-77.04	38.89	尼克森衝擊：美元與黃金脫鉤	The Nixon shock: the dollar leaves gold	ニクソン・ショック	布列敦森林體系結束，走向浮動匯率。	The end of Bretton Woods and the move to floating rates.	尼克森衝擊	Nixon shock
-1987	-74.01	40.71	黑色星期一	Black Monday	ブラックマンデー	道瓊單日下跌 22.6%。	The Dow fell 22.6% in a day.	黑色星期一	Black Monday (1987)
+1987	-74.01	40.71	黑色星期一	Black Monday	ブラックマンデー	道瓊單日下跌 22.6%。	The Dow fell 22.6% in a day.	1987年黑色星期一	Black Monday (1987)
 1990	139.77	35.68	日本泡沫經濟破滅	Japan's bubble bursts	日本のバブル崩壊	股價與地價暴跌，進入「失落的十年」。	Share and land prices collapsed: the "lost decade".	日本泡沫經濟	Japanese asset price bubble
 1990	121.56	25.03	台股崩盤	The Taiwan stock crash	台湾株の暴落	加權指數從 12,682 點跌到 2,485 點。	The index fell from 12,682 to 2,485.	1990年臺灣股市崩盤	1990 Taiwanese stock market crash
 1997	100.5	13.75	亞洲金融風暴	The Asian financial crisis	アジア通貨危機	泰銖放棄釘住美元，危機蔓延東南亞與韓國。	Thailand floated the baht and the crisis spread through South-East Asia and Korea.	亞洲金融風暴	1997 Asian financial crisis

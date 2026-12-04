@@ -17,8 +17,8 @@ const ids = new Set(fam.map(f => f.id));
 const check = (f, where) => { if (!ids.has(f)) throw new Error(`${where}: unknown family ${f}`); return f; };
 // columns 16–21 (optional; the colour mode): the area's own colour, the years it takes to spread from its origin
 // (lon, lat) to its full range, the years it takes to fade after its end, and a Commons picture for its marker
-const areas = rows('areas.tsv', 15, 23).map(([id, f, a, b, lon, lat, rx, ry, hant, en, ja, dh, de, wzh, wen, hex = '', grow = '', fade = '', olon = '', olat = '', img = '', food = '', unk = '']) => ({
-  id, f: check(f, id), a: +a, b: +b, lon: +lon, lat: +lat, rx: +rx, ry: +ry, n: [en, hant, toHans(hant), ja], d: [de, dh, toHans(dh), de], w: [wzh, wen, ''],
+const areas = rows('areas.tsv', 15, 24).map(([id, f, a, b, lon, lat, rx, ry, hant, en, ja, dh, de, wzh, wen, hex = '', grow = '', fade = '', olon = '', olat = '', img = '', food = '', unk = '', wja = '']) => ({
+  id, f: check(f, id), a: +a, b: +b, lon: +lon, lat: +lat, rx: +rx, ry: +ry, n: [en, hant, toHans(hant), ja], d: [de, dh, toHans(dh), de], w: [wzh, wen, wja],
   ...(hex ? { pc: hex } : {}), ...(grow ? { sp: +grow } : {}), ...(fade ? { fo: +fade } : {}), ...(olon !== '' ? { o: [+olon, +olat] } : {}), ...(img ? { img } : {}), ...(food ? { food: (([zh, en, ja]) => [en, zh, toHans(zh), ja])(food.split('|')) } : {}), ...(unk ? { unk } : {}) }));
 const points = rows('points.tsv', 13).map(([id, f, a, b, lon, lat, hant, en, ja, dh, de, wzh, wen]) => ({
   id, f: check(f, id), a: +a, b: +b, lon: +lon, lat: +lat, n: [en, hant, toHans(hant), ja], d: [de, dh, toHans(dh), de], w: [wzh, wen, ''] }));

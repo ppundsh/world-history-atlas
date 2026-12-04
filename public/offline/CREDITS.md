@@ -1726,6 +1726,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Ajka accident 7b9017f332 b.jpg](https://commons.wikimedia.org/wiki/File:Ajka_accident_7b9017f332_b.jpg) | Ministry of Public Administration and Justice, Ministry for Government Communication | Copyrighted free use |
 | [Ajka accident d7df9fea08 b.jpg](https://commons.wikimedia.org/wiki/File:Ajka_accident_d7df9fea08_b.jpg) | Ministry of Public Administration and Justice, Ministry for Government Communication | Copyrighted free use |
 | [Ajkai vörösiszap-katasztrófa vázlat 2010-10-04.svg](https://commons.wikimedia.org/wiki/File:Ajkai_v%C3%B6r%C3%B6siszap-katasztr%C3%B3fa_v%C3%A1zlat_2010-10-04.svg) | © OpenStreetMap contributors, CC-BY-SA Juhasz peter G ambrus | CC BY-SA 3.0 |
+| [Ajrak.jpg](https://commons.wikimedia.org/wiki/File:Ajrak.jpg) | Ahub1988 | CC BY-SA 3.0 |
 | [Ajshil, Oresteia, Drama SNG v Ljubljani (4).jpg](https://commons.wikimedia.org/wiki/File:Ajshil%2C_Oresteia%2C_Drama_SNG_v_Ljubljani_(4).jpg) | Marijan Pal | Public domain |
 | [Akagawa head works left view.jpg](https://commons.wikimedia.org/wiki/File:Akagawa_head_works_left_view.jpg) | photo: Qurren (talk), with IXY 10S compact digital camera. | CC BY-SA 3.0 |
 | [Akao Dam.jpg](https://commons.wikimedia.org/wiki/File:Akao_Dam.jpg) | photo: Qurren (talk), with IXY 10S compact digital camera. | CC BY-SA 3.0 |
@@ -3451,6 +3452,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Beowulf.firstpage.jpeg](https://commons.wikimedia.org/wiki/File:Beowulf.firstpage.jpeg) | — | Public domain |
 | [Berar Sultanate Flag.png](https://commons.wikimedia.org/wiki/File:Berar_Sultanate_Flag.png) | Sudsahab | CC0 |
 | [Berat.jpg](https://commons.wikimedia.org/wiki/File:Berat.jpg) | Joonas Lytinen | CC BY 2.0 |
+| [Berber carpet from Morocco.jpg](https://commons.wikimedia.org/wiki/File:Berber_carpet_from_Morocco.jpg) | Amazigh_Man (talk) (Uploads) | Public domain |
 | [Berga Spain.svg](https://commons.wikimedia.org/wiki/File:Berga_Spain.svg) | Nethunter | Public domain |
 | [Berga des de Queralt.jpg](https://commons.wikimedia.org/wiki/File:Berga_des_de_Queralt.jpg) | Pere López | CC BY-SA 3.0 |
 | [Bergerac barrage Dordogne (3).JPG](https://commons.wikimedia.org/wiki/File:Bergerac_barrage_Dordogne_(3).JPG) | Père Igor | CC BY-SA 4.0 |
@@ -3623,6 +3625,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Bizkaia jun 2.JPG](https://commons.wikimedia.org/wiki/File:Bizkaia_jun_2.JPG) | Telle | CC BY-SA 3.0 |
 | [Bizkaiko zubia behelainorekin.jpg](https://commons.wikimedia.org/wiki/File:Bizkaiko_zubia_behelainorekin.jpg) | Pablofausto | CC BY-SA 2.0 |
 | [Black Canyon (7172251800).jpg](https://commons.wikimedia.org/wiki/File:Black_Canyon_(7172251800).jpg) | Bureau of Reclamation | CC BY-SA 2.0 |
+| [Black Cooked Rice.jpg](https://commons.wikimedia.org/wiki/File:Black_Cooked_Rice.jpg) | 泠风寒声 | CC BY-SA 4.0 |
 | [Black Friday by Powhusku.jpg](https://commons.wikimedia.org/wiki/File:Black_Friday_by_Powhusku.jpg) | Powhusku from Laramie, WY, USA | CC BY-SA 2.0 |
 | [Black Law Wind Farm - geograph.org.uk - 166862.jpg](https://commons.wikimedia.org/wiki/File:Black_Law_Wind_Farm_-_geograph.org.uk_-_166862.jpg) | Stuart Brooks | CC BY-SA 2.0 |
 | [Black May 1992.jpg](https://commons.wikimedia.org/wiki/File:Black_May_1992.jpg) | Ian Lamont [harvardextended.blogspot.com] | CC BY 2.0 |
@@ -4179,6 +4182,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [COLLECTIE TROPENMUSEUM De Sultan van Pontianak Sjarif Mohamad Ibnoel Marhoem Soelthan Sjarif Joesoef TMnr 10001608.jpg](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_De_Sultan_van_Pontianak_Sjarif_Mohamad_Ibnoel_Marhoem_Soelthan_Sjarif_Joesoef_TMnr_10001608.jpg) | Unknown authorUnknown author | CC BY-SA 3.0 |
 | [COLLECTIE TROPENMUSEUM De sultan van Bulungan en zijn echtgenote Borneo TMnr 10001599.jpg](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_De_sultan_van_Bulungan_en_zijn_echtgenote_Borneo_TMnr_10001599.jpg) | Unknown authorUnknown author | CC BY-SA 3.0 |
 | [COLLECTIE TROPENMUSEUM De woning van de Sultan van Jambi TMnr 3219-39.jpg](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_De_woning_van_de_Sultan_van_Jambi_TMnr_3219-39.jpg) | Tropenmuseum | CC BY-SA 3.0 |
+| [COLLECTIE TROPENMUSEUM Een Bakuba vrouw met scarificaties op haar buik borduurt een mat Congo TMnr 60033932.jpg](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Een_Bakuba_vrouw_met_scarificaties_op_haar_buik_borduurt_een_mat_Congo_TMnr_60033932.jpg) | Casimir Zagourski | CC BY-SA 3.0 |
 | [COLLECTIE TROPENMUSEUM Een man op leeftijd tijdens het pellen van koffie bij megalieten in het dorp Bena TMnr 20018314.jpg](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Een_man_op_leeftijd_tijdens_het_pellen_van_koffie_bij_megalieten_in_het_dorp_Bena_TMnr_20018314.jpg) | M. (Michael) Barak (Fotograaf/photographer). | CC BY-SA 3.0 |
 | [COLLECTIE TROPENMUSEUM Katoenen banier met Arabische kalligrafie TMnr 5663-1.svg](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Katoenen_banier_met_Arabische_kalligrafie_TMnr_5663-1.svg) | Tropenmuseum | CC BY-SA 3.0 |
 | [COLLECTIE TROPENMUSEUM Lijfwacht van sultan Hamengkoe Boewono VI van Yogyakarta TMnr 60009398.jpg](https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Lijfwacht_van_sultan_Hamengkoe_Boewono_VI_van_Yogyakarta_TMnr_60009398.jpg) | Unknown authorUnknown author | CC BY-SA 3.0 |
@@ -4782,6 +4786,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Chikatetsu Store at Ueno.jpg](https://commons.wikimedia.org/wiki/File:Chikatetsu_Store_at_Ueno.jpg) | Unknown authorUnknown author | Public domain |
 | [Chikugo Ozeki Weir.JPG](https://commons.wikimedia.org/wiki/File:Chikugo_Ozeki_Weir.JPG) | 河川一等兵 | CC BY-SA 3.0 |
 | [Chilhowee Dam NC4.jpg](https://commons.wikimedia.org/wiki/File:Chilhowee_Dam_NC4.jpg) | Acroterion | CC BY-SA 4.0 |
+| [Chilkat robe, Tlingit, Alaska State Museum (Juneau).JPG](https://commons.wikimedia.org/wiki/File:Chilkat_robe%2C_Tlingit%2C_Alaska_State_Museum_(Juneau).JPG) | Wmpearl | CC0 |
 | [Chimmini dam front view.jpg](https://commons.wikimedia.org/wiki/File:Chimmini_dam_front_view.jpg) | Jigesh at Malayalam Wikipedia | Public domain |
 | [Chimneysweep.png](https://commons.wikimedia.org/wiki/File:Chimneysweep.png) | anonymous / Unidentified photographer | Public domain |
 | [Chin Shan Nuclear Power Plant.png](https://commons.wikimedia.org/wiki/File:Chin_Shan_Nuclear_Power_Plant.png) | 台灣電力公司 | Attribution |
@@ -4851,6 +4856,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Chinese nuclear bomb - A2923.jpg](https://commons.wikimedia.org/wiki/File:Chinese_nuclear_bomb_-_A2923.jpg) | Megapixie - Max Smith | Public domain |
 | [Chinese protestors march against the Treaty of Versailles (May 4, 1919).jpg](https://commons.wikimedia.org/wiki/File:Chinese_protestors_march_against_the_Treaty_of_Versailles_(May_4%2C_1919).jpg) | Unknown authorUnknown author | Public domain |
 | [Chinese railroad workers in snow.jpg](https://commons.wikimedia.org/wiki/File:Chinese_railroad_workers_in_snow.jpg) | Unknown authorUnknown author | Public domain |
+| [Chinese rain bell (60512).jpg](https://commons.wikimedia.org/wiki/File:Chinese_rain_bell_(60512).jpg) | Rhododendrites | CC BY-SA 4.0 |
 | [Chinese rocket.png](https://commons.wikimedia.org/wiki/File:Chinese_rocket.png) | NASA | Public domain |
 | [Chinese soldiers of the 19th Army fighting in Chabei district.jpg](https://commons.wikimedia.org/wiki/File:Chinese_soldiers_of_the_19th_Army_fighting_in_Chabei_district.jpg) | Unknown authorUnknown author | Public domain |
 | [ChineseKoreanWarPoster.jpg](https://commons.wikimedia.org/wiki/File:ChineseKoreanWarPoster.jpg) | Unknown authorUnknown author | Public domain |
@@ -5011,6 +5017,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Clement Attlee.jpg](https://commons.wikimedia.org/wiki/File:Clement_Attlee.jpg) | Winterbergen | CC0 |
 | [Cleopatra VII, dalla via appia tra ariccia e genzano, 40-30 ac ca. 02.JPG](https://commons.wikimedia.org/wiki/File:Cleopatra_VII%2C_dalla_via_appia_tra_ariccia_e_genzano%2C_40-30_ac_ca._02.JPG) | Sailko | Public domain |
 | [Clevelandart 1950.146.jpg](https://commons.wikimedia.org/wiki/File:Clevelandart_1950.146.jpg) | — | CC0 |
+| [Clevelandart 1951.400.jpg](https://commons.wikimedia.org/wiki/File:Clevelandart_1951.400.jpg) | — | CC0 |
 | [Clifton Karachi View.jpg](https://commons.wikimedia.org/wiki/File:Clifton_Karachi_View.jpg) | Ktownboy103 | CC0 |
 | [Clifty Creek Power Plant Complex.jpg](https://commons.wikimedia.org/wiki/File:Clifty_Creek_Power_Plant_Complex.jpg) | Crowezr | CC BY-SA 3.0 |
 | [Clint Eastwood at 2010 New York Film Festival.jpg](https://commons.wikimedia.org/wiki/File:Clint_Eastwood_at_2010_New_York_Film_Festival.jpg) | Raffi Asdourian | CC BY 2.0 |
@@ -7651,6 +7658,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Gallery of 19th-Century Polish Art in the Sukiennice, 2022, 07.jpg](https://commons.wikimedia.org/wiki/File:Gallery_of_19th-Century_Polish_Art_in_the_Sukiennice%2C_2022%2C_07.jpg) | Jan Matejko | Public domain |
 | [Galley - Layard - Ninive page 324 detail.png](https://commons.wikimedia.org/wiki/File:Galley_-_Layard_-_Ninive_page_324_detail.png) | Austen Henry Layard | Public domain |
 | [Gallipoli1915.jpg](https://commons.wikimedia.org/wiki/File:Gallipoli1915.jpg) | — | Public domain |
+| [Galot PS01002001-min009-min009870.jpg](https://commons.wikimedia.org/wiki/File:Galot_PS01002001-min009-min009870.jpg) | 국립민속박물관 | KOGL Type 1 |
 | [Galvihara-sunny2.jpg](https://commons.wikimedia.org/wiki/File:Galvihara-sunny2.jpg) | Lankapic | CC BY 2.5 |
 | [Gamesa wind turbine at bald mountain.jpg](https://commons.wikimedia.org/wiki/File:Gamesa_wind_turbine_at_bald_mountain.jpg) | The original uploader was Jrmski at English Wikipedia. | CC BY-SA 3.0 |
 | [Gampu Dam.jpg](https://commons.wikimedia.org/wiki/File:Gampu_Dam.jpg) | Gompo | CC BY-SA 4.0 |
@@ -7810,6 +7818,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Gilbert Stuart Williamstown Portrait of George Washington.jpg](https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg) | Gilbert Stuart | Public domain |
 | [Gilbert-Stuart Williamstown Portrait of George Washington.jpg](https://commons.wikimedia.org/wiki/File:Gilbert-Stuart_Williamstown_Portrait_of_George_Washington.jpg) | Gilbert Stuart | Public domain |
 | [Gilman (United States (after the Treaty of Guadalupe Hidalgo)) 1848 UTA.jpg](https://commons.wikimedia.org/wiki/File:Gilman_(United_States_(after_the_Treaty_of_Guadalupe_Hidalgo))_1848_UTA.jpg) | E. Gilman | Public domain |
+| [Gim Okgyun.png](https://commons.wikimedia.org/wiki/File:Gim_Okgyun.png) | Unknown authorUnknown author | Public domain |
 | [Gimpo International Airport (1).jpg](https://commons.wikimedia.org/wiki/File:Gimpo_International_Airport_(1).jpg) | Brit in Seoul | CC BY-SA 4.0 |
 | [Gimpo International Airport.jpg](https://commons.wikimedia.org/wiki/File:Gimpo_International_Airport.jpg) | Brücke-Osteuropa | CC0 |
 | [Gingee Fort panorama.jpg](https://commons.wikimedia.org/wiki/File:Gingee_Fort_panorama.jpg) | This Image was created by User:PlaneMad. If you are using the image under the creative com | CC BY-SA 2.5 |
@@ -8309,6 +8318,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Harriet Beecher Stowe, Uncle Tom's Cabin, vol. 1, 1852, title page.jpg](https://commons.wikimedia.org/wiki/File:Harriet_Beecher_Stowe%2C_Uncle_Tom's_Cabin%2C_vol._1%2C_1852%2C_title_page.jpg) | Harriet Beecher Stowe | Public domain |
 | [Harriman Reservoir.jpg](https://commons.wikimedia.org/wiki/File:Harriman_Reservoir.jpg) | chipmunk_1 from Boston, USA | CC BY-SA 2.0 |
 | [Harrison Power Station (West Virginia).jpg](https://commons.wikimedia.org/wiki/File:Harrison_Power_Station_(West_Virginia).jpg) | Quintin Soloviev | CC BY 4.0 |
+| [Harristweed4.jpg](https://commons.wikimedia.org/wiki/File:Harristweed4.jpg) | Giftzwerg 88 | CC BY-SA 4.0 |
 | [Harrynicebridge603.jpg](https://commons.wikimedia.org/wiki/File:Harrynicebridge603.jpg) | David Podgor / Ravens326 at en.wikipedia | Public domain |
 | [Harsha2007a.jpg](https://commons.wikimedia.org/wiki/File:Harsha2007a.jpg) | The original uploader was Sumchung at Chinese Wikipedia. | CC BY-SA 3.0 |
 | [Harshavardhana Circa AD 606-647.jpg](https://commons.wikimedia.org/wiki/File:Harshavardhana_Circa_AD_606-647.jpg) | CNG Coins | CC BY-SA 3.0 |
@@ -8346,6 +8356,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Haupthandelsroute Hanse.png](https://commons.wikimedia.org/wiki/File:Haupthandelsroute_Hanse.png) | Flo Beck | Public domain |
 | [Haus der Geschichte 2009d.jpg](https://commons.wikimedia.org/wiki/File:Haus_der_Geschichte_2009d.jpg) | Holger.Ellgaard | CC BY-SA 3.0 |
 | [Haus der Wannsee-Konferenz 02-2014.jpg](https://commons.wikimedia.org/wiki/File:Haus_der_Wannsee-Konferenz_02-2014.jpg) | A.Savin | CC BY-SA 3.0 |
+| [Hausa calabash decoration Kano. 01.jpg](https://commons.wikimedia.org/wiki/File:Hausa_calabash_decoration_Kano._01.jpg) | Baban Asiya | CC BY-SA 4.0 |
 | [Hauser Dam - December 1908 - reconstructed.jpg](https://commons.wikimedia.org/wiki/File:Hauser_Dam_-_December_1908_-_reconstructed.jpg) | Smith, Barrett. "The Hauser Lake and Wolf Creek Projects." Stone &amp; Webster Public Serv | Public domain |
 | [Haustellum brandaris 000.jpg](https://commons.wikimedia.org/wiki/File:Haustellum_brandaris_000.jpg) | M.Violante | CC BY 2.5 |
 | [Havel-Park-Lake-Babelsberg-Downtown-Potsdam-Green.jpg](https://commons.wikimedia.org/wiki/File:Havel-Park-Lake-Babelsberg-Downtown-Potsdam-Green.jpg) | Kai Vogel | CC0 |
@@ -8603,6 +8614,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Holyoke Dam during thaw, 2018.jpg](https://commons.wikimedia.org/wiki/File:Holyoke_Dam_during_thaw%2C_2018.jpg) | Simtropolitan | CC BY-SA 3.0 |
 | [Home usage of Taiwanese by district in Taiwan gradient map (2010).svg](https://commons.wikimedia.org/wiki/File:Home_usage_of_Taiwanese_by_district_in_Taiwan_gradient_map_(2010).svg) | Kanguole | CC BY-SA 4.0 |
 | [Homenaje en Madrid en el XX Aniversario del asesinato de Miguel Ángel Blanco 02.jpg](https://commons.wikimedia.org/wiki/File:Homenaje_en_Madrid_en_el_XX_Aniversario_del_asesinato_de_Miguel_%C3%81ngel_Blanco_02.jpg) | cristina cifuentes | CC BY 2.0 |
+| [Homme toureg.jpg](https://commons.wikimedia.org/wiki/File:Homme_toureg.jpg) | Amine loua | CC BY-SA 4.0 |
 | [Honcho Suikoden Goketsu (BM 1973,0723,0.29 57).jpg](https://commons.wikimedia.org/wiki/File:Honcho_Suikoden_Goketsu_(BM_1973%2C0723%2C0.29_57).jpg) | Print artist: Utagawa Kuniyoshi (歌川国芳) | Public domain |
 | [Hong Kong Coliseum 2022 05 part1.jpg](https://commons.wikimedia.org/wiki/File:Hong_Kong_Coliseum_2022_05_part1.jpg) | Qwer132477 | CC BY-SA 4.0 |
 | [Hong Kong July 1 marches 2014.jpg](https://commons.wikimedia.org/wiki/File:Hong_Kong_July_1_marches_2014.jpg) | Cher V | CC BY-SA 2.0 |
@@ -8959,6 +8971,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Indigo skeletal.svg](https://commons.wikimedia.org/wiki/File:Indigo_skeletal.svg) | Yikrazuul | Public domain |
 | [Indigo-Historische Farbstoffsammlung.jpg](https://commons.wikimedia.org/wiki/File:Indigo-Historische_Farbstoffsammlung.jpg) | Shisha-Tom | CC BY-SA 3.0 |
 | [Indigo-factory Bengal4.jpg](https://commons.wikimedia.org/wiki/File:Indigo-factory_Bengal4.jpg) | William Simpson | Public domain |
+| [Indigofera suffruticosa - Köhler–s Medizinal-Pflanzen-076.jpg](https://commons.wikimedia.org/wiki/File:Indigofera_suffruticosa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-076.jpg) | Franz Eugen Köhler, Köhler's Medizinal-Pflanzen | Public domain |
 | [Indigofera tinctoria1.jpg](https://commons.wikimedia.org/wiki/File:Indigofera_tinctoria1.jpg) | Kurt Stüber [1] | CC BY-SA 3.0 |
 | [Indira Gandhi 1966.png](https://commons.wikimedia.org/wiki/File:Indira_Gandhi_1966.png) | Unknown, dedicated to Bettmann Archive | Public domain |
 | [Indira Gandhi 1977.jpg](https://commons.wikimedia.org/wiki/File:Indira_Gandhi_1977.jpg) | Unknown authorUnknown author | CC0 |
@@ -9587,6 +9600,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Kaiser Wilhelm II of Germany - 1902 (3x4 cropped).jpg](https://commons.wikimedia.org/wiki/File:Kaiser_Wilhelm_II_of_Germany_-_1902_(3x4_cropped).jpg) | Studio of Thomas Heinrich Voigt | Public domain |
 | [Kaiser Wilhelm II of Germany - 1902.jpg](https://commons.wikimedia.org/wiki/File:Kaiser_Wilhelm_II_of_Germany_-_1902.jpg) | Studio of Thomas Heinrich Voigt | Public domain |
 | [Kaiserslautern-Position.png](https://commons.wikimedia.org/wiki/File:Kaiserslautern-Position.png) | — | Public domain |
+| [Kaitaka Cloth.jpg](https://commons.wikimedia.org/wiki/File:Kaitaka_Cloth.jpg) | Met Museum | CC0 |
 | [Kajigawachisui-766-r1.jpg](https://commons.wikimedia.org/wiki/File:Kajigawachisui-766-r1.jpg) | 河川一等兵 | Public domain |
 | [Kakatiya Kala Thoranam (Warangal Gate) and Ruins.jpg](https://commons.wikimedia.org/wiki/File:Kakatiya_Kala_Thoranam_(Warangal_Gate)_and_Ruins.jpg) | B.Sridhar Raju | CC BY-SA 3.0 |
 | [Kakatiya flag.png](https://commons.wikimedia.org/wiki/File:Kakatiya_flag.png) | Avedeus | CC BY-SA 3.0 |
@@ -9597,6 +9611,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Kakogawa Ozeki weir.JPG](https://commons.wikimedia.org/wiki/File:Kakogawa_Ozeki_weir.JPG) | 河川一等兵 | CC BY-SA 3.0 |
 | [Kakogawa-Bridge-N700A.jpg](https://commons.wikimedia.org/wiki/File:Kakogawa-Bridge-N700A.jpg) | MaedaAkihiko | CC BY-SA 4.0 |
 | [Kakuei Tanaka 19720707.jpg](https://commons.wikimedia.org/wiki/File:Kakuei_Tanaka_19720707.jpg) | 内閣官房内閣広報室 | CC BY 4.0 |
+| [Kalamkari painting of Lord Vishnu on serpent Ananta.jpg](https://commons.wikimedia.org/wiki/File:Kalamkari_painting_of_Lord_Vishnu_on_serpent_Ananta.jpg) | The British Museum | CC BY-SA 4.0 |
 | [Kalan Dam 2019-04-09 23.jpg](https://commons.wikimedia.org/wiki/File:Kalan_Dam_2019-04-09_23.jpg) | Abdolrahman Rafati | CC BY 4.0 |
 | [Kaleden Cumhuriyet Meydanı ve Çevresi.JPG](https://commons.wikimedia.org/wiki/File:Kaleden_Cumhuriyet_Meydan%C4%B1_ve_%C3%87evresi.JPG) | Barış37 | CC BY-SA 3.0 |
 | [Kalinin nuclear power plant's facade.jpg](https://commons.wikimedia.org/wiki/File:Kalinin_nuclear_power_plant's_facade.jpg) | SergioBS | CC BY-SA 4.0 |
@@ -9821,6 +9836,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Kendo-Swordsmanship-Nishiki-e-Tsukioka-Yoshitoshi-1873.png](https://commons.wikimedia.org/wiki/File:Kendo-Swordsmanship-Nishiki-e-Tsukioka-Yoshitoshi-1873.png) | Tsukioka Yoshitoshi (月岡芳年) | Public domain |
 | [Kennebec River Map.png](https://commons.wikimedia.org/wiki/File:Kennebec_River_Map.png) | The original uploader was Papayoung at English Wikipedia. | CC BY-SA 3.0 |
 | [Kennon Road, Baguio City.jpg](https://commons.wikimedia.org/wiki/File:Kennon_Road%2C_Baguio_City.jpg) | Lawrence Ruiz | CC BY-SA 4.0 |
+| [Kent wove.jpg](https://commons.wikimedia.org/wiki/File:Kent_wove.jpg) | User:Bottracker | CC BY-SA 3.0 |
 | [Kenta Kerr, Peshawar.JPG](https://commons.wikimedia.org/wiki/File:Kenta_Kerr%2C_Peshawar.JPG) | Khalid Mahmood | CC BY-SA 3.0 |
 | [Kentish Flats 185488383 b48a2c2dcf o.jpg](https://commons.wikimedia.org/wiki/File:Kentish_Flats_185488383_b48a2c2dcf_o.jpg) | Phil Hollman from London, UK | CC BY 2.0 |
 | [Kentucky Dam 2.jpg](https://commons.wikimedia.org/wiki/File:Kentucky_Dam_2.jpg) | TVA Web Team | CC BY 2.0 |
@@ -10180,6 +10196,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Kratky, Frantisek - Tragedie na Chodynskem poli (1896).jpg](https://commons.wikimedia.org/wiki/File:Kratky%2C_Frantisek_-_Tragedie_na_Chodynskem_poli_(1896).jpg) | František Krátký | Public domain |
 | [Kraton Yogyakarta Pagelaran.jpg](https://commons.wikimedia.org/wiki/File:Kraton_Yogyakarta_Pagelaran.jpg) | Gunawan Kartapranata | CC BY-SA 3.0 |
 | [Kremlin Moscow.jpg](https://commons.wikimedia.org/wiki/File:Kremlin_Moscow.jpg) | Pavel Kazachkov | CC BY 2.0 |
+| [Kristus a svatý Menas.jpg](https://commons.wikimedia.org/wiki/File:Kristus_a_svat%C3%BD_Menas.jpg) | anonymous | Public domain |
 | [Kronborg flygfoto 1, 2021.jpg](https://commons.wikimedia.org/wiki/File:Kronborg_flygfoto_1%2C_2021.jpg) | This image was produced by me, David Castor (user:dcastor). The pictures I submit to the W | CC0 |
 | [Kronstadt attack.JPG](https://commons.wikimedia.org/wiki/File:Kronstadt_attack.JPG) | Unknown authorUnknown author | Public domain |
 | [Kruen-Isarstauwehr-04.jpg](https://commons.wikimedia.org/wiki/File:Kruen-Isarstauwehr-04.jpg) | AHert | CC BY-SA 3.0 |
@@ -11126,6 +11143,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Mamoru Shigemitsu signs the Instrument of Surrender, officially ending the Second World War.jpg](https://commons.wikimedia.org/wiki/File:Mamoru_Shigemitsu_signs_the_Instrument_of_Surrender%2C_officially_ending_the_Second_World_War.jpg) | Army Signal Corps photographer LT. Stephen E. Korpanty; restored by Adam Cuerden | Public domain |
 | [Man Curtea de Arges.SV.jpg](https://commons.wikimedia.org/wiki/File:Man_Curtea_de_Arges.SV.jpg) | Alexandru Baboş Albabos | CC BY 3.0 |
 | [Man in front of police cars.jpg](https://commons.wikimedia.org/wiki/File:Man_in_front_of_police_cars.jpg) | Fargoh | CC0 |
+| [Man's mantle for mummy, Peru, south coast, Paracas Necropolis, c. 250-100 BC, camelid hair - Textile Museum, George Washington University - DSC09679.JPG](https://commons.wikimedia.org/wiki/File:Man's_mantle_for_mummy%2C_Peru%2C_south_coast%2C_Paracas_Necropolis%2C_c._250-100_BC%2C_camelid_hair_-_Textile_Museum%2C_George_Washington_University_-_DSC09679.JPG) | Daderot | Public domain |
 | [Managawa-947-r1.JPG](https://commons.wikimedia.org/wiki/File:Managawa-947-r1.JPG) | 河川一等兵 | Public domain |
 | [Manair Reservoir, India.jpg](https://commons.wikimedia.org/wiki/File:Manair_Reservoir%2C_India.jpg) | Nikhilb239 | CC BY-SA 4.0 |
 | [Manama, Bahrain Decembre 2014.jpg](https://commons.wikimedia.org/wiki/File:Manama%2C_Bahrain_Decembre_2014.jpg) | Wadiia | CC BY-SA 4.0 |
@@ -11164,11 +11182,13 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Manjildam.JPG](https://commons.wikimedia.org/wiki/File:Manjildam.JPG) | حسام | CC BY-SA 3.0 |
 | [Manjoora saddle dam.jpg](https://commons.wikimedia.org/wiki/File:Manjoora_saddle_dam.jpg) | KSEB | CC BY-SA 2.5 |
 | [Mann Creek Dam (4306261003).jpg](https://commons.wikimedia.org/wiki/File:Mann_Creek_Dam_(4306261003).jpg) | Bureau of Reclamation | CC BY-SA 2.0 |
+| [Mann craft indigo dye exhibition 2013.JPG](https://commons.wikimedia.org/wiki/File:Mann_craft_indigo_dye_exhibition_2013.JPG) | Imaginetouch | CC BY-SA 3.0 |
 | [MannheimKraftwerkRheinNiedrigwasserNachCa80MMregen2018-12-05-16-53-03.jpg](https://commons.wikimedia.org/wiki/File:MannheimKraftwerkRheinNiedrigwasserNachCa80MMregen2018-12-05-16-53-03.jpg) | Rolf Kickuth | CC BY-SA 4.0 |
 | [Mano Dam 02.jpg](https://commons.wikimedia.org/wiki/File:Mano_Dam_02.jpg) | Σ64 | CC BY 4.0 |
 | [MansfieldDam2018.jpg](https://commons.wikimedia.org/wiki/File:MansfieldDam2018.jpg) | MisterKenobi | CC BY-SA 4.0 |
 | [Mansi - ritratto di Carlo Alberto di Savoia - litografia - ca. 1860.jpg](https://commons.wikimedia.org/wiki/File:Mansi_-_ritratto_di_Carlo_Alberto_di_Savoia_-_litografia_-_ca._1860.jpg) | Mansi | Public domain |
 | [Mansourah-1.jpg](https://commons.wikimedia.org/wiki/File:Mansourah-1.jpg) | Noureddine Gori | CC BY-SA 2.5 |
+| [Mantes carpet Louvre OA6610 detail1.jpg](https://commons.wikimedia.org/wiki/File:Mantes_carpet_Louvre_OA6610_detail1.jpg) | Jastrow | Public domain |
 | [Mantova Skyline.jpg](https://commons.wikimedia.org/wiki/File:Mantova_Skyline.jpg) | — | CC BY-SA 3.0 |
 | [Manufactura de Gobelins, París, Francia, 2026-04-05, DD 95.jpg](https://commons.wikimedia.org/wiki/File:Manufactura_de_Gobelins%2C_Par%C3%ADs%2C_Francia%2C_2026-04-05%2C_DD_95.jpg) | Diego Delso | CC BY-SA 4.0 |
 | [Manufacture Gobelins - Paris XIII (FR75) - 2024-06-23 - 1.jpg](https://commons.wikimedia.org/wiki/File:Manufacture_Gobelins_-_Paris_XIII_(FR75)_-_2024-06-23_-_1.jpg) | Chabe01 | CC BY-SA 4.0 |
@@ -11396,6 +11416,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Maruyama dam1-01.jpg](https://commons.wikimedia.org/wiki/File:Maruyama_dam1-01.jpg) | Miya.m | CC BY-SA 4.0 |
 | [Marvin Braude Bike Path view of Scattergood Steam Plant.jpg](https://commons.wikimedia.org/wiki/File:Marvin_Braude_Bike_Path_view_of_Scattergood_Steam_Plant.jpg) | Facewizard | CC BY-SA 4.0 |
 | [Marx-engels-platz.jpg](https://commons.wikimedia.org/wiki/File:Marx-engels-platz.jpg) | Arne List | CC BY-SA 3.0 |
+| [Mary Ebbets Hunt - Chilkat blanket.jpg](https://commons.wikimedia.org/wiki/File:Mary_Ebbets_Hunt_-_Chilkat_blanket.jpg) | Mary Ebbetts Hunt (Anisalaga), 1823-1919 | Public domain |
 | [Mary Queen of Scots from Hermitage.jpg](https://commons.wikimedia.org/wiki/File:Mary_Queen_of_Scots_from_Hermitage.jpg) | anonymous | Public domain |
 | [MaryTudorQueenFrance.jpg](https://commons.wikimedia.org/wiki/File:MaryTudorQueenFrance.jpg) | Natali Faed | Public domain |
 | [Maryland - Conowingo Dam - NARA - 23940905 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Maryland_-_Conowingo_Dam_-_NARA_-_23940905_(cropped).jpg) | Unknown authorUnknown author or not provided | Public domain |
@@ -11593,6 +11614,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Mfo car israel.jpg](https://commons.wikimedia.org/wiki/File:Mfo_car_israel.jpg) | Saifunny | CC BY-SA 4.0 |
 | [Mi-4 at Namka Chu.png](https://commons.wikimedia.org/wiki/File:Mi-4_at_Namka_Chu.png) | 蓝志贵 | Public domain |
 | [Miami Fort Power Station.jpg](https://commons.wikimedia.org/wiki/File:Miami_Fort_Power_Station.jpg) | FunksBrother | CC BY-SA 4.0 |
+| [Miao batik 苗族蜡染, Guizhou, 2016 (52410714397).jpg](https://commons.wikimedia.org/wiki/File:Miao_batik_%E8%8B%97%E6%97%8F%E8%9C%A1%E6%9F%93%2C_Guizhou%2C_2016_(52410714397).jpg) | JL Cogburn | CC BY-SA 2.0 |
 | [Miatli HPP (2026-03-19).jpg](https://commons.wikimedia.org/wiki/File:Miatli_HPP_(2026-03-19).jpg) | Vyacheslav Bukharov | CC BY-SA 4.0 |
 | [Miboro Dam.jpg](https://commons.wikimedia.org/wiki/File:Miboro_Dam.jpg) | Photographed by Qurren Taken with Canon IXY DIGITAL 10 (Digital IXUS 70) | CC BY-SA 3.0 |
 | [Micco Spadaro - Largo Mercatello durante la peste a Napoli (1656).jpg](https://commons.wikimedia.org/wiki/File:Micco_Spadaro_-_Largo_Mercatello_durante_la_peste_a_Napoli_(1656).jpg) | Domenico Gargiulo | Public domain |
@@ -11695,6 +11717,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Mishima Dam (Chiba) 1974.jpg](https://commons.wikimedia.org/wiki/File:Mishima_Dam_(Chiba)_1974.jpg) | retouch: Qurren (talk). | Attribution |
 | [Mishima Dam.jpg](https://commons.wikimedia.org/wiki/File:Mishima_Dam.jpg) | LT sfm | CC BY-SA 3.0 |
 | [Mishima Yukio 1970.jpg](https://commons.wikimedia.org/wiki/File:Mishima_Yukio_1970.jpg) | ANP scans 8ANP 222) | CC BY-SA 3.0 nl |
+| [Miss Taipa plaiting tieke (cropped).jpg](https://commons.wikimedia.org/wiki/File:Miss_Taipa_plaiting_tieke_(cropped).jpg) | Helen Buttfield | CC BY 2.0 |
 | [Missile attack during Western Sahara clashes (2021).png](https://commons.wikimedia.org/wiki/File:Missile_attack_during_Western_Sahara_clashes_(2021).png) | Al-Khanka Press | CC BY 3.0 |
 | [Mission Dam on the Hiwassee River in Clay County, N.C.jpg](https://commons.wikimedia.org/wiki/File:Mission_Dam_on_the_Hiwassee_River_in_Clay_County%2C_N.C.jpg) | Harrison Keely | CC BY 4.0 |
 | [Missionshaus St Wendel.jpg](https://commons.wikimedia.org/wiki/File:Missionshaus_St_Wendel.jpg) | MyName (SecretDisc) | Public domain |
@@ -11860,6 +11883,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Monument of Kaerikumo Castle Ruins 001.JPG](https://commons.wikimedia.org/wiki/File:Monument_of_Kaerikumo_Castle_Ruins_001.JPG) | NALA Wiki (talk) | CC BY-SA 3.0 |
 | [Monument of King Taksin in Wat Kungtapao 1.jpg](https://commons.wikimedia.org/wiki/File:Monument_of_King_Taksin_in_Wat_Kungtapao_1.jpg) | ภีมเดช อมรสุคนธ์ ผู้สร้างสรรค์ผลงาน/ส่งข้อมูลเก็บในคลังข้อมูลเสรีวิกิมีเดียคอมมอนส์ - เทวป | CC BY-SA 2.5 |
 | [Monument of Meijiishin Fushimi no senseki.jpg](https://commons.wikimedia.org/wiki/File:Monument_of_Meijiishin_Fushimi_no_senseki.jpg) | Photo memories 1868 | CC BY-SA 4.0 |
+| [Monument of Nanchang Uprising.jpg](https://commons.wikimedia.org/wiki/File:Monument_of_Nanchang_Uprising.jpg) | Marchrius | CC BY-SA 4.0 |
 | [Monument of Satsu Do Toubaku no Mitsuyaku.jpg](https://commons.wikimedia.org/wiki/File:Monument_of_Satsu_Do_Toubaku_no_Mitsuyaku.jpg) | Japan historical photo | CC BY-SA 4.0 |
 | [Monument of birthplace of Tongmenghui.jpg](https://commons.wikimedia.org/wiki/File:Monument_of_birthplace_of_Tongmenghui.jpg) | Takeo Tamashiro | CC BY 4.0 |
 | [Monument to the Ghetto Heroes in Warsaw 05 (cropped).JPG](https://commons.wikimedia.org/wiki/File:Monument_to_the_Ghetto_Heroes_in_Warsaw_05_(cropped).JPG) | Adrian Grycuk | CC BY-SA 3.0 pl |
@@ -12987,6 +13011,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Papora women.jpg](https://commons.wikimedia.org/wiki/File:Papora_women.jpg) | Bellenion | CC BY-SA 4.0 |
 | [Papua new guinea provinces (numbers) 2012.png](https://commons.wikimedia.org/wiki/File:Papua_new_guinea_provinces_(numbers)_2012.png) | Keith Edkins at English Wikipedia | CC BY-SA 3.0 |
 | [Parabolic trough at Harper Lake in California.jpg](https://commons.wikimedia.org/wiki/File:Parabolic_trough_at_Harper_Lake_in_California.jpg) | Z22 | CC BY-SA 3.0 |
+| [Paracas textile, British Museum.jpg](https://commons.wikimedia.org/wiki/File:Paracas_textile%2C_British_Museum.jpg) | Photograph by Mike Peel (www.mikepeel.net). | CC BY-SA 4.0 |
 | [Paracel Islands-CIA WFB Map-2.JPG](https://commons.wikimedia.org/wiki/File:Paracel_Islands-CIA_WFB_Map-2.JPG) | Paracel_Islands-CIA_WFB_Map.png: CIA derivative work: STSC | Public domain |
 | [Paracelsus 1.jpg](https://commons.wikimedia.org/wiki/File:Paracelsus_1.jpg) | — | Public domain |
 | [Paracelsus.jpg](https://commons.wikimedia.org/wiki/File:Paracelsus.jpg) | After Quinten Metsys | Public domain |
@@ -13793,6 +13818,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Racine Lock and Dam.jpeg](https://commons.wikimedia.org/wiki/File:Racine_Lock_and_Dam.jpeg) | army corps of engineers | Public domain |
 | [Rafael Riego.jpg](https://commons.wikimedia.org/wiki/File:Rafael_Riego.jpg) | Unknown authorUnknown author | Public domain |
 | [Raffaele Pontremoli - La battaglia di Villafranca 24 June 1866.jpg](https://commons.wikimedia.org/wiki/File:Raffaele_Pontremoli_-_La_battaglia_di_Villafranca_24_June_1866.jpg) | Giovannicaciotta | CC BY-SA 4.0 |
+| [Raffia cloth, Kuba kingdom, c. 1909, HMA.JPG](https://commons.wikimedia.org/wiki/File:Raffia_cloth%2C_Kuba_kingdom%2C_c._1909%2C_HMA.JPG) | Hiart | CC0 |
 | [Raffles Place.jpg](https://commons.wikimedia.org/wiki/File:Raffles_Place.jpg) | Ramir Borja. | CC BY-SA 3.0 |
 | [Rafle du Vel d'Hiv plaque.JPG](https://commons.wikimedia.org/wiki/File:Rafle_du_Vel_d'Hiv_plaque.JPG) | Djampa | CC BY-SA 4.0 |
 | [Raftsundet (Lofoten) banner Panorama.jpg](https://commons.wikimedia.org/wiki/File:Raftsundet_(Lofoten)_banner_Panorama.jpg) | Ximonic, Simo Räsänen | CC BY-SA 3.0 |
@@ -15571,6 +15597,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Swan-falls-dam-id-us.jpg](https://commons.wikimedia.org/wiki/File:Swan-falls-dam-id-us.jpg) | BLM | Public domain |
 | [Swansea bay barrage.jpg](https://commons.wikimedia.org/wiki/File:Swansea_bay_barrage.jpg) | [en:User:Sloman] | Public domain |
 | [Swarkestone Bridge.jpg](https://commons.wikimedia.org/wiki/File:Swarkestone_Bridge.jpg) | Histman | CC BY 2.0 |
+| [Swatches of berber carpet.jpg](https://commons.wikimedia.org/wiki/File:Swatches_of_berber_carpet.jpg) | Quadell | CC BY-SA 3.0 |
 | [Swedes, Germans, Russians in Åland 1918.jpg](https://commons.wikimedia.org/wiki/File:Swedes%2C_Germans%2C_Russians_in_%C3%85land_1918.jpg) | Unknown authorUnknown author | Public domain |
 | [Sweet allura red.jpg](https://commons.wikimedia.org/wiki/File:Sweet_allura_red.jpg) | Startaq | CC BY-SA 3.0 |
 | [SweetwaterDamByPhilKonstantin.jpg](https://commons.wikimedia.org/wiki/File:SweetwaterDamByPhilKonstantin.jpg) | Philkon (Phil Konstantin) | CC BY-SA 3.0 |
@@ -16468,6 +16495,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Tsuyoshi Inukai May 15 Incident Asahi Shimbun.png](https://commons.wikimedia.org/wiki/File:Tsuyoshi_Inukai_May_15_Incident_Asahi_Shimbun.png) | Tokyo Asahi Shimbun | Public domain |
 | [Tsuzurao Dam 1976.jpg](https://commons.wikimedia.org/wiki/File:Tsuzurao_Dam_1976.jpg) | retouch: Qurren (talk). | Attribution |
 | [Tu-154-crash-in-smolensk-20100410-11.jpg](https://commons.wikimedia.org/wiki/File:Tu-154-crash-in-smolensk-20100410-11.jpg) | Serge Serebro, Vitebsk Popular News | CC BY-SA 3.0 |
+| [Tube Mangaanblauw Talens Rembrandt voor en achterzijde.jpg](https://commons.wikimedia.org/wiki/File:Tube_Mangaanblauw_Talens_Rembrandt_voor_en_achterzijde.jpg) | Ellywa | CC BY-SA 4.0 |
 | [Tube of mummy brown in a coffin.JPG](https://commons.wikimedia.org/wiki/File:Tube_of_mummy_brown_in_a_coffin.JPG) | Geni | CC BY-SA 4.0 |
 | [Tucker County (WV -- USA) Wind Farm.JPG](https://commons.wikimedia.org/wiki/File:Tucker_County_(WV_--_USA)_Wind_Farm.JPG) | Cmichael | CC BY-SA 4.0 |
 | [Tucuman San Miguel ciudad capital vista de noche contexto srl revista gonzaloluciani.jpg](https://commons.wikimedia.org/wiki/File:Tucuman_San_Miguel_ciudad_capital_vista_de_noche_contexto_srl_revista_gonzaloluciani.jpg) | gonzaloluciani | CC BY-SA 4.0 |
@@ -16656,6 +16684,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [USACE Willamette Falls Oregon.jpg](https://commons.wikimedia.org/wiki/File:USACE_Willamette_Falls_Oregon.jpg) | Bob Heims, U.S. Army Corps of Engineers | Public domain |
 | [USACE sediment retention structure Toutle River.jpg](https://commons.wikimedia.org/wiki/File:USACE_sediment_retention_structure_Toutle_River.jpg) | Bill Johnson, U.S. Army Corps of Engineers | Public domain |
 | [USAGH-CREST.jpg](https://commons.wikimedia.org/wiki/File:USAGH-CREST.jpg) | Camp Humphreys | Public domain |
+| [USAID Measuring Impact Conservation Enterprise Retrospective (Philippines; Kalahan Educational Foundation) (40246611432).jpg](https://commons.wikimedia.org/wiki/File:USAID_Measuring_Impact_Conservation_Enterprise_Retrospective_(Philippines%3B_Kalahan_Educational_Foundation)_(40246611432).jpg) | USAID Biodiversity &amp; Forestry | Public domain |
 | [USAID Urban Search and Rescue team Fairfax County (4285327426).jpg](https://commons.wikimedia.org/wiki/File:USAID_Urban_Search_and_Rescue_team_Fairfax_County_(4285327426).jpg) | USAID U.S. Agency for International Development | Public domain |
 | [USAREUR Insignia.svg](https://commons.wikimedia.org/wiki/File:USAREUR_Insignia.svg) | United States Army, vector created by Offnfopt | Public domain |
 | [USASCII code chart.png](https://commons.wikimedia.org/wiki/File:USASCII_code_chart.png) | an unknown officer or employee of the United States Government | Public domain |
@@ -16846,6 +16875,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [VOC.svg](https://commons.wikimedia.org/wiki/File:VOC.svg) | Unknown authorUnknown author (vector graphics by Greatswrd) | Public domain |
 | [VTSP Phase1.jpg](https://commons.wikimedia.org/wiki/File:VTSP_Phase1.jpg) | Infantpo | CC BY-SA 4.0 |
 | [VU-logotype.png](https://commons.wikimedia.org/wiki/File:VU-logotype.png) | Ervinas.spudys | Public domain |
+| [Vaccinium bracteatum (fruits).jpg](https://commons.wikimedia.org/wiki/File:Vaccinium_bracteatum_(fruits).jpg) | Alpsdake | CC0 |
 | [Vado Ligure-IMG 1570.JPG](https://commons.wikimedia.org/wiki/File:Vado_Ligure-IMG_1570.JPG) | Davide Papalini | CC BY-SA 2.5 |
 | [Vaigai Dam full view.jpg](https://commons.wikimedia.org/wiki/File:Vaigai_Dam_full_view.jpg) | Lakshmichandrakanth | CC BY-SA 4.0 |
 | [Vaitarna.JPG](https://commons.wikimedia.org/wiki/File:Vaitarna.JPG) | Hmp12475 | CC BY-SA 3.0 |
@@ -17288,6 +17318,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Webysther 20190718150451 - Santana de Parnaíba.jpg](https://commons.wikimedia.org/wiki/File:Webysther_20190718150451_-_Santana_de_Parna%C3%ADba.jpg) | Webysther Nunes | CC BY-SA 4.0 |
 | [Wechmar Talsperre.jpg](https://commons.wikimedia.org/wiki/File:Wechmar_Talsperre.jpg) | ProfessorX | CC BY-SA 3.0 |
 | [Wedding Tapa (Gatu Vakaviti) LACMA M.2010.160.jpg](https://commons.wikimedia.org/wiki/File:Wedding_Tapa_(Gatu_Vakaviti)_LACMA_M.2010.160.jpg) | — | Public domain |
+| [Weefsels van Sumba Weeknummer 65-42 - Open Beelden - 17616.ogv](https://commons.wikimedia.org/wiki/File:Weefsels_van_Sumba_Weeknummer_65-42_-_Open_Beelden_-_17616.ogv) | Nederlands Instituut voor Beeld en Geluid | CC BY-SA 3.0 nl |
 | [Week 1 of demolition (7440125238).jpg](https://commons.wikimedia.org/wiki/File:Week_1_of_demolition_(7440125238).jpg) | U.S. Fish and Wildlife Service Northeast Region | CC BY 2.0 |
 | [Wehr Große Tränke Ulrich Gerwin 2008 (FoP-Germany).jpg](https://commons.wikimedia.org/wiki/File:Wehr_Gro%C3%9Fe_Tr%C3%A4nke_Ulrich_Gerwin_2008_(FoP-Germany).jpg) | Assenmacher | CC BY-SA 4.0 |
 | [Wehr Marbach 05.jpg](https://commons.wikimedia.org/wiki/File:Wehr_Marbach_05.jpg) | Jedesto | CC BY-SA 4.0 |
@@ -17518,6 +17549,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [Xuanzang w.jpg](https://commons.wikimedia.org/wiki/File:Xuanzang_w.jpg) | Unknown authorUnknown author | Public domain |
 | [Xuzhou Power Station - P1060350.JPG](https://commons.wikimedia.org/wiki/File:Xuzhou_Power_Station_-_P1060350.JPG) | User:Vmenkov | CC BY-SA 3.0 |
 | [Xvolks canal du midi 01.jpg](https://commons.wikimedia.org/wiki/File:Xvolks_canal_du_midi_01.jpg) | — | CC BY-SA 3.0 |
+| [Y1386052417 e6a886cc 14 三峽老街.jpg](https://commons.wikimedia.org/wiki/File:Y1386052417_e6a886cc_14_%E4%B8%89%E5%B3%BD%E8%80%81%E8%A1%97.jpg) | 吳鴻鴦 | CC BY-SA 4.0 |
 | [YHT at Ankara.JPG](https://commons.wikimedia.org/wiki/File:YHT_at_Ankara.JPG) | B'Tian Denizcan P. Dorsam | CC BY-SA 3.0 |
 | [YInMn Blue - cropped.jpg](https://commons.wikimedia.org/wiki/File:YInMn_Blue_-_cropped.jpg) | Mas Subramanian | CC BY-SA 4.0 |
 | [YMnO3 P63mmc Wiki Image.png](https://commons.wikimedia.org/wiki/File:YMnO3_P63mmc_Wiki_Image.png) | Jtangosu | CC BY-SA 4.0 |
@@ -18145,6 +18177,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [ニューイヤー駅伝2009 1km地点から群馬大橋方向.jpg](https://commons.wikimedia.org/wiki/File:%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A4%E3%83%A4%E3%83%BC%E9%A7%85%E4%BC%9D2009_1km%E5%9C%B0%E7%82%B9%E3%81%8B%E3%82%89%E7%BE%A4%E9%A6%AC%E5%A4%A7%E6%A9%8B%E6%96%B9%E5%90%91.jpg) | Ryo Bow | CC BY 3.0 |
 | [ベールイドーム.jpg](https://commons.wikimedia.org/wiki/File:%E3%83%99%E3%83%BC%E3%83%AB%E3%82%A4%E3%83%89%E3%83%BC%E3%83%A0.jpg) | Bergmann at Japanese Wikipedia | CC BY 3.0 |
 | [ホラズム遠征１.png](https://commons.wikimedia.org/wiki/File:%E3%83%9B%E3%83%A9%E3%82%BA%E3%83%A0%E9%81%A0%E5%BE%81%EF%BC%91.png) | トムル | CC0 |
+| [リュウキュウアイ（水戸市植物公園）.jpg](https://commons.wikimedia.org/wiki/File:%E3%83%AA%E3%83%A5%E3%82%A6%E3%82%AD%E3%83%A5%E3%82%A6%E3%82%A2%E3%82%A4%EF%BC%88%E6%B0%B4%E6%88%B8%E5%B8%82%E6%A4%8D%E7%89%A9%E5%85%AC%E5%9C%92%EF%BC%89.jpg) | 小石川人晃 | CC BY-SA 4.0 |
 | [レインボーブリッジ.JPG](https://commons.wikimedia.org/wiki/File:%E3%83%AC%E3%82%A4%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8.JPG) | Hirokazu Sasao | CC BY-SA 3.0 |
 | [七星岩往市区方向远眺.JPG](https://commons.wikimedia.org/wiki/File:%E4%B8%83%E6%98%9F%E5%B2%A9%E5%BE%80%E5%B8%82%E5%8C%BA%E6%96%B9%E5%90%91%E8%BF%9C%E7%9C%BA.JPG) | Jeffery Law | CC BY-SA 4.0 |
 | [七星岩牌坊.jpg](https://commons.wikimedia.org/wiki/File:%E4%B8%83%E6%98%9F%E5%B2%A9%E7%89%8C%E5%9D%8A.jpg) | 星星 | CC BY-SA 4.0 |
@@ -18152,6 +18185,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [三一运动.jpg](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%B8%80%E8%BF%90%E5%8A%A8.jpg) | Unknown authorUnknown author | Public domain |
 | [三十年戰爭圖集.png](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%8D%81%E5%B9%B4%E6%88%B0%E7%88%AD%E5%9C%96%E9%9B%86.png) | Waylon1104 | Public domain |
 | [三国行政区划(繁).png](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%9B%BD%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%92(%E7%B9%81).png) | 玖巧仔 | CC BY-SA 3.0 |
+| [三峽區歷史文物館內所展示「藍與白系列」藍染服飾.jpg](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%B3%BD%E5%8D%80%E6%AD%B7%E5%8F%B2%E6%96%87%E7%89%A9%E9%A4%A8%E5%85%A7%E6%89%80%E5%B1%95%E7%A4%BA%E3%80%8C%E8%97%8D%E8%88%87%E7%99%BD%E7%B3%BB%E5%88%97%E3%80%8D%E8%97%8D%E6%9F%93%E6%9C%8D%E9%A3%BE.jpg) | 寺人孟子 | CC BY-SA 4.0 |
 | [三峽大豹忠魂碑.jpg](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%B3%BD%E5%A4%A7%E8%B1%B9%E5%BF%A0%E9%AD%82%E7%A2%91.jpg) | Gt82025 | CC BY-SA 4.0 |
 | [三才圖會 漢武帝劉徹相.jpg](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%89%8D%E5%9C%96%E6%9C%83_%E6%BC%A2%E6%AD%A6%E5%B8%9D%E5%8A%89%E5%BE%B9%E7%9B%B8.jpg) | Wang Qi | Public domain |
 | [三民主義統一中國 (cropped).svg](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B0%91%E4%B8%BB%E7%BE%A9%E7%B5%B1%E4%B8%80%E4%B8%AD%E5%9C%8B_(cropped).svg) | Hstoops | CC BY-SA 4.0 |
@@ -18403,6 +18437,7 @@ Thumbnails of Wikimedia Commons files, resized and re-encoded as WebP for this s
 | [柯文哲 IMG 9322-1 (14300234412) (cropped 2).jpg](https://commons.wikimedia.org/wiki/File:%E6%9F%AF%E6%96%87%E5%93%B2_IMG_9322-1_(14300234412)_(cropped_2).jpg) | KP | CC BY-SA 4.0 |
 | [柯文哲主席.jpg](https://commons.wikimedia.org/wiki/File:%E6%9F%AF%E6%96%87%E5%93%B2%E4%B8%BB%E5%B8%AD.jpg) | ​中華民國總統府 | Attribution |
 | [柿元ダム - panoramio (cropped).jpg](https://commons.wikimedia.org/wiki/File:%E6%9F%BF%E5%85%83%E3%83%80%E3%83%A0_-_panoramio_(cropped).jpg) | 浅野ます道 | CC BY 3.0 |
+| [柿渋を作る道具.jpg](https://commons.wikimedia.org/wiki/File:%E6%9F%BF%E6%B8%8B%E3%82%92%E4%BD%9C%E3%82%8B%E9%81%93%E5%85%B7.jpg) | 漱石の猫 | CC BY-SA 4.0 |
 | [桃園市政府警察局中壢分局.jpg](https://commons.wikimedia.org/wiki/File:%E6%A1%83%E5%9C%92%E5%B8%82%E6%94%BF%E5%BA%9C%E8%AD%A6%E5%AF%9F%E5%B1%80%E4%B8%AD%E5%A3%A2%E5%88%86%E5%B1%80.jpg) | 寺人孟子 | CC BY-SA 4.0 |
 | [桃園市政府辦公大樓.jpg](https://commons.wikimedia.org/wiki/File:%E6%A1%83%E5%9C%92%E5%B8%82%E6%94%BF%E5%BA%9C%E8%BE%A6%E5%85%AC%E5%A4%A7%E6%A8%93.jpg) | 寺人孟子 | CC BY-SA 4.0 |
 | [桃園市長張善政.jpg](https://commons.wikimedia.org/wiki/File:%E6%A1%83%E5%9C%92%E5%B8%82%E9%95%B7%E5%BC%B5%E5%96%84%E6%94%BF.jpg) | 中華民國內政部 | Attribution |
