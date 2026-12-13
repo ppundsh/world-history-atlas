@@ -59,7 +59,8 @@ fs.writeFileSync(f, head + '\n' + block + '\n  ' + html.slice(b));
   h = h.replace(/(<meta name="description" content=")[^"]*(")/, `$1${desc}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${desc}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${desc}$2`)
-    .replace(/("description": )"[^"]*"/, (m0, k) => k + JSON.stringify(s.seoDesc));
+    .replace(/("description": )"[^"]*"/, (m0, k) => k + JSON.stringify(s.seoDesc))
+    .replace(/("dateModified": )"[^"]*"/, `$1"${today}"`);       // the structured data's date: the day the files were rebuilt
   fs.writeFileSync(f, h);
 }
 

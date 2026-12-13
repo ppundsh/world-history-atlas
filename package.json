@@ -1,15 +1,36 @@
 {
-  "name": "country-history",
+  "name": "world-history-atlas",
   "version": "1.0.0",
-  "description": "",
+  "description": "Interactive historical atlas of the world, 3400 BC–2026: borders, governments and capitals year by year, month-by-month maps of 26 countries and periods, water and power maps of 8 countries, and themes on religion, regimes, languages, art, finance, the Internet, disasters, pop culture and colour.",
+  "homepage": "https://ppundsh.github.io/world-history-atlas/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ppundsh/world-history-atlas.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "data": "bash data-pipeline/build-all.sh"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "history",
+    "world-history",
+    "historical-atlas",
+    "historical-maps",
+    "interactive-map",
+    "maps",
+    "timeline",
+    "d3-geo",
+    "maplibre",
+    "topojson",
+    "data-visualization",
+    "historical-geography",
+    "taiwan",
+    "wikidata",
+    "wikipedia"
+  ],
+  "author": "ppundsh",
   "license": "MIT",
   "devDependencies": {
     "@turf/turf": "^7.4.0",
