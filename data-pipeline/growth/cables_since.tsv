@@ -1,0 +1,42 @@
+# 世界模式「各年海纜數」：TeleGeography 2022-11-11 版（cables.tsv）中列為計畫中的海纜，以及不在該版本中的海纜，實際啟用的年份。
+# 每筆須有 TeleGeography 以外的獨立出處。計畫中的海纜沒有列在本檔時不計入。build-growth.mjs 讀取本檔。
+# 清單不完整：查不到啟用出處的計畫中海纜，以及尚未查到的新海纜，都沒有計入。
+# id（cables.tsv 的代號；不在該版本者自訂）	啟用年	出處	說明
+au-aleutian	2022	https://www.akbizmag.com/industry/telecom-tech/gci-launches-au-aleutians-fiber-service-in-unalaska/	AU-Aleutian；依搜尋摘要，未讀全文
+eastern-arctic-undersea-fibre-optic-network-eaufon	2022	https://nunatsiaq.com/stories/article/nunavik-fibre-optic-project-entering-final-stage-krg/	Eastern Arctic Undersea Fibre Optic Network (EAUFON)；依搜尋摘要，未讀全文
+n0r5ke-viking	2022	https://www.n0r5kefibre.com/news	N0r5ke Viking；依搜尋摘要，未讀全文
+amitie	2023	https://newsroom.orange.com/orange-announces-the-launch-of-the-amitie-subsea-cable-offering-a-unique-and-robust-transatlantic-solution-with-ultra-low-latency/	2023-10 啟用
+blue	2023	https://en.wikipedia.org/wiki/Blue-Raman_cable_system	出處只載明 Blue 段已完成，未載年份；2023 沿用地圖原有的年份，待查
+darwin-jakarta-singapore-cable-djsc	2023	https://www.vocus.com.au/news/darwins-first-international-data-connection-goes-live	Darwin-Jakarta-Singapore Cable (DJSC)；依搜尋摘要，未讀全文
+equiano	2023	https://www.submarinenetworks.com/en/systems/euro-africa/equiano	2023-03 啟用；維基百科另有 2022-09 啟用的說法
+ionian	2023	https://islalink.com/2023/05/03/inauguration-of-the-ionian-system-in-athens/	Ionian；依搜尋摘要，未讀全文
+iris	2023	https://www.submarinenetworks.com/en/systems/intra-europe/iris/iris-cable-system-is-ready-for-service	IRIS；依搜尋摘要，未讀全文
+patara-2	2023	https://www.submarinenetworks.com/en/systems/intra-asia/patara-2	Patara-2，2023-10 啟用；不在 2022-11 的清單
+trans-adriatic-express	2023	https://www.telecomramblings.com/2023/10/exa-turns-up-the-tae/	Trans Adriatic Express；依搜尋摘要，未讀全文
+unitel-north-submarine-cable-unsc	2023	https://www.verangola.net/va/en/022023/Telecommunications/34409/North-Submarine-Cable-System-inaugurated-in-Cabinda.htm	Unitel North Submarine Cable (UNSC)；依搜尋摘要，未讀全文
+2africa	2024	https://techcentral.co.za/big-section-2africa-subsea-cable-now-live/246332/	2024-06 首段（南非—肯亞）啟用，2025-11 主幹完工，Pearls 延伸段尚未啟用
+asia-direct-cable-adc	2024	https://www.submarinenetworks.com/en/systems/intra-asia/adc/nec-completes-adc-cable	Asia Direct Cable (ADC)；依搜尋摘要，未讀全文
+biznet-nusantara-cable-system-1-bncs-1	2024	https://tekno.kompas.com/read/2024/06/20/10241867/biznet-resmi-operasikan-kabel-bawah-laut-bncs-1-internet-di-sumatera-setara-di	Biznet Nusantara Cable System-1 (BNCS-1)；依搜尋摘要，未讀全文
+deep-blue-one	2024	https://www.digicelgroup.com/en/news/digicel-deep-blue-live	Deep Blue One；依搜尋摘要，未讀全文
+firmina	2024	https://www.lanacion.com.ar/tecnologia/firmina-asi-es-el-nuevo-cable-submarino-que-llego-a-las-toninas-para-mejorar-los-servicios-de-google-nid08042024/	2024-04 啟用（美國—阿根廷）
+kochi-lakshadweep-islands-cable	2024	https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1992734	Kochi-Lakshadweep Islands Cable；依搜尋摘要，未讀全文
+philippine-domestic-submarine-cable-network-pdscn	2024	https://www.philstar.com/business/2024/02/15/2333380/globe-activates-new-submarine-cable-network	Philippine Domestic Submarine Cable Network (PDSCN)；依搜尋摘要，未讀全文
+topaz	2024	https://www.submarinenetworks.com/en/systems/trans-pacific/topaz	2024-06 啟用
+airraq-network	2025	https://news.gci.com/news-releases/bethel-residents-now-have-access-to-lightning-fast-2-5-gig-residential-internet-speeds-and-5g-mobile-service	AIRRAQ (Airraq) Network，2025-05 啟用；不在 2022-11 的清單；依搜尋摘要，未讀全文
+apollo-east-and-west	2025	https://www.grid-telecom.com/nea/anakoinoseis/grid-telecom-establish-crete-leading-mediterranean-digital-hub	Apollo East and West；依搜尋摘要，未讀全文
+bifrost	2025	https://www.lightreading.com/cable-technology/bifrost-subsea-cable-now-ready-for-commercial-launch	2025-10 啟用
+echo	2025	https://subtelforum.com/google-and-meta-s-echo-cable-lands-in-singapore/	加州—關島段營運中，出處未載起始年；2025 沿用地圖原有的年份，待查
+juno	2025	https://seren-juno.com/	JUNO；依搜尋摘要，未讀全文
+mist	2025	https://www.submarinenetworks.com/en/systems/intra-asia/mist	MIST；依搜尋摘要，未讀全文
+oman-emirates-gateway	2025	https://www.submarinenetworks.com/en/systems/intra-asia/oeg	Oman Emirates Gateway (OEG)，2025-07 啟用；不在 2022-11 的清單
+southeast-asia-japan-cable-2-sjc2	2025	https://newsroom.kddi.com/english/news/detail/kddi_nr-662_4027.html	2025-07 啟用
+unitirreno-cable	2025	https://www.asn.com/press-release/unitirreno-launches-worlds-first-24-fiber-pair-repeatered-subsea-cable-transforming-mediterranean-connectivity/	Unitirreno Cable；依搜尋摘要，未讀全文
+carnival-submarine-network-1-csn-1	2026	https://www.bnamericas.com/en/news/at-least-in-part-two-key-subsea-cables-start-serving-latin-america	Carnival Submarine Network-1 (CSN-1)；依搜尋摘要，未讀全文
+east-micronesia-cable-system	2026	https://www.nec.com.au/insights/media/nec-completes-construction-approximately-2250-km-emcs-submarine-cable-linking-pacific-island-nations	East Micronesia Cable System (EMCS)，2026-06 啟用；不在 2022-11 的清單
+medusa-submarine-cable-system	2026	https://www.submarinenetworks.com/en/systems/asia-europe-africa/viatunisia/orange-activates-viatunisia	2026-06 首段（馬賽—比塞大）啟用
+sea-h2x	2026	https://www.submarinenetworks.com/en/systems/intra-asia/sea-h2x/sea-h2x-ready-for-service	SEA-H2X；依搜尋摘要，未讀全文
+smap	2026	https://en.wikipedia.org/wiki/SMAP_(submarine_communications_cable)	SMAP (Sydney-Melbourne-Adelaide-Perth)，2026-06 啟用；不在 2022-11 的清單
+taiwan-matsu-no-4	2026	https://ec.ltn.com.tw/article/breakingnews/5578061	台馬四號，2026-09 啟用；2022-11 之後公布
+timor-leste-south-submarine-cable	2026	https://www.submarinenetworks.com/en/systems/asia-australia/png-national/tlssc/timor-leste-activates-its-first-international-submarine-cable	Timor-Leste South Submarine Cable (TLSSC)，2026-07 啟用；不在 2022-11 的清單；依搜尋摘要，未讀全文
+tpu	2026	https://docs.fcc.gov/public/attachments/DA-26-534A1.pdf	TPU，2026-05 啟用；2022-11 之後公布
+tu-i-vava-u	2026	https://www.submarinenetworks.com/en/systems/australia-usa/hawaiki-cable/tonga-activates-tonga-hawaiki-cable	Tu'i Vava'u (Tonga Hawaiki Cable Branch)，2026-05 啟用；不在 2022-11 的清單；依搜尋摘要，未讀全文

@@ -61,7 +61,7 @@ export default {
       tip: { plants: 'Power plants with a known commissioning year, and their capacity (WRI Global Power Plant Database 1.3.0, CC BY 4.0). The database lists 34,936 plants operating around 2019, 17,447 of them with a commissioning year; retired plants are not in it, so early years are undercounted.',
         airports: 'Airports in operation that year: airports on Wikidata (CC0) with an opening year, counted between opening and closing. Airports without a year are left out, so the real number is higher.',
         ports: 'Ports in operation that year: ports on Wikidata (CC0) with an opening year, counted between opening and closing. Ports without a year are left out, so the real number is higher.',
-        cables: 'Submarine cables in service (TeleGeography Submarine Cable Map, CC BY-NC-SA 3.0), counted from each cable\'s ready-for-service year; the map lists only cables in service or planned, so retired cables are not counted.' } },
+        cables: 'Submarine cables in service (TeleGeography Submarine Cable Map, the version of November 2022, CC BY-NC-SA 3.0), counted from each cable\'s ready-for-service year; cables that entered service or were retired after it are added one by one from other sources, and those without a source are left out, so recent years are undercounted.' } },
     aboutWhy: 'This site began with a simple question: how did the world of today come to be the way it is?',
     aboutQuote: '“Misunderstanding of the present is the inevitable consequence of ignorance of the past.”', aboutQuoteBy: '— Marc Bloch, The Historian\'s Craft',
     wsTitle: 'Wikipedia sources',

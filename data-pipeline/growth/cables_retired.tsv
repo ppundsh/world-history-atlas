@@ -1,0 +1,8 @@
+# 世界模式「各年海纜數」的退役紀錄：cables.tsv（TeleGeography 2022-11-11 版）中，之後已退役的海纜。
+# 每筆須有 TeleGeography 以外的獨立出處（營運者或主管機關公告、新聞、維基百科）；該公司的現行清單只當作線索，不作為依據。
+# 計到退役當年為止（與地圖上海纜的顯示相同）。build-growth.mjs 讀取本檔。
+# id（cables.tsv 的代號）	退役年	出處	說明
+seamewe-3	2024	https://www.submarinenetworks.com/en/systems/asia-australia/smw3/smw3-retire	SEA-ME-WE 3，2024-12-02 退役
+japan-u-s-cable-network-jus	2023	https://docs.fcc.gov/public/attachments/DA-25-1072A2.pdf	Japan-U.S. Cable Network，2023-10-30 退役（夏威夷—加州的第 1 段除外，仍在使用）
+challenger-bermuda-1-cb-1	2024	https://docs.fcc.gov/public/attachments/DA-25-1072A2.pdf	Challenger Bermuda-1，2024-05-18 退役
+esat-1	2024	https://www.pleanala.ie/publicaccess/Case%20Documentation/324230/Application%20Documents/Reports/Beaufort%20Cable%20Planning%20Report.pdf	ESAT-1，2024 年達使用年限（Beaufort 海纜規劃報告）

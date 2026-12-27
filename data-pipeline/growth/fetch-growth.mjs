@@ -2,24 +2,22 @@
 //   airports, ports — Wikidata (CC0): items that are an airport (Q1248784) or a port (Q44782), or a subclass of
 //                     one, with a date of official opening (P1619) or inception (P571), and a closing date
 //                     (P3999 date of official closure, or P576 dissolved) when there is one. Two SPARQL requests.
-//   cables          — TeleGeography Submarine Cable Map (CC BY-NC-SA 3.0): the ready-for-service year of each
-//                     cable listed in data-pipeline/sources/cables/cable-geo.json (fetch-cables.mjs), one small
-//                     request per cable, one at a time with a pause between them, cached in
-//                     data-pipeline/sources/growth/cables/ so that later runs fetch only new cables.
+//   cables          — TeleGeography Submarine Cable Map as archived on 2022-11-11 (CC BY-NC-SA 3.0; see
+//                     data-pipeline/cables/archive.mjs): the ready-for-service year of each cable on that map,
+//                     read from the archive on disk (downloaded once, no request per cable).
 // Writes data-pipeline/growth/airports.tsv, ports.tsv and cables.tsv, then runs build-growth.mjs.
-//   node data-pipeline/growth/fetch-growth.mjs [--refresh] [--delay 1000] [--no-cables]
+//   node data-pipeline/growth/fetch-growth.mjs [--refresh] [--no-cables]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
-import { line } from '../lib/progress.mjs';
+import { archiveDir, ARCHIVE } from '../cables/archive.mjs';
 const DP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(DP, 'growth'), CACHE = path.join(DP, 'sources', 'growth'), CCACHE = path.join(CACHE, 'cables');
+const OUT = path.join(DP, 'growth'), CACHE = path.join(DP, 'sources', 'growth');
 const args = process.argv.slice(2), REFRESH = args.includes('--refresh');
-const DELAY = Math.max(500, +(args[args.indexOf('--delay') + 1] || 1000) || 1000);
 const UA = 'WorldHistoryAtlas/1.0 (https://github.com/ppundsh/world-history-atlas; growth counts build)';
-fs.mkdirSync(CCACHE, { recursive: true });
+fs.mkdirSync(CACHE, { recursive: true });
 const sleep = ms => new Promise(s => setTimeout(s, ms));
 
 const query = cls => `SELECT ?a (MIN(YEAR(?open)) AS ?o) (MIN(YEAR(?close)) AS ?c) WHERE {
@@ -64,33 +62,20 @@ for (const [name, cls, label, src] of [['airports', 'Q1248784', '機場', 'airpo
 }
 
 if (!args.includes('--no-cables')) {
-  const geo = path.join(DP, 'sources', 'cables', 'cable-geo.json');
-  if (!fs.existsSync(geo)) console.log('沒有 cable-geo.json；請先執行 .\\fetch-offline.ps1 -CablesOnly。');
-  else {
-    const ids = [...new Set(JSON.parse(fs.readFileSync(geo, 'utf8')).features.map(f => f.properties.id))].sort();
-    const todo = ids.filter(id => REFRESH || !fs.existsSync(path.join(CCACHE, id + '.json')));
-    console.log(`海纜啟用年（TeleGeography）：共 ${ids.length} 條，需下載 ${todo.length} 條（每條間隔 ${DELAY} 毫秒，約 ${Math.ceil(todo.length * (DELAY + 300) / 60000)} 分鐘）`);
-    let n = 0, fail = 0;
-    for (const id of todo) {
-      try {
-        const r = await fetch(`https://www.submarinecablemap.com/api/v3/cable/${encodeURIComponent(id)}.json`, { signal: AbortSignal.timeout(60000), headers: { 'User-Agent': UA } });
-        if (r.status === 429 || r.status >= 500) { console.log(`\n  TeleGeography ${r.status}，暫停一分鐘`); await sleep(60000); fail++; }
-        else if (r.ok) { const j = await r.json(); fs.writeFileSync(path.join(CCACHE, id + '.json'), JSON.stringify({ id, rfs: j.rfs ?? null, rfs_year: j.rfs_year ?? null, is_planned: j.is_planned ?? null, length: j.length ?? null })); }
-        else fail++;
-      } catch { fail++; }
-      if (++n % 25 === 0) line(`  ${n}/${todo.length}`);
-      if (fail > 20) { console.log('\n  失敗太多次，先停止；稍後再執行會從中斷處繼續。'); break; }
-      await sleep(DELAY);
-    }
+  // the cables of the archived map and the file of each (no request once the archive is on disk)
+  let ARC = null;
+  try { ARC = await archiveDir(); } catch (e) { console.log(`無法取得 TeleGeography 存檔（${e.message}），海纜數沿用原有的 cables.tsv。`); }
+  if (ARC) {
+    const ids = [...new Set(JSON.parse(fs.readFileSync(path.join(ARC, 'cable', 'cable-geo.json'), 'utf8')).features.map(f => f.properties.id))].sort();
     const rows = [];
     for (const id of ids) {
-      const f = path.join(CCACHE, id + '.json'); if (!fs.existsSync(f)) continue;
+      const f = path.join(ARC, 'cable', id + '.json'); if (!fs.existsSync(f)) continue;
       const j = JSON.parse(fs.readFileSync(f, 'utf8'));
       const y = +j.rfs_year || +(String(j.rfs || '').match(/(1[89]\d\d|20\d\d)/) || [])[1];
       if (y) rows.push([id, y, j.is_planned ? 'P' : '']);
     }
-    fs.writeFileSync(path.join(OUT, 'cables.tsv'), `# TeleGeography Submarine Cable Map (CC BY-NC-SA 3.0, https://www.submarinecablemap.com), read ${new Date().toISOString().slice(0, 10)}: ready-for-service year of each cable on the map (cables in service or planned; retired cables are not on the map). P = planned.\n# id\trfs\tplanned\n` + rows.map(r => r.join('\t')).join('\n') + '\n');
-    console.log(`\n海纜：${rows.length} 條有啟用年`);
+    fs.writeFileSync(path.join(OUT, 'cables.tsv'), `# TeleGeography Submarine Cable Map as archived on ${ARCHIVE.date} (CC BY-NC-SA 3.0; ${ARCHIVE.url}): ready-for-service year of each cable on that map (cables in service or planned then; retired cables are not on the map, nor are cables announced later). P = planned on ${ARCHIVE.date}.\n# id\trfs\tplanned\n` + rows.map(r => r.join('\t')).join('\n') + '\n');
+    console.log(`海纜：${rows.length} 條有啟用年（${ARCHIVE.date} 存檔）`);
   }
 }
 

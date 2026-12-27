@@ -17,10 +17,10 @@
 #   offline    下載縮圖與說明（Wikipedia、Wikidata、Commons），縮小轉成 WebP 存進 public\offline
 #   sheets     把縮圖依年代合併成大圖（不連線）
 #   party      墨西哥、阿根廷、巴西、印尼的州／省長政黨（Wikidata）
-#   cables     海底電纜路線（TeleGeography）
+#   cables     海底電纜路線（TeleGeography 2022-11-11 版，Software Heritage 存檔）
 #   power      各國模式的發電廠（OpenStreetMap）
 #   grid       各國模式的水壩（Wikidata）與高壓電網（OpenStreetMap 變電所、輸電線）
-#   growth     世界模式的機場、港口、海纜數量（Wikidata、TeleGeography）
+#   growth     世界模式的機場、港口、海纜數量（Wikidata、TeleGeography 2022-11-11 版）
 #   routes     各地區模式的鐵路與道路路線（OpenStreetMap）
 #   relief     各地區模式的地形陰影（Terrain Tiles；只在 -All 或 -Only 指定時執行）
 #   satellite  各地區模式的衛星底圖（NASA Blue Marble；只在 -All 或 -Only 指定時執行）

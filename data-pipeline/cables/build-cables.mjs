@@ -1,8 +1,9 @@
 // Rebuild the geometry of every submarine cable from data-pipeline/cables/cables.tsv:
-//   tg:<id>  the route from TeleGeography's Submarine Cable Map (data-pipeline/sources/cables/cable-geo.json, downloaded
-//            by fetch-cables.mjs), simplified to about 2 km without letting any segment cross land, ends at its real
-//            landing stations; optionally cut to a box (Taiwan and Japan modes, local excerpts).
-//   route    a historical or retired cable that TeleGeography does not have: the listed landing stations, joined
+//   tg:<id>  the route from TeleGeography's Submarine Cable Map as archived on 2022-11-11 (archive.mjs; fetched by
+//            fetch-cables.mjs into data-pipeline/sources/cables/archive/), simplified to about 2 km without letting
+//            any segment cross land, ends at its real landing stations; optionally cut to a box (Taiwan and Japan
+//            modes, local excerpts).
+//   route    a historical, retired or newer cable that the archived map does not have: the listed landing stations, joined
 //            by the shortest way at sea (never across land); " ~ " marks an overland telegraph leg.
 // Writes the geometry into data-pipeline/<region>/infra.tsv and data-pipeline/internet/flows.tsv, then checks that
 // no cable crosses land (Natural Earth 1:50m, as drawn by the site) except where it comes ashore.
@@ -19,7 +20,7 @@ const TOL = 0.02, SHORE = 0.12;           // simplification tolerance; how far f
 const spec = fs.readFileSync(path.join(DP, 'cables', 'cables.tsv'), 'utf8').split('\n')
   .filter(l => l.trim() && !l.startsWith('#')).map(l => { const [target, source, stops = '', clip = '', note = ''] = l.split('\t'); return { target, source, stops, clip, note }; });
 
-const tgFile = path.join(DP, 'sources', 'cables', 'cable-geo.json');
+const tgFile = path.join(DP, 'sources', 'cables', 'archive', 'cable', 'cable-geo.json');
 const TG = new Map();
 if (fs.existsSync(tgFile)) for (const f of JSON.parse(fs.readFileSync(tgFile, 'utf8')).features) {
   const id = f.properties?.id; if (!id || !f.geometry) continue;
@@ -97,7 +98,12 @@ function mergeParts(parts) {
   return lines;
 }
 function fromTG(id, clip) {
-  const raw = TG.get(id); if (!raw) return null;
+  let raw = TG.get(id); if (!raw) return null;
+  if (clip.startsWith('!')) {                     // sections not in service: the pieces that touch these boxes are left out
+    const boxes = clip.slice(1).split(/\s+/).map(P);
+    raw = raw.filter(l => !l.some(p => boxes.some(b => p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3])));
+    clip = '';
+  }
   let parts = mergeParts(clipTo(raw.map(l => l.map(p => [p[0], p[1]])), clip));
   const ends = parts.flatMap(l => [l[0], l[l.length - 1]]);
   const gap = p => { try { return Math.min(0.4, Math.max(SHORE, shoreGap(p))); } catch { return SHORE; } };
