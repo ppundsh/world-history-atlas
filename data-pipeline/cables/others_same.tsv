@@ -1,0 +1,15 @@
+# others.mjs：存檔中與網際網路模式主要海纜（flows.tsv）相同的海纜。主要海纜退役後，存檔中仍在使用的區段才以細線顯示。
+# 存檔代號	flows.tsv 代號
+aec-1	aec1
+cantat-3	cantat3
+columbus-iii-azores-portugal	columbus3
+exa-express	hibexp
+exa-north-and-south	hibernia
+flag-europe-asia-fea	flag
+greenland-connect	greenland
+seamewe-3	smw3
+tata-tgn-atlantic	tgnatl
+yellow	ac2
+echo	echo
+medusa-submarine-cable-system	medusa
+au-aleutian	au_aleutian

@@ -149,6 +149,7 @@ node data-pipeline/disaster/build_disaster.mjs
 node data-pipeline/econ/build-econ.mjs
 node data-pipeline/econ/build-compare.mjs "$NE"
 node data-pipeline/growth/build-growth.mjs
+node data-pipeline/cables/others.mjs           # the internet mode's other cables (thin lines) -> public/data/cables_other.json
 python3 data-pipeline/compare/outlines.py "$NE"
 node data-pipeline/wiki/apply-wiki.mjs
 node data-pipeline/wiki/wiki-stats.mjs

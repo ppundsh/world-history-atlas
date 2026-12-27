@@ -613,6 +613,28 @@ function landings(T) {
     .then(d => { if (d?.cables) { T.lands = d.cables; landListener?.(); } });
   return null;
 }
+// the internet mode's other cables (data/cables_other.json: every cable of the archived map that is not one of the main
+// ones), drawn as thin lines without names: fetched the first time they are shown
+export function otherCables(T) {
+  if (T.others !== undefined) return T.others;
+  T.others = null;
+  fetch(import.meta.env.BASE_URL + 'data/cables_other.json').then(r => (r.ok ? r.json() : null)).catch(() => null)
+    .then(d => { if (d?.cables) { T.others = d.cables; landListener?.(); } });
+  return null;
+}
+export const othersIn = (T, y) => (otherCables(T) || []).filter(c => c.a <= y && y <= c.b);
+// one geometry per colour, kept while the year and the style stay the same (the maps cache its projected shape)
+let thinLast = null;
+function thinCables(T, st) {
+  const all = otherCables(T); if (!all) return null;
+  const era = st.cableStyle === 'era', y = Math.floor(st.year);
+  if (thinLast?.all === all && thinLast.y === y && thinLast.era === era) return thinLast.v;
+  const by = new Map(), cables = othersIn(T, y);
+  for (const c of cables) { const col = era ? cableColor('internet', { ...c, f: 'fibre' }, st) : themeColor('internet', 'fibre'); if (!by.has(col)) by.set(col, []); by.get(col).push(...c.parts); }
+  const v = { cables, groups: [...by].map(([color, coordinates]) => ({ color, g: { type: 'MultiLineString', coordinates } })) };
+  thinLast = { all, y, era, v };
+  return v;
+}
 let landListener = null;
 // which country of the year a landing station is in: the polity whose shape holds it, or holds a point just inland
 // (stations sit on the coast, where the coarse world shapes may leave them in the sea). One resolver per set of
@@ -939,7 +961,7 @@ function themeFrame(st) {
   return { feats, color: () => '#ece8df', overlays: [], disputed: false, noLabels: true,
     // submarine cables are routed around the 1:50m land: the coarser country shapes are kept inside it
     ...(st.mode === 'internet' ? { landOnly: true, border: innerBorders(feats) } : {}),
-    lang: { areas, ...(T.paint ? { land: store.coarse?.land, density: st.density } : {}), flows: act.flows.map(f => ({ ...f, name: f.n[st.langInfo.col] || f.n[0], label: f.grow != null || f.g != null && st.year - f.a > 2 ? '' : f.n[st.langInfo.col] || f.n[0] })), cableW: st.cableW ?? 1, cableStyle: st.cableStyle || 'shade',
+    lang: { areas, ...(st.mode === 'internet' && st.cableAll !== false && st.thFlows !== false && st.projection !== 'schematic' ? { thin: thinCables(T, st) } : {}), ...(T.paint ? { land: store.coarse?.land, density: st.density } : {}), flows: act.flows.map(f => ({ ...f, name: f.n[st.langInfo.col] || f.n[0], label: f.grow != null || f.g != null && st.year - f.a > 2 ? '' : f.n[st.langInfo.col] || f.n[0] })), cableW: st.cableW ?? 1, cableStyle: st.cableStyle || 'shade',
       schematic: st.projection === 'schematic' && st.mode === 'internet' ? (T.cableList ||= T.flows.filter(f => f.g != null && PIPED.has(f.f))) : null,
       lands: st.projection === 'schematic' ? landings(T) : null, countryOf: st.projection === 'schematic' ? countryResolver(feats, st) : null, col: st.langInfo.col, showBU: st.cableBU !== false },
     markers: [

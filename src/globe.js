@@ -1,4 +1,4 @@
-import { drawLang, pathFromProject, lineAt, labelsMoving } from './langlayer.js';
+import { drawLang, pathFromProject, lineAt, labelsMoving, denseLine } from './langlayer.js';
 import { drawEcon, econAt } from './econ.js';
 import { drawGrid } from './grid.js';
 import { drawGeo } from './geo.js';
@@ -113,6 +113,7 @@ export class GlobeMap {
         emph: { type: 'geojson', data: EMPTY },
         roc: { type: 'geojson', data: EMPTY },
         rborder: { type: 'geojson', data: EMPTY },
+        thin: { type: 'geojson', data: EMPTY },
         aborder: { type: 'geojson', data: EMPTY },
         ribbon: { type: 'geojson', data: EMPTY },
         context: { type: 'geojson', data: EMPTY, promoteId: 'k' },
@@ -162,6 +163,8 @@ export class GlobeMap {
         { id: 'rivers10', type: 'line', source: 'rivers10', minzoom: 4, paint: { 'line-color': 'rgba(30,100,190,0.95)', 'line-width': 1.3 } },
         { id: 'riversLocal', type: 'line', source: 'riversLocal', minzoom: 4, paint: { 'line-color': 'rgba(30,100,190,0.95)', 'line-width': 1.3 } },
         { id: 'modern', type: 'line', source: 'modern', layout: { visibility: 'none' }, paint: { 'line-color': S.modern || 'rgba(120,0,90,0.85)', 'line-width': 0.9, 'line-dasharray': [4, 2] } },
+        // the internet mode's other cables: hundreds of lines, drawn by the GPU (on the canvas they made turning the globe slow)
+        { id: 'thin', type: 'line', source: 'thin', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': 0.7, 'line-opacity': 0.5 } },
         { id: 'rborder', type: 'line', source: 'rborder', paint: { 'line-color': S.border, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.6, 6, 1.6] } },
         { id: 'ribbon', type: 'line', source: 'ribbon', paint: { 'line-color': ['get', 'c'], 'line-opacity': 0.75, 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 3, 7, 9] } },
         { id: 'aborder', type: 'line', source: 'aborder', paint: { 'line-color': 'rgba(40,40,70,0.85)', 'line-dasharray': [3, 2], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.7, 6, 1.5] } },
@@ -293,6 +296,12 @@ export class GlobeMap {
     m.setLayoutProperty('modern', 'visibility', st.modern && !REGIONS.includes(st.mode) ? 'visible' : 'none');
     m.setLayoutProperty('rivers', 'visibility', st.rivers ? 'visible' : 'none');
     // merged regional modes (Taiwan): unit fills come from feature-state, borders only between areas
+    const thin = F.lang?.thin || null;
+    if (thin !== (this.thinSet ?? null)) {
+      this.thinSet = thin;
+      m.getSource('thin').setData(thin ? { type: 'FeatureCollection', features: thin.groups.map(({ color, g }) => ({ type: 'Feature', properties: { c: color }, geometry: { type: 'MultiLineString', coordinates: g.coordinates.map(denseLine) } })) } : EMPTY);
+    }
+    if (thin) m.setPaintProperty('thin', 'line-width', 0.7 * (F.lang.cableW ?? 1));
     if ((F.border || null) !== this.borderSet) { this.borderSet = F.border || null; m.getSource('rborder').setData(this.borderSet || EMPTY); }
     for (const x of ['', '2']) m.setLayoutProperty('polity-line' + x, 'visibility', st.borders && !F.border && !isWaterMode(st.mode) ? 'visible' : 'none');
     m.setLayoutProperty('rborder', 'visibility', st.borders && F.border ? 'visible' : 'none');
@@ -525,7 +534,7 @@ export class GlobeMap {
     this.lineHits = [];
     if (F.lang) {
       const pr = ll => { if (geoDistance(ll, center) > 1.45) return null; const q = m.project(ll); return [q.x, q.y]; };
-      this.lineHits = drawLang(ctx, F.lang, pathFromProject(ctx, pr), pr, S.label.font, Math.pow(2, m.getZoom() - 1));
+      this.lineHits = drawLang(ctx, F.lang.thin ? { ...F.lang, thinDrawn: true } : F.lang, pathFromProject(ctx, pr), pr, S.label.font, Math.pow(2, m.getZoom() - 1));
       if (labelsMoving()) m.triggerRepaint();      // names still sliding apart
     }
     const pproj = ll => { if (geoDistance(ll, center) > 1.4) return null; const q = m.project(ll); return [q.x, q.y]; };

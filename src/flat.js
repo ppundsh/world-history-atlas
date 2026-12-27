@@ -975,7 +975,7 @@ export class FlatMap {
       // the washes of the colour mode go through the reference frame's cached shapes (the middle copy's transform;
       // the other copies are shifted by the translate around them)
       let fast = null;
-      if (F.lang.areas?.some(a => a.terr)) {
+      if (F.lang.thin || F.lang.areas?.some(a => a.terr)) {
         this.geoState();
         const s = this.proj.scale() / this.refScale, [tx, ty] = this.cyl ? [e, this.proj([0, 0])[1]] : this.proj.translate();
         fast = { p2: g => this.P2(g), xf: [s, tx, ty] };

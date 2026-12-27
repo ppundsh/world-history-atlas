@@ -87,6 +87,13 @@ function denseForHits(pts) {
   return out;
 }
 
+// the same for a map layer that draws straight on the Mercator plane; a line across the 180° meridian goes on past it
+export function denseLine(pts) {
+  const out = denseForHits(pts).map(p => [p[0], p[1]]);
+  for (let i = 1; i < out.length; i++) out[i][0] += 360 * Math.round((out[i - 1][0] - out[i][0]) / 360);
+  return out;
+}
+
 // a hit-test entry whose screen line is only worked out when the mouse asks (projecting every line on every frame
 // cost more than drawing it)
 function lazyHit(h, project, coords) {
@@ -174,6 +181,26 @@ export function drawLang(ctx, L, path, project, font, zoom = 1, fast = null) {
     const isCable = f => f.g != null && f.pipe !== false;
     hits.push(...drawSchematic(ctx, project, L.schematic, flows.filter(isCable), { width: L.cableW ?? 1, hot: id => hot('cable', id), font, lands: L.lands, countryOf: L.countryOf, col: L.col ?? 0, showBU: L.showBU !== false }));
     flows = flows.filter(f => !isCable(f));
+  }
+  // every other cable, under the main ones: thin lines without names, all of one colour in one stroke
+  if (L.thin) {
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const lw = 0.7 * (L.cableW ?? 1);
+    ctx.globalAlpha = 0.5;
+    if (!L.thinDrawn) for (const { color, g } of L.thin.groups) {   // (the globe has its own layer for them)
+      ctx.strokeStyle = color;
+      if (fast) { const [k, x, y] = fast.xf; ctx.save(); ctx.transform(k, 0, 0, k, x, y); ctx.lineWidth = lw / k; ctx.stroke(fast.p2(g)); ctx.restore(); }
+      else { ctx.beginPath(); path(g); ctx.lineWidth = lw; ctx.stroke(); }
+    }
+    for (const c of L.thin.cables) {
+      if (hot('cable', c.id)) {
+        ctx.beginPath(); for (const q of c.parts) path({ type: 'LineString', coordinates: q });
+        ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = lw + 3; ctx.stroke();
+        ctx.strokeStyle = L.thin.groups[0].color; ctx.lineWidth = lw + 1.4; ctx.stroke();
+      }
+      for (const q of c.parts) hits.push(lazyHit({ kind: 'cable', id: c.id, name: c.n }, project, q));
+    }
+    ctx.globalAlpha = 1;
   }
   for (const f of flows) {
     if (f.p <= 0 || f.alpha <= 0.02) continue;

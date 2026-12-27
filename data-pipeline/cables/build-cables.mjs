@@ -11,7 +11,8 @@
 // Writes the geometry into data-pipeline/<region>/infra.tsv and data-pipeline/internet/flows.tsv, then checks that
 // no cable crosses land (Natural Earth 1:50m, as drawn by the site) except where it comes ashore.
 // It also reports submarine cables missing from cables.tsv and ends at sea that touch no other cable.
-//   node data-pipeline/cables/build-cables.mjs [--check] [--only id,id]     (--check: only report)
+//   node data-pipeline/cables/build-cables.mjs [--check] [--only id,id] [--others]     (--check: only report;
+//   --others: only the thin lines of others.tsv, which others.mjs lists)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,6 +27,10 @@ const TOL = 0.02, SHORE = 0.12;           // simplification tolerance; how far f
 const only = process.argv.indexOf('--only'), ONLY = only > 0 ? new Set(process.argv[only + 1].split(',')) : null;
 const allSpec = fs.readFileSync(path.join(DP, 'cables', 'cables.tsv'), 'utf8').split(/\r?\n/)
   .filter(l => l.trim() && !l.startsWith('#')).map(l => { const [target, source, stops = '', clip = '', note = ''] = l.split('\t'); return { target, source, stops, clip, note }; });
+// the rest of the archived map (others.mjs), drawn as thin lines in the internet mode
+const OTHERS = process.argv.includes('--others');
+if (isMainThread && OTHERS && !CHECK) execFileSync(process.execPath, [path.join(DP, 'cables', 'others.mjs')], { stdio: 'inherit' });
+if (fs.existsSync(path.join(DP, 'cables', 'others.tsv'))) for (const l of fs.readFileSync(path.join(DP, 'cables', 'others.tsv'), 'utf8').split(/\r?\n/)) if (l && !l.startsWith('#')) { const id = l.split('\t')[0]; allSpec.push({ target: 'other/' + id, source: 'tg:' + id, stops: '', clip: '', note: '' }); }
 
 const tgFile = path.join(DP, 'sources', 'cables', 'archive', 'cable', 'cable-geo.json');
 const TG = new Map();
@@ -214,7 +219,7 @@ if (!isMainThread) {
 } else await main();
 
 async function main() {
-const spec = allSpec.filter(s => !ONLY || ONLY.has(s.target.split('/')[1]));
+const spec = allSpec.filter(s => (!ONLY || ONLY.has(s.target.split('/')[1])) && (!OTHERS || s.target.startsWith('other/')));
 // ---- write back ----
 const geom = parts => parts.map(l => l.map(fmt).join(' ')).join(';');
 const files = new Map();
@@ -244,18 +249,18 @@ for (const s of spec) {
   else if (s.source.startsWith('tg:')) {
     if (!CHECK) { parts = built.get(keyOf(s)); if (!parts) { waiting++; if (TG.size) issues.push(`${s.target}: TeleGeography 沒有 ${s.source}`); } }
   } else { issues.push(`${s.target}: 不明的來源 ${s.source}`); continue; }
-  const isNet = region === 'internet';
-  const F = load(path.join(DP, region, isNet ? 'flows.tsv' : 'infra.tsv'));
-  const i = F.lines.findIndex(l => { const c = l.split('\t'); return isNet ? c[0] === id : c[0] === 'cable' && c[1] === id; });
+  const isNet = region === 'internet', isOther = region === 'other', G = isOther ? 7 : isNet ? 12 : 4;
+  const F = load(isOther ? path.join(DP, 'cables', 'others.tsv') : path.join(DP, region, isNet ? 'flows.tsv' : 'infra.tsv'));
+  const i = F.lines.findIndex(l => { const c = l.split('\t'); return isNet || isOther ? c[0] === id : c[0] === 'cable' && c[1] === id; });
   if (i < 0) { issues.push(`${s.target}: 找不到這條電纜`); continue; }
   const c = F.lines[i].split('\t');
   if (parts) {
     if (isNet) { while (c.length < 13) c.push(''); c[12] = geom(parts); const a = parts[0][0], b = parts[0][parts[0].length - 1]; [c[4], c[5], c[6], c[7]] = [a[0], a[1], b[0], b[1]].map(v => String(+v.toFixed(3))); }
-    else c[4] = geom(parts);
+    else c[G] = geom(parts);
     F.lines[i] = c.join('\t'); F.dirty = true; done++;
   }
   // check what is in the file now
-  const g = isNet ? c[12] : c[4];
+  const g = c[G] || ''; if (!g) { issues.push(`${s.target}: 找不到路線`); continue; }
   const now = g.split(';').filter(x => x.trim()).map(x => x.trim().split(/\s+/).map(P));
   const ends = now.flatMap(l => [l[0], l[l.length - 1]]);
   const stops = s.source === 'route' ? s.stops.split(/[\s;]+/).filter(t => t && t !== '~' && (!t.startsWith('@') || t.endsWith('=?'))).map(P) : [];
@@ -266,9 +271,9 @@ for (const s of spec) {
   const seaEnds = now.flatMap((l, li) => [l[0], l[l.length - 1]].map(p => [p, li])).filter(([p]) => Math.abs(Math.abs(p[0]) - 180) > 0.01 && !stops.some(q => distDeg(p, q) < 0.05) && !nearLand(p[0], p[1], 0.15) && !isStation(p));
   for (const [p, li] of seaEnds) {
     const l = now[li], self = p === l[0] ? l.slice(2) : l.slice(0, -2);     // (a ring ends on its own line)
-    if (nearestOn(p, now.filter((_, k) => k !== li).concat([self])).d > 0.02) loose.push([s.target, p, isNet]);
+    if (nearestOn(p, now.filter((_, k) => k !== li).concat([self])).d > 0.02) loose.push([s.target, p, isNet || isOther]);
   }
-  if (isNet) byId[id] = now;
+  if (isNet || isOther) byId[s.target] = now;
   const landLegs = new Set();                      // overland legs of route cables
   if (s.source === 'route') for (const b of s.stops.split(';')) { const t = b.trim().split(/\s+/); for (let k = 1; k < t.length - 1; k++) if (t[k] === '~') landLegs.add((t[k - 1] + '|' + t[k + 1]).replace(/@|=[\w-]+/g, '')); }
   let bad = 0;
@@ -282,9 +287,10 @@ for (const s of spec) {
   if (bad && (parts || CHECK) && s.source.startsWith('tg:') && TG.size) terrestrial.push(`${s.target}（${bad}）`);
   else if (bad) issues.push(`${s.target}: ${bad} 段穿越陸地${parts ? '' : '（尚未重建）'}`);
 }
-for (const [target, p, isNet] of loose) if (!isNet || !Object.entries(byId).some(([id, l]) => 'internet/' + id !== target && nearestOn(p, l).d < 0.02)) issues.push(`${target}: 斷在海上 ${fmt(p)}`);
+// (with --others the main cables, which some of these join, are not read: --check looks at all of them)
+if (!OTHERS) for (const [target, p, isNet] of loose) if (!isNet || !Object.entries(byId).some(([id, l]) => id !== target && nearestOn(p, l).d < 0.02)) issues.push(`${target}: 斷在海上 ${fmt(p)}`);
 // submarine cables that cables.tsv does not cover would neither be routed nor checked
-if (!ONLY) for (const region of fs.readdirSync(DP)) for (const [name, col, kinds] of [['infra.tsv', 1, ['cable']], ['flows.tsv', 0, ['telegraph', 'coax', 'fibre']]]) {
+if (!ONLY && !OTHERS) for (const region of fs.readdirSync(DP)) for (const [name, col, kinds] of [['infra.tsv', 1, ['cable']], ['flows.tsv', 0, ['telegraph', 'coax', 'fibre']]]) {
   if (name === 'flows.tsv' && region !== 'internet') continue;
   const f = path.join(DP, region, name); if (!fs.existsSync(f)) continue;
   for (const l of load(f).lines) { const c = l.split('\t'); if (!l.startsWith('#') && kinds.includes(c[1 - col]) && !allSpec.some(s => s.target === region + '/' + c[col])) issues.push(`${region}/${c[col]}: 不在 cables.tsv`); }
@@ -296,6 +302,7 @@ if (!CHECK && done) {
   for (const [f, F] of [...files].sort(([a], [b]) => a.includes('internet') - b.includes('internet'))) {   // regions first, the Internet mode last
     if (!F.dirty) continue;
     const region = path.basename(path.dirname(f));
+    if (region === 'cables') { execFileSync(process.execPath, [path.join(DP, 'cables', 'others.mjs')], { stdio: 'inherit' }); continue; }
     if (region === 'internet') { execFileSync(process.execPath, [path.join(DP, 'build_theme.mjs'), 'internet'], { stdio: 'inherit' }); continue; }
     const jf = path.join(ROOT, 'public', 'data', region + '.json'); if (!fs.existsSync(jf)) continue;
     const d = JSON.parse(fs.readFileSync(jf, 'utf8'));

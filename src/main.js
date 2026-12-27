@@ -31,7 +31,7 @@ import { loadOfficial, officialData, regionName } from './official.js';
 import { hidden, setHidden as hideKeys } from './filter.js';
 import { loadReservoirs, onReservoirs, reservoirTimer, resState, reading, waterColor, RES_SOURCES, loadSupply, supplyData, LINK, FLOOD, loadFlood } from './reservoir.js';
 import { loadWorks, worksFor, workTitle, workWiki, setPictureListener } from './artworks.js';
-import { floodsOf, FLOOD_REGION, frame, loadRegion, prefetchRegion, onRegionGeo, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, isDyeFamily, paintAt, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions, hasMinorEvents, latestAdmin, onLandings } from './modes.js';
+import { floodsOf, FLOOD_REGION, frame, loadRegion, prefetchRegion, onRegionGeo, REGIONS, LAYERED, regionYearMonth, monthOf, loadReligions, religionOf, religionShares, loadRegimes, regimeOf, regimeShares, REGIME_COLORS, loadArt, artActive, ART_COLORS, ART_SYM, THEMES, loadTheme, themeOf, themeActive, themeColor, isDyeFamily, paintAt, setOwnPictureListener, LOCAL_COLOR, WORK_ICON, WORK_COLOR, workName, PARTY_COLOR, partyAt, BACKBONE, minorEvents, applyMinorEvents, loadedRegions, hasMinorEvents, latestAdmin, onLandings, othersIn } from './modes.js';
 import { drawAdmin } from './adminlayer.js';
 
 const $ = s => document.querySelector(s);
@@ -166,7 +166,7 @@ const app = {
     cmpCross: safeGet('cmpCross') === '1', minFont: safeGet('minFont') === '1', relief: safeGet('relief') === '1', hypso: safeGet('hypso') === '1', geo: safeGet('geo') !== '0', worldEv: safeGet('worldEv') == null ? null : safeGet('worldEv') === '1' /* null: not chosen yet, see worldEvOn */, evTable: safeGet('evTable') === '1', feuds: safeGet('feuds') === '1', party: false, usForces: safeGet('usForces') === '1', works: safeGet('works') === '1', network: safeGet('network') === '1', backbone: safeGet('backbone') === '1', plants: safeGet('plants') === '1', dams: safeGet('dams') === '1', grid: safeGet('grid') === '1', subs: safeGet('subs') == null ? safeGet('grid') === '1' : safeGet('subs') === '1',   // lines and substations: two switches (subs follows the old one switch until set)
   supply: safeGet('supply') !== '0', links: safeGet('links') !== '0', wplants: safeGet('wplants') === '1', flood: safeGet('flood') === '1', floodPics: safeGet('floodPics') !== '0', admin: safeGet('admin') !== '0', adminNames: safeGet('adminNames') !== '0', retired: safeGet('retired') === '1',   // shut-down plants: off unless turned on
   dwell: safeGet('dwell') !== '0', resOn: safeGet('resOn') !== '0', zones: safeGet('zones') === '1', evDots: safeGet('evDots') === '1', powers: safeGet('powers') === '1', distort: false /* mask disabled for now */,
-    labelsIn: safeGet('labelsIn') !== '0', capitals: safeGet('capitals') === '1', thAreas: safeGet('thAreas') !== '0', thFood: safeGet('thFood') !== '0', thMarks: safeGet('thMarks') !== '0', warFlows: safeGet('warFlows') === '1', thFlows: safeGet('thFlows') !== '0', thPoints: safeGet('thPoints') !== '0', artPics: safeGet('artPics') !== '0', fgoCustom: safeGet('fgoCustom') !== '0', pics: safeGet('pics') !== '0', picSize: +(safeGet('picSize') || 54), cableW: +(safeGet('cableW') || 1), cableStyle: safeGet('cableStyle') || 'shade', cableBU: safeGet('cableBU') !== '0', modern: safeGet('modern') === '1', events: safeGet('events') !== '0', minorEv: safeGet('minorEv') === '1', bearing: 'n',
+    labelsIn: safeGet('labelsIn') !== '0', capitals: safeGet('capitals') === '1', thAreas: safeGet('thAreas') !== '0', thFood: safeGet('thFood') !== '0', thMarks: safeGet('thMarks') !== '0', warFlows: safeGet('warFlows') === '1', thFlows: safeGet('thFlows') !== '0', thPoints: safeGet('thPoints') !== '0', artPics: safeGet('artPics') !== '0', fgoCustom: safeGet('fgoCustom') !== '0', pics: safeGet('pics') !== '0', picSize: +(safeGet('picSize') || 54), cableW: +(safeGet('cableW') || 1), cableStyle: safeGet('cableStyle') || 'shade', cableBU: safeGet('cableBU') !== '0', cableAll: safeGet('cableAll') !== '0', modern: safeGet('modern') === '1', events: safeGet('events') !== '0', minorEv: safeGet('minorEv') === '1', bearing: 'n',
   },
   flat: null, globe: null, satTiles: null, satImage: null,
   legendCollapsed: window.innerWidth < 700,          // keep the map visible on phones
@@ -659,7 +659,7 @@ function modeStat(F) {
   if (m === 'art') return store.art ? artActive(y).length : null;
   if (!THEMES.includes(m) || !themeOf(m)) return null;
   const act = themeActive(m, y);
-  if (m === 'internet') return act.flows.filter(f => ['telegraph', 'coax', 'fibre'].includes(f.f) && f.a <= y && y <= f.b).length;   // submarine cables in service (not signal towers, couriers or land lines)
+  if (m === 'internet') return act.flows.filter(f => ['telegraph', 'coax', 'fibre'].includes(f.f) && f.a <= y && y <= f.b).length + (st.cableAll && st.projection !== 'schematic' ? othersIn(themeOf(m), y).length : 0);   // submarine cables in service (not signal towers, couriers or land lines)
   if (m === 'fgo') return act.points.length;
   if (m === 'disaster') return act.areas.filter(a => !a.faded).length;
   if (m === 'popculture') return act.areas.length + act.points.length;
@@ -1171,7 +1171,7 @@ function syncMarkMenu() {
   { const g = $('#lc-grid').closest('label'), sb = $('#lc-subs').closest('label'), after = isWater(st.mode) ? $('#lc-retired').closest('label') : $('#lc-dams').closest('label');
     if (after.nextElementSibling !== g) { after.after(g); g.after(sb); } }
   $('#l-secWater').textContent = s.secWater; $('#l-secPower').textContent = s.secPower;
-  const schOff = new Set(['t-worldEv', 't-minorEv', 't-thAreas', 't-thFood', 't-thMarks', 't-thPoints']);
+  const schOff = new Set(['t-cableAll', 't-worldEv', 't-minorEv', 't-thAreas', 't-thFood', 't-thMarks', 't-thPoints']);
   for (const el of $('#modeMarks').querySelectorAll('[data-modes]')) { const on = el.dataset.modes.split(' ').includes(st.mode); el.hidden = !on || (st.projection === 'schematic' && schOff.has(el.querySelector('input')?.id)) || (el.querySelector('input')?.id === 't-cableBU' && st.projection !== 'schematic') || (el.querySelector('input')?.id === 'lc-adminNames' && !st.admin); any ||= on; }
   $('#t-worldEv').checked = worldEvOn();
   $('#modeMarks').hidden = !any;
@@ -1425,6 +1425,7 @@ function buildUI() {
   $('#lockBtn').onclick = () => { st.free = !st.free; app.flat.setFree(st.free); syncLock(); };
   $('#north').onclick = () => (st.projection === 'globe' ? app.globe?.northUp() : app.flat.northUp());
   $('#cableW').value = st.cableW; $('#cableStyle').value = st.cableStyle;
+  $('#t-cableAll').checked = st.cableAll; $('#t-cableAll').onchange = e => { st.cableAll = e.target.checked; safeSet('cableAll', st.cableAll ? '1' : '0'); renderYear(); redraw(); };
   $('#t-cableBU').checked = st.cableBU; $('#t-cableBU').onchange = e => { st.cableBU = e.target.checked; safeSet('cableBU', st.cableBU ? '1' : '0'); redraw(); };
   $('#cableW').oninput = e => { st.cableW = +e.target.value; safeSet('cableW', e.target.value); redraw(); };
   $('#cableStyle').onchange = e => { st.cableStyle = e.target.value; safeSet('cableStyle', e.target.value); redraw(); };
@@ -1678,7 +1679,7 @@ function applyLang() {
   $('#l-cmpCross').textContent = s.cmpCrossL; $('#cmpCrossBox').title = s.cmpCrossTip;
   $('#cmpBtn').textContent = '⇄ ' + s.cmpBtn; $('#cmpBtn').title = s.twShapeTip + '\n' + s.twInspired;
   $('#capSwitch').title = s.capitalsTip; $('#t-artPics').closest('label').title = s.artPicsTip;
-  $('#markBtn').textContent = s.marks + ' ▾'; $('#l-markGeneral').textContent = s.markGeneral; $('#l-picSize').textContent = s.picSize; $('#l-cableW').textContent = s.cableW; $('#l-cableStyle').textContent = s.cableStyle; $('#l-cableBU').textContent = s.cableBU; [...$('#cableStyle').options].forEach(o => { o.textContent = s.cableStyles[o.value]; }); $('#l-pics').textContent = s.picsL;
+  $('#markBtn').textContent = s.marks + ' ▾'; $('#l-markGeneral').textContent = s.markGeneral; $('#l-picSize').textContent = s.picSize; $('#l-cableW').textContent = s.cableW; $('#l-cableStyle').textContent = s.cableStyle; $('#l-cableBU').textContent = s.cableBU; $('#l-cableAll').textContent = s.cableAll; [...$('#cableStyle').options].forEach(o => { o.textContent = s.cableStyles[o.value]; }); $('#l-pics').textContent = s.picsL;
   syncMarkMenu();
   $('#dotSwitch').title = s.evDotsTip; $('#shotBtn').title = s.capShot; $('#recBtn').title = s.capRec;
   if (app.pin) renderPin();
@@ -2554,7 +2555,9 @@ function showFlow(id) {
 }
 function showCable(id) {
   const s = t(st.lang), col = st.langInfo.col, L = themeOf(st.mode); if (!L) return;
-  const x = (L.flows || []).find(q => q.id === id); if (!x) return;
+  let x = (L.flows || []).find(q => q.id === id);
+  // one of the other cables (thin lines): the archive's own English name and facts
+  if (!x) { const o = (L.others || []).find(q => q.id === id); if (!o) return; x = { id, f: 'fibre', a: o.a, b: o.b, n: [o.n], info: { len: o.len, own: o.own, land: o.land } }; }
   const fam = L.fam[x.f], I = x.info || {}, T = s.theme[st.mode] || {};
   const sep = st.lang === 'en' ? ', ' : '、', more = (list, n) => list.join(sep) + (list.length >= n ? s.cableMore : '');
   const box = $('#info');
@@ -2674,7 +2677,7 @@ function hoverGline(key) {
   drawHoverGline(app.flat?.econHits);
 }
 app.onFlatDrawn = hits => { if (hoverKey || document.getElementById('hoverLay')) drawHoverGline(hits); };
-onLandings(() => redraw());
+onLandings(() => { if (st.mode === 'internet') renderYear(); redraw(); });
 app.schematicOn = () => st.mode === 'internet' && st.projection === 'schematic';   // the cables as a transit diagram: no base map
 app.resLayer = () => (st.mode === 'reservoir' ? { col: st.langInfo.col, zones: st.supply, links: st.links, plants: st.wplants, flood: st.flood, admin: st.admin, adminNames: st.adminNames, res: st.resOn } : null);
 onReservoirs(() => { syncResPanel(); app.globe?.update(true); redraw(); });

@@ -120,6 +120,7 @@ CountryHistory/
 - **海纜路線**（`data-pipeline/cables/`）：
   - 所有海纜（含歷史電報與同軸海纜、各地區的 infra 海纜）都必須列在 `cables.tsv`，由 `build-cables.mjs` 計算避開 1:50m 陸地的路線，不在 `flows.tsv`／`infra.tsv` 手畫。只重算部分海纜用 `--only id,id`。
   - `build-cables.mjs --check` 在下列情況以錯誤結束：穿越陸地、海上斷端、未列入 `cables.tsv`。登陸站周圍只豁免與該站相連的陸地。分支以 `@經度,緯度=id` 或站點欄 `=id` 接到主幹；主幹未畫出時寫 `=?`。
+  - 其餘海纜（2022-11 存檔中沒有列入 `flows.tsv` 者）以細線顯示，由「標記」選單的「顯示全部海纜」切換：`cables/others.mjs` 產生 `others.tsv` 與 `public/data/cables_other.json`，路線以 `build-cables.mjs --others` 計算。與主要海纜重複者記在 `others_same.tsv`，只計數不畫者記在 `others_skip.tsv`。修改 `cables.tsv`、`flows.tsv`、`growth/cables_since.tsv` 或 `cables_retired.tsv` 後要重跑。
   - 完整重建後，`build_theme.mjs internet` 會改動 `internet.json` 的維基百科欄位；提交前只保留海纜幾何的變更。
   - 網際網路模式把國家形狀裁到 1:50m 陸地內，國界只畫國與國之間的線（`data.js` 的 `innerBorders`），因為國家形狀的海岸較粗略，會蓋到海纜旁的海面。3D 地球在該模式不填國家色（衛星底圖除外）。
 - **語言欄位順序**：網站資料的多語陣列一律是 `LANGS.col` 順序 `[en, zh-Hant, zh-Hans, ja]`；`worldEvents.gen.js` 例外（`[zh-Hant, zh-Hans, en, ja]`，由 `main.js` 轉換）。
