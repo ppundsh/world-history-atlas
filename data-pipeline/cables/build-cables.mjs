@@ -4,7 +4,8 @@
 //            any segment cross land, ends at its real landing stations; optionally cut to a box (Taiwan and Japan
 //            modes, local excerpts).
 //   route    a historical, retired or newer cable that the archived map does not have: the listed landing stations, joined
-//            by the shortest way at sea (never across land); " ~ " marks an overland telegraph leg.
+//            by the shortest way at sea (never across land); " ~ " marks an overland leg, "@lon,lat" a point at sea
+//            that is not a station (an estimated branching unit).
 // Writes the geometry into data-pipeline/<region>/infra.tsv and data-pipeline/internet/flows.tsv, then checks that
 // no cable crosses land (Natural Earth 1:50m, as drawn by the site) except where it comes ashore.
 //   node data-pipeline/cables/build-cables.mjs [--check]     (--check: only report)
@@ -27,7 +28,7 @@ if (fs.existsSync(tgFile)) for (const f of JSON.parse(fs.readFileSync(tgFile, 'u
   const parts = f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates;
   TG.set(id, (TG.get(id) || []).concat(parts));
 }
-const P = s => s.split(',').map(Number);
+const P = s => s.replace('@', '').split(',').map(Number);     // "@lon,lat": a point at sea, not a station
 const fmt = p => `${+p[0].toFixed(3)},${+p[1].toFixed(3)}`;
 const norm = x => ((x + 180) % 360 + 360) % 360 - 180;
 
@@ -194,7 +195,7 @@ for (const s of spec) {
   const skip = ends.map(p => [...p, gapOf(p)]).concat(stops.map(p => [...p, gapOf(p)]))
     .concat(s.source.startsWith('tg:') ? now.flat().filter(p => onLand(p[0], p[1])).map(p => [...p, gapOf(p)]) : []);
   const landLegs = new Set();                      // overland legs of route cables
-  if (s.source === 'route') for (const b of s.stops.split(';')) { const t = b.trim().split(/\s+/); for (let k = 1; k < t.length - 1; k++) if (t[k] === '~') landLegs.add(t[k - 1] + '|' + t[k + 1]); }
+  if (s.source === 'route') for (const b of s.stops.split(';')) { const t = b.trim().split(/\s+/); for (let k = 1; k < t.length - 1; k++) if (t[k] === '~') landLegs.add((t[k - 1] + '|' + t[k + 1]).replaceAll('@', '')); }
   let bad = 0;
   for (const l of now) for (let k = 1; k < l.length; k++) {
     if (Math.abs(l[k][0] - l[k - 1][0]) > 180) continue;

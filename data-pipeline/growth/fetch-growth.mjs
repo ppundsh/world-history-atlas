@@ -16,7 +16,7 @@ import { archiveDir, ARCHIVE } from '../cables/archive.mjs';
 const DP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(DP, 'growth'), CACHE = path.join(DP, 'sources', 'growth');
 const args = process.argv.slice(2), REFRESH = args.includes('--refresh');
-const UA = 'WorldHistoryAtlas/1.0 (https://github.com/ppundsh/world-history-atlas; growth counts build)';
+const UA = 'atlas-data-pipeline/1.0';
 fs.mkdirSync(CACHE, { recursive: true });
 const sleep = ms => new Promise(s => setTimeout(s, ms));
 

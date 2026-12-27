@@ -3,7 +3,7 @@
 //     their names (the version archived on 2022-11-11, CC BY-NC-SA 3.0; archive.mjs, no request);
 //   cables drawn from their stations (cables.tsv "route") — the stations listed there, named after a TeleGeography
 //     landing point only when one is within 8 km (the same site); historical stations further from any are left
-//     unnamed rather than given a modern neighbour's name.
+//     unnamed rather than given a modern neighbour's name; points marked "@" are not stations and are left out.
 // Writes public/data/internet_landings.json.
 // Station names in Chinese and Japanese come from Wikidata (CC0), see below; they are cached in
 // data-pipeline/sources/cables/landing/names.json (--refresh to ask again).
@@ -18,7 +18,7 @@ const dir = path.join(DP, 'sources', 'cables', 'landing');
 fs.mkdirSync(dir, { recursive: true });
 const ARC = await archiveDir();
 const read = f => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
-const UA = { 'User-Agent': 'WorldHistoryAtlas/1.0 (https://github.com/ppundsh/world-history-atlas)' };
+const UA = { 'User-Agent': 'atlas-data-pipeline/1.0' };
 const refresh = process.argv.includes('--refresh');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rows = fs.readFileSync(path.join(DP, 'cables', 'cables.tsv'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => l.split('\t'));
