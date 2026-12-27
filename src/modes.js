@@ -9,7 +9,7 @@ import { supplyData, FLOOD, floodAt, floodData } from './reservoir.js';
 import { feature, mesh, merge } from 'topojson-client';
 import { geoArea, geoContains, geoCentroid, geoBounds } from 'd3-geo';
 import polylabel from 'polylabel';
-import { store, featuresFor, P } from './data.js';
+import { store, featuresFor, innerBorders, P } from './data.js';
 
 const BASE = import.meta.env.BASE_URL + 'data/';
 const json = p => fetch(BASE + p).then(r => r.json());
@@ -937,6 +937,8 @@ function themeFrame(st) {
   const cap = PIC_CAP[st.mode], newest = cap ? new Set([...areas, ...act.points].filter(x => x.w).sort((a, b) => b.a - a.a).slice(0, cap).map(x => x.id)) : null;
   const picOk = x => !newest || newest.has(x.id);
   return { feats, color: () => '#ece8df', overlays: [], disputed: false, noLabels: true,
+    // submarine cables are routed around the 1:50m land: the coarser country shapes are kept inside it
+    ...(st.mode === 'internet' ? { landOnly: true, border: innerBorders(feats) } : {}),
     lang: { areas, ...(T.paint ? { land: store.coarse?.land, density: st.density } : {}), flows: act.flows.map(f => ({ ...f, name: f.n[st.langInfo.col] || f.n[0], label: f.grow != null || f.g != null && st.year - f.a > 2 ? '' : f.n[st.langInfo.col] || f.n[0] })), cableW: st.cableW ?? 1, cableStyle: st.cableStyle || 'shade',
       schematic: st.projection === 'schematic' && st.mode === 'internet' ? (T.cableList ||= T.flows.filter(f => f.g != null && PIPED.has(f.f))) : null,
       lands: st.projection === 'schematic' ? landings(T) : null, countryOf: st.projection === 'schematic' ? countryResolver(feats, st) : null, col: st.langInfo.col, showBU: st.cableBU !== false },

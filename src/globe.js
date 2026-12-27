@@ -23,6 +23,8 @@ import { EMPH } from './emph.js';
 import { BASEMAPS } from './styles.js';
 import { labelItems, placeLabels } from './labels.js';
 // the water and power modes (main.js WATER): today's plain map, no countries drawn or named
+// the internet mode: the coarse country shapes would run out over the sea and the cables; the 1:50m land shows instead
+const hideFill = st => isWaterMode(st.mode) || st.mode === 'internet' && st.basemap !== 'satellite';
 const isWaterMode = m => m === 'reservoir' || /water$/.test(m);
 
 setWorkerUrl(workerUrl);
@@ -411,7 +413,7 @@ export class GlobeMap {
     if (m.getSource('trans')) m.removeSource('trans');
   }
 
-  fillAlpha() { const st = this.app.state; return Math.min(1, BASEMAPS[st.basemap].polityAlpha * st.density / 0.85) * (isWaterMode(st.mode) ? 0 : 1); }
+  fillAlpha() { const st = this.app.state; return Math.min(1, BASEMAPS[st.basemap].polityAlpha * st.density / 0.85) * (hideFill(st) ? 0 : 1); }
 
   // diagonal-stripe image for a secondary controller; returns the image-name suffix
   stripe(color) {
@@ -434,7 +436,7 @@ export class GlobeMap {
     m.setPaintProperty('ocean', 'background-color', S.ocean);
     m.setPaintProperty('land', 'fill-color', S.land);
     m.setPaintProperty('lakes', 'fill-color', S.lake);
-    const alpha = Math.min(1, S.polityAlpha * st.density / 0.85) * (isWaterMode(st.mode) ? 0 : 1);
+    const alpha = Math.min(1, S.polityAlpha * st.density / 0.85) * (hideFill(st) ? 0 : 1);
     for (const x of ['', '2']) m.setPaintProperty('polity-fill' + x, 'fill-opacity', SHOWN(alpha));
     m.setPaintProperty('polity-stripe', 'fill-opacity', alpha);
     m.setPaintProperty('disputed-owner', 'fill-opacity', alpha);

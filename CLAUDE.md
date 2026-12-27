@@ -117,6 +117,11 @@ CountryHistory/
   - **1946 年後現代國家優先**（`build.py` 2e）：舊帝國在獨立後仍蓋在新國家上的形狀（法國蓋阿爾及利亞、英國蓋阿曼）一律移除；`overrides/qid.tsv` 修正 Cliopatria 的錯誤 QID（南韓、南越）。`qa.py` 列出重疊的政權組合。
   - 區域模式的世界底層（灰色 context）：去掉落在區域上的碎片，並裁到陸地內。台灣「統治範圍／行政區劃」改為可同時勾選。
   - **日本模式**（`data-pipeline/japan/`：units.py、gen.py 產生 divisions／admin／region.json；control.tsv 等手寫）與 **俄羅斯模式**（`data-pipeline/russia/`，同樣結構）。新增的區域模式：在 `src/modes.js` 的 UNIT_FILES、LAYERED，`src/main.js` 的 MODES、REGION_VIEW、REGION_TICKS、REGION_RUN，及 i18n 的 modes 加上名稱。
+- **海纜路線**（`data-pipeline/cables/`）：
+  - 所有海纜（含歷史電報與同軸海纜、各地區的 infra 海纜）都必須列在 `cables.tsv`，由 `build-cables.mjs` 計算避開 1:50m 陸地的路線，不在 `flows.tsv`／`infra.tsv` 手畫。只重算部分海纜用 `--only id,id`。
+  - `build-cables.mjs --check` 在下列情況以錯誤結束：穿越陸地、海上斷端、未列入 `cables.tsv`。登陸站周圍只豁免與該站相連的陸地。分支以 `@經度,緯度=id` 或站點欄 `=id` 接到主幹；主幹未畫出時寫 `=?`。
+  - 完整重建後，`build_theme.mjs internet` 會改動 `internet.json` 的維基百科欄位；提交前只保留海纜幾何的變更。
+  - 網際網路模式把國家形狀裁到 1:50m 陸地內，國界只畫國與國之間的線（`data.js` 的 `innerBorders`），因為國家形狀的海岸較粗略，會蓋到海纜旁的海面。3D 地球在該模式不填國家色（衛星底圖除外）。
 - **語言欄位順序**：網站資料的多語陣列一律是 `LANGS.col` 順序 `[en, zh-Hant, zh-Hans, ja]`；`worldEvents.gen.js` 例外（`[zh-Hant, zh-Hans, en, ja]`，由 `main.js` 轉換）。
 - **國家說明不連外**：使用者選擇只用離線資料＋連結，不在執行時抓維基百科摘要。維基百科連結有 Wikidata ID 時經 `Special:GoToLinkedPage`，否則用標題搜尋。
 

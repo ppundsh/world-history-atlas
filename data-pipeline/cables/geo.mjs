@@ -49,13 +49,25 @@ export function nearLand(lon, lat, r) {
 }
 export const distDeg = (a, b) => deg(geoDistance(a, b));
 
+// Is the land at p part of the shore a landing station s = [lon, lat, r] stands on: within r degrees, and with nothing
+// but land on the straight way to the station? An island or a cape near the station is not, so a line may not run
+// over it. (A station at sea on this map — a small island, or a coast drawn a little off — has only its own 0.04°.)
+// s[3]: any land within r counts, for a station that open water cannot be reached from otherwise.
+export function ashore(p, s) {
+  if (Math.abs(p[1] - s[1]) > s[2]) return false;
+  const d = distDeg(p, s); if (d >= s[2]) return false;
+  if (s[3] || d < 0.04) return true;
+  let dx = s[0] - p[0]; if (dx > 180) dx -= 360; else if (dx < -180) dx += 360;
+  const n = Math.ceil(d / 0.01);
+  for (let i = 1; i < n; i++) { const f = i / n; if (d * (1 - f) < 0.04) break; if (!onLand(p[0] + dx * f, p[1] + (s[1] - p[1]) * f)) return false; }
+  return true;
+}
 // points of the great circle a→b every ~0.01°, leaving out those within `skip` degrees of the given ends
 export function landHits(a, b, skip = [], buf = 0) {
   const d = distDeg(a, b), n = Math.max(2, Math.ceil(d / 0.01)), f = geoInterpolate(a, b), out = [];
   for (let i = 1; i < n; i++) {
     const p = f(i / n);
-    if (skip.some(s => distDeg(p, s) < s[2])) continue;
-    if (nearLand(p[0], p[1], buf)) out.push(p);
+    if (nearLand(p[0], p[1], buf) && !skip.some(s => ashore(p, s))) out.push(p);
   }
   return out;
 }
@@ -65,9 +77,8 @@ export function crosses(a, b, skip = [], buf = 0) {
   for (let i = 1; i < n; i++) {
     const p = f(i / n);
     let b = buf;
-    for (const s of skip) if (Math.abs(p[1] - s[1]) < s[2] + 0.5) { const d = distDeg(p, s); if (d < s[2]) { b = -1; break; } if (d < s[2] + 0.4) b = 0; }
-    if (b < 0) continue;                         // ashore at a landing station
-    if (nearLand(p[0], p[1], b)) return true;     // no clearance asked for near a landing (harbours, inlets)
+    for (const s of skip) if (Math.abs(p[1] - s[1]) < s[2] + 0.5) { const d = distDeg(p, s); if (d < s[2] + 0.4) { b = 0; break; } }      // no clearance asked for near a landing (harbours, inlets)
+    if (nearLand(p[0], p[1], b) && !skip.some(s => ashore(p, s))) return true;
   }
   return false;
 }
@@ -122,12 +133,18 @@ export function shoreGap(p) {
   }
   throw new Error(`no sea within 0.9° of ${p}`);
 }
+// Returns the line and the two stations as [lon, lat, r(, loose)] for crosses/taut/simplify.
 export function seaRoute(a, b, step = 0.05) {
   const na = shoreGap(a), nb = shoreGap(b);
-  const tries = [[0.1, 1], [0.04, 1], [0, 1], [0, 2], [0, 3]];      // land buffer, × how far the stations may be from open water
-  for (const [buf, f] of tries) { try { return { line: seaRouteBuf(a, b, step, na * f, nb * f, buf), buf, na: na * f, nb: nb * f }; } catch (e) { if (f === 3) throw e; } }
+  // [clearance from land, × how far the stations may be from open water, any land near a station counts as ashore]
+  const tries = [[0.1, 1], [0.04, 1], [0, 1], [0, 2], [0, 3], [0, 1, 1], [0, 2, 1], [0, 3, 1]];
+  for (const [buf, f, loose] of tries) {
+    const A = [a[0], a[1], na * f, loose], B = [b[0], b[1], nb * f, loose];
+    try { return { line: seaRouteBuf(a, b, step, A, B, buf), buf, A, B }; } catch (e) { if (loose && f === 3) throw e; }
+  }
 }
-function seaRouteBuf(a, b, step, na, nb, buf) {
+function seaRouteBuf(a, b, step, SA, SB, buf) {
+  const na = SA[2], nb = SB[2];
   let bx = b[0]; if (bx - a[0] > 180) bx -= 360; else if (a[0] - bx > 180) bx += 360;
   const B = [bx, b[1]];
   const key = (i, j) => (i + 20000) * 20000 + (j + 5000);
@@ -135,13 +152,19 @@ function seaRouteBuf(a, b, step, na, nb, buf) {
   const s = [ci(a[0]), ci(a[1])], g = [ci(B[0]), ci(B[1])];
   const sea = (i, j) => { const p = pt(i, j); if (Math.abs(p[1]) > 85) return false;
     const da = Math.hypot(p[0] - a[0], p[1] - a[1]), db = Math.hypot(p[0] - B[0], p[1] - B[1]);
-    if (da < na || db < nb) return true;
-    return !nearLand(p[0], p[1], da < na + 0.4 || db < nb + 0.4 ? 0 : buf); };
+    if (!nearLand(p[0], p[1], da < na + 0.4 || db < nb + 0.4 ? 0 : buf)) return true;
+    return da < 3 * na && ashore(p, SA) || db < 3 * nb && ashore(p, SB); };
   const edgeSea = (i, j, ni, nj) => { const p = pt(i, j), q = pt(ni, nj);
-    for (const f of [0.25, 0.5, 0.75]) { const x = p[0] + (q[0] - p[0]) * f, y = p[1] + (q[1] - p[1]) * f;
-      if (Math.hypot(x - a[0], y - a[1]) < na || Math.hypot(x - B[0], y - B[1]) < nb) continue;
-      if (onLand(x, y)) return false; }
+    const n = Math.ceil(step * (i !== ni && j !== nj ? 1.42 : 1) / 0.01);
+    for (let k = 1; k < n; k++) { const f = k / n, r = [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+      if (onLand(r[0], r[1]) && !ashore(r, SA) && !ashore(r, SB)) return false; }
     return true; };
+  // an end shut in by land would only be found out after searching a whole ocean from the other one
+  const shut = ([i0, j0]) => { const seen = new Set([key(i0, j0)]), q = [[i0, j0]];
+    for (let k = 0; k < q.length; k++) { if (q.length > 4000) return false;
+      const [i, j] = q[k]; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const K = key(i + di, j + dj); if (seen.has(K) || !sea(i + di, j + dj) || !edgeSea(i, j, i + di, j + dj)) continue; seen.add(K); q.push([i + di, j + dj]); } }
+    return !seen.has(key(...s)) || !seen.has(key(...g)); };
+  if (shut(s) || shut(g)) throw new Error(`seaRoute: no way by sea from ${a} to ${b}`);
   const h = (i, j) => { const p = pt(i, j); return Math.hypot((p[0] - B[0]) * Math.cos(p[1] * Math.PI / 180), p[1] - B[1]); };
   const open = new Heap(), gs = new Map(), from = new Map(), closed = new Set();
   gs.set(key(...s), 0); open.push([h(...s), s[0], s[1]]);

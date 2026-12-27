@@ -3,7 +3,8 @@
 # 來源 tg:<id>：TeleGeography Submarine Cable Map 2022-11-11 版的路線（CC BY-NC-SA 3.0；該公司公開 repo 的最後版本，由 Software Heritage 存檔，見 archive.mjs），
 #   由 fetch-cables.mjs 下載；路線兩端即其登陸站。<id> 是該版本的代號。不從 www.submarinecablemap.com 讀取任何資料。
 # 來源 route：該版本沒有的海纜（歷史或已退役的，以及 2022-11 之後才公布的），以及網際網路模式的陸上電纜，列出實際登陸站（經度,緯度），站與站之間由程式在海上找路（不穿越陸地）；
-#   「@經度,緯度」為海上的示意點（例如推估的分歧點），路線經過該點，但不列為登陸站。
+#   「@經度,緯度」為海上的示意點（例如推估的分歧點），路線經過該點，但不列為登陸站；「@經度,緯度=id」接到網際網路模式中該條海纜上離該點最近的位置，「=?」表示所接的主幹未畫出。
+#   「tg:甲+乙」把乙一起畫出（甲的一端接在乙上時）。來源為 tg 時，登陸站欄可填「=id」，海纜在海上的端點會接到該條海纜。所有海纜都必須列在本檔，否則 --check 會回報。
 #   「 ~ 」表示該段為陸上電報線（例如亞歷山卓經陸路到蘇伊士），「;」分隔分支。登陸站依維基百科與各電纜史料（atlantic-cable.com 等）。
 # 裁切：一般留空（整條畫出）。地區模式原本只畫國境附近一段，但縮小地圖時電纜會在海上突然斷掉，現已全部改畫整條；欄位保留給特殊需要。
 #   以「!」開頭（可列多個範圍，空白分隔）則相反：碰到範圍的區段不畫，其登陸站也不列，用於尚未啟用的區段。
@@ -158,15 +159,15 @@ internet/oeg	route	58.004,23.680 @56.42,25.10 ~ 55.308,25.269		OEG：巴爾卡�
 internet/airraq	route	-158.460,59.040 -161.818,59.012 @-162.25,59.1 @-162.45,59.4 @-162.45,59.8 @-162.2,60.05 -162.045,60.211 ~ -161.760,60.790		AIRRAQ 第一期：迪林漢—普拉蒂納姆—伊克，再經陸上到貝瑟爾。昆哈加克等第二期未完成，不畫；座標為城鎮或海灘位置，站與站之間為推估
 internet/smap	route	115.760,-31.936 138.509,-34.945 144.313,-38.327 151.257,-33.950		SMAP：伯斯 City Beach—阿得雷德 West Beach—托基—雪梨 Maroubra，2026-06-25 啟用；座標為城鎮或海灘位置，站與站之間為推估
 internet/emcs	route	173.152,1.361 166.916,-0.547 163.009,5.326 158.209,6.964		EMCS：塔拉瓦—諾魯—科斯雷—波納佩；座標為城鎮或海灘位置，站與站之間為推估
-internet/tuivavau	route	-173.984,-18.648 @-176.3,-18.2		內亞富—Hawaiki 主幹，2026-05-26 啟用；分歧點位置未公布，取 Hawaiki 主幹的最近處，為推估
-internet/tlssc	route	125.540,-8.550 @127.6,-11.53		帝利 Bebonuk—西北海纜（NWCS）主幹，2026-07-28 商轉；分歧點位置未公布，依全長 607 公里與主幹位置推估
+internet/tuivavau	route	-173.984,-18.648 @-176.3,-18.2=hawaiki		內亞富—Hawaiki 主幹，2026-05-26 啟用；分歧點位置未公布，取 Hawaiki 主幹的最近處，為推估
+internet/tlssc	route	125.540,-8.550 @127.6,-11.53=nwcs		帝利 Bebonuk—西北海纜（NWCS）主幹，2026-07-28 商轉；分歧點位置未公布，依全長 607 公里與主幹位置推估
 internet/au_aleutian	route	-152.395,57.794 @-153.9,57.992 @-155.475,57.33 @-157.95,56.415 @-157.956,56.067 @-158.85,55.59 @-160.2,55.25 @-161.55,55.0 @-162.562,54.72 @-164.25,54.298 -166.533,53.885		AU-Aleutian 主幹，2022-12-21 在烏納拉斯卡啟用；走向參考 TeleGeography 2022-11-11 版。冷灣、福爾斯帕斯、奇格尼克潟湖等未啟用的分支不畫
-internet/au_aleutian2	route	-160.496,55.342 @-160.2,55.25;-162.304,55.049 @-162.562,54.72;-165.773,54.136 @-165.9,54.25		AU-Aleutian 分支：沙點 2023 年、金灣與阿庫坦 2024 年啟用（https://gci.com/aleutians），合為一列以 2024 年計；分歧點為推估
-internet/au_aleutian3	route	-158.409,56.295 @-157.95,56.415;-153.986,57.537 @-153.9,57.992		AU-Aleutian 分支：奇格尼克灣與拉森灣 2025 年啟用（https://gci.com/aleutians）；分歧點為推估
+internet/au_aleutian2	route	-160.496,55.342 @-160.2,55.25=au_aleutian;-162.304,55.049 @-162.562,54.72=au_aleutian;-165.773,54.136 @-165.9,54.25=au_aleutian		AU-Aleutian 分支：沙點 2023 年、金灣與阿庫坦 2024 年啟用（https://gci.com/aleutians），合為一列以 2024 年計；分歧點為推估
+internet/au_aleutian3	route	-158.409,56.295 @-157.95,56.415=au_aleutian;-153.986,57.537 @-153.9,57.992=au_aleutian		AU-Aleutian 分支：奇格尼克灣與拉森灣 2025 年啟用（https://gci.com/aleutians）；分歧點為推估
 internet/eaufon	tg:eastern-arctic-undersea-fibre-optic-network-eaufon		!-79.3,60.1,-70,63	EAUFON 第一期：奇薩西比—普維尼圖克，2022-06 完成
 internet/eaufon2	route	-77.269,60.037 -78.144,60.818 -77.917,62.417 -75.647,62.201		EAUFON 第二期：阿庫利維克、伊武吉維克、薩魯伊特，2024-02-12 宣布接通（https://nunatsiaq.com/stories/article/nunaviks-hudson-coast-communities-get-fibre-optic-connection/）；站與站之間為推估。康吉克蘇瓦格以東的第三期未建，不畫
 internet/n0r5ke_viking	tg:n0r5ke-viking			N0r5ke Viking：卑爾根—特隆赫姆，2022-12-15 啟用
-internet/djsc	tg:darwin-jakarta-singapore-cable-djsc			DJSC：達爾文—黑德蘭港與澳洲—新加坡海纜相接的區段，2023 年啟用
+internet/djsc	tg:darwin-jakarta-singapore-cable-djsc	=asc		DJSC：達爾文—黑德蘭港與澳洲—新加坡海纜相接的區段，2023 年啟用
 internet/ionian	tg:ionian			Ionian：克羅托內—普雷韋扎
 internet/iris	tg:iris			IRIS，2023-03-01 啟用
 internet/trans_adriatic	tg:trans-adriatic-express			Trans Adriatic Express，2023-10 啟用
@@ -186,7 +187,7 @@ internet/sigmar	tg:singapore-myanmar-sigmar			SIGMAR（UMO），2023-09 啟用
 internet/saudi_vision	tg:saudi-vision			Saudi Vision，2024-01 宣布營運
 internet/iax	tg:india-asia-xpress-iax		!101.4,2.7,101.5,2.8 100,6.5,100.2,6.7 73.4,4.1,73.7,4.3	IAX，2025-05 斯里蘭卡段啟用；摩立、沙敦與馬爾地夫分支未查到啟用，不畫
 internet/natitua_sud	tg:natitua-sud			Natitua Sud，2023 年啟用（維基百科）
-internet/norfest	route	5.649,59.115 5.989,58.424 6.787,58.064 7.995,58.144 8.864,58.500 10.016,59.081 10.660,59.415 10.629,59.663 10.750,59.912;@10.40,58.95 @11.00,58.95		Norfest：登陸地依承造商 Cecon 2023-09 的國家公園許可申請書；瑞典端只載明西約塔蘭省，以示意線表示；座標為城鎮位置，站與站之間為推估
+internet/norfest	route	5.649,59.115 5.989,58.424 6.787,58.064 7.995,58.144 8.864,58.500 10.016,59.081 @10.40,58.95 10.660,59.415 10.629,59.663 10.750,59.912;@10.40,58.95 @11.00,58.95		Norfest：登陸地依承造商 Cecon 2023-09 的國家公園許可申請書；瑞典端只載明西約塔蘭省，以示意線表示；座標為城鎮位置，站與站之間為推估
 internet/tko_connect	route	114.247,22.262 114.268,22.283		TKO Connect：柴灣 MEGA-i—將軍澳 MEGA Plus；座標為城鎮或海灘位置，站與站之間為推估
 internet/fair_isle	route	-1.287,59.860 -1.631,59.533		昔德蘭—奧克尼海纜的費爾島分支，2023 年底啟用；往奧克尼的主幹未查到啟用，不畫；座標為城鎮或海灘位置，站與站之間為推估
 internet/coral_bridge	route	34.895,29.493 35.005,29.527		Coral Bridge：塔巴—亞喀巴，2025-08-21 啟用；座標為城鎮或海灘位置，站與站之間為推估
@@ -195,7 +196,7 @@ internet/rising8	route	107.121,-5.981 104.133,1.173		Rising 8：丹絨帕基斯�
 internet/pukpuk1	route	140.669,-2.592 141.300,-2.690		Puk-Puk 1：查亞普拉—瓦尼莫，2026-05-08 啟用；瓦尼莫以東接既有的 Kumul 國內海纜，不重複畫；站與站之間為推估
 internet/north_shore	route	-66.379,50.211 -66.485,49.126		北岸海纜：七島—聖安娜德蒙，2026-02-05 啟用；座標為城鎮或海灘位置，站與站之間為推估
 internet/tam1	route	-80.394,27.638 -64.890,17.760;-64.890,17.760 -66.083,18.453;-64.890,17.760 @-75.5,13.5 -74.780,10.940;@-75.5,13.5 @-79.5,11.2 -79.754,9.438;@-79.5,11.2 -83.038,9.989		TAM-1：只有南段於 2026-12 啟用；北段（墨西哥、瓜地馬拉、宏都拉斯）不畫。登陸地依 BNamericas 報導，哥斯大黎加、哥倫比亞與巴拿馬分支的分歧點及波多黎各、巴拿馬的登陸位置為推估
-internet/vaka	route	179.198,-8.520 @174.96,-13.04		富納富提—谷歌 Bulikula 主幹，2025-10-24 啟用；分歧點位置未公布，依支線長 688 公里推估，為示意線。Bulikula 本身未查到啟用，不畫
+internet/vaka	route	179.198,-8.520 @174.96,-13.04=?		富納富提—谷歌 Bulikula 主幹，2025-10-24 啟用；分歧點位置未公布，依支線長 688 公里推估，為示意線。Bulikula 本身未查到啟用，不畫
 internet/chukotka	route	158.650,53.017 177.502,64.727 177.691,64.742		彼得羅巴甫洛夫斯克—阿納德爾—烏戈爾尼科皮，2022-12 啟用；座標為城鎮位置，站與站之間為推估
 internet/matsu4	route	121.408,25.186 120.507,26.377 119.943,26.160 119.936,25.977		台馬四號，2026-09-18 啟用；與台灣模式的路線相同，本島端取淡水沙崙，為推定
 internet/us_transcon	route	-74.0,40.71 ~ -87.63,41.88 ~ -95.94,41.26 ~ -99.0,40.64 ~ -102.26,40.99 ~ -104.55,42.21 ~ -108.9,42.37 ~ -110.38,41.32 ~ -111.89,40.76 ~ -119.27,39.29 ~ -119.77,39.16 ~ -121.49,38.58 ~ -122.42,37.77		陸上線：紐約—芝加哥—奧馬哈—卡尼堡—朱爾斯堡—拉勒米堡—南山口—布里傑堡—鹽湖城—丘吉爾堡—卡森城—沙加緬度—舊金山（沿奧勒岡、加州小徑）
@@ -209,5 +210,38 @@ philippines/ph_hk1880	route	120.0,16.4 114.17,22.28		香港—玻里瑙電報電
 philippines/ph_pacific1903	route	120.96,14.58 144.75,13.47		太平洋商業電纜（馬尼拉—關島段，1903）
 philippines/tg_sjc	tg:southeast-asia-japan-cable-sjc			SJC 海纜
 philippines/tg_eac_c2c	tg:eac-c2c			EAC-C2C 海纜
-philippines/tg_tgn_ia	tg:tata-tgn-intra-asia-tgn-ia			TGN-IA 海纜
+philippines/tg_tgn_ia	tg:tata-tgn-intra-asia-tgn-ia+tata-tgn-pacific			TGN-IA 海纜
 philippines/tg_sea_us	tg:sea-us			SEA-US 海纜
+internet/tat2	route	-53.97,48.16 -4.37,47.8		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tat3	route	-74.3,39.6 -4.56,50.78		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tat4	route	-74.3,39.6 -4.37,47.8		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tat5	route	-71.6,41.37 -6.1,36.28		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tat6	route	-71.6,41.37 -4.37,47.8		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tat7	route	-74.3,39.6 -4.56,50.78		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/cantat1	route	-53.97,48.16 -5.47,56.41		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/cantat2	route	-63.57,44.65 -4.56,50.78		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tat9	route	-74.3,39.6 -63.57,44.65 -6.1,36.28 -4.37,47.8 -4.56,50.78		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tat10	route	-74.3,39.6 4.4,52.2 7.2,53.6		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tat11	route	-74.3,39.6 -4.37,47.8		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tat1213	route	-71.6,41.37 -4.56,50.78 -4.37,47.8		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/cantat3	route	-63.57,44.65 -20.2,63.6 -6.8,62.0 -4.56,50.78 8.2,55.7 7.2,53.6		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/ptat1	route	-74.3,39.6 -64.75,32.3 -8.6,51.6 -4.56,50.78		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/gemini	route	-71.6,41.38 -4.16,51.55 -5.65,50.04 -74.05,40.12		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/columbus3	route	-80.15,26.0 -25.67,37.74 -9.33,38.68 -6.1,36.28 12.59,37.65		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/ac2	route	-72.94,40.75 -4.55,50.83		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/hibernia	route	-70.95,42.47 -63.57,44.65 -6.26,53.35 -3.0,53.65		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tgnatl	route	-74.07,40.15 -2.98,51.22		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/greenland	route	-53.95,48.17 @-53.2,48.2 -51.7,64.18 -20.2,63.6		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/hibexp	route	-63.57,44.65 -8.47,51.9 -3.01,51.29		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/aec1	route	-72.87,40.8 -9.22,54.2		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/atl1873	route	-10.35,51.89 -53.37,47.88		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tw_tamsui	route	121.44,25.17 119.75,26.25		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tw_penghu	route	120.16,23.0 119.57,23.57		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tw_nagasaki	route	121.44,25.17 129.87,32.75		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/ccc1884	route	-10.17,51.83 -60.99,45.33		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/dat1900	route	7.2,53.37 -28.63,38.53 -73.98,40.57		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/tpc5	route	139.26,35.3 144.8,13.5 -158.2,21.45 -124.41,43.12 -120.66,35.28		登陸站依 flows.tsv；站與站之間為推估的海上路線
+internet/asc	tg:australia-singapore-cable-asc			澳洲—新加坡海纜（ASC），2018 年啟用；DJSC 接在這條海纜上
+internet/nwcs	tg:north-west-cable-system			西北海纜（NWCS），2016 年啟用；TLSSC 接在這條海纜上
+qing/cn_shanghai_nagasaki	route	121.49,31.38 129.87,32.75		Woosung (Shanghai) – Nagasaki
+taiwan/cb_nacs	tg:flag-north-asia-loopreach-north-asia-loop			FNAL／RNAL 海纜

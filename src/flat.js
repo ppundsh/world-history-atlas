@@ -657,11 +657,13 @@ export class FlatMap {
   drawFills(g, feats, F) {
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, g.canvas.width, g.canvas.height);
     this.each(g, () => {
+      if (F.landOnly && this.base?.land) { g.save(); g.clip(this.P2(this.base.land)); }
       for (const f of feats) {
         const p = this.P2(f);
         g.fillStyle = F.color(f.properties.p); g.fill(p);
         if (f.properties.s != null) { g.fillStyle = this.stripes(F.color(f.properties.s)); g.fill(p); }
       }
+      if (F.landOnly && this.base?.land) g.restore();
     }, g.canvas.width / this.W);
   }
 
@@ -857,13 +859,15 @@ export class FlatMap {
       if (st.borders && !isWaterMode(st.mode) && !schem) {   // the reservoir mode: the plain base map only
         const bw = lw(S.borderW * Math.min(2, 0.8 + this.view.k * 0.1), a);
         ctx.strokeStyle = S.border; ctx.lineWidth = bw;
-        if (prog != null && this.trans?.prevFeats) {
+        if (prog != null && this.trans?.prevFeats && !F.landOnly) {
           ctx.globalAlpha = 1 - prog; for (const f of this.trans.prevFeats) ctx.stroke(this.P2(f));
           ctx.globalAlpha = prog;
         }
         // the country modes: the lines between different powers (areas that differ only in a nominal second power
         // are told apart by their hatching); elsewhere each area's outline
+        if (F.landOnly && this.base?.land) ctx.save(), ctx.clip(this.P2(this.base.land));
         if (F.border) ctx.stroke(this.P2(F.border)); else for (const f of feats) ctx.stroke(this.P2(f));
+        if (F.landOnly && this.base?.land) ctx.restore();
         ctx.globalAlpha = 1;
       }
       // both layers: control areas as a ribbon inside their edge (clip to the area, stroke twice the width)

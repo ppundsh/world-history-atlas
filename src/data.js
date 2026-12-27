@@ -133,6 +133,41 @@ export function featuresFor(year) {
   return fc.filter(f => f.properties.a <= year && year <= f.properties.b);
 }
 
+// is this point well inland? From a picture of the land on a 0.1° grid with a wide coast line drawn over it
+let inlandOf = null;
+function inland(lon, lat) {
+  if (inlandOf?.land !== store.base.land) {
+    const W = 3600, H = 1800, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d', { willReadFrequently: true }), path = new Path2D();
+    for (const f of store.base.land.features) { const m = f.geometry; if (!m) continue;
+      for (const poly of m.type === 'Polygon' ? [m.coordinates] : m.coordinates) for (const r of poly) { r.forEach((p, i) => path[i ? 'lineTo' : 'moveTo']((p[0] + 180) * 10, (90 - p[1]) * 10)); path.closePath(); } }
+    g.fillStyle = g.strokeStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.fill(path, 'evenodd'); g.lineWidth = 8; g.stroke(path);
+    const d = g.getImageData(0, 0, W, H).data, px = new Uint8Array(W * H); for (let i = 0; i < px.length; i++) px[i] = d[i * 4] > 127 ? 1 : 0;
+    inlandOf = { land: store.base.land, px };
+  }
+  return inlandOf.px[Math.max(0, Math.min(1799, Math.floor((90 - lat) * 10))) * 3600 + Math.max(0, Math.min(3599, Math.floor((lon + 180) * 10)))] === 1;
+}
+// the lines between different polities, without their coasts: the polities' own shapes are coarser than the 1:50m land
+// and run out over the sea, which a mode that draws submarine cables must not show (feats: from featuresFor).
+// Lines that two polities share are kept, and so are those of one alone (neighbours whose shapes do not quite meet)
+// where they run well inland.
+let innerLast = null;
+export function innerBorders(feats) {
+  if (innerLast && innerLast.land === store.base.land && innerLast.feats.length === feats.length && feats.every((f, i) => f === innerLast.feats[i])) return innerLast.line;
+  const key = p => p[0].toFixed(4) + ',' + p[1].toFixed(4), segs = new Map();
+  const rings = f => { const g = f.geometry; return !g ? [] : g.type === 'Polygon' ? g.coordinates : g.type === 'MultiPolygon' ? g.coordinates.flat() : []; };
+  const each = (f, fn) => { for (const r of rings(f)) { let a = key(r[0]); for (let i = 1; i < r.length; i++) { const b = key(r[i]); fn(a < b ? a + '|' + b : b + '|' + a, r[i - 1], r[i]); a = b; } fn(null); } };
+  for (const f of feats) each(f, k => { if (!k) return; const p = segs.get(k); if (p === undefined) segs.set(k, f.properties.p); else if (p !== f.properties.p) segs.set(k, true); });
+  const out = [];
+  for (const f of feats) { let cur = null;
+    each(f, (k, a, b) => {
+      if (k && (segs.get(k) === true || segs.get(k) !== false && inland((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))) { segs.set(k, false); if (cur) cur.push(b); else out.push(cur = [a, b]); } else cur = null;
+    }); }
+  const line = { type: 'MultiLineString', coordinates: out };
+  innerLast = { feats, line, land: store.base.land };
+  return line;
+}
+
 export function countFor(year) {
   const m = store.meta;
   return m.counts[Math.max(0, Math.min(m.counts.length - 1, year - m.from))];

@@ -5,20 +5,26 @@
 //            modes, local excerpts).
 //   route    a historical, retired or newer cable that the archived map does not have: the listed landing stations, joined
 //            by the shortest way at sea (never across land); " ~ " marks an overland leg, "@lon,lat" a point at sea
-//            that is not a station (an estimated branching unit).
+//            that is not a station (an estimated branching unit), "@lon,lat=id" the point nearest to it on the
+//            internet mode's cable <id>, which the branch joins. For tg: the stations column may hold "=id": the
+//            cable's ends at sea are joined to that cable.
 // Writes the geometry into data-pipeline/<region>/infra.tsv and data-pipeline/internet/flows.tsv, then checks that
 // no cable crosses land (Natural Earth 1:50m, as drawn by the site) except where it comes ashore.
-//   node data-pipeline/cables/build-cables.mjs [--check]     (--check: only report)
+// It also reports submarine cables missing from cables.tsv and ends at sea that touch no other cable.
+//   node data-pipeline/cables/build-cables.mjs [--check] [--only id,id]     (--check: only report)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { crosses, seaRoute, taut, simplify, distDeg, shoreGap, onLand } from './geo.mjs';
+import os from 'node:os';
+import { Worker, isMainThread, parentPort } from 'node:worker_threads';
+import { crosses, seaRoute, taut, simplify, distDeg, shoreGap, onLand, nearLand } from './geo.mjs';
 
 const DP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
 const TOL = 0.02, SHORE = 0.12;           // simplification tolerance; how far from a landing the line may be over land
-const spec = fs.readFileSync(path.join(DP, 'cables', 'cables.tsv'), 'utf8').split('\n')
+const only = process.argv.indexOf('--only'), ONLY = only > 0 ? new Set(process.argv[only + 1].split(',')) : null;
+const allSpec = fs.readFileSync(path.join(DP, 'cables', 'cables.tsv'), 'utf8').split(/\r?\n/)
   .filter(l => l.trim() && !l.startsWith('#')).map(l => { const [target, source, stops = '', clip = '', note = ''] = l.split('\t'); return { target, source, stops, clip, note }; });
 
 const tgFile = path.join(DP, 'sources', 'cables', 'archive', 'cable', 'cable-geo.json');
@@ -28,7 +34,7 @@ if (fs.existsSync(tgFile)) for (const f of JSON.parse(fs.readFileSync(tgFile, 'u
   const parts = f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates;
   TG.set(id, (TG.get(id) || []).concat(parts));
 }
-const P = s => s.replace('@', '').split(',').map(Number);     // "@lon,lat": a point at sea, not a station
+const P = s => s.replace('@', '').replace(/=.*/, '').split(',').map(Number);     // "@lon,lat": a point at sea, not a station
 const fmt = p => `${+p[0].toFixed(3)},${+p[1].toFixed(3)}`;
 const norm = x => ((x + 180) % 360 + 360) % 360 - 180;
 
@@ -41,9 +47,8 @@ function fromStops(stops) {
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i], skip = [[...a, SHORE], [...b, SHORE]];
       if (land[i - 1] || !crosses(a, b, skip)) { line.push(b); continue; }
-      const { line: r, buf, na, nb } = seaRoute(a, b);
-      const sk = [[...a, Math.max(SHORE, na)], [...b, Math.max(SHORE, nb)]];
-      line = line.concat(taut(r, sk, buf).slice(1));
+      const r = seaRoute(a, b);
+      line = line.concat(taut(r.line, [r.A, r.B], r.buf).slice(1));
     }
     return line.map(p => [norm(p[0]), p[1]]);
   });
@@ -99,7 +104,8 @@ function mergeParts(parts) {
   return lines;
 }
 function fromTG(id, clip) {
-  let raw = TG.get(id); if (!raw) return null;
+  if (!id.split('+').every(x => TG.has(x))) return null;
+  let raw = id.split('+').flatMap(x => TG.get(x));      // "a+b": a cable and the one it ends on
   if (clip.startsWith('!')) {                     // sections not in service: the pieces that touch these boxes are left out
     const boxes = clip.slice(1).split(/\s+/).map(P);
     raw = raw.filter(l => !l.some(p => boxes.some(b => p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3])));
@@ -123,7 +129,7 @@ function fromTG(id, clip) {
       if (!crosses(a, b, skip)) { out.push(b); continue; }
       let way = null;
       try {
-        const r = seaRoute(a, b), sk = skip.concat([[...a, r.na], [...b, r.nb]]);
+        const r = seaRoute(a, b), sk = skip.concat([r.A, r.B]);
         way = taut(r.line, sk, r.buf);
         let L = 0; for (let k = 1; k < way.length; k++) L += distDeg(way[k - 1], way[k]);
         if (L > 3 * distDeg(a, b) + 2) way = null;
@@ -142,6 +148,16 @@ function fromTG(id, clip) {
 // A branch leaves the trunk at a branching unit somewhere along it; once the trunk has been rerouted at sea and
 // simplified, the branch's sea end no longer sits on it and the branch floated loose. Each end at sea is joined
 // to the nearest point of another part of the same cable (within 1°).
+function nearestOn(p, lines) {
+  let best = null, bd = Infinity;
+  for (const l of lines) for (let k = 1; k < l.length; k++) {
+    const a = l[k - 1], b = l[k], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy; if (Math.abs(dx) > 180) continue;
+    const t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)) : 0;
+    const q = [a[0] + t * dx, a[1] + t * dy], d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (d < bd) { bd = d; best = q; }
+  }
+  return { q: best, d: bd };
+}
 function attachBranches(parts) {
   if (parts.length < 2) return parts;
   const near = (p, skipI) => {
@@ -154,27 +170,79 @@ function attachBranches(parts) {
     } });
     return bd > 1e-4 ? best : null;
   };
+  // joined straight, or round the land in between
+  const link = (p, q) => {
+    if (!crosses(p, q)) return [q];
+    try { const r = seaRoute(p, q); return taut(r.line, [r.A, r.B], r.buf).slice(1); } catch { return [q]; }
+  };
   return parts.map((l, i) => {
-    const out = l.slice();
-    if (!onLand(l[0][0], l[0][1])) { const q = near(l[0], i); if (q) out.unshift(q); }
+    let out = l.slice();
+    if (!onLand(l[0][0], l[0][1])) { const q = near(l[0], i); if (q) out = link(l[0], q).reverse().concat(out); }
     const e = l[l.length - 1];
-    if (!onLand(e[0], e[1])) { const q = near(e, i); if (q) out.push(q); }
+    if (!onLand(e[0], e[1])) { const q = near(e, i); if (q) out = out.concat(link(e, q)); }
     return out;
   });
 }
 
+const LPS = [];                                  // the archived map's landing points (small islands are not on the 1:50m land)
+{ const f = path.join(DP, 'sources', 'cables', 'archive', 'landing-point', 'landing-point-geo.json'); if (fs.existsSync(f)) for (const x of JSON.parse(fs.readFileSync(f, 'utf8')).features) LPS.push(x.geometry.coordinates); }
+const isStation = p => LPS.some(q => Math.abs(q[1] - p[1]) < 0.05 && distDeg(p, q) < 0.05);
+// ---- the geometry of one line of cables.tsv; other: the cables it joins, by id (built before it) ----
+const joinsOf = s => [...s.stops.matchAll(/=([\w-]+)/g)].map(m => m[1]);
+function build(s, other) {
+  if (s.source !== 'route') {
+    const parts = fromTG(s.source.slice(3), s.clip), to = joinsOf(s).map(id => other[id]).filter(Boolean);
+    if (!parts || !to.length) return parts;
+    return parts.map((l, i) => {                  // ends at sea that touch no part of the cable itself
+      const rest = parts.filter((_, j) => j !== i), out = l.slice();
+      for (const [e, add] of [[l[0], q => out.unshift(q)], [l[l.length - 1], q => out.push(q)]]) {
+        if (onLand(e[0], e[1]) || (rest.length && nearestOn(e, rest).d < 0.01)) continue;
+        const { q, d } = nearestOn(e, to.flat()); if (d < 1 && d > 1e-4) add(q);
+      }
+      return out;
+    });
+  }
+  const stops = s.stops.replace(/@(-?[\d.]+),(-?[\d.]+)=([\w-]+)/g, (m, x, y, id) => {
+    if (!other[id]) throw new Error(`no cable ${id} to join`);
+    return '@' + fmt(nearestOn([+x, +y], other[id]).q);
+  });
+  const parts = fromStops(stops);
+  return s.clip ? clipTo(parts, s.clip) : parts;
+}
+if (!isMainThread) {
+  parentPort.on('message', ({ k, s, other }) => { const t = Date.now(); let parts = null, error = null; try { parts = build(s, other); } catch (e) { error = e.message; } parentPort.postMessage({ k, parts, error, ms: Date.now() - t }); });
+} else await main();
+
+async function main() {
+const spec = allSpec.filter(s => !ONLY || ONLY.has(s.target.split('/')[1]));
 // ---- write back ----
 const geom = parts => parts.map(l => l.map(fmt).join(' ')).join(';');
 const files = new Map();
-const load = f => { if (!files.has(f)) files.set(f, { lines: fs.readFileSync(f, 'utf8').split('\n'), dirty: false }); return files.get(f); };
-const issues = [], terrestrial = []; let done = 0, waiting = 0;
+const load = f => { if (!files.has(f)) files.set(f, { lines: fs.readFileSync(f, 'utf8').replace(/\r/g, '').split('\n'), dirty: false }); return files.get(f); };
+const issues = [], terrestrial = [], loose = []; let done = 0, waiting = 0;
 const t0 = Date.now();
+// every distinct route once, on several threads; cables that others join come first
+const keyOf = s => [s.source, s.stops, s.clip].join('|'), built = new Map(), byId = {};
+if (!CHECK) {
+  const net = new Map(allSpec.filter(s => s.target.startsWith('internet/')).map(s => [s.target.slice(9), s]));
+  const need = new Map(), want = s => { const k = keyOf(s); if (need.has(k)) return; for (const id of joinsOf(s)) { if (!net.has(id)) issues.push(`${s.target}: 要接上的海纜 ${id} 不在 cables.tsv`); else want(net.get(id)); } need.set(k, s); };
+  spec.forEach(want);
+  const queue = [...need], n = Math.min(8, Math.max(1, os.cpus().length - 2), queue.length);
+  const has = s => joinsOf(s).every(id => !net.has(id) || built.has(keyOf(net.get(id))));
+  await new Promise((done, fail) => {
+    let left = queue.length; const idle = [];
+    const give = () => { while (idle.length) { const i = queue.findIndex(([, s]) => has(s)); if (i < 0) return; const [k, s] = queue.splice(i, 1)[0]; idle.pop().postMessage({ k, s, other: Object.fromEntries(joinsOf(s).filter(id => net.has(id)).map(id => [id, built.get(keyOf(net.get(id))) || []])) }); } };
+    const pool = Array.from({ length: n }, () => { const w = new Worker(fileURLToPath(import.meta.url), { argv: process.argv.slice(2) }); idle.push(w); w.on('error', fail);
+      w.on('message', m => { built.set(m.k, m.parts); if (process.env.CABLE_TIMES) console.log(m.ms, need.get(m.k).target); if (m.error) issues.push(`${need.get(m.k).target}: ${m.error}`); idle.push(w); if (!--left) { pool.forEach(x => x.terminate()); done(); } else give(); }); return w; });
+    if (left) give(); else done();
+  });
+}
 for (const s of spec) {
   const [region, id] = s.target.split('/');
   let parts;
-  if (s.source === 'route') parts = CHECK ? null : (s.clip ? clipTo(fromStops(s.stops), s.clip) : fromStops(s.stops));
+  if (s.source === 'route') parts = CHECK ? null : built.get(keyOf(s));
   else if (s.source.startsWith('tg:')) {
-    if (!CHECK) { parts = fromTG(s.source.slice(3), s.clip); if (!parts) { waiting++; if (TG.size) issues.push(`${s.target}: TeleGeography 沒有 ${s.source}`); } }
+    if (!CHECK) { parts = built.get(keyOf(s)); if (!parts) { waiting++; if (TG.size) issues.push(`${s.target}: TeleGeography 沒有 ${s.source}`); } }
   } else { issues.push(`${s.target}: 不明的來源 ${s.source}`); continue; }
   const isNet = region === 'internet';
   const F = load(path.join(DP, region, isNet ? 'flows.tsv' : 'infra.tsv'));
@@ -190,12 +258,19 @@ for (const s of spec) {
   const g = isNet ? c[12] : c[4];
   const now = g.split(';').filter(x => x.trim()).map(x => x.trim().split(/\s+/).map(P));
   const ends = now.flatMap(l => [l[0], l[l.length - 1]]);
-  const stops = s.source === 'route' ? s.stops.split(/[\s;]+/).filter(t => t && t !== '~').map(P) : [];
-  const gapOf = p => { let g = SHORE; try { g = shoreGap(p); } catch {} return Math.min(0.4, Math.max(SHORE, g)); };   // inland stops of overland lines have no shore
+  const stops = s.source === 'route' ? s.stops.split(/[\s;]+/).filter(t => t && t !== '~' && (!t.startsWith('@') || t.endsWith('=?'))).map(P) : [];
+  const gapOf = p => { let g = SHORE; try { g = shoreGap(p); } catch {} return Math.min(0.4, Math.max(SHORE, 2 * g)); };   // inland stops of overland lines have no shore
   const skip = ends.map(p => [...p, gapOf(p)]).concat(stops.map(p => [...p, gapOf(p)]))
     .concat(s.source.startsWith('tg:') ? now.flat().filter(p => onLand(p[0], p[1])).map(p => [...p, gapOf(p)]) : []);
+  // broken ends: at sea, away from its stations, and touching no part of this or another cable of the same mode
+  const seaEnds = now.flatMap((l, li) => [l[0], l[l.length - 1]].map(p => [p, li])).filter(([p]) => Math.abs(Math.abs(p[0]) - 180) > 0.01 && !stops.some(q => distDeg(p, q) < 0.05) && !nearLand(p[0], p[1], 0.15) && !isStation(p));
+  for (const [p, li] of seaEnds) {
+    const l = now[li], self = p === l[0] ? l.slice(2) : l.slice(0, -2);     // (a ring ends on its own line)
+    if (nearestOn(p, now.filter((_, k) => k !== li).concat([self])).d > 0.02) loose.push([s.target, p, isNet]);
+  }
+  if (isNet) byId[id] = now;
   const landLegs = new Set();                      // overland legs of route cables
-  if (s.source === 'route') for (const b of s.stops.split(';')) { const t = b.trim().split(/\s+/); for (let k = 1; k < t.length - 1; k++) if (t[k] === '~') landLegs.add((t[k - 1] + '|' + t[k + 1]).replaceAll('@', '')); }
+  if (s.source === 'route') for (const b of s.stops.split(';')) { const t = b.trim().split(/\s+/); for (let k = 1; k < t.length - 1; k++) if (t[k] === '~') landLegs.add((t[k - 1] + '|' + t[k + 1]).replace(/@|=[\w-]+/g, '')); }
   let bad = 0;
   for (const l of now) for (let k = 1; k < l.length; k++) {
     if (Math.abs(l[k][0] - l[k - 1][0]) > 180) continue;
@@ -206,6 +281,13 @@ for (const s of spec) {
   // (terrestrial links such as across Egypt or Panama): simplification never adds one
   if (bad && (parts || CHECK) && s.source.startsWith('tg:') && TG.size) terrestrial.push(`${s.target}（${bad}）`);
   else if (bad) issues.push(`${s.target}: ${bad} 段穿越陸地${parts ? '' : '（尚未重建）'}`);
+}
+for (const [target, p, isNet] of loose) if (!isNet || !Object.entries(byId).some(([id, l]) => 'internet/' + id !== target && nearestOn(p, l).d < 0.02)) issues.push(`${target}: 斷在海上 ${fmt(p)}`);
+// submarine cables that cables.tsv does not cover would neither be routed nor checked
+if (!ONLY) for (const region of fs.readdirSync(DP)) for (const [name, col, kinds] of [['infra.tsv', 1, ['cable']], ['flows.tsv', 0, ['telegraph', 'coax', 'fibre']]]) {
+  if (name === 'flows.tsv' && region !== 'internet') continue;
+  const f = path.join(DP, region, name); if (!fs.existsSync(f)) continue;
+  for (const l of load(f).lines) { const c = l.split('\t'); if (!l.startsWith('#') && kinds.includes(c[1 - col]) && !allSpec.some(s => s.target === region + '/' + c[col])) issues.push(`${region}/${c[col]}: 不在 cables.tsv`); }
 }
 for (const [f, F] of files) if (F.dirty) fs.writeFileSync(f, F.lines.join('\n'));
 // put the new geometry into the built data as well, so no other build step is needed
@@ -230,4 +312,5 @@ if (!CHECK && done) {
 console.log(`海纜：重建 ${done} 條${waiting ? `，${waiting} 條等待 TeleGeography 資料（執行 fetch-offline.ps1 -CablesOnly）` : ''}，${((Date.now() - t0) / 1000).toFixed(0)} 秒`);
 for (const x of issues) console.log('  ' + x);
 if (terrestrial.length) console.log(`  依 TeleGeography 原始路線走陸上段（如跨埃及、巴拿馬）：${terrestrial.join('、')}`);
-if (issues.some(x => /穿越陸地(?!（尚未)/.test(x) || /找不到|不明/.test(x))) process.exitCode = 1;
+if (issues.some(x => /穿越陸地(?!（尚未)/.test(x) || /找不到|不明|斷在海上|不在 cables/.test(x))) process.exitCode = 1;
+}
