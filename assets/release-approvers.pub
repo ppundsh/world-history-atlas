@@ -1,0 +1,6 @@
+# World History Atlas release approvers: maintainer YubiKey public keys.
+#
+# Public main and the release tags are signed by one of these keys (checked by .githooks/pre-push).
+# One key per line, as exported by `gpg --export-ssh-key <KEYID>!`, prefixed with "openpgp".
+# Plain software keys are never accepted. Keep e-mail addresses out of this file.
+openpgp ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJh30x3wfYCxaZamBHE0i2Gy7npw9+n0EJxR8i8UxjkY openpgp:0x411F3603EC032043 (YubiKey OpenPGP)

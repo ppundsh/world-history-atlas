@@ -1,3 +1,14 @@
+# --- dev-standards ---
+.env
+.env.*
+!.env.example
+private/
+checks.log
+.ds-runner/
+commit_message.txt
+*.key
+*.pem
+
 node_modules/
 dist/
 data-pipeline/build/

@@ -1,0 +1,22 @@
+{
+  "$comment": "dev-standards project settings (docs/ds-commands.zh-TW.md). check runs with {scope} replaced by docs|core|full and must exit non-zero on failure. check and unitTest start empty in a new project and must be filled in; ds check refuses to run until check is set. profile: lite (small single-person tool, about 5 tasks at most, no parallel work: no knowledge base, task graph or board; the sheet dispatch block may be left out) or full (default when the key is missing); any other value is refused. scopes: path globs per tier; files matching no glob are full, and the highest tier wins. ui: path globs of the interface files (same syntax as scopes; docs/ds-commands.zh-TW.md section 3.6), read from local main; a branch that changes one needs a UI review to merge; empty = not set, ds merge only reminds. capacity.sessions: concurrent Claude sessions for ds task dispatch. runner.build: command line of the ds runner build action (empty = not set, the build action answers with an error). runner.actions: project actions for ds runner. Both are read from .dev-standards.json on local main.",
+  "primaryLanguage": "javascript",
+  "type": "C",
+  "profile": "lite",
+  "check": "npm run build",
+  "unitTest": "",
+  "scopes": {
+    "docs": ["*.md", "docs/**", "tasks/**"]
+  },
+  "publicDocs": [
+    "ATTRIBUTION.md",
+    "data-pipeline/color/coverage.md",
+    "data-pipeline/fgo/CUSTOM_IMAGES.md",
+    "data-pipeline/qa_report.md",
+    "docs/查核方案.md",
+    "public/offline/CREDITS.md"
+  ],
+  "ui": [],
+  "capacity": { "sessions": 2 },
+  "runner": { "build": "", "actions": [] }
+}

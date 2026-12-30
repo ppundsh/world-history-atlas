@@ -81,13 +81,6 @@ npm run build      # 輸出到 dist/
 npm run preview    # 預覽 dist/
 ```
 
-## 部署到 GitHub Pages
-
-1. 把 repo 推到 GitHub。
-2. 到 **Settings → Pages → Source**，選 **GitHub Actions**。
-
-之後每次推到 `main`，`.github/workflows/pages.yml` 都會自動建置並發布。`vite.config.js` 使用 `base: './'`，所以不管 repo 叫什麼名字都能正常運作。
-
 ## 重建資料（選用）
 
 `public/data/` 已經建置好。只有在你修改了原始資料或人工修正表時，才需要這個步驟。
@@ -240,7 +233,7 @@ powershell -ExecutionPolicy Bypass -File .\fetch-offline.ps1 -Satellite
 
 ## 事件系統（尚未開啟）
 
-用現有的地圖與時間軸逐格呈現事件過程（控制區、戰線、進軍箭頭、地點），事件依主類別分類。網址加 `?events` 可預覽範例「八國聯軍」。新增事件的格式與標準流程見 [docs/事件系統.md](docs/事件系統.md)。
+用現有的地圖與時間軸逐格呈現事件過程（控制區、戰線、進軍箭頭、地點），事件依主類別分類。網址加 `?events` 可預覽範例「八國聯軍」。
 
 ## 已知限制
 

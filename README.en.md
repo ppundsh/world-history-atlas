@@ -60,13 +60,6 @@ npm run preview    # serve dist/
 The URL hash stores the current state, so a view can be shared as a link:
 `#m=taiwan&t=3540&L=admin&p=globe&l=en`
 
-## Deploying to GitHub Pages
-
-1. Push the repository to GitHub.
-2. Go to **Settings → Pages → Source** and choose **GitHub Actions**.
-
-The workflow in `.github/workflows/pages.yml` builds and publishes the site on every push to `main`. `vite.config.js` uses `base: './'`, so the site works under any repository name.
-
 ## Rebuilding the data (optional)
 
 `public/data/` is already built. You only need this step if you change the source data or the override tables.
@@ -154,7 +147,7 @@ To re-render, get the FluidR3_GM samples from gleitz/midi-js-soundfonts and run 
 
 ## Event system (not enabled yet)
 
-Steps through an event on the existing map and timeline (control areas, front lines, arrows, places), grouped by main category. Add `?events` to the URL to preview the sample (Eight-Nation Alliance). The file format and the standard process for adding events are in `docs/事件系統.md`.
+Steps through an event on the existing map and timeline (control areas, front lines, arrows, places), grouped by main category. Add `?events` to the URL to preview the sample (Eight-Nation Alliance).
 
 ## Known limitations
 

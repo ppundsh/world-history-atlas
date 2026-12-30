@@ -1,0 +1,2 @@
+# Git hooks run under sh; keep them LF on Windows whatever core.autocrlf says.
+.githooks/* text eol=lf

@@ -1,0 +1,14 @@
+# Paths kept local and excluded from the public release commit (docs/ds-commands.zh-TW.md).
+tasks/
+CLAUDE.md
+.claude/
+docs/design/
+prototype/
+
+# Development notes of this project; the public documents are listed in CLAUDE.md section 5.
+docs/事件系統.md
+docs/待辦事項.md
+docs/web-spec/
+data-pipeline/audit/*.tsv
+data-pipeline/audit/*.json
+data-pipeline/internet/telegeography.txt
